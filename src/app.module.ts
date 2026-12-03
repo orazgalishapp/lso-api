@@ -1,0 +1,78 @@
+import { type DynamicModule, Module } from '@nestjs/common';
+import { APP_FILTER, APP_GUARD } from '@nestjs/core';
+import type { AppConfig } from './config/config.js';
+import type { CaptchaVerifier } from './common/captcha.js';
+import { ClientHeaderGuard } from './common/client-header.guard.js';
+import type { Clock } from './common/clock.js';
+import { ErrorFilter } from './common/error.filter.js';
+import { IdempotencyService } from './common/idempotency.service.js';
+import { RateLimitService } from './common/rate-limit.service.js';
+import { CAPTCHA_VERIFIER, CLOCK, CONFIG, DB, EMAIL_SENDER, KV, LEAD_NOTIFIER, SMS_SENDER } from './common/tokens.js';
+import type { Db } from './infra/db/db.js';
+import type { Kv } from './infra/kv/kv.js';
+import type { LeadNotifier } from './infra/messaging/lead-notifier.js';
+import type { EmailSender, SmsSender } from './infra/messaging/senders.js';
+import { AuthController } from './modules/auth/auth.controller.js';
+import { AuthService } from './modules/auth/auth.service.js';
+import { ChallengeService } from './modules/auth/challenge.service.js';
+import { PasswordPolicy } from './modules/auth/password.policy.js';
+import { SessionGuard } from './modules/auth/session.guard.js';
+import { SessionService } from './modules/auth/session.service.js';
+import { LeadsController } from './modules/b2b/leads.controller.js';
+import { LeadsService } from './modules/b2b/leads.service.js';
+import { HealthController } from './modules/health/health.controller.js';
+import { LegalController } from './modules/legal/legal.controller.js';
+import { LegalService } from './modules/legal/legal.service.js';
+import { MeController } from './modules/me/me.controller.js';
+import { MeService } from './modules/me/me.service.js';
+import { TariffsController } from './modules/tariffs/tariffs.controller.js';
+import { TariffsService } from './modules/tariffs/tariffs.service.js';
+
+/** Everything that talks to the outside world, so tests can swap it. */
+export interface AppDeps {
+  config: AppConfig;
+  db: Db;
+  kv: Kv;
+  clock: Clock;
+  sms: SmsSender;
+  email: EmailSender;
+  captcha: CaptchaVerifier;
+  leadNotifier: LeadNotifier;
+}
+
+/**
+ * One module for now. As the product grows, each folder in src/modules becomes
+ * its own Nest module (modular monolith) with explicit exports.
+ */
+@Module({})
+export class AppModule {
+  static forRoot(deps: AppDeps): DynamicModule {
+    return {
+      module: AppModule,
+      controllers: [HealthController, LegalController, AuthController, MeController, TariffsController, LeadsController],
+      providers: [
+        { provide: CONFIG, useValue: deps.config },
+        { provide: DB, useValue: deps.db },
+        { provide: KV, useValue: deps.kv },
+        { provide: CLOCK, useValue: deps.clock },
+        { provide: SMS_SENDER, useValue: deps.sms },
+        { provide: EMAIL_SENDER, useValue: deps.email },
+        { provide: CAPTCHA_VERIFIER, useValue: deps.captcha },
+        { provide: LEAD_NOTIFIER, useValue: deps.leadNotifier },
+        { provide: PasswordPolicy, useValue: new PasswordPolicy(deps.config.PASSWORD_DENYLIST_PATH) },
+        { provide: APP_FILTER, useClass: ErrorFilter },
+        { provide: APP_GUARD, useClass: ClientHeaderGuard },
+        RateLimitService,
+        IdempotencyService,
+        LegalService,
+        MeService,
+        ChallengeService,
+        SessionService,
+        SessionGuard,
+        AuthService,
+        TariffsService,
+        LeadsService,
+      ],
+    };
+  }
+}

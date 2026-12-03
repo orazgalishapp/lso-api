@@ -1,0 +1,993 @@
+openapi: 3.1.0
+info:
+  title: LSO English API
+  version: 0.1.1
+  summary: Public API used by the LSO English website (Next.js).
+  description: |
+    Design-first contract between `lso-api` (NestJS) and `lso-web` (Next.js).
+    Change this file first, then the code. Frontend types are generated from it
+    with `openapi-typescript`.
+
+    Conventions (see vault note `10 Бэкенд/03 Правила API`):
+    - JSON, camelCase fields, UUID ids, ISO 8601 UTC timestamps, dates as `YYYY-MM-DD`.
+    - Money is integer tenge, fields end with `Tenge`.
+    - Bilingual content is returned as `{kk, ru}`.
+    - Errors carry a stable `code`; the frontend owns the kk/ru texts.
+    - Session is the HttpOnly cookie `lso_session`. Every POST/PATCH/DELETE
+      must send `X-LSO-Client: web`.
+servers:
+  - url: /api
+    description: Through the website (Next.js proxies /api/v1/* to lso-api)
+  - url: http://localhost:3001
+    description: Local development
+tags:
+  - name: legal
+    description: Legal documents and consent versions
+  - name: auth
+    description: Sign-up, login, codes, password reset, logout
+  - name: me
+    description: The signed-in user
+  - name: tariffs
+    description: Public tariff catalogue
+  - name: b2b
+    description: Company requests
+
+paths:
+  /v1/legal/documents:
+    get:
+      tags: [legal]
+      operationId: listLegalDocuments
+      summary: Current versions of legal documents
+      description: The signup and B2B forms show these and send back the accepted versions.
+      parameters:
+        - name: kind
+          in: query
+          required: false
+          description: Filter by document kind (repeatable).
+          schema:
+            type: array
+            items: { $ref: '#/components/schemas/ConsentKind' }
+          style: form
+          explode: true
+      responses:
+        '200':
+          description: Current documents
+          headers:
+            Cache-Control: { $ref: '#/components/headers/PublicCache' }
+            ETag: { $ref: '#/components/headers/ETag' }
+            X-Request-Id: { $ref: '#/components/headers/XRequestId' }
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items:
+                    type: array
+                    items: { $ref: '#/components/schemas/LegalDocument' }
+
+  /v1/auth/phone/start:
+    post:
+      tags: [auth]
+      operationId: startPhoneAuth
+      summary: Send an SMS code for sign-up or login
+      description: |
+        `purpose=signup`: validates the profile (18+, required consents) before any SMS is sent.
+        If the number is already registered, the code is still sent and a correct code signs the
+        user in to the existing account (no enumeration before the code).
+
+        `purpose=login`: unknown number → `404 phone_not_registered`.
+
+        Only Kazakh mobile numbers (`+7 7xx…`) are accepted at launch.
+      parameters:
+        - $ref: '#/components/parameters/XLsoClient'
+        - $ref: '#/components/parameters/AcceptLanguage'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              oneOf:
+                - $ref: '#/components/schemas/PhoneSignupStart'
+                - $ref: '#/components/schemas/PhoneLoginStart'
+              discriminator:
+                propertyName: purpose
+                mapping:
+                  signup: '#/components/schemas/PhoneSignupStart'
+                  login: '#/components/schemas/PhoneLoginStart'
+      responses:
+        '201':
+          description: Code sent
+          headers:
+            X-Request-Id: { $ref: '#/components/headers/XRequestId' }
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Challenge' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '422': { $ref: '#/components/responses/Unprocessable' }
+        '429': { $ref: '#/components/responses/TooManyRequests' }
+
+  /v1/auth/email/signup:
+    post:
+      tags: [auth]
+      operationId: signupWithEmail
+      summary: Sign up with email and password; a code is emailed
+      description: |
+        Validates the form and emails a 6-digit code (valid 15 minutes). The account is created
+        only when the code is confirmed (no half-registered accounts).
+        If the email is already registered, the response is identical, but the email says
+        "you already have an account" instead of carrying a code.
+      parameters:
+        - $ref: '#/components/parameters/XLsoClient'
+        - $ref: '#/components/parameters/AcceptLanguage'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/EmailSignupRequest' }
+      responses:
+        '201':
+          description: Code sent (or "already registered" email sent)
+          headers:
+            X-Request-Id: { $ref: '#/components/headers/XRequestId' }
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Challenge' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '422': { $ref: '#/components/responses/Unprocessable' }
+        '429': { $ref: '#/components/responses/TooManyRequests' }
+
+  /v1/auth/email/login:
+    post:
+      tags: [auth]
+      operationId: loginWithEmail
+      summary: Log in with email and password
+      description: |
+        Wrong email or password always returns `400 invalid_credentials` (also for unknown emails).
+        5 failures in 15 minutes for one email → `429 too_many_attempts` for 15 minutes.
+        An email account exists only after its code was confirmed, so there are no unconfirmed
+        accounts to log in to. Blocked account → `403 account_blocked`.
+      parameters:
+        - $ref: '#/components/parameters/XLsoClient'
+        - $ref: '#/components/parameters/AcceptLanguage'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/EmailLoginRequest' }
+      responses:
+        '200':
+          description: Signed in; the session cookie is set
+          headers:
+            Set-Cookie: { $ref: '#/components/headers/SessionCookie' }
+            X-Request-Id: { $ref: '#/components/headers/XRequestId' }
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/SignedIn' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '429': { $ref: '#/components/responses/TooManyRequests' }
+
+  /v1/auth/challenges/{challengeId}/verify:
+    post:
+      tags: [auth]
+      operationId: verifyChallenge
+      summary: Check a 6-digit code
+      description: |
+        - signup / login → account created or found, session cookie set, `result=signed_in`.
+        - password_reset → `result=reset_allowed` with a short-lived `resetToken`.
+
+        3 wrong codes → the code is burned and the contact is blocked for 10 minutes
+        (`429 too_many_attempts`). Wrong code → `400 code_invalid` with `params.attemptsLeft`.
+      parameters:
+        - $ref: '#/components/parameters/ChallengeId'
+        - $ref: '#/components/parameters/XLsoClient'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/VerifyRequest' }
+      responses:
+        '200':
+          description: Code accepted
+          headers:
+            Set-Cookie: { $ref: '#/components/headers/SessionCookie' }
+            X-Request-Id: { $ref: '#/components/headers/XRequestId' }
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - $ref: '#/components/schemas/SignedIn'
+                  - $ref: '#/components/schemas/ResetAllowed'
+                discriminator:
+                  propertyName: result
+                  mapping:
+                    signed_in: '#/components/schemas/SignedIn'
+                    reset_allowed: '#/components/schemas/ResetAllowed'
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '429': { $ref: '#/components/responses/TooManyRequests' }
+
+  /v1/auth/challenges/{challengeId}/resend:
+    post:
+      tags: [auth]
+      operationId: resendChallenge
+      summary: Send a new code (cancels the previous one)
+      description: Not earlier than `resendAfterSec` (45 s). Same per-contact limits as the first send.
+      parameters:
+        - $ref: '#/components/parameters/ChallengeId'
+        - $ref: '#/components/parameters/XLsoClient'
+      responses:
+        '200':
+          description: New code sent
+          headers:
+            X-Request-Id: { $ref: '#/components/headers/XRequestId' }
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Challenge' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '429': { $ref: '#/components/responses/TooManyRequests' }
+
+  /v1/auth/password-reset/start:
+    post:
+      tags: [auth]
+      operationId: startPasswordReset
+      summary: Start password reset by email or phone
+      description: |
+        Email → a code is emailed (response is the same whether or not the account exists).
+        Phone → phone accounts have no password, so the answer is always `next=login_by_code`.
+      parameters:
+        - $ref: '#/components/parameters/XLsoClient'
+        - $ref: '#/components/parameters/AcceptLanguage'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/PasswordResetStartRequest' }
+      responses:
+        '200':
+          description: Next step
+          headers:
+            X-Request-Id: { $ref: '#/components/headers/XRequestId' }
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - $ref: '#/components/schemas/ResetByEmail'
+                  - $ref: '#/components/schemas/ResetByPhone'
+                discriminator:
+                  propertyName: next
+                  mapping:
+                    enter_code: '#/components/schemas/ResetByEmail'
+                    login_by_code: '#/components/schemas/ResetByPhone'
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '429': { $ref: '#/components/responses/TooManyRequests' }
+
+  /v1/auth/password-reset/complete:
+    post:
+      tags: [auth]
+      operationId: completePasswordReset
+      summary: Set a new password
+      description: All other sessions are revoked; the user is signed in on this device.
+      parameters:
+        - $ref: '#/components/parameters/XLsoClient'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/PasswordResetCompleteRequest' }
+      responses:
+        '200':
+          description: Password changed, signed in
+          headers:
+            Set-Cookie: { $ref: '#/components/headers/SessionCookie' }
+            X-Request-Id: { $ref: '#/components/headers/XRequestId' }
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/SignedIn' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '429': { $ref: '#/components/responses/TooManyRequests' }
+
+  /v1/auth/logout:
+    post:
+      tags: [auth]
+      operationId: logout
+      summary: End the current session
+      security:
+        - sessionCookie: []
+      parameters:
+        - $ref: '#/components/parameters/XLsoClient'
+      responses:
+        '204':
+          description: Signed out; the cookie is cleared
+          headers:
+            Set-Cookie: { $ref: '#/components/headers/SessionCookieCleared' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+
+  /v1/me:
+    get:
+      tags: [me]
+      operationId: getMe
+      summary: The signed-in user, roles, entitlements and what to do next
+      security:
+        - sessionCookie: []
+      responses:
+        '200':
+          description: Current user
+          headers:
+            Cache-Control:
+              description: Never cached.
+              schema: { type: string, const: 'private, no-store' }
+            X-Request-Id: { $ref: '#/components/headers/XRequestId' }
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Me' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+
+  /v1/tariffs:
+    get:
+      tags: [tariffs]
+      operationId: listTariffs
+      summary: Tariffs with computed prices and limits
+      description: |
+        Totals are computed by the server: `basePriceTenge × months × (100 − discountPercent) / 100`,
+        rounded down to whole tenge. The site and the checkout always show the same numbers.
+      parameters:
+        - name: audience
+          in: query
+          required: false
+          schema: { $ref: '#/components/schemas/TariffAudience' }
+      responses:
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '200':
+          description: Active tariffs, in display order
+          headers:
+            Cache-Control: { $ref: '#/components/headers/PublicCache' }
+            ETag: { $ref: '#/components/headers/ETag' }
+            X-Request-Id: { $ref: '#/components/headers/XRequestId' }
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items:
+                    type: array
+                    items: { $ref: '#/components/schemas/Tariff' }
+
+  /v1/b2b-leads:
+    post:
+      tags: [b2b]
+      operationId: createB2bLead
+      summary: Company request from /business
+      description: |
+        Email or phone is required (at least one). The hidden honeypot field `website` must be empty;
+        if it is filled, the server answers 201 but drops the request. Max 5 requests per hour per IP.
+      parameters:
+        - $ref: '#/components/parameters/XLsoClient'
+        - $ref: '#/components/parameters/AcceptLanguage'
+        - $ref: '#/components/parameters/IdempotencyKeyOptional'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/B2bLeadCreate' }
+      responses:
+        '201':
+          description: Request saved; the sales manager is notified
+          headers:
+            X-Request-Id: { $ref: '#/components/headers/XRequestId' }
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/B2bLeadCreated' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '422': { $ref: '#/components/responses/Unprocessable' }
+        '429': { $ref: '#/components/responses/TooManyRequests' }
+
+components:
+  securitySchemes:
+    sessionCookie:
+      type: apiKey
+      in: cookie
+      name: lso_session
+      description: Opaque session token. HttpOnly, Secure, SameSite=Lax. 60 days sliding, 180 days max.
+
+  parameters:
+    XLsoClient:
+      name: X-LSO-Client
+      in: header
+      required: true
+      description: Required on every POST/PATCH/DELETE (CSRF protection). Missing → `403 client_header_missing`.
+      schema: { type: string, const: web }
+    AcceptLanguage:
+      name: Accept-Language
+      in: header
+      required: false
+      description: Language for server-generated texts (SMS, emails) for guests. Signed-in users use their profile language.
+      schema: { $ref: '#/components/schemas/Lang' }
+    IdempotencyKeyOptional:
+      name: Idempotency-Key
+      in: header
+      required: false
+      description: Random UUID created by the form. A retry with the same key returns the same response (kept 24 h).
+      schema: { type: string, format: uuid }
+    ChallengeId:
+      name: challengeId
+      in: path
+      required: true
+      schema: { type: string, format: uuid }
+
+  headers:
+    XRequestId:
+      description: Request id for support and logs.
+      schema: { type: string }
+    PublicCache:
+      description: Public data is cacheable for 5 minutes.
+      schema: { type: string, examples: ['public, max-age=300'] }
+    ETag:
+      schema: { type: string }
+    RetryAfter:
+      description: Seconds to wait.
+      schema: { type: integer, minimum: 0 }
+    SessionCookie:
+      description: '`lso_session=<token>; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=5184000`'
+      schema: { type: string }
+    SessionCookieCleared:
+      description: '`lso_session=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0`'
+      schema: { type: string }
+
+  responses:
+    BadRequest:
+      description: Invalid request or code
+      headers:
+        X-Request-Id: { $ref: '#/components/headers/XRequestId' }
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ErrorResponse' }
+    Unauthorized:
+      description: Not signed in or session expired (`unauthenticated`)
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ErrorResponse' }
+    Forbidden:
+      description: '`forbidden`, `client_header_missing`, `account_blocked`, `challenge_required`, `reauth_required`'
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ErrorResponse' }
+    NotFound:
+      description: '`not_found`, `challenge_not_found`, `phone_not_registered`'
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ErrorResponse' }
+    Conflict:
+      description: '`idempotency_key_reused`'
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ErrorResponse' }
+    Unprocessable:
+      description: Business rule failed (`under_18`, `consent_required`, `consent_outdated`)
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ErrorResponse' }
+    TooManyRequests:
+      description: '`rate_limited` or `too_many_attempts`; see `Retry-After` and `error.params.retryAfterSec`'
+      headers:
+        Retry-After: { $ref: '#/components/headers/RetryAfter' }
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ErrorResponse' }
+
+  schemas:
+    Lang:
+      type: string
+      enum: [kk, ru]
+
+    Localized:
+      type: object
+      description: Text in both interface languages.
+      required: [kk, ru]
+      properties:
+        kk: { type: string }
+        ru: { type: string }
+
+    ErrorCode:
+      type: string
+      description: Stable error codes. The frontend maps them to kk/ru texts.
+      enum:
+        - validation_failed
+        - phone_invalid
+        - email_invalid
+        - under_18
+        - consent_required
+        - consent_outdated
+        - code_invalid
+        - code_expired
+        - too_many_attempts
+        - rate_limited
+        - phone_not_registered
+        - invalid_credentials
+        - email_not_verified
+        - password_weak
+        - challenge_required
+        - challenge_not_found
+        - reset_token_invalid
+        - account_blocked
+        - unauthenticated
+        - reauth_required
+        - forbidden
+        - not_found
+        - idempotency_key_reused
+        - client_header_missing
+        - payload_too_large
+        - internal_error
+        - service_unavailable
+
+    FieldError:
+      type: object
+      required: [field, code]
+      properties:
+        field:
+          type: string
+          description: Request field path, e.g. `phone`, `profile.birthDate`, `acceptedDocuments`.
+        code: { $ref: '#/components/schemas/ErrorCode' }
+        params:
+          type: object
+          additionalProperties: true
+
+    ErrorResponse:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message, status, requestId]
+          properties:
+            code: { $ref: '#/components/schemas/ErrorCode' }
+            message:
+              type: string
+              description: English, for developers only. Never shown to users.
+            status: { type: integer }
+            requestId: { type: string }
+            params:
+              type: object
+              description: Numbers for the text, e.g. `attemptsLeft`, `retryAfterSec`, `challengeId`.
+              additionalProperties: true
+            fields:
+              type: array
+              items: { $ref: '#/components/schemas/FieldError' }
+      examples:
+        - error:
+            code: code_invalid
+            message: Code is invalid
+            status: 400
+            requestId: req_01JE5Q0
+            params: { attemptsLeft: 2 }
+
+    ConsentKind:
+      type: string
+      enum:
+        - personal_data
+        - offer
+        - rules
+        - marketing
+        - lesson_recording
+        - ai_analysis_recording
+        - ai_external_processing
+        - tutor_contract
+        - b2b_lead_processing
+        - employer_progress_sharing
+
+    LegalDocument:
+      type: object
+      required: [kind, version, title, url, publishedAt, requiredForSignup]
+      properties:
+        kind: { $ref: '#/components/schemas/ConsentKind' }
+        version:
+          type: string
+          examples: ['2026-12-01']
+        title: { $ref: '#/components/schemas/Localized' }
+        url:
+          $ref: '#/components/schemas/Localized'
+          description: Site path of the document per language, e.g. `/ru/legal/offer`.
+        publishedAt: { type: string, format: date-time }
+        requiredForSignup: { type: boolean }
+
+    AcceptedDocument:
+      type: object
+      required: [kind, version]
+      properties:
+        kind: { $ref: '#/components/schemas/ConsentKind' }
+        version: { type: string }
+
+    SignupIntent:
+      type: object
+      description: Context carried from the signup URL (`?plan=`, `?next=`, `?role=`).
+      properties:
+        planCode:
+          type: string
+          description: Tariff code chosen on /pricing, e.g. `hybrid`.
+        next:
+          type: string
+          enum: [test]
+        role:
+          type: string
+          enum: [student, tutor]
+          default: student
+        utm:
+          type: object
+          additionalProperties: { type: string }
+
+    SignupProfile:
+      type: object
+      required: [displayName, birthDate, explainLang, acceptedDocuments]
+      properties:
+        displayName: { type: string, minLength: 1, maxLength: 80 }
+        birthDate:
+          type: string
+          format: date
+          description: Must be 18+ by the date in Asia/Almaty, otherwise `422 under_18` and nothing is stored.
+        explainLang: { $ref: '#/components/schemas/Lang' }
+        uiLang: { $ref: '#/components/schemas/Lang' }
+        acceptedDocuments:
+          type: array
+          description: Must include current `personal_data`, `offer` and `rules`.
+          items: { $ref: '#/components/schemas/AcceptedDocument' }
+        marketingOptIn: { type: boolean, default: false }
+        intent: { $ref: '#/components/schemas/SignupIntent' }
+
+    Phone:
+      type: string
+      description: Any common format is accepted (`8 701 …`, `+7 (701) …`); normalised to E.164. Kazakh mobile only.
+      examples: ['+7 701 123 45 67']
+      maxLength: 32
+
+    PhoneSignupStart:
+      type: object
+      required: [purpose, phone, profile]
+      properties:
+        purpose: { type: string, const: signup }
+        phone: { $ref: '#/components/schemas/Phone' }
+        profile: { $ref: '#/components/schemas/SignupProfile' }
+        captchaToken:
+          type: string
+          description: Only when the server asked for it (`403 challenge_required`).
+
+    PhoneLoginStart:
+      type: object
+      required: [purpose, phone]
+      properties:
+        purpose: { type: string, const: login }
+        phone: { $ref: '#/components/schemas/Phone' }
+        captchaToken: { type: string }
+
+    Password:
+      type: string
+      minLength: 8
+      maxLength: 128
+      description: Checked against a local list of common and leaked passwords (`password_weak`).
+
+    EmailSignupRequest:
+      type: object
+      required: [email, password, profile]
+      properties:
+        email: { type: string, format: email, maxLength: 254 }
+        password: { $ref: '#/components/schemas/Password' }
+        profile: { $ref: '#/components/schemas/SignupProfile' }
+        captchaToken: { type: string }
+
+    EmailLoginRequest:
+      type: object
+      required: [email, password]
+      properties:
+        email: { type: string, format: email }
+        password: { type: string, maxLength: 128 }
+        captchaToken: { type: string }
+
+    Challenge:
+      type: object
+      required: [challengeId, channel, purpose, destinationMasked, codeLength, expiresInSec, resendAfterSec]
+      properties:
+        challengeId: { type: string, format: uuid }
+        channel:
+          type: string
+          enum: [sms, email]
+        purpose:
+          type: string
+          enum: [signup, login, password_reset]
+        destinationMasked:
+          type: string
+          examples: ['+7 701 *** ** 13', 'a***@mail.kz']
+        codeLength: { type: integer, const: 6 }
+        expiresInSec: { type: integer, examples: [300] }
+        resendAfterSec: { type: integer, examples: [45] }
+
+    VerifyRequest:
+      type: object
+      required: [code]
+      properties:
+        code:
+          type: string
+          pattern: '^[0-9]{6}$'
+
+    NextStep:
+      type: object
+      description: What the frontend shows next. The frontend builds the localized URL itself.
+      required: [kind]
+      properties:
+        kind:
+          type: string
+          enum:
+            - onboarding
+            - test
+            - checkout
+            - tutor_apply
+            - app
+            - tutor_home
+            - admin_home
+            - restore_account
+            - accept_terms
+        planCode:
+          type: string
+          description: Only for `checkout`.
+
+    SignedIn:
+      type: object
+      required: [result, user, next, accountExisted]
+      properties:
+        result: { type: string, const: signed_in }
+        user: { $ref: '#/components/schemas/Me' }
+        next: { $ref: '#/components/schemas/NextStep' }
+        accountExisted:
+          type: boolean
+          description: True when sign-up found an existing account and signed the user in ("Welcome back").
+
+    ResetAllowed:
+      type: object
+      required: [result, resetToken, expiresInSec]
+      properties:
+        result: { type: string, const: reset_allowed }
+        resetToken: { type: string }
+        expiresInSec: { type: integer, examples: [600] }
+
+    PasswordResetStartRequest:
+      type: object
+      required: [contact]
+      properties:
+        contact:
+          type: string
+          description: Email or phone, as typed.
+          maxLength: 254
+        captchaToken: { type: string }
+
+    ResetByEmail:
+      type: object
+      required: [next, challenge]
+      properties:
+        next: { type: string, const: enter_code }
+        challenge: { $ref: '#/components/schemas/Challenge' }
+
+    ResetByPhone:
+      type: object
+      required: [next]
+      properties:
+        next:
+          type: string
+          const: login_by_code
+          description: Phone accounts have no password; send the user to /login.
+
+    PasswordResetCompleteRequest:
+      type: object
+      required: [resetToken, newPassword]
+      properties:
+        resetToken: { type: string }
+        newPassword: { $ref: '#/components/schemas/Password' }
+
+    Role:
+      type: string
+      enum: [student, tutor, methodist, admin, company_hr]
+
+    Level:
+      type: string
+      enum: [A1, A2, B1]
+
+    Limits:
+      type: object
+      description: '`null` means unlimited.'
+      properties:
+        aiChatSessionsPerDay: { type: [integer, 'null'] }
+        aiVoiceMinutesPerMonth: { type: [integer, 'null'] }
+        gamesPerDay: { type: [integer, 'null'] }
+        storiesPerDay: { type: [integer, 'null'] }
+        tutorLessonsPerMonth: { type: [integer, 'null'] }
+        offlineCache: { type: boolean }
+
+    Entitlements:
+      type: object
+      required: [tariffCode, source, status, limits, lessonCredits]
+      properties:
+        tariffCode:
+          type: string
+          examples: [free, ai, hybrid]
+        source:
+          type: string
+          enum: [free, trial, personal, company]
+        status:
+          type: string
+          enum: [trialing, active, past_due, cancelled, expired, none]
+        periodEnd: { type: [string, 'null'], format: date-time }
+        cancelAtPeriodEnd: { type: boolean }
+        limits: { $ref: '#/components/schemas/Limits' }
+        lessonCredits:
+          type: object
+          required: [available]
+          properties:
+            available: { type: integer, minimum: 0 }
+            nearestExpiry: { type: [string, 'null'], format: date-time }
+
+    Me:
+      type: object
+      required: [id, status, displayName, roles, uiLang, explainLang, timezone, onboardingCompleted, entitlements, impersonated]
+      properties:
+        id: { type: string, format: uuid }
+        status:
+          type: string
+          enum: [active, deleting]
+        displayName: { type: string }
+        phoneMasked: { type: [string, 'null'], examples: ['+7 701 *** ** 13'] }
+        emailMasked: { type: [string, 'null'], examples: ['a***@mail.kz'] }
+        roles:
+          type: array
+          items: { $ref: '#/components/schemas/Role' }
+        uiLang: { $ref: '#/components/schemas/Lang' }
+        explainLang: { $ref: '#/components/schemas/Lang' }
+        timezone: { type: string, examples: [Asia/Almaty] }
+        onboardingCompleted: { type: boolean }
+        level:
+          oneOf:
+            - $ref: '#/components/schemas/Level'
+            - type: 'null'
+        tutor:
+          type: [object, 'null']
+          required: [status]
+          properties:
+            status:
+              type: string
+              enum: [applicant, approved, suspended, disabled]
+        company:
+          type: [object, 'null']
+          required: [id, name, role]
+          properties:
+            id: { type: string, format: uuid }
+            name: { type: string }
+            role:
+              type: string
+              enum: [employee, hr, company_admin]
+        entitlements: { $ref: '#/components/schemas/Entitlements' }
+        deletion:
+          type: [object, 'null']
+          description: Present while the account is waiting for deletion (30 days).
+          required: [scheduledAt]
+          properties:
+            scheduledAt: { type: string, format: date-time }
+        documentsToAccept:
+          type: array
+          description: New versions the user must accept before continuing.
+          items: { $ref: '#/components/schemas/LegalDocument' }
+        impersonated:
+          type: boolean
+          description: True when an admin is viewing as this user (read-only).
+
+    TariffAudience:
+      type: string
+      enum: [individual, business]
+
+    TariffPrice:
+      type: object
+      required: [id, period, months, basePriceTenge, discountPercent, totalTenge, perMonthTenge]
+      properties:
+        id:
+          type: string
+          format: uuid
+          description: Send this id to checkout.
+        period:
+          type: string
+          enum: [month, 3_months, year, pack]
+        months:
+          type: integer
+          description: Months covered (1, 3, 12). For packs — 0.
+        packSize:
+          type: [integer, 'null']
+          description: Lessons in a pack (4, 8, 12).
+        basePriceTenge:
+          type: integer
+          description: Monthly price, pack price, or monthly price per seat for business.
+        discountPercent: { type: integer, minimum: 0, maximum: 100 }
+        totalTenge:
+          type: integer
+          description: Amount to pay for the period (per seat for business).
+        perMonthTenge:
+          type: [integer, 'null']
+          description: Effective monthly amount for display. Null for packs.
+        perSeat: { type: boolean, default: false }
+        minSeats: { type: [integer, 'null'] }
+
+    Tariff:
+      type: object
+      required: [code, audience, kind, title, prices, priceOnRequest, limits]
+      properties:
+        code:
+          type: string
+          examples: [ai, hybrid, tutor, team, team-tutor, enterprise]
+        audience: { $ref: '#/components/schemas/TariffAudience' }
+        kind:
+          type: string
+          enum: [subscription, lesson_pack, seat_subscription]
+        title: { $ref: '#/components/schemas/Localized' }
+        description: { $ref: '#/components/schemas/Localized' }
+        prices:
+          type: array
+          items: { $ref: '#/components/schemas/TariffPrice' }
+        priceOnRequest:
+          type: boolean
+          description: True for `enterprise`; `prices` is empty.
+        minSeats: { type: [integer, 'null'] }
+        includedTutorLessonsPerMonth: { type: [integer, 'null'] }
+        limits: { $ref: '#/components/schemas/Limits' }
+        highlighted:
+          type: boolean
+          description: Recommended card on the pricing page.
+
+    TeamSize:
+      type: string
+      enum: ['5-20', '21-50', '51-200', '200+']
+
+    B2bLeadCreate:
+      type: object
+      required: [companyName, contactName, teamSize, lang, acceptedDocument]
+      description: At least one of `email` or `phone` is required (`validation_failed` otherwise).
+      properties:
+        companyName: { type: string, minLength: 1, maxLength: 200 }
+        contactName: { type: string, minLength: 1, maxLength: 120 }
+        contactRole: { type: [string, 'null'], maxLength: 120 }
+        email: { type: [string, 'null'], format: email, maxLength: 254 }
+        phone:
+          oneOf:
+            - $ref: '#/components/schemas/Phone'
+            - type: 'null'
+        teamSize: { $ref: '#/components/schemas/TeamSize' }
+        goal: { type: [string, 'null'], maxLength: 2000 }
+        lang: { $ref: '#/components/schemas/Lang' }
+        acceptedDocument:
+          $ref: '#/components/schemas/AcceptedDocument'
+          description: Current `b2b_lead_processing` version.
+        utm:
+          type: object
+          additionalProperties: { type: string }
+        website:
+          type: string
+          maxLength: 0
+          description: Honeypot. Hidden from people; must stay empty.
+        captchaToken: { type: string }
+      anyOf:
+        - required: [email]
+          properties:
+            email: { type: string }
+        - required: [phone]
+          properties:
+            phone: { type: string }
+
+    B2bLeadCreated:
+      type: object
+      required: [id, status]
+      properties:
+        id: { type: string, format: uuid }
+        status: { type: string, const: new }

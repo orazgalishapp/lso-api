@@ -1,0 +1,332 @@
+/**
+ * Database schema (Drizzle). Tables for step 4: accounts, consents, sessions,
+ * code journal, tariffs and B2B leads. The full model lives in the vault:
+ * `10 Бэкенд/01 Модель данных — обзор`.
+ *
+ * Keep this file free of local imports: drizzle-kit loads it on its own.
+ */
+import { sql } from 'drizzle-orm';
+import {
+  boolean,
+  check,
+  date,
+  index,
+  integer,
+  jsonb,
+  pgTable,
+  primaryKey,
+  text,
+  time,
+  timestamp,
+  uniqueIndex,
+  uuid,
+} from 'drizzle-orm/pg-core';
+
+export type Localized = { kk: string; ru: string };
+
+const timestamps = {
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  updatedAt: timestamp('updated_at', { withTimezone: true })
+    .notNull()
+    .defaultNow()
+    .$onUpdate(() => new Date()),
+};
+
+// ---------------------------------------------------------------- accounts
+
+export const users = pgTable(
+  'users',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    /** active | blocked | deleting | deleted */
+    status: text('status').notNull().default('active'),
+    phoneE164: text('phone_e164'),
+    phoneVerifiedAt: timestamp('phone_verified_at', { withTimezone: true }),
+    /** Always stored lower-case. */
+    email: text('email'),
+    emailVerifiedAt: timestamp('email_verified_at', { withTimezone: true }),
+    passwordHash: text('password_hash'),
+    birthDate: date('birth_date', { mode: 'string' }).notNull(),
+    /** self_declared | document | iin */
+    ageCheckMethod: text('age_check_method').notNull().default('self_declared'),
+    displayName: text('display_name').notNull(),
+    uiLang: text('ui_lang').notNull(),
+    timezone: text('timezone').notNull().default('Asia/Almaty'),
+    /** Random id sent to the AI gateway instead of anything personal. */
+    aiPseudonym: uuid('ai_pseudonym').notNull().defaultRandom(),
+    signupSource: jsonb('signup_source').$type<Record<string, unknown>>(),
+    lastLoginAt: timestamp('last_login_at', { withTimezone: true }),
+    blockedReason: text('blocked_reason'),
+    deletionScheduledAt: timestamp('deletion_scheduled_at', { withTimezone: true }),
+    deletedAt: timestamp('deleted_at', { withTimezone: true }),
+    ...timestamps,
+  },
+  (t) => [
+    uniqueIndex('users_phone_uq').on(t.phoneE164),
+    uniqueIndex('users_email_uq').on(t.email),
+    uniqueIndex('users_ai_pseudonym_uq').on(t.aiPseudonym),
+    check('users_contact_ck', sql`${t.phoneE164} is not null or ${t.email} is not null`),
+    check('users_email_lower_ck', sql`${t.email} = lower(${t.email})`),
+    check('users_status_ck', sql`${t.status} in ('active','blocked','deleting','deleted')`),
+    check('users_ui_lang_ck', sql`${t.uiLang} in ('kk','ru')`),
+  ],
+);
+
+export const userRoles = pgTable(
+  'user_roles',
+  {
+    userId: uuid('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    /** student | tutor | methodist | admin | company_hr */
+    role: text('role').notNull(),
+    grantedBy: uuid('granted_by').references(() => users.id),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    primaryKey({ columns: [t.userId, t.role] }),
+    check('user_roles_role_ck', sql`${t.role} in ('student','tutor','methodist','admin','company_hr')`),
+  ],
+);
+
+export const studentProfiles = pgTable(
+  'student_profiles',
+  {
+    userId: uuid('user_id')
+      .primaryKey()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    explainLang: text('explain_lang').notNull(),
+    goals: text('goals').array().notNull().default(sql`'{}'::text[]`),
+    minutesPerDay: integer('minutes_per_day'),
+    reminderTime: time('reminder_time'),
+    pastObstacles: text('past_obstacles').array().notNull().default(sql`'{}'::text[]`),
+    level: text('level'),
+    /** test | beginner | tutor | manual */
+    levelSource: text('level_source'),
+    aiStrictness: text('ai_strictness').notNull().default('balanced'),
+    aiPersona: text('ai_persona'),
+    shareMistakesWithTutor: boolean('share_mistakes_with_tutor').notNull().default(true),
+    allowLessonRecording: boolean('allow_lesson_recording').notNull().default(false),
+    onboardingCompletedAt: timestamp('onboarding_completed_at', { withTimezone: true }),
+    ...timestamps,
+  },
+  (t) => [
+    check('student_profiles_explain_lang_ck', sql`${t.explainLang} in ('kk','ru')`),
+    check('student_profiles_level_ck', sql`${t.level} is null or ${t.level} in ('A1','A2','B1')`),
+  ],
+);
+
+/** Minimal for now; the tutor module adds the application fields. */
+export const tutorProfiles = pgTable(
+  'tutor_profiles',
+  {
+    userId: uuid('user_id')
+      .primaryKey()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    /** applicant | approved | suspended | disabled */
+    status: text('status').notNull().default('applicant'),
+    ...timestamps,
+  },
+  (t) => [check('tutor_profiles_status_ck', sql`${t.status} in ('applicant','approved','suspended','disabled')`)],
+);
+
+// ---------------------------------------------------------------- consents
+
+export const consentDocuments = pgTable(
+  'consent_documents',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    kind: text('kind').notNull(),
+    version: text('version').notNull(),
+    title: jsonb('title').$type<Localized>().notNull(),
+    /** Site path per language, e.g. {ru: "/ru/legal/offer"}. */
+    url: jsonb('url').$type<Localized>().notNull(),
+    /** Hash of the exact text the user saw (proof). */
+    textHash: text('text_hash'),
+    requiredForSignup: boolean('required_for_signup').notNull().default(false),
+    publishedAt: timestamp('published_at', { withTimezone: true }).notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [uniqueIndex('consent_documents_kind_version_uq').on(t.kind, t.version)],
+);
+
+/** Append-only. Withdrawal is a new row with granted = false. */
+export const userConsents = pgTable(
+  'user_consents',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    userId: uuid('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    documentId: uuid('document_id')
+      .notNull()
+      .references(() => consentDocuments.id),
+    granted: boolean('granted').notNull(),
+    /** signup | settings | lesson | company_join */
+    source: text('source').notNull(),
+    ip: text('ip'),
+    userAgent: text('user_agent'),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index('user_consents_user_doc_ix').on(t.userId, t.documentId)],
+);
+
+// ---------------------------------------------------------------- sign-in
+
+export const authSessions = pgTable(
+  'auth_sessions',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    userId: uuid('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    /** SHA-256 of the cookie token; the token itself is never stored. */
+    tokenHash: text('token_hash').notNull(),
+    /** user | impersonation */
+    kind: text('kind').notNull().default('user'),
+    lastSeenAt: timestamp('last_seen_at', { withTimezone: true }).notNull().defaultNow(),
+    expiresAt: timestamp('expires_at', { withTimezone: true }).notNull(),
+    absoluteExpiresAt: timestamp('absolute_expires_at', { withTimezone: true }).notNull(),
+    revokedAt: timestamp('revoked_at', { withTimezone: true }),
+    ip: text('ip'),
+    userAgent: text('user_agent'),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    uniqueIndex('auth_sessions_token_uq').on(t.tokenHash),
+    index('auth_sessions_user_ix').on(t.userId),
+    index('auth_sessions_expires_ix').on(t.expiresAt),
+  ],
+);
+
+/** Journal of sent codes (the codes themselves live only in Redis). Kept 90 days. */
+export const otpRequests = pgTable(
+  'otp_requests',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    challengeId: uuid('challenge_id').notNull(),
+    /** sms | email */
+    channel: text('channel').notNull(),
+    /** signup | login | password_reset | … */
+    purpose: text('purpose').notNull(),
+    /** HMAC of the phone/email, never the value itself. */
+    destinationHash: text('destination_hash').notNull(),
+    userId: uuid('user_id').references(() => users.id, { onDelete: 'set null' }),
+    /** sent | verified | failed | suppressed */
+    status: text('status').notNull(),
+    ip: text('ip'),
+    providerMessageId: text('provider_message_id'),
+    costTiyn: integer('cost_tiyn'),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    index('otp_requests_dest_ix').on(t.destinationHash, t.createdAt),
+    index('otp_requests_challenge_ix').on(t.challengeId),
+    index('otp_requests_created_ix').on(t.createdAt),
+  ],
+);
+
+// ---------------------------------------------------------------- tariffs
+
+export const tariffs = pgTable(
+  'tariffs',
+  {
+    code: text('code').primaryKey(),
+    /** individual | business */
+    audience: text('audience').notNull(),
+    /** subscription | lesson_pack | seat_subscription */
+    kind: text('kind').notNull(),
+    title: jsonb('title').$type<Localized>().notNull(),
+    description: jsonb('description').$type<Localized>(),
+    active: boolean('active').notNull().default(true),
+    /** Hidden tariffs (e.g. `free`) are not listed publicly. */
+    public: boolean('public').notNull().default(true),
+    sort: integer('sort').notNull().default(0),
+    highlighted: boolean('highlighted').notNull().default(false),
+    priceOnRequest: boolean('price_on_request').notNull().default(false),
+    minSeats: integer('min_seats'),
+    includedTutorLessonsPerMonth: integer('included_tutor_lessons_per_month'),
+    ...timestamps,
+  },
+  (t) => [
+    check('tariffs_audience_ck', sql`${t.audience} in ('individual','business')`),
+    check('tariffs_kind_ck', sql`${t.kind} in ('subscription','lesson_pack','seat_subscription')`),
+  ],
+);
+
+export const tariffPrices = pgTable(
+  'tariff_prices',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    tariffCode: text('tariff_code')
+      .notNull()
+      .references(() => tariffs.code),
+    /** month | 3_months | year | pack */
+    period: text('period').notNull(),
+    months: integer('months').notNull(),
+    packSize: integer('pack_size'),
+    /** Monthly price, pack price, or monthly price per seat. Integer tenge. */
+    priceTenge: integer('price_tenge').notNull(),
+    discountPercent: integer('discount_percent').notNull().default(0),
+    perSeat: boolean('per_seat').notNull().default(false),
+    minSeats: integer('min_seats'),
+    sort: integer('sort').notNull().default(0),
+    validFrom: timestamp('valid_from', { withTimezone: true }).notNull().defaultNow(),
+    validTo: timestamp('valid_to', { withTimezone: true }),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    index('tariff_prices_tariff_ix').on(t.tariffCode),
+    check('tariff_prices_period_ck', sql`${t.period} in ('month','3_months','year','pack')`),
+    check('tariff_prices_price_ck', sql`${t.priceTenge} >= 0`),
+    check('tariff_prices_discount_ck', sql`${t.discountPercent} between 0 and 100`),
+  ],
+);
+
+/** What a tariff includes. value = null means unlimited; booleans are 0/1. */
+export const tariffLimits = pgTable(
+  'tariff_limits',
+  {
+    tariffCode: text('tariff_code')
+      .notNull()
+      .references(() => tariffs.code),
+    feature: text('feature').notNull(),
+    value: integer('value'),
+  },
+  (t) => [primaryKey({ columns: [t.tariffCode, t.feature] })],
+);
+
+// ---------------------------------------------------------------- B2B
+
+export const b2bLeads = pgTable(
+  'b2b_leads',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    companyName: text('company_name').notNull(),
+    contactName: text('contact_name').notNull(),
+    contactRole: text('contact_role'),
+    email: text('email'),
+    phone: text('phone'),
+    /** 5-20 | 21-50 | 51-200 | 200+ */
+    teamSize: text('team_size').notNull(),
+    goal: text('goal'),
+    lang: text('lang').notNull(),
+    consentDocumentId: uuid('consent_document_id')
+      .notNull()
+      .references(() => consentDocuments.id),
+    consentedAt: timestamp('consented_at', { withTimezone: true }).notNull(),
+    /** new | contacted | qualified | team_test | won | lost */
+    status: text('status').notNull().default('new'),
+    assignedTo: uuid('assigned_to').references(() => users.id),
+    notes: text('notes'),
+    utm: jsonb('utm').$type<Record<string, string>>(),
+    ipHash: text('ip_hash'),
+    userAgent: text('user_agent'),
+    ...timestamps,
+  },
+  (t) => [
+    index('b2b_leads_status_ix').on(t.status, t.createdAt),
+    check('b2b_leads_contact_ck', sql`${t.email} is not null or ${t.phone} is not null`),
+    check('b2b_leads_team_size_ck', sql`${t.teamSize} in ('5-20','21-50','51-200','200+')`),
+  ],
+);
