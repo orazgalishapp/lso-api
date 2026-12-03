@@ -19,6 +19,8 @@ data model, accounts and sign-in, API rules, first endpoints, open decisions.
 | Active sessions | `GET /v1/me/sessions`, `DELETE /v1/me/sessions/{id}`, `POST /v1/me/sessions/revoke-all` |
 | Tariffs | `GET /v1/tariffs` |
 | B2B requests | `POST /v1/b2b-leads` |
+| Video: "check camera and microphone" room | `POST /v1/video/device-check` |
+| Webhooks from LiveKit (signed, saved in `webhook_events`) | `POST /v1/webhooks/livekit` |
 | Health (not in the public contract) | `GET /health` |
 
 The contract is [`openapi/openapi.yaml`](openapi/openapi.yaml). **Change it first, then the code.**
@@ -26,8 +28,9 @@ The tests validate every response against it, and check that the error-code list
 
 ## Run locally
 
-Needs Node 24 and Docker (on a Mac: [OrbStack](https://orbstack.dev)). Compose runs PostgreSQL 16 + pgvector and
-KeyDB, the Redis-compatible store PS Cloud offers. Use only Redis 6 commands (no `EXPIRE … NX`, etc.).
+Needs Node 24 and Docker (on a Mac: [OrbStack](https://orbstack.dev)). Compose runs PostgreSQL 16 + pgvector,
+KeyDB (the Redis-compatible store PS Cloud offers; use only Redis 6 commands, no `EXPIRE … NX`, etc.) and a
+LiveKit server for video (`infra/livekit.dev.yaml`, fake key pair, sends webhooks to `localhost:3001`).
 
 ```bash
 cp .env.example .env
@@ -49,16 +52,36 @@ curl -s -X POST localhost:3001/v1/auth/phone/start -H 'Content-Type: application
   -d '{"purpose":"login","phone":"+7 701 123 45 67"}'
 ```
 
+## Video (LiveKit)
+
+LiveKit (Apache 2.0) runs on our own servers; the API only signs short-lived join tickets and receives webhooks.
+`src/modules/video/livekit.service.ts` is the only file that talks to LiveKit.
+
+- `POST /v1/video/device-check` → `{ serverUrl, token, roomName, expiresAt }`. The browser joins with
+  `livekit-client`: `await room.connect(serverUrl, token)`. One person per room, 15-minute ticket, nothing recorded.
+- Tokens carry only our user id (never phone, email or name) and the room they are for.
+- Webhooks are verified, saved once per event id, answered `200`, and acted on later. Deleted after 30 days.
+- The server image is pinned to **v1.13.11**: tokens from `livekit-server-sdk` 2.20 carry room settings that
+  server 1.9 rejects. Upgrade the SDK and the server together, then re-run the end-to-end check below.
+- Without the four `LIVEKIT_*` variables video endpoints answer `503` (refused at start in production).
+
+End-to-end check (done 2026-12-03): ticket from the API → a real client (`@livekit/rtc-node`) joined and sent audio →
+LiveKit sent `room_started`, `participant_joined`, `track_published`, `track_unpublished`, `participant_left`,
+`room_finished`, all signed and saved in `webhook_events`.
+
+Next: lesson rooms (with bookings: student + tutor, join window, recording only with both consents) and
+voice AI teacher rooms (an AI agent joins instead of a tutor).
+
 ## Jobs
 
 ```bash
-npm run jobs:purge   # anonymise accounts whose 30-day deletion period is over; run hourly
+npm run jobs:purge   # anonymise accounts whose 30-day deletion period is over, delete old webhook events; run hourly
 ```
 
 ## Tests
 
 ```bash
-npm test          # 83 tests, no Docker needed
+npm test          # 91 tests, no Docker needed
 npm run typecheck
 ```
 
@@ -74,7 +97,8 @@ drizzle/                  SQL migrations (generated: npm run db:generate, after 
 src/config/               env validation (zod) and product rules (limits, timings)
 src/common/               errors, CSRF guard, validation, rate limits, idempotency, helpers
 src/infra/                database (Drizzle), Redis/in-memory key-value store, SMS/email senders
-src/modules/<area>/       controllers and services: auth, me, legal, tariffs, b2b, health
+src/modules/<area>/       controllers and services: auth, me, legal, tariffs, b2b, health, video, webhooks
+infra/                    local LiveKit config (development only)
 src/seed/                 reference data: legal document versions, tariffs, limits
 test/                     end-to-end and unit tests
 ```

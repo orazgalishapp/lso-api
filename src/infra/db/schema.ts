@@ -359,3 +359,32 @@ export const b2bLeads = pgTable(
     check('b2b_leads_team_size_ck', sql`${t.teamSize} in ('5-20','21-50','51-200','200+')`),
   ],
 );
+
+// ---------------------------------------------------------------- webhooks
+
+/**
+ * Every signed event from an outside service (LiveKit now; payments and SMS later), saved before it is acted on.
+ * `(provider, event_id)` is unique, so a repeated delivery is ignored. `processed_at` stays null until a worker
+ * handles the event (lesson rooms, recordings and voice AI sessions will). Deleted after RULES.video.webhookRetentionDays.
+ */
+export const webhookEvents = pgTable(
+  'webhook_events',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    /** livekit | (later) kaspi, sms, … */
+    provider: text('provider').notNull(),
+    eventId: text('event_id').notNull(),
+    /** e.g. room_started, participant_joined, egress_ended */
+    type: text('type').notNull(),
+    payload: jsonb('payload').$type<Record<string, unknown>>().notNull(),
+    /** Time the provider says the event happened. */
+    occurredAt: timestamp('occurred_at', { withTimezone: true }),
+    receivedAt: timestamp('received_at', { withTimezone: true }).notNull().defaultNow(),
+    processedAt: timestamp('processed_at', { withTimezone: true }),
+    error: text('error'),
+  },
+  (t) => [
+    uniqueIndex('webhook_events_provider_event_uq').on(t.provider, t.eventId),
+    index('webhook_events_pending_ix').on(t.receivedAt).where(sql`${t.processedAt} is null`),
+  ],
+);

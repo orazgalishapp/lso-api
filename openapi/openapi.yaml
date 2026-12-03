@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: LSO English API
-  version: 0.4.0
+  version: 0.5.0
   summary: Public API used by the LSO English website (Next.js).
   description: |
     Design-first contract between `lso-api` (NestJS) and `lso-web` (Next.js).
@@ -33,6 +33,10 @@ tags:
     description: Public tariff catalogue
   - name: b2b
     description: Company requests
+  - name: video
+    description: Video and voice rooms (LiveKit, self-hosted in Kazakhstan)
+  - name: webhooks
+    description: Signed events from outside services (not called by the website)
 
 paths:
   /v1/legal/documents:
@@ -665,6 +669,60 @@ paths:
         '422': { $ref: '#/components/responses/Unprocessable' }
         '429': { $ref: '#/components/responses/TooManyRequests' }
 
+  /v1/video/device-check:
+    post:
+      tags: [video]
+      operationId: startDeviceCheck
+      summary: Private room for the "check camera and microphone" screen
+      description: |
+        Returns a ticket for a LiveKit room that only this person can be in (max 1 participant). The page connects
+        with `livekit-client` (`room.connect(serverUrl, token)`), turns on camera and microphone, shows the preview,
+        the microphone level and the connection quality, then leaves. Nobody else ever sees or hears it; nothing is
+        recorded. The ticket is valid for 15 minutes; the room closes a minute after the person leaves.
+        Up to 20 tickets per user per hour. Answers `503 service_unavailable` if video is not configured.
+      security:
+        - sessionCookie: []
+      parameters:
+        - $ref: '#/components/parameters/XLsoClient'
+      responses:
+        '201':
+          description: Join ticket
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/VideoJoinTicket' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '429': { $ref: '#/components/responses/TooManyRequests' }
+        '503': { $ref: '#/components/responses/ServiceUnavailable' }
+
+  /v1/webhooks/livekit:
+    post:
+      tags: [webhooks]
+      operationId: livekitWebhook
+      summary: Events from our LiveKit server (rooms, participants, tracks, recordings)
+      description: |
+        Called by LiveKit, not by the website. Body is `application/webhook+json`; the `Authorization` header is a JWT
+        signed with our LiveKit API secret that contains the SHA-256 of the body. Unsigned or wrongly signed → `401`.
+        The event is saved in `webhook_events` and acted on later; the same event id twice is saved once.
+        No `X-LSO-Client` header needed.
+      requestBody:
+        required: true
+        content:
+          application/webhook+json:
+            schema: { type: object }
+      responses:
+        '200':
+          description: Saved (or already saved)
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [received]
+                properties:
+                  received: { type: boolean, const: true }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '503': { $ref: '#/components/responses/ServiceUnavailable' }
+
 components:
   securitySchemes:
     sessionCookie:
@@ -754,6 +812,11 @@ components:
       description: '`rate_limited` or `too_many_attempts`; see `Retry-After` and `error.params.retryAfterSec`'
       headers:
         Retry-After: { $ref: '#/components/headers/RetryAfter' }
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/ErrorResponse' }
+    ServiceUnavailable:
+      description: '`service_unavailable`: a service this needs is not configured or not reachable'
       content:
         application/json:
           schema: { $ref: '#/components/schemas/ErrorResponse' }
@@ -1342,3 +1405,15 @@ components:
       properties:
         id: { type: string, format: uuid }
         status: { type: string, const: new }
+
+    VideoJoinTicket:
+      type: object
+      description: Everything the browser needs to join a LiveKit room. Do not store the token; ask again when it expires.
+      required: [serverUrl, token, roomName, expiresAt]
+      properties:
+        serverUrl:
+          type: string
+          description: LiveKit address for `room.connect()` (`wss://…` in production, `ws://localhost:7880` locally)
+        token: { type: string, description: Short-lived access token (JWT) for this room only }
+        roomName: { type: string }
+        expiresAt: { type: string, format: date-time }

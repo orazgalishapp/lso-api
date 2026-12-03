@@ -16,5 +16,16 @@ services:
   redis:
     image: eqalpha/keydb:latest
     ports: ["6379:6379"]
+  # Video and voice rooms (lessons, device check, later the voice AI teacher). Apache 2.0, self-hosted.
+  livekit:
+    # Pinned. livekit-server-sdk 2.20 puts room settings in tokens in a format server 1.9 rejects; 1.13 accepts it.
+    image: livekit/livekit-server:v1.13.11
+    command: --config /etc/livekit.yaml
+    volumes: ["./infra/livekit.dev.yaml:/etc/livekit.yaml:ro"]
+    ports:
+      - "7880:7880"       # API and WebSocket signalling
+      - "7881:7881"       # media over TCP (fallback when UDP is blocked)
+      - "7882:7882/udp"   # media over UDP
+    extra_hosts: ["host.docker.internal:host-gateway"]
 volumes:
   pgdata:

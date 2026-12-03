@@ -34,6 +34,11 @@ import { PrivacyController } from './modules/privacy/privacy.controller.js';
 import { ReauthService } from './modules/privacy/reauth.service.js';
 import { TariffsController } from './modules/tariffs/tariffs.controller.js';
 import { TariffsService } from './modules/tariffs/tariffs.service.js';
+import { LiveKitService } from './modules/video/livekit.service.js';
+import { VideoController } from './modules/video/video.controller.js';
+import { VideoService } from './modules/video/video.service.js';
+import { LiveKitWebhookController } from './modules/webhooks/livekit-webhook.controller.js';
+import { WebhookEventsService } from './modules/webhooks/webhook-events.service.js';
 
 /** Everything that talks to the outside world, so tests can swap it. */
 export interface AppDeps {
@@ -56,7 +61,7 @@ export class AppModule {
   static forRoot(deps: AppDeps): DynamicModule {
     return {
       module: AppModule,
-      controllers: [HealthController, LegalController, AuthController, MeController, SessionsController, OnboardingController, PrivacyController, TariffsController, LeadsController],
+      controllers: [HealthController, LegalController, AuthController, MeController, SessionsController, OnboardingController, PrivacyController, TariffsController, LeadsController, VideoController, LiveKitWebhookController],
       providers: [
         { provide: CONFIG, useValue: deps.config },
         { provide: DB, useValue: deps.db },
@@ -83,6 +88,9 @@ export class AppModule {
         AuthService,
         TariffsService,
         LeadsService,
+        LiveKitService,
+        VideoService,
+        WebhookEventsService,
       ],
     };
   }

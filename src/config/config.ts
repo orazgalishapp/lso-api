@@ -27,6 +27,11 @@ const schema = z
     DEV_LOG_CODES: bool.default(false),
     SMS_DAILY_BUDGET: z.coerce.number().int().nonnegative().default(2000),
     PASSWORD_DENYLIST_PATH: z.string().optional(),
+    /** Video (LiveKit). All four are needed; without them video endpoints answer 503 (refused in production). */
+    LIVEKIT_URL: z.url().optional(),
+    LIVEKIT_PUBLIC_URL: z.url().optional(),
+    LIVEKIT_API_KEY: z.string().min(1).optional(),
+    LIVEKIT_API_SECRET: z.string().min(32, 'LIVEKIT_API_SECRET must be at least 32 characters').optional(),
   })
   .superRefine((c, ctx) => {
     if (c.NODE_ENV === 'production' && c.DEV_LOG_CODES) {
@@ -34,6 +39,16 @@ const schema = z
     }
     if (c.NODE_ENV === 'production' && (c.SMS_PROVIDER === 'log' || c.EMAIL_PROVIDER === 'log')) {
       ctx.addIssue({ code: 'custom', message: 'Real SMS and email providers are required in production' });
+    }
+    const lk = [c.LIVEKIT_URL, c.LIVEKIT_PUBLIC_URL, c.LIVEKIT_API_KEY, c.LIVEKIT_API_SECRET];
+    if (lk.some(Boolean) && !lk.every(Boolean)) {
+      ctx.addIssue({ code: 'custom', message: 'Set all four LIVEKIT_* variables, or none', path: ['LIVEKIT_URL'] });
+    }
+    if (c.NODE_ENV === 'production' && !lk.every(Boolean)) {
+      ctx.addIssue({ code: 'custom', message: 'LiveKit (LIVEKIT_*) is required in production', path: ['LIVEKIT_URL'] });
+    }
+    if (c.NODE_ENV === 'production' && c.LIVEKIT_PUBLIC_URL && !c.LIVEKIT_PUBLIC_URL.startsWith('wss://')) {
+      ctx.addIssue({ code: 'custom', message: 'LIVEKIT_PUBLIC_URL must be wss:// in production', path: ['LIVEKIT_PUBLIC_URL'] });
     }
   });
 
@@ -77,4 +92,12 @@ export const RULES = {
   /** Kazakh mobile prefixes that can receive SMS. */
   smsPhoneRegex: /^\+77(0[0-8]|47|5[01]|6[0-4]|7[15-8])\d{7}$/,
   timezone: 'Asia/Almaty',
+  video: {
+    /** "Check camera and microphone" room: one person, short-lived. */
+    deviceCheckTtlSec: 15 * 60,
+    deviceCheckEmptyTimeoutSec: 60,
+    deviceChecksPerUserPerHour: 20,
+    /** Saved webhook events (contain user ids) are deleted after this many days by jobs:purge. */
+    webhookRetentionDays: 30,
+  },
 } as const;

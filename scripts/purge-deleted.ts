@@ -1,5 +1,5 @@
 /**
- * Anonymises accounts whose 30-day deletion grace period is over.
+ * Anonymises accounts whose 30-day deletion grace period is over, and deletes old webhook events.
  * Run it every hour (cron / Kubernetes CronJob): `npm run jobs:purge`. Safe to run twice at once.
  */
 import { createApp } from '../src/bootstrap.js';
@@ -11,6 +11,7 @@ import { RedisKv } from '../src/infra/kv/redis-kv.js';
 import { LogLeadNotifier } from '../src/infra/messaging/lead-notifier.js';
 import { LogEmailSender, LogSmsSender } from '../src/infra/messaging/senders.js';
 import { AccountDeletionService } from '../src/modules/privacy/account-deletion.service.js';
+import { WebhookEventsService } from '../src/modules/webhooks/webhook-events.service.js';
 
 const config = loadConfig();
 const { db, close } = createDb(config.DATABASE_URL);
@@ -34,6 +35,7 @@ for (let n = -1; n !== 0; ) {
   total += n;
 }
 console.log(`accounts anonymised: ${total}`);
+console.log(`old webhook events deleted: ${await app.get(WebhookEventsService).purgeOld()}`);
 await app.close();
 await kv.close();
 await close();

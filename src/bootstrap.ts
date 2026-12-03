@@ -9,13 +9,16 @@ import { requestId } from './common/request-id.middleware.js';
 export async function createApp(deps: AppDeps, opts: { logger?: false } = {}) {
   const app = await NestFactory.create<NestExpressApplication>(AppModule.forRoot(deps), {
     bodyParser: false,
+    // Webhooks are signed over the exact bytes, so keep them (req.rawBody).
+    rawBody: true,
     ...(opts.logger === false ? { logger: false } : {}),
   });
   const trust = deps.config.TRUST_PROXY;
   app.set('trust proxy', /^\d+$/.test(trust) ? Number(trust) : trust === 'true' ? true : trust === 'false' ? false : trust);
   app.disable('x-powered-by');
   app.use(requestId);
-  app.useBodyParser('json', { limit: '1mb' });
+  // LiveKit sends webhooks as application/webhook+json.
+  app.useBodyParser('json', { limit: '1mb', type: ['application/json', 'application/webhook+json'] });
   app.use(cookieParser());
   app.enableShutdownHooks();
   await app.init();

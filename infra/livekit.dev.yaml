@@ -1,0 +1,21 @@
+# LiveKit server for LOCAL DEVELOPMENT only (docker compose).
+# Production: our own LiveKit on PS Cloud in Kazakhstan, real keys from the secret store, TLS via a load balancer.
+port: 7880
+rtc:
+  tcp_port: 7881
+  udp_port: 7882
+  # Docker on a Mac: tell browsers to send media to this machine, not to the container's internal IP.
+  node_ip: 127.0.0.1
+  use_external_ip: false
+keys:
+  # Fake development key pair; must match LIVEKIT_API_KEY / LIVEKIT_API_SECRET in .env
+  lso-dev-key: lso-dev-livekit-secret-0000000000000000
+webhook:
+  api_key: lso-dev-key
+  urls:
+    - http://host.docker.internal:3001/v1/webhooks/livekit
+room:
+  # Close a room 5 minutes after the last person leaves (a lesson can be re-joined after a drop).
+  empty_timeout: 300
+logging:
+  level: info

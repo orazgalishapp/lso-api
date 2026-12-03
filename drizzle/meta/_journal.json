@@ -15,6 +15,13 @@
       "when": 1796331854550,
       "tag": "0001_account_deletion",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796333635579,
+      "tag": "0002_webhook_events",
+      "breakpoints": true
     }
   ]
 }
