@@ -14,6 +14,7 @@ data model, accounts and sign-in, API rules, first endpoints, open decisions.
 | Sign-up / login by email | `POST /v1/auth/email/signup`, `POST /v1/auth/email/login` |
 | Password reset | `POST /v1/auth/password-reset/start`, `…/complete` |
 | Session | `POST /v1/auth/logout`, `GET /v1/me` |
+| Onboarding questionnaire | `GET /v1/me/onboarding`, `PUT /v1/me/onboarding` |
 | Active sessions | `GET /v1/me/sessions`, `DELETE /v1/me/sessions/{id}`, `POST /v1/me/sessions/revoke-all` |
 | Tariffs | `GET /v1/tariffs` |
 | B2B requests | `POST /v1/b2b-leads` |
@@ -50,7 +51,7 @@ curl -s -X POST localhost:3001/v1/auth/phone/start -H 'Content-Type: application
 ## Tests
 
 ```bash
-npm test          # 60 tests, no Docker needed
+npm test          # 74 tests, no Docker needed
 npm run typecheck
 ```
 

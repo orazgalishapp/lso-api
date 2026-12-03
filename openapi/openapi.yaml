@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: LSO English API
-  version: 0.2.0
+  version: 0.3.0
   summary: Public API used by the LSO English website (Next.js).
   description: |
     Design-first contract between `lso-api` (NestJS) and `lso-web` (Next.js).
@@ -403,6 +403,55 @@ paths:
         '401': { $ref: '#/components/responses/Unauthorized' }
         '403': { $ref: '#/components/responses/Forbidden' }
         '404': { $ref: '#/components/responses/NotFound' }
+
+  /v1/me/onboarding:
+    get:
+      tags: [me]
+      operationId: getOnboarding
+      summary: Answers from the questionnaire after sign-up (for prefilling and settings)
+      security:
+        - sessionCookie: []
+      responses:
+        '200':
+          description: Current answers; empty until the questionnaire is saved
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Onboarding' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+    put:
+      tags: [me]
+      operationId: saveOnboarding
+      summary: Save the questionnaire ("Готово", "Пропустить" or "Я новичок")
+      description: |
+        - **Готово:** send the answers. Next step is the level test.
+        - **Пропустить:** send `{}`. The questionnaire counts as done; answers can be filled later in settings.
+        - **Я новичок — начать с нуля:** send `startFrom: beginner` (with or without answers). The level is set to A1
+          (unless a level is already known) and the next step is the course.
+        Saving again replaces the answers. Students only (`403 forbidden` otherwise).
+      security:
+        - sessionCookie: []
+      parameters:
+        - $ref: '#/components/parameters/XLsoClient'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/OnboardingRequest' }
+      responses:
+        '200':
+          description: Saved
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [onboarding, next]
+                properties:
+                  onboarding: { $ref: '#/components/schemas/Onboarding' }
+                  next: { $ref: '#/components/schemas/NextStep' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
 
   /v1/tariffs:
     get:
@@ -905,6 +954,68 @@ components:
           properties:
             available: { type: integer, minimum: 0 }
             nearestExpiry: { type: [string, 'null'], format: date-time }
+
+    Goal:
+      type: string
+      description: 'career = работа и карьера; relocation_study = переезд или учёба; travel = путешествия; conversation = разговорная практика'
+      enum: [career, relocation_study, travel, conversation]
+    Obstacle:
+      type: string
+      description: 'fear_of_speaking = страх говорить; no_time = нет времени; expensive = дорого; unclear_explanations = непонятные объяснения; boring = скучно'
+      enum: [fear_of_speaking, no_time, expensive, unclear_explanations, boring]
+    MinutesPerDay:
+      type: integer
+      description: '60 means "1 час и больше"'
+      enum: [10, 20, 30, 60]
+    ReminderTime:
+      type: [string, 'null']
+      description: Local time in the user's timezone (Asia/Almaty by default), 24-hour "HH:MM", 5-minute steps
+      pattern: '^([01][0-9]|2[0-3]):[0-5][05]$'
+      examples: ['19:30']
+    OnboardingRequest:
+      type: object
+      additionalProperties: false
+      properties:
+        goals:
+          type: array
+          maxItems: 4
+          uniqueItems: true
+          items: { $ref: '#/components/schemas/Goal' }
+        minutesPerDay:
+          oneOf:
+            - { $ref: '#/components/schemas/MinutesPerDay' }
+            - { type: 'null' }
+        reminderTime: { $ref: '#/components/schemas/ReminderTime' }
+        pastObstacles:
+          type: array
+          maxItems: 5
+          uniqueItems: true
+          items: { $ref: '#/components/schemas/Obstacle' }
+        startFrom:
+          type: string
+          enum: [test, beginner]
+          default: test
+          description: '`beginner` = "Я новичок — начать с нуля": skip the level test, start at A1'
+    Onboarding:
+      type: object
+      required: [completed, goals, minutesPerDay, reminderTime, pastObstacles, level]
+      properties:
+        completed: { type: boolean }
+        goals:
+          type: array
+          items: { $ref: '#/components/schemas/Goal' }
+        minutesPerDay:
+          oneOf:
+            - { $ref: '#/components/schemas/MinutesPerDay' }
+            - { type: 'null' }
+        reminderTime: { $ref: '#/components/schemas/ReminderTime' }
+        pastObstacles:
+          type: array
+          items: { $ref: '#/components/schemas/Obstacle' }
+        level:
+          oneOf:
+            - { $ref: '#/components/schemas/Level' }
+            - { type: 'null' }
 
     SessionInfo:
       type: object
