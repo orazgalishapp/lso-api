@@ -28,6 +28,10 @@ import { MeService } from './modules/me/me.service.js';
 import { SessionsController } from './modules/me/sessions.controller.js';
 import { OnboardingController } from './modules/onboarding/onboarding.controller.js';
 import { OnboardingService } from './modules/onboarding/onboarding.service.js';
+import { AccountDeletionService } from './modules/privacy/account-deletion.service.js';
+import { DataExportService } from './modules/privacy/data-export.service.js';
+import { PrivacyController } from './modules/privacy/privacy.controller.js';
+import { ReauthService } from './modules/privacy/reauth.service.js';
 import { TariffsController } from './modules/tariffs/tariffs.controller.js';
 import { TariffsService } from './modules/tariffs/tariffs.service.js';
 
@@ -52,7 +56,7 @@ export class AppModule {
   static forRoot(deps: AppDeps): DynamicModule {
     return {
       module: AppModule,
-      controllers: [HealthController, LegalController, AuthController, MeController, SessionsController, OnboardingController, TariffsController, LeadsController],
+      controllers: [HealthController, LegalController, AuthController, MeController, SessionsController, OnboardingController, PrivacyController, TariffsController, LeadsController],
       providers: [
         { provide: CONFIG, useValue: deps.config },
         { provide: DB, useValue: deps.db },
@@ -70,6 +74,9 @@ export class AppModule {
         LegalService,
         MeService,
         OnboardingService,
+        ReauthService,
+        AccountDeletionService,
+        DataExportService,
         ChallengeService,
         SessionService,
         SessionGuard,

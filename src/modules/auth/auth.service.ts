@@ -112,7 +112,7 @@ export class AuthService {
   // ---------------------------------------------------------------- codes
 
   async verify(challengeId: string, code: string, meta: RequestMeta, res: Response) {
-    const v = await this.challenges.verify(challengeId, code);
+    const v = await this.challenges.verify(challengeId, code, ['signup', 'login', 'password_reset']);
 
     if (v.purpose === 'password_reset') {
       const user = await this.findBy('email', v.destination);

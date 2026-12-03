@@ -15,6 +15,7 @@ data model, accounts and sign-in, API rules, first endpoints, open decisions.
 | Password reset | `POST /v1/auth/password-reset/start`, `…/complete` |
 | Session | `POST /v1/auth/logout`, `GET /v1/me` |
 | Onboarding questionnaire | `GET /v1/me/onboarding`, `PUT /v1/me/onboarding` |
+| Privacy | `POST /v1/me/reauth`, `…/reauth/{id}/verify`, `POST /v1/me/deletion`, `…/deletion/cancel`, `POST /v1/me/data-export` |
 | Active sessions | `GET /v1/me/sessions`, `DELETE /v1/me/sessions/{id}`, `POST /v1/me/sessions/revoke-all` |
 | Tariffs | `GET /v1/tariffs` |
 | B2B requests | `POST /v1/b2b-leads` |
@@ -48,10 +49,16 @@ curl -s -X POST localhost:3001/v1/auth/phone/start -H 'Content-Type: application
   -d '{"purpose":"login","phone":"+7 701 123 45 67"}'
 ```
 
+## Jobs
+
+```bash
+npm run jobs:purge   # anonymise accounts whose 30-day deletion period is over; run hourly
+```
+
 ## Tests
 
 ```bash
-npm test          # 74 tests, no Docker needed
+npm test          # 83 tests, no Docker needed
 npm run typecheck
 ```
 
@@ -88,5 +95,5 @@ test/                     end-to-end and unit tests
 - Redis cache for sessions (sessions are read from Postgres on each request; fine at this scale).
 - Per-browser SMS limit (needs a device cookie, agreed with the Frontend chat).
 - Full common-password list: set `PASSWORD_DENYLIST_PATH` to a ~100k-line file.
-- Account deletion, data export, companies and HR, billing.
+- Companies and HR, billing. Data export is built on request (move to a background job + 24 h link when data grows).
 - Behind the Next.js proxy, set `TRUST_PROXY` so client IPs (used for rate limits) are correct.

@@ -46,7 +46,8 @@ export const users = pgTable(
     email: text('email'),
     emailVerifiedAt: timestamp('email_verified_at', { withTimezone: true }),
     passwordHash: text('password_hash'),
-    birthDate: date('birth_date', { mode: 'string' }).notNull(),
+    /** Null only after the account is deleted (anonymised). */
+    birthDate: date('birth_date', { mode: 'string' }),
     /** self_declared | document | iin */
     ageCheckMethod: text('age_check_method').notNull().default('self_declared'),
     displayName: text('display_name').notNull(),
@@ -65,7 +66,8 @@ export const users = pgTable(
     uniqueIndex('users_phone_uq').on(t.phoneE164),
     uniqueIndex('users_email_uq').on(t.email),
     uniqueIndex('users_ai_pseudonym_uq').on(t.aiPseudonym),
-    check('users_contact_ck', sql`${t.phoneE164} is not null or ${t.email} is not null`),
+    check('users_contact_ck', sql`${t.phoneE164} is not null or ${t.email} is not null or ${t.status} = 'deleted'`),
+    check('users_birth_date_ck', sql`${t.birthDate} is not null or ${t.status} = 'deleted'`),
     check('users_email_lower_ck', sql`${t.email} = lower(${t.email})`),
     check('users_status_ck', sql`${t.status} in ('active','blocked','deleting','deleted')`),
     check('users_ui_lang_ck', sql`${t.uiLang} in ('kk','ru')`),
@@ -196,6 +198,33 @@ export const authSessions = pgTable(
     uniqueIndex('auth_sessions_token_uq').on(t.tokenHash),
     index('auth_sessions_user_ix').on(t.userId),
     index('auth_sessions_expires_ix').on(t.expiresAt),
+  ],
+);
+
+/**
+ * "Download my data" and "Delete my account" requests: the user's history and the admin queue.
+ * Rows stay after the account is anonymised (no personal data in them).
+ */
+export const dataRequests = pgTable(
+  'data_requests',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    userId: uuid('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    /** export | delete */
+    kind: text('kind').notNull(),
+    /** export: completed. delete: scheduled → cancelled | completed */
+    status: text('status').notNull(),
+    scheduledFor: timestamp('scheduled_for', { withTimezone: true }),
+    completedAt: timestamp('completed_at', { withTimezone: true }),
+    ...timestamps,
+  },
+  (t) => [
+    index('data_requests_user_ix').on(t.userId, t.kind, t.createdAt),
+    index('data_requests_due_ix').on(t.kind, t.status, t.scheduledFor),
+    check('data_requests_kind_ck', sql`${t.kind} in ('export','delete')`),
+    check('data_requests_status_ck', sql`${t.status} in ('scheduled','cancelled','completed')`),
   ],
 );
 

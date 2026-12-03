@@ -16,7 +16,8 @@
     "db:migrate": "tsx --env-file=.env scripts/migrate.ts",
     "db:seed": "tsx --env-file=.env scripts/seed.ts",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "jobs:purge": "tsx --env-file=.env scripts/purge-deleted.ts"
   },
   "dependencies": {
     "@nestjs/common": "^12.6.3",
@@ -25,6 +26,7 @@
     "@node-rs/argon2": "^2.2.2",
     "cookie-parser": "^1.4.7",
     "drizzle-orm": "^0.45.4",
+    "fflate": "^0.8.3",
     "ioredis": "^6.1.1",
     "pg": "^8.23.1",
     "reflect-metadata": "^0.2.2",

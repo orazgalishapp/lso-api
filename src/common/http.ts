@@ -4,6 +4,8 @@ export interface AuthContext {
   userId: string;
   sessionId: string;
   kind: 'user' | 'impersonation';
+  /** `deleting` = waiting 30 days for deletion: only restoring, downloading data and logout are allowed. */
+  userStatus: 'active' | 'deleting';
 }
 
 export type AppRequest = Request & { id: string; auth?: AuthContext };

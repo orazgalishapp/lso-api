@@ -65,6 +65,10 @@ export const RULES = {
   login: { failuresPerWindow: 5, windowSec: 15 * 60, perIpPerHour: 20 },
   session: { slidingDays: 60, absoluteDays: 180, adminHours: 12, touchEverySec: 60 * 60 },
   resetTokenTtlSec: 10 * 60,
+  /** After a fresh code, dangerous actions are allowed for this long. */
+  reauthTtlSec: 10 * 60,
+  deletionGraceDays: 30,
+  exportsPerDay: 1,
   underageBlockSec: 24 * 60 * 60,
   minAge: 18,
   password: { minLength: 8, maxLength: 128 },

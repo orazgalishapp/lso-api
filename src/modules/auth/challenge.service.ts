@@ -14,7 +14,8 @@ import type { Kv } from '../../infra/kv/kv.js';
 import { type EmailSender, type Lang, type SmsSender, texts } from '../../infra/messaging/senders.js';
 
 export type Channel = 'sms' | 'email';
-export type Purpose = 'signup' | 'login' | 'password_reset';
+/** reauth = fresh code before a dangerous action by a signed-in user; bound to that session. */
+export type Purpose = 'signup' | 'login' | 'password_reset' | 'reauth';
 
 /** Profile collected by the signup form, kept until the code is confirmed. */
 export interface SignupDraft {
@@ -40,6 +41,8 @@ interface ChallengeRecord {
   expiresAt: number;
   resendAt: number;
   draft?: SignupDraft;
+  /** Only for reauth: the session that asked for the code. */
+  sessionId?: string;
 }
 
 export interface ChallengeView {
@@ -57,6 +60,7 @@ export interface VerifiedChallenge {
   channel: Channel;
   destination: string;
   draft?: SignupDraft;
+  sessionId?: string;
 }
 
 interface StartInput {
@@ -67,6 +71,7 @@ interface StartInput {
   ip: string;
   userId?: string | null;
   draft?: SignupDraft;
+  sessionId?: string;
   captchaToken?: string;
   /** Decoy: same answer as a real challenge, but nothing is sent. */
   decoy?: boolean;
@@ -120,6 +125,7 @@ export class ChallengeService {
       expiresAt: now + ttl * 1000,
       resendAt: now + RULES.otp.resendAfterSec * 1000,
       ...(input.draft ? { draft: input.draft } : {}),
+      ...(input.sessionId ? { sessionId: input.sessionId } : {}),
     };
     await this.save(record);
     await this.deliver(record, code, input.ip, input.userId ?? null, input.substituteEmail);
@@ -143,8 +149,10 @@ export class ChallengeService {
     return this.view(record);
   }
 
-  async verify(challengeId: string, code: string): Promise<VerifiedChallenge> {
+  /** `purposes`: which kinds this endpoint accepts; others look like an unknown challenge (and stay unused). */
+  async verify(challengeId: string, code: string, purposes: readonly Purpose[]): Promise<VerifiedChallenge> {
     const record = await this.load(challengeId);
+    if (!purposes.includes(record.purpose)) throw new ApiError(404, 'challenge_not_found', 'Challenge not found');
     await this.assertNotBlocked(record.destHash);
     const now = this.clock.now().getTime();
     if (now > record.expiresAt) throw new ApiError(400, 'code_expired', 'Code expired');
@@ -169,6 +177,7 @@ export class ChallengeService {
       channel: record.channel,
       destination: record.destination,
       ...(record.draft ? { draft: record.draft } : {}),
+      ...(record.sessionId ? { sessionId: record.sessionId } : {}),
     };
   }
 
@@ -215,7 +224,10 @@ export class ChallengeService {
         : {
             to: record.destination,
             subject: record.purpose === 'password_reset' ? texts.emailResetSubject(record.lang) : texts.emailCodeSubject(record.lang),
-            text: texts.emailCode(record.lang, code!, minutes),
+            text:
+              record.purpose === 'reauth'
+                ? texts.emailReauth(record.lang, code!, minutes)
+                : texts.emailCode(record.lang, code!, minutes),
             code: code!,
           };
       result = await this.email.send(msg);

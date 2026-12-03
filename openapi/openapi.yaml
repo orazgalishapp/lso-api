@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: LSO English API
-  version: 0.3.0
+  version: 0.4.0
   summary: Public API used by the LSO English website (Next.js).
   description: |
     Design-first contract between `lso-api` (NestJS) and `lso-web` (Next.js).
@@ -27,6 +27,8 @@ tags:
     description: Sign-up, login, codes, password reset, logout
   - name: me
     description: The signed-in user
+  - name: privacy
+    description: Fresh-code confirmation, account deletion, data download
   - name: tariffs
     description: Public tariff catalogue
   - name: b2b
@@ -453,6 +455,154 @@ paths:
         '401': { $ref: '#/components/responses/Unauthorized' }
         '403': { $ref: '#/components/responses/Forbidden' }
 
+  /v1/me/reauth:
+    post:
+      tags: [privacy]
+      operationId: startReauth
+      summary: Send a fresh code before a dangerous action (e.g. deleting the account)
+      description: |
+        The code goes to the user's own phone (default) or email. Enter it with
+        `POST /v1/me/reauth/{challengeId}/verify` from the **same** browser session; it then unlocks
+        one dangerous action for 10 minutes. "Send again" uses `POST /v1/auth/challenges/{challengeId}/resend`.
+        Same send limits as sign-in codes.
+      security:
+        - sessionCookie: []
+      parameters:
+        - $ref: '#/components/parameters/XLsoClient'
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              properties:
+                channel: { type: string, enum: [sms, email], description: Default — phone if the account has one }
+                captchaToken: { type: string }
+      responses:
+        '201':
+          description: Code sent
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Challenge' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '429': { $ref: '#/components/responses/TooManyRequests' }
+
+  /v1/me/reauth/{challengeId}/verify:
+    post:
+      tags: [privacy]
+      operationId: verifyReauth
+      summary: Confirm the fresh code
+      security:
+        - sessionCookie: []
+      parameters:
+        - $ref: '#/components/parameters/XLsoClient'
+        - $ref: '#/components/parameters/ChallengeId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/VerifyRequest' }
+      responses:
+        '200':
+          description: Confirmed; the next dangerous action is allowed for `expiresInSec`
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [reauthenticated, expiresInSec]
+                properties:
+                  reauthenticated: { type: boolean, const: true }
+                  expiresInSec: { type: integer, examples: [600] }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '429': { $ref: '#/components/responses/TooManyRequests' }
+
+  /v1/me/deletion:
+    post:
+      tags: [privacy]
+      operationId: requestAccountDeletion
+      summary: Delete my account (after a fresh code)
+      description: |
+        Needs a fresh code first (`403 reauth_required` otherwise). The account becomes `deleting`:
+        **all sessions end, including this one** (the cookie is cleared), and an email is sent if the account has one.
+        For 30 days the user can sign in and restore it (`POST /v1/me/deletion/cancel`); while waiting, only
+        `GET /v1/me`, restore, data download and logout work (`403 forbidden` for the rest).
+        After 30 days personal data is erased; records required by law stay anonymised.
+      security:
+        - sessionCookie: []
+      parameters:
+        - $ref: '#/components/parameters/XLsoClient'
+      responses:
+        '200':
+          description: Deletion scheduled; signed out
+          headers:
+            Set-Cookie: { $ref: '#/components/headers/SessionCookieCleared' }
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [status, scheduledAt]
+                properties:
+                  status: { type: string, const: deleting }
+                  scheduledAt: { type: string, format: date-time, description: When the data will be erased }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+
+  /v1/me/deletion/cancel:
+    post:
+      tags: [privacy]
+      operationId: cancelAccountDeletion
+      summary: '"Восстановить аккаунт" during the 30 days'
+      description: 'Shown when `GET /v1/me` has `status = deleting` (sign-in returns `next.kind = restore_account`).'
+      security:
+        - sessionCookie: []
+      parameters:
+        - $ref: '#/components/parameters/XLsoClient'
+      responses:
+        '200':
+          description: Restored
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [status]
+                properties:
+                  status: { type: string, const: active }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /v1/me/data-export:
+    post:
+      tags: [privacy]
+      operationId: exportMyData
+      summary: '"Скачать мои данные": a ZIP archive'
+      description: |
+        Once per 24 hours (`429 rate_limited` with `Retry-After` otherwise). The archive has JSON and CSV files
+        (open in Excel) and README in kk and ru. Built on request for now; when lessons and AI dialogs arrive it
+        becomes a background job with a 24-hour link (same rules).
+      security:
+        - sessionCookie: []
+      parameters:
+        - $ref: '#/components/parameters/XLsoClient'
+      responses:
+        '200':
+          description: The ZIP file
+          headers:
+            Content-Disposition:
+              schema: { type: string, examples: ['attachment; filename="lso-my-data-2026-12-03.zip"'] }
+          content:
+            application/zip:
+              schema: { type: string, format: binary }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '429': { $ref: '#/components/responses/TooManyRequests' }
+
   /v1/tariffs:
     get:
       tags: [tariffs]
@@ -824,7 +974,7 @@ components:
           enum: [sms, email]
         purpose:
           type: string
-          enum: [signup, login, password_reset]
+          enum: [signup, login, password_reset, reauth]
         destinationMasked:
           type: string
           examples: ['+7 701 *** ** 13', 'a***@mail.kz']

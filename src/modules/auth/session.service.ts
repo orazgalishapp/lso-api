@@ -70,7 +70,12 @@ export class SessionService {
       await this.db.update(authSessions).set({ lastSeenAt: now, expiresAt }).where(eq(authSessions.id, session.id));
       this.setCookie(res, token, expiresAt);
     }
-    return { userId: session.userId, sessionId: session.id, kind: session.kind === 'impersonation' ? 'impersonation' : 'user' };
+    return {
+      userId: session.userId,
+      sessionId: session.id,
+      kind: session.kind === 'impersonation' ? 'impersonation' : 'user',
+      userStatus: row.userStatus === 'deleting' ? 'deleting' : 'active',
+    };
   }
 
   async revoke(sessionId: string, res?: Response) {
