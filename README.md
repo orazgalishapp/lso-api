@@ -14,6 +14,7 @@ data model, accounts and sign-in, API rules, first endpoints, open decisions.
 | Sign-up / login by email | `POST /v1/auth/email/signup`, `POST /v1/auth/email/login` |
 | Password reset | `POST /v1/auth/password-reset/start`, `…/complete` |
 | Session | `POST /v1/auth/logout`, `GET /v1/me` |
+| Active sessions | `GET /v1/me/sessions`, `DELETE /v1/me/sessions/{id}`, `POST /v1/me/sessions/revoke-all` |
 | Tariffs | `GET /v1/tariffs` |
 | B2B requests | `POST /v1/b2b-leads` |
 | Health (not in the public contract) | `GET /health` |
@@ -23,7 +24,8 @@ The tests validate every response against it, and check that the error-code list
 
 ## Run locally
 
-Needs Node 24 and Docker (for Postgres and Redis).
+Needs Node 24 and Docker (on a Mac: [OrbStack](https://orbstack.dev)). Compose runs PostgreSQL 16 + pgvector and
+KeyDB, the Redis-compatible store PS Cloud offers. Use only Redis 6 commands (no `EXPIRE … NX`, etc.).
 
 ```bash
 cp .env.example .env
@@ -48,7 +50,7 @@ curl -s -X POST localhost:3001/v1/auth/phone/start -H 'Content-Type: application
 ## Tests
 
 ```bash
-npm test          # 52 tests, no Docker needed
+npm test          # 60 tests, no Docker needed
 npm run typecheck
 ```
 
@@ -85,5 +87,5 @@ test/                     end-to-end and unit tests
 - Redis cache for sessions (sessions are read from Postgres on each request; fine at this scale).
 - Per-browser SMS limit (needs a device cookie, agreed with the Frontend chat).
 - Full common-password list: set `PASSWORD_DENYLIST_PATH` to a ~100k-line file.
-- Sessions list / "log out everywhere", account deletion, data export, companies and HR, billing.
+- Account deletion, data export, companies and HR, billing.
 - Behind the Next.js proxy, set `TRUST_PROXY` so client IPs (used for rate limits) are correct.

@@ -1,6 +1,11 @@
 import { Redis } from 'ioredis';
 import type { Kv } from './kv.js';
 
+const INCR_WITH_TTL = `
+local n = redis.call('INCR', KEYS[1])
+if redis.call('TTL', KEYS[1]) < 0 then redis.call('EXPIRE', KEYS[1], ARGV[1]) end
+return n`;
+
 export class RedisKv implements Kv {
   private readonly redis: Redis;
 
@@ -24,9 +29,10 @@ export class RedisKv implements Kv {
     await this.redis.del(key);
   }
 
+  // Atomic "increment, and set the expiry only if there is none". A Lua script instead of
+  // `EXPIRE … NX`, because NX needs Redis 7 and KeyDB (offered by PS Cloud) speaks Redis 6.
   async incr(key: string, ttlSec: number) {
-    const [[, count]] = (await this.redis.multi().incr(key).expire(key, ttlSec, 'NX').exec()) as [[null, number]];
-    return count;
+    return Number(await this.redis.eval(INCR_WITH_TTL, 1, key, ttlSec));
   }
 
   async ttl(key: string) {

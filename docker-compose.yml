@@ -12,8 +12,9 @@ services:
       test: ["CMD-SHELL", "pg_isready -U lso"]
       interval: 5s
       retries: 10
+  # PS Cloud offers KeyDB (Redis-compatible), so local dev uses KeyDB too.
   redis:
-    image: redis:7-alpine
+    image: eqalpha/keydb:latest
     ports: ["6379:6379"]
 volumes:
   pgdata:

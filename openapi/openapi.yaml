@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: LSO English API
-  version: 0.1.1
+  version: 0.2.0
   summary: Public API used by the LSO English website (Next.js).
   description: |
     Design-first contract between `lso-api` (NestJS) and `lso-web` (Next.js).
@@ -330,6 +330,79 @@ paths:
             application/json:
               schema: { $ref: '#/components/schemas/Me' }
         '401': { $ref: '#/components/responses/Unauthorized' }
+
+  /v1/me/sessions:
+    get:
+      tags: [me]
+      operationId: listMySessions
+      summary: Active sessions (devices) of the signed-in user
+      description: |
+        Newest activity first. The session making the request has `current: true`.
+        Revoked and expired sessions are not listed. Admin "view as user" sessions are not listed.
+      security:
+        - sessionCookie: []
+      responses:
+        '200':
+          description: Active sessions
+          headers:
+            Cache-Control:
+              description: Never cached.
+              schema: { type: string, const: 'private, no-store' }
+            X-Request-Id: { $ref: '#/components/headers/XRequestId' }
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items:
+                    type: array
+                    items: { $ref: '#/components/schemas/SessionInfo' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+
+  /v1/me/sessions/revoke-all:
+    post:
+      tags: [me]
+      operationId: revokeOtherSessions
+      summary: '"Log out everywhere": end all sessions except this one'
+      description: The current device stays signed in. To sign out here too, call `POST /v1/auth/logout`.
+      security:
+        - sessionCookie: []
+      parameters:
+        - $ref: '#/components/parameters/XLsoClient'
+      responses:
+        '200':
+          description: Other sessions ended
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [revoked]
+                properties:
+                  revoked: { type: integer, minimum: 0, description: How many sessions were ended }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+
+  /v1/me/sessions/{sessionId}:
+    delete:
+      tags: [me]
+      operationId: revokeMySession
+      summary: End one session
+      description: Ending the current session also clears the cookie (same as logout).
+      security:
+        - sessionCookie: []
+      parameters:
+        - $ref: '#/components/parameters/XLsoClient'
+        - name: sessionId
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        '204':
+          description: Session ended
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
 
   /v1/tariffs:
     get:
@@ -832,6 +905,23 @@ components:
           properties:
             available: { type: integer, minimum: 0 }
             nearestExpiry: { type: [string, 'null'], format: date-time }
+
+    SessionInfo:
+      type: object
+      required: [id, current, device, createdAt, lastSeenAt]
+      properties:
+        id: { type: string, format: uuid }
+        current: { type: boolean, description: This is the session making the request }
+        device:
+          type: object
+          required: [browser, os, label]
+          properties:
+            browser: { type: [string, 'null'], examples: [Chrome, Safari] }
+            os: { type: [string, 'null'], examples: [iPhone, Android, Windows, macOS] }
+            label: { type: string, description: 'Ready-to-show text, e.g. "Chrome, iPhone"; "Unknown device" if not recognised' }
+        ipMasked: { type: [string, 'null'], description: 'First part of the IP only, e.g. "95.56.x.x"' }
+        createdAt: { type: string, format: date-time, description: When the user signed in on this device }
+        lastSeenAt: { type: string, format: date-time, description: Last activity (updated at most once an hour) }
 
     Me:
       type: object

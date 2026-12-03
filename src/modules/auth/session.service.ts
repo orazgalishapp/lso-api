@@ -1,9 +1,10 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { and, eq, isNull } from 'drizzle-orm';
+import { and, desc, eq, gt, isNull, ne } from 'drizzle-orm';
 import type { CookieOptions, Response } from 'express';
 import { type AppConfig, RULES } from '../../config/config.js';
 import type { Clock } from '../../common/clock.js';
 import type { AuthContext } from '../../common/http.js';
+import { describeDevice, maskIp } from '../../common/device.js';
 import { randomToken, sha256 } from '../../common/text.js';
 import { CLOCK, CONFIG, DB } from '../../common/tokens.js';
 import type { Db, DbOrTx } from '../../infra/db/db.js';
@@ -82,6 +83,55 @@ export class SessionService {
       .update(authSessions)
       .set({ revokedAt: this.clock.now() })
       .where(and(eq(authSessions.userId, userId), isNull(authSessions.revokedAt)));
+  }
+
+  /** Conditions for "a live session of this user that they can see and manage". */
+  private liveOwn(userId: string) {
+    const now = this.clock.now();
+    return and(
+      eq(authSessions.userId, userId),
+      eq(authSessions.kind, 'user'),
+      isNull(authSessions.revokedAt),
+      gt(authSessions.expiresAt, now),
+      gt(authSessions.absoluteExpiresAt, now),
+    );
+  }
+
+  /** "Active sessions" screen: the user's live sessions, most recently used first. */
+  async listActive(userId: string, currentSessionId: string) {
+    const rows = await this.db
+      .select()
+      .from(authSessions)
+      .where(this.liveOwn(userId))
+      .orderBy(desc(authSessions.lastSeenAt));
+    return rows.map((s) => ({
+      id: s.id,
+      current: s.id === currentSessionId,
+      device: describeDevice(s.userAgent),
+      ipMasked: maskIp(s.ip),
+      createdAt: s.createdAt.toISOString(),
+      lastSeenAt: s.lastSeenAt.toISOString(),
+    }));
+  }
+
+  /** End one of the user's own sessions. Returns false if there is no such live session. */
+  async revokeOwn(userId: string, sessionId: string) {
+    const ended = await this.db
+      .update(authSessions)
+      .set({ revokedAt: this.clock.now() })
+      .where(and(this.liveOwn(userId), eq(authSessions.id, sessionId)))
+      .returning({ id: authSessions.id });
+    return ended.length > 0;
+  }
+
+  /** "Log out everywhere": end every live session except the current one. */
+  async revokeOthers(userId: string, currentSessionId: string) {
+    const ended = await this.db
+      .update(authSessions)
+      .set({ revokedAt: this.clock.now() })
+      .where(and(this.liveOwn(userId), ne(authSessions.id, currentSessionId)))
+      .returning({ id: authSessions.id });
+    return ended.length;
   }
 
   private cookieOptions(): CookieOptions {

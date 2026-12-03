@@ -25,6 +25,7 @@ import { LegalController } from './modules/legal/legal.controller.js';
 import { LegalService } from './modules/legal/legal.service.js';
 import { MeController } from './modules/me/me.controller.js';
 import { MeService } from './modules/me/me.service.js';
+import { SessionsController } from './modules/me/sessions.controller.js';
 import { TariffsController } from './modules/tariffs/tariffs.controller.js';
 import { TariffsService } from './modules/tariffs/tariffs.service.js';
 
@@ -49,7 +50,7 @@ export class AppModule {
   static forRoot(deps: AppDeps): DynamicModule {
     return {
       module: AppModule,
-      controllers: [HealthController, LegalController, AuthController, MeController, TariffsController, LeadsController],
+      controllers: [HealthController, LegalController, AuthController, MeController, SessionsController, TariffsController, LeadsController],
       providers: [
         { provide: CONFIG, useValue: deps.config },
         { provide: DB, useValue: deps.db },
