@@ -17,5 +17,8 @@ webhook:
 room:
   # Close a room 5 minutes after the last person leaves (a lesson can be re-joined after a drop).
   empty_timeout: 300
+# Shared with the egress service (recordings) so the server can hand it jobs.
+redis:
+  address: redis:6379
 logging:
   level: info

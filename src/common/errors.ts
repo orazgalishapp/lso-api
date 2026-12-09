@@ -27,6 +27,12 @@ export const ERROR_CODES = [
   'payload_too_large',
   'internal_error',
   'service_unavailable',
+  'slot_taken',
+  'booking_time_invalid',
+  'booking_not_cancellable',
+  'room_not_open',
+  'limit_reached',
+  'lesson_finished',
 ] as const;
 export type ErrorCode = (typeof ERROR_CODES)[number];
 

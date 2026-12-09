@@ -334,6 +334,10 @@ describe('password reset', () => {
     expect(start.status).toBe(200);
     expectContract(start, 'post', RESET);
     expect(start.body.next).toBe('enter_code');
+    // The reset email says what the code is for (not "if you did not sign up").
+    const resetMail = t.email.lastTo(email) as { subject: string; text: string };
+    expect(resetMail.subject).toBe('UiLearn: құпиясөзді қалпына келтіру');
+    expect(resetMail.text).toContain('Құпиясөзді қалпына келтіру коды');
     const v = await c.post(verifyPath(start.body.challenge.challengeId), { code: lastCode(t.email, email) });
     expect(v.body.result).toBe('reset_allowed');
     expectContract(v, 'post', '/v1/auth/challenges/{challengeId}/verify');
@@ -463,5 +467,33 @@ describe('SMS budget', () => {
     } finally {
       await small.close();
     }
+  });
+});
+
+describe('DEV_SHOW_CODES (local testing without SMS)', () => {
+  it('returns the code in the answer only when switched on', async () => {
+    const { createTestApp: make } = await import('./helpers.js');
+    const on = await make({ DEV_SHOW_CODES: 'true' });
+    const off = await make();
+    try {
+      for (const [app, shown] of [[on, true], [off, false]] as const) {
+        const phone = freshPhone();
+        const res = await api(app).post('/v1/auth/phone/start', { purpose: 'signup', phone, profile: profile() });
+        expect(res.status).toBe(201);
+        expectContract(res, 'post', '/v1/auth/phone/start');
+        if (shown) expect(res.body.devCode).toBe(lastCode(app.sms, phone));
+        else expect(res.body).not.toHaveProperty('devCode');
+      }
+    } finally {
+      await on.close();
+      await off.close();
+    }
+  });
+
+  it('is refused in production', async () => {
+    const { loadConfig } = await import('../src/config/config.js');
+    expect(() =>
+      loadConfig({ NODE_ENV: 'production', DATABASE_URL: 'postgres://x', REDIS_URL: 'redis://x', OTP_PEPPER: 'p'.repeat(40), ALLOWED_ORIGINS: 'https://lso.kz', DEV_SHOW_CODES: 'true' }),
+    ).toThrow(/DEV_SHOW_CODES/);
   });
 });

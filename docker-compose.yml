@@ -27,5 +27,27 @@ services:
       - "7881:7881"       # media over TCP (fallback when UDP is blocked)
       - "7882:7882/udp"   # media over UDP
     extra_hosts: ["host.docker.internal:host-gateway"]
+    depends_on: [redis]
+  # Lesson recording (only when both people agreed). Shares LiveKit's network so media flows over 127.0.0.1.
+  # Files land in ./.recordings (local test data only).
+  egress:
+    image: livekit/egress:v1.15.0
+    network_mode: "service:livekit"
+    environment:
+      EGRESS_CONFIG_FILE: /etc/egress.yaml
+    volumes:
+      - "./infra/egress.dev.yaml:/etc/egress.yaml:ro"
+      - "./.recordings:/out"
+      # Dev only: the recorder's Chrome shows its real (loopback) address instead of a .local name LiveKit can't resolve.
+      - "./infra/egress-chrome-policy:/etc/opt/chrome/policies/managed:ro"
+    shm_size: "1gb"
+    depends_on: [livekit, redis]
+  # Local mail catcher: the API sends real emails over SMTP (port 1025); read them at http://localhost:8025.
+  # Nothing leaves this computer. Production uses a Kazakh mail service instead.
+  mailpit:
+    image: axllent/mailpit:latest
+    ports:
+      - "1025:1025"
+      - "8025:8025"
 volumes:
   pgdata:

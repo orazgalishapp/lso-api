@@ -1,0 +1,13 @@
+# LiveKit Egress (lesson recording) for LOCAL DEVELOPMENT only.
+# Runs inside the livekit container's network (docker compose network_mode), so 127.0.0.1 is the LiveKit server.
+# Production: egress on PS Cloud in Kazakhstan, files to Kazakh S3-compatible storage — never a foreign cloud.
+log_level: info
+api_key: lso-dev-key
+api_secret: lso-dev-livekit-secret-0000000000000000
+ws_url: ws://127.0.0.1:7880
+insecure: true
+redis:
+  address: redis:6379
+# LiveKit advertises 127.0.0.1 (see livekit.dev.yaml); Chrome ignores loopback for WebRTC unless told otherwise.
+chrome_flags:
+  allow-loopback-in-peer-connection: true

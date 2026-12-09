@@ -1,5 +1,14 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { AccessToken, RoomConfiguration, type TrackSource, type WebhookEvent, WebhookReceiver } from 'livekit-server-sdk';
+import {
+  AccessToken,
+  EgressClient,
+  EncodedFileOutput,
+  EncodedFileType,
+  RoomConfiguration,
+  type TrackSource,
+  type WebhookEvent,
+  WebhookReceiver,
+} from 'livekit-server-sdk';
 import type { Clock } from '../../common/clock.js';
 import { ApiError } from '../../common/errors.js';
 import { CLOCK, CONFIG } from '../../common/tokens.js';
@@ -15,6 +24,8 @@ export interface JoinOptions {
   /** Which tracks the person may send; default camera, microphone, screen. */
   publishSources?: TrackSource[];
   canPublishData?: boolean;
+  /** Visible to everyone in the room (e.g. role: tutor). No personal data. */
+  attributes?: Record<string, string>;
   /** Applied when the token creates the room (the first person to join). */
   roomConfig?: { maxParticipants?: number; emptyTimeoutSec?: number };
 }
@@ -33,12 +44,16 @@ export interface JoinTicket {
 @Injectable()
 export class LiveKitService {
   private readonly receiver?: WebhookReceiver;
+  private readonly egress?: EgressClient;
 
   constructor(
     @Inject(CONFIG) private readonly config: AppConfig,
     @Inject(CLOCK) private readonly clock: Clock,
   ) {
-    if (this.enabled) this.receiver = new WebhookReceiver(config.LIVEKIT_API_KEY!, config.LIVEKIT_API_SECRET!);
+    if (this.enabled) {
+      this.receiver = new WebhookReceiver(config.LIVEKIT_API_KEY!, config.LIVEKIT_API_SECRET!);
+      this.egress = new EgressClient(config.LIVEKIT_URL!, config.LIVEKIT_API_KEY!, config.LIVEKIT_API_SECRET!);
+    }
   }
 
   get enabled(): boolean {
@@ -56,6 +71,7 @@ export class LiveKitService {
       identity: o.identity,
       name: o.name,
       ttl: o.ttlSec,
+      ...(o.attributes ? { attributes: o.attributes } : {}),
     });
     at.addGrant({
       room: o.room,
@@ -90,6 +106,27 @@ export class LiveKitService {
       return await this.receiver!.receive(rawBody, authHeader);
     } catch {
       throw new ApiError(401, 'unauthenticated', 'Invalid webhook signature');
+    }
+  }
+
+  /**
+   * Starts recording a room into one MP4 (both people side by side). `filepath` is where Egress writes it.
+   * Returns LiveKit's id for the recording job.
+   */
+  async startRecording(room: string, filepath: string, layout: string): Promise<string> {
+    this.requireEnabled();
+    const file = new EncodedFileOutput({ fileType: EncodedFileType.MP4, filepath });
+    const info = await this.egress!.startRoomCompositeEgress(room, { file }, { layout });
+    return info.egressId;
+  }
+
+  /** Stops a recording job. Already finished → fine. */
+  async stopRecording(egressId: string): Promise<void> {
+    this.requireEnabled();
+    try {
+      await this.egress!.stopEgress(egressId);
+    } catch {
+      // "egress already ended / not found": nothing to stop.
     }
   }
 }

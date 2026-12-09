@@ -8,9 +8,10 @@ import { ApiError } from '../../common/errors.js';
 import { localDate } from '../../common/text.js';
 import { CLOCK, DB, EMAIL_SENDER } from '../../common/tokens.js';
 import type { Db } from '../../infra/db/db.js';
-import { authSessions, dataRequests, otpRequests, studentProfiles, tutorProfiles, userRoles, users } from '../../infra/db/schema.js';
+import { authSessions, bookings, dataRequests, lessonPlans, tutorAvailabilityRules, tutorTimeOff, otpRequests, studentProfiles, tutorProfiles, userRoles, users } from '../../infra/db/schema.js';
 import { type EmailSender, type Lang, texts } from '../../infra/messaging/senders.js';
 import { SessionService } from '../auth/session.service.js';
+import { RecordingsService } from '../bookings/recordings.service.js';
 import { ReauthService } from './reauth.service.js';
 
 const DAY = 24 * 60 * 60 * 1000;
@@ -29,6 +30,7 @@ export class AccountDeletionService {
     @Inject(EMAIL_SENDER) private readonly email: EmailSender,
     @Inject(SessionService) private readonly sessions: SessionService,
     @Inject(ReauthService) private readonly reauth: ReauthService,
+    @Inject(RecordingsService) private readonly recordings: RecordingsService,
   ) {}
 
   async request(userId: string, sessionId: string, res: Response) {
@@ -82,7 +84,11 @@ export class AccountDeletionService {
     let done = 0;
     for (const { id } of due) {
       try {
-        if (await this.purgeOne(id, now)) done += 1;
+        if (await this.purgeOne(id, now)) {
+          // Recordings show this person's face and voice: removed for both sides (files are outside the database).
+          await this.recordings.removeForUser(id);
+          done += 1;
+        }
       } catch (err) {
         this.log.error(`purge failed for one account: ${(err as Error).message}`); // id only in DB, not in logs
       }
@@ -92,7 +98,7 @@ export class AccountDeletionService {
 
   /**
    * What is removed and what is kept is listed in the vault (section 8.4). Today the account has:
-   * profile → removed; roles, student/tutor profiles, sessions → removed; code journal → unlinked;
+   * profile → removed; booked lessons → cancelled (past lessons kept for tutor pay); lesson recordings → removed; roles, student/tutor profiles, lesson plans, week template and time off, sessions → removed; code journal → unlinked;
    * consent journal → kept (lawyer sets the period). Later modules add their own steps here
    * (AI dialogs, words, messages → "Сообщение удалено", payments → anonymised, not removed).
    */
@@ -105,6 +111,20 @@ export class AccountDeletionService {
       await tx.delete(tutorProfiles).where(eq(tutorProfiles.userId, userId));
       await tx.delete(userRoles).where(eq(userRoles.userId, userId));
       await tx.update(otpRequests).set({ userId: null }).where(eq(otpRequests.userId, userId));
+      // Future lessons can't happen without this person: free the tutor's time and tell the other side via status.
+      for (const [col, status] of [
+        [bookings.studentId, 'cancelled_by_student'],
+        [bookings.tutorId, 'cancelled_by_tutor'],
+      ] as const) {
+        await tx
+          .update(bookings)
+          .set({ status, cancelledAt: now, cancelledBy: userId, cancelReason: 'account_deleted', updatedAt: now })
+          .where(and(eq(col, userId), eq(bookings.status, 'booked')));
+      }
+      // A tutor's own lesson plans are their work: removed (lessons that used them keep going without a plan).
+      await tx.delete(lessonPlans).where(eq(lessonPlans.tutorId, userId));
+      await tx.delete(tutorAvailabilityRules).where(eq(tutorAvailabilityRules.tutorId, userId));
+      await tx.delete(tutorTimeOff).where(eq(tutorTimeOff.tutorId, userId));
       await tx
         .update(users)
         .set({

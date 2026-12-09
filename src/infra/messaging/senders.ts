@@ -67,20 +67,24 @@ export class OutboxSender implements SmsSender, EmailSender {
 export const texts = {
   smsCode: (lang: Lang, code: string) =>
     lang === 'kk'
-      ? `LSO: кодыңыз ${code}. Оны ешкімге айтпаңыз.`
-      : `LSO: ваш код ${code}. Никому его не сообщайте.`,
-  emailCodeSubject: (lang: Lang) => (lang === 'kk' ? 'LSO: растау коды' : 'LSO: код подтверждения'),
+      ? `UiLearn: кодыңыз ${code}. Оны ешкімге айтпаңыз.`
+      : `UiLearn: ваш код ${code}. Никому его не сообщайте.`,
+  emailCodeSubject: (lang: Lang) => (lang === 'kk' ? 'UiLearn: растау коды' : 'UiLearn: код подтверждения'),
   emailCode: (lang: Lang, code: string, minutes: number) =>
     lang === 'kk'
-      ? `Сіздің кодыңыз: ${code}\nКод ${minutes} минут жарамды. Егер сіз LSO-ға тіркелмесеңіз, бұл хатты елемеңіз.`
-      : `Ваш код: ${code}\nКод действует ${minutes} минут. Если вы не регистрировались в LSO, просто проигнорируйте письмо.`,
-  emailExistsSubject: (lang: Lang) => (lang === 'kk' ? 'LSO: сізде аккаунт бар' : 'LSO: у вас уже есть аккаунт'),
+      ? `Сіздің кодыңыз: ${code}\nКод ${minutes} минут жарамды. Егер сіз UiLearn платформасында тіркелмесеңіз, бұл хатты елемеңіз.`
+      : `Ваш код: ${code}\nКод действует ${minutes} минут. Если вы не регистрировались в UiLearn, просто проигнорируйте письмо.`,
+  emailExistsSubject: (lang: Lang) => (lang === 'kk' ? 'UiLearn: сізде аккаунт бар' : 'UiLearn: у вас уже есть аккаунт'),
   emailExists: (lang: Lang) =>
     lang === 'kk'
       ? 'Бұл email-мен аккаунт бұрыннан бар. Кіріңіз немесе құпиясөзді қалпына келтіріңіз. Егер бұл сіз болмасаңыз, хатты елемеңіз.'
       : 'С этим email уже есть аккаунт. Войдите или восстановите пароль. Если это были не вы, просто проигнорируйте письмо.',
-  emailResetSubject: (lang: Lang) => (lang === 'kk' ? 'LSO: құпиясөзді қалпына келтіру' : 'LSO: восстановление пароля'),
-  emailPasswordChangedSubject: (lang: Lang) => (lang === 'kk' ? 'LSO: құпиясөз өзгертілді' : 'LSO: пароль изменён'),
+  emailResetSubject: (lang: Lang) => (lang === 'kk' ? 'UiLearn: құпиясөзді қалпына келтіру' : 'UiLearn: восстановление пароля'),
+  emailReset: (lang: Lang, code: string, minutes: number) =>
+    lang === 'kk'
+      ? `Құпиясөзді қалпына келтіру коды: ${code}\nКод ${minutes} минут жарамды. Егер сіз сұрамасаңыз, хатты елемеңіз — құпиясөзіңіз өзгермейді.`
+      : `Код для восстановления пароля: ${code}\nКод действует ${minutes} минут. Если вы его не запрашивали, просто проигнорируйте письмо — пароль не изменится.`,
+  emailPasswordChangedSubject: (lang: Lang) => (lang === 'kk' ? 'UiLearn: құпиясөз өзгертілді' : 'UiLearn: пароль изменён'),
   emailPasswordChanged: (lang: Lang) =>
     lang === 'kk'
       ? 'Құпиясөзіңіз өзгертілді, басқа құрылғылардағы сессиялар жабылды. Егер бұл сіз болмасаңыз, қолдау қызметіне жазыңыз.'
@@ -89,7 +93,7 @@ export const texts = {
     lang === 'kk'
       ? `Әрекетті растау коды: ${code}\nКод ${minutes} минут жарамды. Егер сіз ештеңе сұрамасаңыз, құпиясөзді ауыстырып, қолдау қызметіне жазыңыз.`
       : `Код для подтверждения действия: ${code}\nКод действует ${minutes} минут. Если вы ничего не запрашивали, смените пароль и напишите в поддержку.`,
-  emailDeletionScheduledSubject: (lang: Lang) => (lang === 'kk' ? 'LSO: аккаунт жойылады' : 'LSO: аккаунт будет удалён'),
+  emailDeletionScheduledSubject: (lang: Lang) => (lang === 'kk' ? 'UiLearn: аккаунт жойылады' : 'UiLearn: аккаунт будет удалён'),
   emailDeletionScheduled: (lang: Lang, date: string) =>
     lang === 'kk'
       ? `Аккаунтыңыз ${date} күні толығымен жойылады. Ойыңызды өзгертсеңіз, сол күнге дейін кіріп, «Аккаунтты қалпына келтіру» батырмасын басыңыз.`

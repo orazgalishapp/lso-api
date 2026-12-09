@@ -8,6 +8,11 @@ import { CLOCK, DB } from '../../common/tokens.js';
 import type { Db } from '../../infra/db/db.js';
 import {
   authSessions,
+  bookings,
+  lessonPlans,
+  tutorAvailabilityRules,
+  tutorProfiles,
+  tutorTimeOff,
   consentDocuments,
   dataRequests,
   otpRequests,
@@ -17,6 +22,7 @@ import {
   users,
 } from '../../infra/db/schema.js';
 import { ChallengeService } from '../auth/challenge.service.js';
+import { RecordingsService } from '../bookings/recordings.service.js';
 
 const DAY = 24 * 60 * 60 * 1000;
 
@@ -31,6 +37,7 @@ export class DataExportService {
     @Inject(DB) private readonly db: Db,
     @Inject(CLOCK) private readonly clock: Clock,
     @Inject(ChallengeService) private readonly challenges: ChallengeService,
+    @Inject(RecordingsService) private readonly recordings: RecordingsService,
   ) {}
 
   async build(userId: string): Promise<{ filename: string; zip: Uint8Array }> {
@@ -48,7 +55,7 @@ export class DataExportService {
 
     const [user] = await this.db.select().from(users).where(eq(users.id, userId));
     if (!user) throw new ApiError(401, 'unauthenticated', 'Not signed in');
-    const [roles, [profile], consents, sessions, codes] = await Promise.all([
+    const [roles, [profile], consents, sessions, codes, lessons, plans, [tutorProfile], rules, timeOff] = await Promise.all([
       this.db.select({ role: userRoles.role, grantedAt: userRoles.createdAt }).from(userRoles).where(eq(userRoles.userId, userId)),
       this.db.select().from(studentProfiles).where(eq(studentProfiles.userId, userId)),
       this.db
@@ -72,7 +79,17 @@ export class DataExportService {
         // Sign-up codes are logged before the account exists, so also match the (hashed) own phone and email.
         .where(or(eq(otpRequests.userId, userId), inArray(otpRequests.destinationHash, this.ownDestinationHashes(user))))
         .orderBy(otpRequests.createdAt),
+      this.db
+        .select()
+        .from(bookings)
+        .where(or(eq(bookings.studentId, userId), eq(bookings.tutorId, userId)))
+        .orderBy(bookings.startsAt),
+      this.db.select().from(lessonPlans).where(eq(lessonPlans.tutorId, userId)).orderBy(lessonPlans.createdAt),
+      this.db.select().from(tutorProfiles).where(eq(tutorProfiles.userId, userId)),
+      this.db.select().from(tutorAvailabilityRules).where(eq(tutorAvailabilityRules.tutorId, userId)),
+      this.db.select().from(tutorTimeOff).where(eq(tutorTimeOff.tutorId, userId)),
     ]);
+    const hhmm = (m: number) => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
 
     const account = {
       id: user.id,
@@ -124,6 +141,18 @@ export class DataExportService {
       ip: s.ip ?? '',
       browser: s.userAgent ?? '',
     }));
+    // The other person is shown only by role: their id and name are their data, not yours.
+    const lessonRows = lessons.map((b) => ({
+      starts: b.startsAt.toISOString(),
+      ends: b.endsAt.toISOString(),
+      my_role: b.studentId === userId ? 'student' : 'tutor',
+      kind: b.kind,
+      status: b.status,
+      started: b.startedAt?.toISOString() ?? '',
+      cancelled: b.cancelledAt?.toISOString() ?? '',
+      cancel_reason: b.cancelledBy === userId ? (b.cancelReason ?? '') : '',
+      booked: b.createdAt.toISOString(),
+    }));
     const codeRows = codes.map((c) => ({ date: c.at.toISOString(), channel: c.channel, purpose: c.purpose, status: c.status }));
 
     const files: Record<string, Uint8Array> = {
@@ -135,6 +164,25 @@ export class DataExportService {
       'consents.csv': csv(consentRows),
       'sessions.csv': csv(sessionRows),
       'codes_sent.csv': csv(codeRows),
+      'lessons.csv': csv(lessonRows),
+      'tutor_schedule.json': json({
+        status: tutorProfile?.status ?? null,
+        bio: tutorProfile?.bio ?? null,
+        timezone: 'Asia/Almaty',
+        week: rules.map((r) => ({ weekday: r.weekday, start: hhmm(r.startMin), end: hhmm(r.endMin) })),
+        timeOff: timeOff.map((o) => ({ starts: o.startsAt, ends: o.endsAt })),
+      }),
+      'lesson_plans.json': json(plans.map((p) => ({ title: p.title, level: p.level, content: p.content, created: p.createdAt, updated: p.updatedAt }))),
+      'lesson_recordings.json': json(
+        (await this.recordings.listForUser(userId)).map((r) => ({
+          lesson: r.bookingId,
+          status: r.status,
+          started: r.startedAt,
+          ended: r.endedAt,
+          durationSec: r.durationSec,
+          deleteAfter: r.deleteAfter,
+        })),
+      ),
     };
     const zip = zipSync(files, { level: 6, mtime: now });
     await this.db.insert(dataRequests).values({ userId, kind: 'export', status: 'completed', completedAt: now, createdAt: now, updatedAt: now });
@@ -157,30 +205,40 @@ function csv(rows: Record<string, string>[]): Uint8Array {
   return strToU8('﻿' + [cols.join(','), ...rows.map((r) => cols.map((c) => cell(r[c] ?? '')).join(','))].join('\r\n'));
 }
 
-const README_RU = `Ваши данные в LSO English
+const README_RU = `Ваши данные в UiLearn
 
 account.json           — аккаунт: имя, телефон, email, дата рождения, язык, роли, когда создан.
 learning_profile.json  — анкета и настройки обучения: цели, время в день, уровень.
 consents.json / .csv   — какие документы и согласия вы принимали или отзывали, версии и даты.
 sessions.csv           — входы с устройств: когда, с какого IP и браузера.
 codes_sent.csv         — когда и куда отправлялись коды (без самих кодов).
+lessons.csv            — уроки с преподавателем: время, ваша роль, статус, отмены.
+lesson_plans.json      — ваши планы уроков (для преподавателей).
+tutor_schedule.json    — «о себе», расписание недели и отпуск (для преподавателей).
+lesson_recordings.json — записи уроков (если оба согласились): когда, сколько длились, когда удалятся.
+                         Само видео смотрите и скачивайте в «Мои уроки».
 
 Файлы .csv открываются в Excel, файлы .json — в любом текстовом редакторе.
 Пароль хранится только в виде необратимого отпечатка, поэтому его в выгрузке нет.
-Когда появятся уроки, диалоги с ИИ, слова и платежи, они тоже будут в этом архиве.
-Вопросы: поддержка LSO English.
+Когда появятся диалоги с ИИ, слова и платежи, они тоже будут в этом архиве.
+Вопросы: поддержка UiLearn.
 `;
 
-const README_KK = `LSO English-тегі деректеріңіз
+const README_KK = `UiLearn платформасындағы деректеріңіз
 
 account.json           — аккаунт: аты, телефон, email, туған күні, тілі, рөлдері, қашан ашылғаны.
 learning_profile.json  — сауалнама және оқу баптаулары: мақсаттар, күніне уақыт, деңгей.
 consents.json / .csv   — қандай құжаттар мен келісімдерді қабылдағаныңыз немесе қайтарып алғаныңыз, нұсқалары мен күндері.
 sessions.csv           — құрылғылардан кірулер: қашан, қай IP және браузерден.
 codes_sent.csv         — кодтар қашан және қайда жіберілгені (кодтардың өзі жоқ).
+lessons.csv            — мұғаліммен сабақтар: уақыты, сіздің рөліңіз, мәртебесі, болдырмаулар.
+lesson_plans.json      — сіздің сабақ жоспарларыңыз (мұғалімдер үшін).
+tutor_schedule.json    — «өзім туралы», апта кестесі және демалыс (мұғалімдер үшін).
+lesson_recordings.json — сабақ жазбалары (екеуі келіскен болса): қашан, қанша уақыт, қашан өшіріледі.
+                         Бейненің өзін «Менің сабақтарым» бөлімінде көріп, жүктеп алыңыз.
 
 .csv файлдары Excel-де, .json файлдары кез келген мәтіндік редакторда ашылады.
 Құпиясөз тек қайтымсыз із түрінде сақталады, сондықтан ол мұнда жоқ.
-Сабақтар, ЖИ-мен диалогтар, сөздер және төлемдер пайда болғанда, олар да осы мұрағатта болады.
-Сұрақтар: LSO English қолдау қызметі.
+ЖИ-мен диалогтар, сөздер және төлемдер пайда болғанда, олар да осы мұрағатта болады.
+Сұрақтар: UiLearn қолдау қызметі.
 `;

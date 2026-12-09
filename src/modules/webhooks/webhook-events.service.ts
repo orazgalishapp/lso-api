@@ -1,5 +1,5 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { lt } from 'drizzle-orm';
+import { and, eq, lt } from 'drizzle-orm';
 import type { Clock } from '../../common/clock.js';
 import { CLOCK, DB } from '../../common/tokens.js';
 import { RULES } from '../../config/config.js';
@@ -30,6 +30,13 @@ export class WebhookEventsService {
       .onConflictDoNothing({ target: [webhookEvents.provider, webhookEvents.eventId] })
       .returning({ id: webhookEvents.id });
     return rows.length > 0;
+  }
+
+  async markProcessed(provider: string, eventId: string): Promise<void> {
+    await this.db
+      .update(webhookEvents)
+      .set({ processedAt: this.clock.now() })
+      .where(and(eq(webhookEvents.provider, provider), eq(webhookEvents.eventId, eventId)));
   }
 
   /** Deletes events older than the retention period (they contain user ids). Called by jobs:purge. */

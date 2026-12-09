@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: LSO English API
-  version: 0.5.0
+  version: 0.9.0
   summary: Public API used by the LSO English website (Next.js).
   description: |
     Design-first contract between `lso-api` (NestJS) and `lso-web` (Next.js).
@@ -33,6 +33,10 @@ tags:
     description: Public tariff catalogue
   - name: b2b
     description: Company requests
+  - name: lessons
+    description: Lessons with a tutor (booking, cancelling, recording consent, lesson plans, entering the room)
+  - name: tutors
+    description: Tutor catalogue and free times (students); the tutor's own week, time off and "about me"
   - name: video
     description: Video and voice rooms (LiveKit, self-hosted in Kazakhstan)
   - name: webhooks
@@ -695,6 +699,671 @@ paths:
         '429': { $ref: '#/components/responses/TooManyRequests' }
         '503': { $ref: '#/components/responses/ServiceUnavailable' }
 
+  /v1/bookings:
+    post:
+      tags: [lessons]
+      operationId: createBooking
+      summary: Book a 50-minute lesson with a tutor
+      description: |
+        Only users with the `student` role; the tutor must be approved. Start times are on a 15-minute grid,
+        at least 2 hours ahead and at most 60 days ahead (`422 booking_time_invalid`, `params.reason` =
+        `grid` | `too_soon` | `too_far`). If the tutor or the student already has a lesson at an overlapping time,
+        `409 slot_taken` (the database guarantees this even for two clicks in the same second).
+        The start must lie inside the tutor's week template and outside their time off (`422 booking_time_invalid`, `params.reason: not_available`); pick it from `GET /v1/tutors/{tutorId}/slots`. Not yet: payment from a lesson package, trial lessons.
+      security:
+        - sessionCookie: []
+      parameters:
+        - $ref: '#/components/parameters/XLsoClient'
+        - $ref: '#/components/parameters/IdempotencyKeyOptional'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/BookingCreate' }
+      responses:
+        '201':
+          description: Booked
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Booking' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '422': { $ref: '#/components/responses/Unprocessable' }
+        '429': { $ref: '#/components/responses/TooManyRequests' }
+    get:
+      tags: [lessons]
+      operationId: listBookings
+      summary: My lessons (as a student or as a tutor)
+      description: |
+        `when=upcoming` (default): booked or running lessons whose room has not closed yet, soonest first.
+        `when=past`: everything else, newest first. Up to 100 items.
+      security:
+        - sessionCookie: []
+      parameters:
+        - name: when
+          in: query
+          required: false
+          schema: { type: string, enum: [upcoming, past], default: upcoming }
+      responses:
+        '200':
+          description: Lessons
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items:
+                    type: array
+                    items: { $ref: '#/components/schemas/Booking' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+
+  /v1/bookings/{bookingId}:
+    get:
+      tags: [lessons]
+      operationId: getBooking
+      summary: One lesson (only its student or tutor; others get 404)
+      security:
+        - sessionCookie: []
+      parameters:
+        - $ref: '#/components/parameters/BookingId'
+      responses:
+        '200':
+          description: The lesson
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Booking' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /v1/bookings/{bookingId}/cancel:
+    post:
+      tags: [lessons]
+      operationId: cancelBooking
+      summary: Cancel a lesson that has not started (student or tutor)
+      description: |
+        Less than 12 hours before the start → `lateCancel: true` (what that costs is decided with payments).
+        A running, finished or already cancelled lesson → `422 booking_not_cancellable`.
+      security:
+        - sessionCookie: []
+      parameters:
+        - $ref: '#/components/parameters/XLsoClient'
+        - $ref: '#/components/parameters/BookingId'
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              properties:
+                reason: { type: string, maxLength: 500 }
+      responses:
+        '200':
+          description: Cancelled
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Booking' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '422': { $ref: '#/components/responses/Unprocessable' }
+
+  /v1/bookings/{bookingId}/recording-consent:
+    put:
+      tags: [lessons]
+      operationId: setRecordingConsent
+      summary: My "yes" or "no" to recording this lesson
+      description: |
+        Each person answers for themself. `recording.allowed` becomes true only when both said yes. While the lesson
+        is running and both said yes, the server records it (LiveKit Egress); the first "no" stops it at once.
+        In the room the recording state is visible to both (LiveKit room "is recording"). Only for a booked or running lesson.
+      security:
+        - sessionCookie: []
+      parameters:
+        - $ref: '#/components/parameters/XLsoClient'
+        - $ref: '#/components/parameters/BookingId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [granted]
+              properties:
+                granted: { type: boolean }
+      responses:
+        '200':
+          description: Saved
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Booking' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '422': { $ref: '#/components/responses/Unprocessable' }
+
+  /v1/bookings/{bookingId}/recordings:
+    get:
+      tags: [lessons]
+      operationId: listLessonRecordings
+      summary: Recordings of this lesson (student and tutor only)
+      description: |
+        A lesson can have several parts (consent withdrawn and given again). `recording` = still running,
+        `processing` = finishing, `ready` = can be watched, `failed` = nothing was saved. Each is deleted automatically
+        at `deleteAfter`. Someone else's lesson → 404.
+      security:
+        - sessionCookie: []
+      parameters:
+        - $ref: '#/components/parameters/BookingId'
+      responses:
+        '200':
+          description: The recordings, oldest first
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items:
+                    type: array
+                    items: { $ref: '#/components/schemas/LessonRecording' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+  /v1/bookings/{bookingId}/recordings/{recordingId}/file:
+    get:
+      tags: [lessons]
+      operationId: getLessonRecordingFile
+      summary: The video (MP4) of a ready recording
+      description: |
+        Supports `Range` (206 Partial Content) so the player can seek. `Cache-Control: private, no-store`.
+        Not ready, someone else's lesson or unknown → 404.
+      security:
+        - sessionCookie: []
+      parameters:
+        - $ref: '#/components/parameters/BookingId'
+        - $ref: '#/components/parameters/RecordingId'
+        - name: Range
+          in: header
+          required: false
+          schema: { type: string, example: 'bytes=0-' }
+      responses:
+        '200':
+          description: The whole file
+          content:
+            video/mp4:
+              schema: { type: string, format: binary }
+        '206':
+          description: Part of the file
+          content:
+            video/mp4:
+              schema: { type: string, format: binary }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '416':
+          description: The range is outside the file
+  /v1/bookings/{bookingId}/recordings/{recordingId}:
+    delete:
+      tags: [lessons]
+      operationId: deleteLessonRecording
+      summary: Delete a recording of my lesson (either person)
+      description: Stops it first if it is still running. The file is removed for both people.
+      security:
+        - sessionCookie: []
+      parameters:
+        - $ref: '#/components/parameters/XLsoClient'
+        - $ref: '#/components/parameters/BookingId'
+        - $ref: '#/components/parameters/RecordingId'
+      responses:
+        '204':
+          description: Deleted
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+  /v1/bookings/{bookingId}/plan:
+    get:
+      tags: [lessons]
+      operationId: getBookingPlan
+      summary: The plan for this lesson, as I may see it
+      description: |
+        The tutor gets the whole plan. The student gets only what appears on the shared screen — title, goal, slides
+        and words; `stages` keep their 5 places but are empty, and `checklist` / `homework` are empty.
+        `plan: null` when the tutor has not picked one.
+      security:
+        - sessionCookie: []
+      parameters:
+        - $ref: '#/components/parameters/BookingId'
+      responses:
+        '200':
+          description: The plan (or null)
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [plan]
+                properties:
+                  plan:
+                    oneOf:
+                      - $ref: '#/components/schemas/LessonPlan'
+                      - type: 'null'
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+    put:
+      tags: [lessons]
+      operationId: setBookingPlan
+      summary: The tutor picks (or clears) the plan for this lesson
+      description: |
+        Only the lesson's tutor, only one of their own plans, only before the lesson ends (`422 lesson_finished`).
+        `planId: null` clears it. Changes during a running lesson reach the room the next time the page loads the plan.
+      security:
+        - sessionCookie: []
+      parameters:
+        - $ref: '#/components/parameters/XLsoClient'
+        - $ref: '#/components/parameters/BookingId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [planId]
+              properties:
+                planId: { type: [string, 'null'], format: uuid }
+      responses:
+        '200':
+          description: Saved
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Booking' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '422': { $ref: '#/components/responses/Unprocessable' }
+
+  /v1/lesson-plans:
+    get:
+      tags: [lessons]
+      operationId: listLessonPlans
+      summary: My lesson plans (tutors)
+      description: Newest change first. Not a tutor → `403 forbidden`.
+      security:
+        - sessionCookie: []
+      responses:
+        '200':
+          description: Plans
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items:
+                    type: array
+                    items: { $ref: '#/components/schemas/LessonPlanSummary' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+    post:
+      tags: [lessons]
+      operationId: createLessonPlan
+      summary: New lesson plan
+      description: Tutors only. Up to 200 plans per tutor (`422 limit_reached`, `params.max`).
+      security:
+        - sessionCookie: []
+      parameters:
+        - $ref: '#/components/parameters/XLsoClient'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/LessonPlanInput' }
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/LessonPlan' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '422': { $ref: '#/components/responses/Unprocessable' }
+        '429': { $ref: '#/components/responses/TooManyRequests' }
+
+  /v1/lesson-plans/{planId}:
+    parameters:
+      - name: planId
+        in: path
+        required: true
+        schema: { type: string, format: uuid }
+    get:
+      tags: [lessons]
+      operationId: getLessonPlan
+      summary: One of my lesson plans
+      security:
+        - sessionCookie: []
+      responses:
+        '200':
+          description: The plan
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/LessonPlan' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+    put:
+      tags: [lessons]
+      operationId: updateLessonPlan
+      summary: Save a lesson plan (whole plan)
+      security:
+        - sessionCookie: []
+      parameters:
+        - $ref: '#/components/parameters/XLsoClient'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/LessonPlanInput' }
+      responses:
+        '200':
+          description: Saved
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/LessonPlan' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '429': { $ref: '#/components/responses/TooManyRequests' }
+    delete:
+      tags: [lessons]
+      operationId: deleteLessonPlan
+      summary: Delete a lesson plan
+      description: Lessons that used it keep going without a plan.
+      security:
+        - sessionCookie: []
+      parameters:
+        - $ref: '#/components/parameters/XLsoClient'
+      responses:
+        '204':
+          description: Deleted
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /v1/tutors:
+    get:
+      tags: [tutors]
+      operationId: listTutors
+      summary: Tutors I can book
+      description: |
+        Approved tutors (not me). Those with free time in the next 14 days first, soonest first; then the rest
+        with `nextSlotAt: null`. Name is the first name only.
+      security:
+        - sessionCookie: []
+      responses:
+        '200':
+          description: Tutors
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items:
+                    type: array
+                    items: { $ref: '#/components/schemas/TutorCard' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+
+  /v1/tutors/{tutorId}:
+    parameters:
+      - $ref: '#/components/parameters/TutorId'
+    get:
+      tags: [tutors]
+      operationId: getTutor
+      summary: One tutor
+      description: Not approved, not active, or myself → `404`.
+      security:
+        - sessionCookie: []
+      responses:
+        '200':
+          description: The tutor
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/TutorCard' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /v1/tutors/{tutorId}/slots:
+    parameters:
+      - $ref: '#/components/parameters/TutorId'
+    get:
+      tags: [tutors]
+      operationId: getTutorSlots
+      summary: Free lesson start times
+      description: |
+        Worked out on request: the tutor's week template (Kazakhstan time, UTC+5) minus time off, minus the tutor's
+        lessons **and my own lessons**. Every 30 minutes inside each window where the whole 50-minute lesson fits;
+        from 2 hours ahead. `from` is a local date (default today, never earlier); up to 14 days.
+        Any of these times can be sent to `POST /v1/bookings` (it may still be taken by then → `409 slot_taken`).
+      security:
+        - sessionCookie: []
+      parameters:
+        - name: from
+          in: query
+          required: false
+          schema: { type: string, format: date }
+        - name: days
+          in: query
+          required: false
+          schema: { type: integer, minimum: 1, maximum: 14, default: 7 }
+      responses:
+        '200':
+          description: Free times
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [timezone, from, to, durationMin, slots]
+                properties:
+                  timezone: { type: string, const: Asia/Almaty }
+                  from: { type: string, format: date }
+                  to: { type: string, format: date }
+                  durationMin: { type: integer }
+                  slots:
+                    type: array
+                    items: { type: string, format: date-time }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '429': { $ref: '#/components/responses/TooManyRequests' }
+
+  /v1/me/schedule:
+    get:
+      tags: [tutors]
+      operationId: getMySchedule
+      summary: My week template and time off (tutors)
+      description: Time off that has already ended is not listed. Not a tutor → `403`.
+      security:
+        - sessionCookie: []
+      responses:
+        '200':
+          description: Schedule
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/TutorSchedule' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+    put:
+      tags: [tutors]
+      operationId: setMySchedule
+      summary: Replace my week template
+      description: |
+        The whole template at once. Times `HH:MM` on a 15-minute grid in Kazakhstan time; `24:00` = end of day.
+        Each window at least 50 minutes; windows of one day must not overlap (`400`, `fields[].params.reason`:
+        `too_short` / `overlap`). Lessons already booked stay even if they fall outside the new template.
+      security:
+        - sessionCookie: []
+      parameters:
+        - $ref: '#/components/parameters/XLsoClient'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [rules]
+              properties:
+                rules:
+                  type: array
+                  maxItems: 42
+                  items: { $ref: '#/components/schemas/AvailabilityRule' }
+      responses:
+        '200':
+          description: Saved
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/TutorSchedule' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '429': { $ref: '#/components/responses/TooManyRequests' }
+
+  /v1/me/schedule/time-off:
+    post:
+      tags: [tutors]
+      operationId: addTimeOff
+      summary: Close a period (holiday, illness)
+      description: No free times inside it. Must end in the future and last at most a year. Up to 50 current periods.
+      security:
+        - sessionCookie: []
+      parameters:
+        - $ref: '#/components/parameters/XLsoClient'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [startsAt, endsAt]
+              properties:
+                startsAt: { type: string, format: date-time }
+                endsAt: { type: string, format: date-time }
+      responses:
+        '201':
+          description: Added
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/TutorSchedule' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '422': { $ref: '#/components/responses/Unprocessable' }
+
+  /v1/me/schedule/time-off/{timeOffId}:
+    delete:
+      tags: [tutors]
+      operationId: removeTimeOff
+      summary: Open a closed period again
+      security:
+        - sessionCookie: []
+      parameters:
+        - $ref: '#/components/parameters/XLsoClient'
+        - name: timeOffId
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        '200':
+          description: Removed
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/TutorSchedule' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /v1/me/tutor-profile:
+    get:
+      tags: [tutors]
+      operationId: getMyTutorProfile
+      summary: My tutor status and "about me"
+      security:
+        - sessionCookie: []
+      responses:
+        '200':
+          description: Profile
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/MyTutorProfile' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+    put:
+      tags: [tutors]
+      operationId: setMyTutorProfile
+      summary: Save "about me" (shown to students)
+      security:
+        - sessionCookie: []
+      parameters:
+        - $ref: '#/components/parameters/XLsoClient'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [bio]
+              properties:
+                bio: { type: string, maxLength: 600 }
+      responses:
+        '200':
+          description: Saved
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/MyTutorProfile' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+
+  /v1/bookings/{bookingId}/join:
+    post:
+      tags: [lessons, video]
+      operationId: joinLessonRoom
+      summary: Ticket into this lesson's video room
+      description: |
+        Only the lesson's student and tutor. The room opens 10 minutes before the start and closes 10 minutes after
+        the end; outside that, or for a cancelled lesson, `422 room_not_open` with `params.opensAt` / `params.closesAt`
+        (the waiting screen counts down to `opensAt`). The page connects with `livekit-client`
+        (`room.connect(serverUrl, token)`). Each person can send camera, microphone and screen, and **data messages**
+        (slides, timer, marked mistakes, games and the shared video player travel this way). Everyone in the room
+        sees the attribute `role` (`student` | `tutor`). The first person entering moves the lesson to `in_progress`.
+        Ask again after a reconnect if `expiresAt` has passed. Up to 60 tickets per user per hour.
+      security:
+        - sessionCookie: []
+      parameters:
+        - $ref: '#/components/parameters/XLsoClient'
+        - $ref: '#/components/parameters/BookingId'
+      responses:
+        '201':
+          description: Join ticket
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/LessonJoinTicket' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '422': { $ref: '#/components/responses/Unprocessable' }
+        '429': { $ref: '#/components/responses/TooManyRequests' }
+        '503': { $ref: '#/components/responses/ServiceUnavailable' }
+
   /v1/webhooks/livekit:
     post:
       tags: [webhooks]
@@ -750,6 +1419,21 @@ components:
       required: false
       description: Random UUID created by the form. A retry with the same key returns the same response (kept 24 h).
       schema: { type: string, format: uuid }
+    TutorId:
+      name: tutorId
+      in: path
+      required: true
+      schema: { type: string, format: uuid }
+    BookingId:
+      name: bookingId
+      in: path
+      required: true
+      schema: { type: string, format: uuid }
+    RecordingId:
+      name: recordingId
+      in: path
+      required: true
+      schema: { type: string, format: uuid }
     ChallengeId:
       name: challengeId
       in: path
@@ -799,12 +1483,12 @@ components:
         application/json:
           schema: { $ref: '#/components/schemas/ErrorResponse' }
     Conflict:
-      description: '`idempotency_key_reused`'
+      description: '`idempotency_key_reused`, `slot_taken`'
       content:
         application/json:
           schema: { $ref: '#/components/schemas/ErrorResponse' }
     Unprocessable:
-      description: Business rule failed (`under_18`, `consent_required`, `consent_outdated`)
+      description: Business rule failed (`under_18`, `consent_required`, `consent_outdated`, `booking_time_invalid`, `booking_not_cancellable`, `room_not_open`, `lesson_finished`, `limit_reached`)
       content:
         application/json:
           schema: { $ref: '#/components/schemas/ErrorResponse' }
@@ -865,6 +1549,12 @@ components:
         - payload_too_large
         - internal_error
         - service_unavailable
+        - slot_taken
+        - booking_time_invalid
+        - booking_not_cancellable
+        - room_not_open
+        - limit_reached
+        - lesson_finished
 
     FieldError:
       type: object
@@ -1044,6 +1734,9 @@ components:
         codeLength: { type: integer, const: 6 }
         expiresInSec: { type: integer, examples: [300] }
         resendAfterSec: { type: integer, examples: [45] }
+        devCode:
+          type: string
+          description: Local testing only (`DEV_SHOW_CODES`); never present in production.
 
     VerifyRequest:
       type: object
@@ -1417,3 +2110,233 @@ components:
         token: { type: string, description: Short-lived access token (JWT) for this room only }
         roomName: { type: string }
         expiresAt: { type: string, format: date-time }
+
+    BookingCreate:
+      type: object
+      additionalProperties: false
+      required: [tutorId, startsAt]
+      properties:
+        tutorId: { type: string, format: uuid }
+        startsAt: { type: string, format: date-time, description: 'With offset, e.g. `2026-12-10T19:00:00+05:00`' }
+        kind: { type: string, enum: [regular], default: regular }
+
+    BookingStatus:
+      type: string
+      enum: [booked, in_progress, completed, cancelled_by_student, cancelled_by_tutor, no_show_student, no_show_tutor, disputed]
+
+    Booking:
+      type: object
+      required: [id, kind, status, startsAt, endsAt, myRole, counterpart, room, recording, plan, cancelledAt, lateCancel, createdAt]
+      properties:
+        id: { type: string, format: uuid }
+        kind: { type: string, enum: [regular, trial, admission_trial, b2b] }
+        status: { $ref: '#/components/schemas/BookingStatus' }
+        startsAt: { type: string, format: date-time }
+        endsAt: { type: string, format: date-time }
+        myRole: { type: string, enum: [student, tutor] }
+        counterpart:
+          type: object
+          description: The other person in the lesson. First name only.
+          required: [id, displayName]
+          properties:
+            id: { type: string, format: uuid }
+            displayName: { type: string }
+        room:
+          type: object
+          description: When `POST …/join` works.
+          required: [opensAt, closesAt]
+          properties:
+            opensAt: { type: string, format: date-time }
+            closesAt: { type: string, format: date-time }
+        recording:
+          type: object
+          description: '`null` = not answered yet.'
+          required: [mine, theirs, allowed]
+          properties:
+            mine: { type: [boolean, 'null'] }
+            theirs: { type: [boolean, 'null'] }
+            allowed: { type: boolean, description: Both said yes }
+        plan:
+          description: The tutor's plan for this lesson; `null` until picked.
+          oneOf:
+            - type: object
+              required: [id, title]
+              properties:
+                id: { type: string, format: uuid }
+                title: { type: string }
+            - type: 'null'
+        cancelledAt: { type: [string, 'null'], format: date-time }
+        lateCancel: { type: boolean }
+        createdAt: { type: string, format: date-time }
+
+    LessonJoinTicket:
+      allOf:
+        - $ref: '#/components/schemas/VideoJoinTicket'
+        - type: object
+          required: [bookingId, role]
+          properties:
+            bookingId: { type: string, format: uuid }
+            role: { type: string, enum: [student, tutor] }
+
+    LessonPlanContent:
+      type: object
+      additionalProperties: false
+      description: |
+        The school template (`08 Методика/Шаблон плана урока`). Always 5 stages in this order: warm-up 5 min,
+        new topic 10, practice 20, speaking 10, wrap-up 5 (names and minutes are fixed). Text is trimmed; empty
+        lines are refused.
+      required: [stages]
+      properties:
+        goal: { type: string, maxLength: 300, default: '' }
+        stages:
+          type: array
+          minItems: 5
+          maxItems: 5
+          items:
+            type: object
+            additionalProperties: false
+            properties:
+              say: { type: array, maxItems: 10, items: { type: string, minLength: 1, maxLength: 300 }, description: What the tutor says }
+              student: { type: string, maxLength: 300, description: What the student does }
+              keys: { type: array, maxItems: 10, items: { type: string, minLength: 1, maxLength: 300 }, description: Model answers and corrections }
+        slides:
+          type: array
+          maxItems: 20
+          items:
+            type: object
+            additionalProperties: false
+            required: [title]
+            properties:
+              title: { type: string, minLength: 1, maxLength: 120 }
+              lines: { type: array, maxItems: 8, items: { type: string, minLength: 1, maxLength: 200 } }
+        vocab:
+          type: array
+          maxItems: 60
+          items:
+            type: object
+            additionalProperties: false
+            required: [en, tr]
+            properties:
+              en: { type: string, minLength: 1, maxLength: 60 }
+              tr: { type: string, minLength: 1, maxLength: 80, description: Translation in the student's language }
+        checklist: { type: array, maxItems: 10, items: { type: string, minLength: 1, maxLength: 200 } }
+        homework: { type: array, maxItems: 10, items: { type: string, minLength: 1, maxLength: 300 } }
+
+    LessonPlanInput:
+      type: object
+      additionalProperties: false
+      required: [title, content]
+      properties:
+        title: { type: string, minLength: 1, maxLength: 120 }
+        level: { type: [string, 'null'], enum: [A1, A2, B1, B2, C1, null], default: null }
+        content: { $ref: '#/components/schemas/LessonPlanContent' }
+
+    LessonRecording:
+      type: object
+      additionalProperties: false
+      required: [id, status, startedAt, endedAt, durationSec, sizeBytes, deleteAfter]
+      properties:
+        id: { type: string, format: uuid }
+        status: { type: string, enum: [recording, processing, ready, failed] }
+        startedAt: { type: string, format: date-time }
+        endedAt: { type: [string, 'null'], format: date-time }
+        durationSec: { type: [integer, 'null'] }
+        sizeBytes: { type: [integer, 'null'] }
+        deleteAfter: { type: string, format: date-time }
+    LessonPlanSummary:
+      type: object
+      required: [id, title, level, counts, createdAt, updatedAt]
+      properties:
+        id: { type: string, format: uuid }
+        title: { type: string }
+        level: { type: [string, 'null'] }
+        counts:
+          type: object
+          required: [slides, words]
+          properties:
+            slides: { type: integer }
+            words: { type: integer }
+        createdAt: { type: string, format: date-time }
+        updatedAt: { type: string, format: date-time }
+
+    LessonPlan:
+      allOf:
+        - $ref: '#/components/schemas/LessonPlanSummary'
+        - type: object
+          required: [content]
+          properties:
+            content:
+              type: object
+              required: [goal, stages, slides, vocab, checklist, homework]
+              properties:
+                goal: { type: string }
+                stages:
+                  type: array
+                  items:
+                    type: object
+                    required: [say, student, keys]
+                    properties:
+                      say: { type: array, items: { type: string } }
+                      student: { type: string }
+                      keys: { type: array, items: { type: string } }
+                slides:
+                  type: array
+                  items:
+                    type: object
+                    required: [title, lines]
+                    properties:
+                      title: { type: string }
+                      lines: { type: array, items: { type: string } }
+                vocab:
+                  type: array
+                  items:
+                    type: object
+                    required: [en, tr]
+                    properties:
+                      en: { type: string }
+                      tr: { type: string }
+                checklist: { type: array, items: { type: string } }
+                homework: { type: array, items: { type: string } }
+
+    TutorCard:
+      type: object
+      required: [id, displayName, bio, nextSlotAt]
+      properties:
+        id: { type: string, format: uuid }
+        displayName: { type: string, description: First name only }
+        bio: { type: string }
+        nextSlotAt: { type: [string, 'null'], format: date-time, description: First free start in the next 14 days }
+
+    AvailabilityRule:
+      type: object
+      additionalProperties: false
+      required: [weekday, start, end]
+      properties:
+        weekday: { type: integer, minimum: 1, maximum: 7, description: 1 = Monday … 7 = Sunday }
+        start: { type: string, pattern: '^([01][0-9]|2[0-3]):(00|15|30|45)$' }
+        end: { type: string, pattern: '^([01][0-9]|2[0-3]):(00|15|30|45)$|^24:00$' }
+
+    TutorSchedule:
+      type: object
+      required: [timezone, rules, timeOff]
+      properties:
+        timezone: { type: string, const: Asia/Almaty }
+        rules:
+          type: array
+          items: { $ref: '#/components/schemas/AvailabilityRule' }
+        timeOff:
+          type: array
+          items:
+            type: object
+            required: [id, startsAt, endsAt]
+            properties:
+              id: { type: string, format: uuid }
+              startsAt: { type: string, format: date-time }
+              endsAt: { type: string, format: date-time }
+
+    MyTutorProfile:
+      type: object
+      required: [status, bio]
+      properties:
+        status: { type: string, enum: [applicant, approved, suspended, disabled] }
+        bio: { type: string }

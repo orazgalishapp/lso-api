@@ -23,8 +23,17 @@ const schema = z
     SESSION_COOKIE_SECURE: bool.default(true),
     TRUST_PROXY: z.string().default('loopback'),
     SMS_PROVIDER: z.enum(['log']).default('log'),
-    EMAIL_PROVIDER: z.enum(['log']).default('log'),
+    EMAIL_PROVIDER: z.enum(['log', 'smtp']).default('log'),
+    /** EMAIL_PROVIDER=smtp: any SMTP server (a Kazakh mail service in production, Mailpit from docker compose locally). */
+    SMTP_HOST: z.string().min(1).optional(),
+    SMTP_PORT: z.coerce.number().int().positive().default(587),
+    SMTP_SECURE: bool.default(false),
+    SMTP_USER: z.string().min(1).optional(),
+    SMTP_PASS: z.string().min(1).optional(),
+    EMAIL_FROM: z.string().min(3).default('UiLearn <no-reply@lso.local>'),
     DEV_LOG_CODES: bool.default(false),
+    /** Local testing without SMS: the code is returned in the API answer (`devCode`). Refused in production. */
+    DEV_SHOW_CODES: bool.default(false),
     SMS_DAILY_BUDGET: z.coerce.number().int().nonnegative().default(2000),
     PASSWORD_DENYLIST_PATH: z.string().optional(),
     /** Video (LiveKit). All four are needed; without them video endpoints answer 503 (refused in production). */
@@ -32,13 +41,29 @@ const schema = z
     LIVEKIT_PUBLIC_URL: z.url().optional(),
     LIVEKIT_API_KEY: z.string().min(1).optional(),
     LIVEKIT_API_SECRET: z.string().min(32, 'LIVEKIT_API_SECRET must be at least 32 characters').optional(),
+    /**
+     * Lesson recordings, LOCAL DEVELOPMENT: the folder where LiveKit Egress writes files, as this API sees it
+     * (docker compose mounts ./.recordings), and the same folder as Egress sees it. Without it recording is off.
+     * Production will use S3-compatible storage in Kazakhstan instead (refused here until that exists).
+     */
+    RECORDINGS_DIR: z.string().min(1).optional(),
+    RECORDINGS_EGRESS_DIR: z.string().min(1).default('/out'),
   })
   .superRefine((c, ctx) => {
     if (c.NODE_ENV === 'production' && c.DEV_LOG_CODES) {
       ctx.addIssue({ code: 'custom', message: 'DEV_LOG_CODES is not allowed in production', path: ['DEV_LOG_CODES'] });
     }
+    if (c.NODE_ENV === 'production' && c.DEV_SHOW_CODES) {
+      ctx.addIssue({ code: 'custom', message: 'DEV_SHOW_CODES is not allowed in production', path: ['DEV_SHOW_CODES'] });
+    }
     if (c.NODE_ENV === 'production' && (c.SMS_PROVIDER === 'log' || c.EMAIL_PROVIDER === 'log')) {
       ctx.addIssue({ code: 'custom', message: 'Real SMS and email providers are required in production' });
+    }
+    if (c.EMAIL_PROVIDER === 'smtp' && !c.SMTP_HOST) {
+      ctx.addIssue({ code: 'custom', message: 'SMTP_HOST is required when EMAIL_PROVIDER=smtp', path: ['SMTP_HOST'] });
+    }
+    if (c.NODE_ENV === 'production' && c.EMAIL_PROVIDER === 'smtp' && !(c.SMTP_USER && c.SMTP_PASS)) {
+      ctx.addIssue({ code: 'custom', message: 'SMTP_USER and SMTP_PASS are required in production', path: ['SMTP_USER'] });
     }
     const lk = [c.LIVEKIT_URL, c.LIVEKIT_PUBLIC_URL, c.LIVEKIT_API_KEY, c.LIVEKIT_API_SECRET];
     if (lk.some(Boolean) && !lk.every(Boolean)) {
@@ -46,6 +71,9 @@ const schema = z
     }
     if (c.NODE_ENV === 'production' && !lk.every(Boolean)) {
       ctx.addIssue({ code: 'custom', message: 'LiveKit (LIVEKIT_*) is required in production', path: ['LIVEKIT_URL'] });
+    }
+    if (c.NODE_ENV === 'production' && c.RECORDINGS_DIR) {
+      ctx.addIssue({ code: 'custom', message: 'Local recording files are for development only; production needs storage in Kazakhstan', path: ['RECORDINGS_DIR'] });
     }
     if (c.NODE_ENV === 'production' && c.LIVEKIT_PUBLIC_URL && !c.LIVEKIT_PUBLIC_URL.startsWith('wss://')) {
       ctx.addIssue({ code: 'custom', message: 'LIVEKIT_PUBLIC_URL must be wss:// in production', path: ['LIVEKIT_PUBLIC_URL'] });
@@ -99,5 +127,45 @@ export const RULES = {
     deviceChecksPerUserPerHour: 20,
     /** Saved webhook events (contain user ids) are deleted after this many days by jobs:purge. */
     webhookRetentionDays: 30,
+  },
+  /** Lessons with a tutor. Values the vault calls "settings" live here until the admin settings screen exists. */
+  lessons: {
+    durationMin: 50,
+    /** Start times on a 15-minute grid (09:00, 09:15, …). */
+    startStepMin: 15,
+    /** Book at least this long before the start. */
+    minLeadMin: 120,
+    maxAheadDays: 60,
+    /** The room opens this many minutes before the start and stays open this long after the end. */
+    roomOpensBeforeMin: 10,
+    roomClosesAfterMin: 10,
+    /** Cancelling later than this is a "late cancel" (what it costs is decided with payments). */
+    freeCancelHours: 12,
+    /** Student + tutor + one spare place for the recorder (and a reconnecting device). */
+    roomMaxParticipants: 3,
+    /** The room closes this long after the last person leaves. */
+    roomEmptyTimeoutSec: 5 * 60,
+    bookingsPerUserPerHour: 20,
+    /** Kazakhstan time (one zone since 2024, no daylight saving): tutors' week templates are in it. */
+    tzOffsetMin: 300,
+    tzName: 'Asia/Almaty',
+    /** Free start times offered to students: every 30 minutes inside the tutor's windows. */
+    slotStepMin: 30,
+    /** How far ahead one slots request may look. */
+    slotsMaxDays: 14,
+    /** Windows in one tutor's week template. */
+    maxAvailabilityRules: 42,
+    /** Lesson plans one tutor can keep. */
+    maxPlansPerTutor: 200,
+    joinsPerUserPerHour: 60,
+  },
+  /** Lesson recordings (only when both people said yes). */
+  recordings: {
+    /** Deleted automatically after this many days. Placeholder until the lawyer names the period. */
+    keepDays: 30,
+    /** One lesson can be recorded in parts (consent withdrawn and given again); this caps the parts. */
+    maxPerLesson: 5,
+    /** "grid": both people side by side. */
+    layout: 'grid',
   },
 } as const;

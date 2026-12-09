@@ -7,6 +7,7 @@
  */
 import { sql } from 'drizzle-orm';
 import {
+  bigint,
   boolean,
   check,
   date,
@@ -127,6 +128,8 @@ export const tutorProfiles = pgTable(
       .references(() => users.id, { onDelete: 'cascade' }),
     /** applicant | approved | suspended | disabled */
     status: text('status').notNull().default('applicant'),
+    /** "About me" shown to students in the catalogue (written by the tutor, up to 600 characters). */
+    bio: text('bio'),
     ...timestamps,
   },
   (t) => [check('tutor_profiles_status_ck', sql`${t.status} in ('applicant','approved','suspended','disabled')`)],
@@ -386,5 +389,165 @@ export const webhookEvents = pgTable(
   (t) => [
     uniqueIndex('webhook_events_provider_event_uq').on(t.provider, t.eventId),
     index('webhook_events_pending_ix').on(t.receivedAt).where(sql`${t.processedAt} is null`),
+  ],
+);
+
+// ---------------------------------------------------------------- lessons with a tutor
+
+/**
+ * A tutor's week template: "Tuesday 18:00–21:00". Times are minutes from local midnight in Kazakhstan time
+ * (one zone, UTC+5, no daylight saving). Free slots are never stored: they are worked out from these rules,
+ * minus time off, minus lessons already booked (vault: `10 Бэкенд/01.3 Преподаватели и уроки`).
+ */
+export const tutorAvailabilityRules = pgTable(
+  'tutor_availability_rules',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    tutorId: uuid('tutor_id')
+      .notNull()
+      .references(() => users.id),
+    /** 1 = Monday … 7 = Sunday (ISO). */
+    weekday: integer('weekday').notNull(),
+    startMin: integer('start_min').notNull(),
+    endMin: integer('end_min').notNull(),
+    ...timestamps,
+  },
+  (t) => [
+    index('tutor_availability_tutor_ix').on(t.tutorId),
+    check('tutor_availability_weekday_ck', sql`${t.weekday} between 1 and 7`),
+    check('tutor_availability_time_ck', sql`${t.startMin} >= 0 and ${t.endMin} <= 1440 and ${t.startMin} < ${t.endMin}`),
+  ],
+);
+
+/** Days the tutor is away (holiday, illness): no free slots inside. */
+export const tutorTimeOff = pgTable(
+  'tutor_time_off',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    tutorId: uuid('tutor_id')
+      .notNull()
+      .references(() => users.id),
+    startsAt: timestamp('starts_at', { withTimezone: true }).notNull(),
+    endsAt: timestamp('ends_at', { withTimezone: true }).notNull(),
+    ...timestamps,
+  },
+  (t) => [index('tutor_time_off_tutor_ix').on(t.tutorId, t.endsAt), check('tutor_time_off_time_ck', sql`${t.endsAt} > ${t.startsAt}`)],
+);
+
+/**
+ * A tutor's own lesson plan, reusable across lessons. The body follows the school template
+ * (`08 Методика/Шаблон плана урока`): 5 stages, slides, words, checklist, homework — see
+ * `lessonPlanContentSchema` in the bookings module for the exact shape and limits.
+ */
+export const lessonPlans = pgTable(
+  'lesson_plans',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    tutorId: uuid('tutor_id')
+      .notNull()
+      .references(() => users.id),
+    title: text('title').notNull(),
+    /** CEFR level the plan is for: A1 … C1, or null. */
+    level: text('level'),
+    content: jsonb('content').notNull(),
+    ...timestamps,
+  },
+  (t) => [
+    index('lesson_plans_tutor_ix').on(t.tutorId, t.updatedAt),
+    check('lesson_plans_level_ck', sql`${t.level} is null or ${t.level} in ('A1','A2','B1','B2','C1')`),
+  ],
+);
+
+/**
+ * A lesson with a tutor, from booking to the end. Vault: `10 Бэкенд/01.3 Преподаватели и уроки`.
+ * The database itself refuses two active lessons at overlapping times for one tutor or one student
+ * (exclusion constraints in migration 0003; drizzle-kit cannot describe them, so they live only in SQL).
+ * Not here yet: lesson credits (payment), availability rules, transfer and outcomes.
+ */
+export const bookings = pgTable(
+  'bookings',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    studentId: uuid('student_id')
+      .notNull()
+      .references(() => users.id),
+    tutorId: uuid('tutor_id')
+      .notNull()
+      .references(() => users.id),
+    /** regular | trial | admission_trial | b2b */
+    kind: text('kind').notNull().default('regular'),
+    startsAt: timestamp('starts_at', { withTimezone: true }).notNull(),
+    endsAt: timestamp('ends_at', { withTimezone: true }).notNull(),
+    /** booked | in_progress | completed | cancelled_by_student | cancelled_by_tutor | no_show_student | no_show_tutor | disputed */
+    status: text('status').notNull().default('booked'),
+    /** LiveKit room name: `lesson_<id>`. */
+    roomName: text('room_name').notNull(),
+    /** The tutor's plan for this lesson (slides, stages, words). Null → the tutor has not picked one yet. */
+    planId: uuid('plan_id').references(() => lessonPlans.id, { onDelete: 'set null' }),
+    /** When the first person entered the video room (from the LiveKit webhook). */
+    startedAt: timestamp('started_at', { withTimezone: true }),
+    cancelledAt: timestamp('cancelled_at', { withTimezone: true }),
+    cancelledBy: uuid('cancelled_by').references(() => users.id),
+    cancelReason: text('cancel_reason'),
+    /** Cancelled less than RULES.lessons.freeCancelHours before the start (the payment module decides what that costs). */
+    lateCancel: boolean('late_cancel').notNull().default(false),
+    ...timestamps,
+  },
+  (t) => [
+    uniqueIndex('bookings_room_uq').on(t.roomName),
+    index('bookings_student_starts_ix').on(t.studentId, t.startsAt),
+    index('bookings_tutor_starts_ix').on(t.tutorId, t.startsAt),
+    check('bookings_kind_ck', sql`${t.kind} in ('regular','trial','admission_trial','b2b')`),
+    check(
+      'bookings_status_ck',
+      sql`${t.status} in ('booked','in_progress','completed','cancelled_by_student','cancelled_by_tutor','no_show_student','no_show_tutor','disputed')`,
+    ),
+    check('bookings_time_ck', sql`${t.endsAt} > ${t.startsAt}`),
+    check('bookings_people_ck', sql`${t.studentId} <> ${t.tutorId}`),
+  ],
+);
+
+/** Each person's "yes"/"no" to recording one lesson. Recording starts only when both said yes. */
+export const recordingConsents = pgTable(
+  'recording_consents',
+  {
+    bookingId: uuid('booking_id')
+      .notNull()
+      .references(() => bookings.id, { onDelete: 'cascade' }),
+    userId: uuid('user_id')
+      .notNull()
+      .references(() => users.id),
+    granted: boolean('granted').notNull(),
+    ...timestamps,
+  },
+  (t) => [primaryKey({ columns: [t.bookingId, t.userId] })],
+);
+
+/**
+ * A recording of (part of) one lesson. Only made while both people say yes; either can delete it.
+ * `fileKey` is the file's name in recording storage (local folder in development, Kazakh S3 later).
+ */
+export const lessonRecordings = pgTable(
+  'lesson_recordings',
+  {
+    id: uuid('id').primaryKey(),
+    bookingId: uuid('booking_id')
+      .notNull()
+      .references(() => bookings.id, { onDelete: 'cascade' }),
+    egressId: text('egress_id').notNull().unique(),
+    status: text('status').notNull().default('recording'),
+    fileKey: text('file_key').notNull(),
+    durationSec: integer('duration_sec'),
+    sizeBytes: bigint('size_bytes', { mode: 'number' }),
+    startedAt: timestamp('started_at', { withTimezone: true }).notNull(),
+    endedAt: timestamp('ended_at', { withTimezone: true }),
+    deleteAfter: timestamp('delete_after', { withTimezone: true }).notNull(),
+    error: text('error'),
+    ...timestamps,
+  },
+  (t) => [
+    index('lesson_recordings_booking_idx').on(t.bookingId),
+    index('lesson_recordings_delete_after_idx').on(t.deleteAfter),
+    check('lesson_recordings_status_ck', sql`${t.status} in ('recording','processing','ready','failed')`),
   ],
 );

@@ -18,6 +18,11 @@ import { ChallengeService } from './modules/auth/challenge.service.js';
 import { PasswordPolicy } from './modules/auth/password.policy.js';
 import { SessionGuard } from './modules/auth/session.guard.js';
 import { SessionService } from './modules/auth/session.service.js';
+import { BookingsController } from './modules/bookings/bookings.controller.js';
+import { BookingsService } from './modules/bookings/bookings.service.js';
+import { RecordingsService } from './modules/bookings/recordings.service.js';
+import { LessonPlansController } from './modules/bookings/lesson-plans.controller.js';
+import { LessonPlansService } from './modules/bookings/lesson-plans.service.js';
 import { LeadsController } from './modules/b2b/leads.controller.js';
 import { LeadsService } from './modules/b2b/leads.service.js';
 import { HealthController } from './modules/health/health.controller.js';
@@ -34,6 +39,8 @@ import { PrivacyController } from './modules/privacy/privacy.controller.js';
 import { ReauthService } from './modules/privacy/reauth.service.js';
 import { TariffsController } from './modules/tariffs/tariffs.controller.js';
 import { TariffsService } from './modules/tariffs/tariffs.service.js';
+import { MyScheduleController, TutorsController } from './modules/tutors/tutors.controller.js';
+import { TutorsService } from './modules/tutors/tutors.service.js';
 import { LiveKitService } from './modules/video/livekit.service.js';
 import { VideoController } from './modules/video/video.controller.js';
 import { VideoService } from './modules/video/video.service.js';
@@ -61,7 +68,7 @@ export class AppModule {
   static forRoot(deps: AppDeps): DynamicModule {
     return {
       module: AppModule,
-      controllers: [HealthController, LegalController, AuthController, MeController, SessionsController, OnboardingController, PrivacyController, TariffsController, LeadsController, VideoController, LiveKitWebhookController],
+      controllers: [HealthController, LegalController, AuthController, MeController, SessionsController, OnboardingController, PrivacyController, TariffsController, LeadsController, VideoController, BookingsController, LessonPlansController, TutorsController, MyScheduleController, LiveKitWebhookController],
       providers: [
         { provide: CONFIG, useValue: deps.config },
         { provide: DB, useValue: deps.db },
@@ -90,6 +97,10 @@ export class AppModule {
         LeadsService,
         LiveKitService,
         VideoService,
+        BookingsService,
+        RecordingsService,
+        LessonPlansService,
+        TutorsService,
         WebhookEventsService,
       ],
     };

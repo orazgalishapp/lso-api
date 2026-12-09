@@ -1,0 +1,111 @@
+import { Body, Controller, Delete, Get, Headers, HttpCode, Inject, Param, Post, Put, Query, Req, Res, UseGuards } from '@nestjs/common';
+import type { Response } from 'express';
+import type { AppRequest } from '../../common/http.js';
+import { IdempotencyService } from '../../common/idempotency.service.js';
+import { parseBody } from '../../common/validation.js';
+import { SessionGuard } from '../auth/session.guard.js';
+import { RecordingsService } from './recordings.service.js';
+import { BookingsService, cancelSchema, consentSchema, createBookingSchema, listSchema, setPlanSchema } from './bookings.service.js';
+
+@Controller('v1/bookings')
+@UseGuards(SessionGuard)
+export class BookingsController {
+  constructor(
+    @Inject(BookingsService) private readonly bookings: BookingsService,
+    @Inject(IdempotencyService) private readonly idempotency: IdempotencyService,
+    @Inject(RecordingsService) private readonly recordings: RecordingsService,
+  ) {}
+
+  @Post()
+  @HttpCode(201)
+  create(@Body() body: unknown, @Req() req: AppRequest, @Headers('idempotency-key') key?: string) {
+    const input = parseBody(createBookingSchema, body);
+    const userId = req.auth!.userId;
+    return this.idempotency.run(`booking:${userId}`, key, body, () => this.bookings.create(userId, input));
+  }
+
+  @Get()
+  async list(@Query() query: unknown, @Req() req: AppRequest) {
+    const { when } = parseBody(listSchema, query);
+    return { items: await this.bookings.list(req.auth!.userId, when) };
+  }
+
+  @Get(':id')
+  get(@Param('id') id: string, @Req() req: AppRequest) {
+    return this.bookings.get(req.auth!.userId, id);
+  }
+
+  @Post(':id/cancel')
+  @HttpCode(200)
+  cancel(@Param('id') id: string, @Body() body: unknown, @Req() req: AppRequest) {
+    const { reason } = parseBody(cancelSchema, body);
+    return this.bookings.cancel(req.auth!.userId, id, reason);
+  }
+
+  @Put(':id/recording-consent')
+  recordingConsent(@Param('id') id: string, @Body() body: unknown, @Req() req: AppRequest) {
+    const { granted } = parseBody(consentSchema, body);
+    return this.bookings.setRecordingConsent(req.auth!.userId, id, granted);
+  }
+
+  /** Recordings of this lesson (only the student and the tutor). */
+  @Get(':id/recordings')
+  async recordingList(@Param('id') id: string, @Req() req: AppRequest, @Res({ passthrough: true }) res: Response) {
+    await this.bookings.assertInLesson(req.auth!.userId, id);
+    res.setHeader('Cache-Control', 'private, no-store');
+    return this.recordings.list(id);
+  }
+
+  /** The video file. Supports `Range` so the player can seek. Never cached by proxies. */
+  @Get(':id/recordings/:recordingId/file')
+  async recordingFile(@Param('id') id: string, @Param('recordingId') recId: string, @Req() req: AppRequest, @Res() res: Response) {
+    await this.bookings.assertInLesson(req.auth!.userId, id);
+    const { path, size } = await this.recordings.file(id, recId);
+    res.setHeader('Cache-Control', 'private, no-store');
+    res.setHeader('Content-Type', 'video/mp4');
+    res.setHeader('Accept-Ranges', 'bytes');
+    res.setHeader('Content-Disposition', 'inline; filename="lso-lesson.mp4"');
+    const m = /^bytes=(\d*)-(\d*)$/.exec(String(req.headers.range ?? ''));
+    if (m && (m[1] || m[2])) {
+      // "bytes=100-199", "bytes=100-" or the last N bytes "bytes=-500".
+      const start = m[1] ? Number(m[1]) : Math.max(0, size - Number(m[2]));
+      const end = m[1] && m[2] ? Math.min(Number(m[2]), size - 1) : size - 1;
+      if (start >= size || start > end) {
+        res.status(416).setHeader('Content-Range', `bytes */${size}`);
+        return res.end();
+      }
+      res.status(206);
+      res.setHeader('Content-Range', `bytes ${start}-${end}/${size}`);
+      res.setHeader('Content-Length', String(end - start + 1));
+      return this.recordings.stream(path, { start, end }).pipe(res);
+    }
+    res.status(200).setHeader('Content-Length', String(size));
+    return this.recordings.stream(path).pipe(res);
+  }
+
+  /** Either person can delete a recording of their lesson. */
+  @Delete(':id/recordings/:recordingId')
+  @HttpCode(204)
+  async recordingDelete(@Param('id') id: string, @Param('recordingId') recId: string, @Req() req: AppRequest) {
+    await this.bookings.assertInLesson(req.auth!.userId, id);
+    await this.recordings.remove(id, recId);
+  }
+
+  @Get(':id/plan')
+  plan(@Param('id') id: string, @Req() req: AppRequest) {
+    return this.bookings.getPlan(req.auth!.userId, id);
+  }
+
+  @Put(':id/plan')
+  setPlan(@Param('id') id: string, @Body() body: unknown, @Req() req: AppRequest) {
+    const { planId } = parseBody(setPlanSchema, body);
+    return this.bookings.setPlan(req.auth!.userId, id, planId);
+  }
+
+  @Post(':id/join')
+  @HttpCode(201)
+  join(@Param('id') id: string, @Req() req: AppRequest, @Res({ passthrough: true }) res: Response) {
+    res.setHeader('Cache-Control', 'private, no-store');
+    return this.bookings.join(req.auth!.userId, id);
+  }
+}

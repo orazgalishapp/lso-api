@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { PGlite } from '@electric-sql/pglite';
+import { btree_gist } from '@electric-sql/pglite/contrib/btree_gist';
 import type { INestApplication } from '@nestjs/common';
 import { Ajv2020 } from 'ajv/dist/2020.js';
 import addFormatsModule from 'ajv-formats';
@@ -41,7 +42,7 @@ export interface TestApp {
 }
 
 export async function createTestApp(env: Record<string, string> = {}): Promise<TestApp> {
-  const pg = new PGlite();
+  const pg = new PGlite({ extensions: { btree_gist } });
   const db = drizzle(pg, { schema }) as unknown as Db;
   await migrate(drizzle(pg), { migrationsFolder: 'drizzle' });
   await seedReferenceData(db);
@@ -97,6 +98,15 @@ export function api(t: TestApp, ip = freshIp()) {
     ip,
     get: (path: string, cookie?: string) => {
       const r = request(server).get(path).set('X-Forwarded-For', ip);
+      return cookie ? r.set('Cookie', cookie) : r;
+    },
+    put: (path: string, body: unknown, opts: { cookie?: string } = {}) => {
+      let r = request(server).put(path).set('X-Forwarded-For', ip).set('X-LSO-Client', 'web');
+      if (opts.cookie) r = r.set('Cookie', opts.cookie);
+      return r.send(body as object);
+    },
+    del: (path: string, cookie?: string) => {
+      const r = request(server).delete(path).set('X-Forwarded-For', ip).set('X-LSO-Client', 'web');
       return cookie ? r.set('Cookie', cookie) : r;
     },
     post: (path: string, body?: unknown, opts: { cookie?: string; headers?: Record<string, string> } = {}) => {

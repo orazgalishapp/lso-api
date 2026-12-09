@@ -17,7 +17,8 @@
     "db:seed": "tsx --env-file=.env scripts/seed.ts",
     "test": "vitest run",
     "test:watch": "vitest",
-    "jobs:purge": "tsx --env-file=.env scripts/purge-deleted.ts"
+    "jobs:purge": "tsx --env-file=.env scripts/purge-deleted.ts",
+    "dev:lesson-room": "tsx --env-file=.env dev/lesson-room-setup.ts"
   },
   "dependencies": {
     "@nestjs/common": "^12.6.3",
@@ -29,6 +30,7 @@
     "fflate": "^0.8.3",
     "ioredis": "^6.1.1",
     "livekit-server-sdk": "^2.20.1",
+    "nodemailer": "^10.6.4",
     "pg": "^8.23.1",
     "reflect-metadata": "^0.2.2",
     "rxjs": "^7.8.2",
@@ -40,6 +42,7 @@
     "@types/cookie-parser": "^1.4.10",
     "@types/express": "^5.0.6",
     "@types/node": "^26.6.11",
+    "@types/nodemailer": "^8.0.2",
     "@types/pg": "^8.23.1",
     "@types/supertest": "^7.2.1",
     "ajv": "^8.20.0",

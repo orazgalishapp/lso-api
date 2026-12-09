@@ -1,0 +1,176 @@
+import { Inject, Injectable } from '@nestjs/common';
+import { and, count, desc, eq } from 'drizzle-orm';
+import { z } from 'zod';
+import type { Clock } from '../../common/clock.js';
+import { ApiError } from '../../common/errors.js';
+import { RateLimitService } from '../../common/rate-limit.service.js';
+import { CLOCK, DB } from '../../common/tokens.js';
+import { RULES } from '../../config/config.js';
+import type { Db } from '../../infra/db/db.js';
+import { lessonPlans, userRoles } from '../../infra/db/schema.js';
+
+/** A trimmed, non-empty line of at most `max` characters. */
+const text = (max: number) => z.string().trim().min(1).max(max);
+const optText = (max: number) => z.string().trim().max(max).default('');
+
+/**
+ * The body of a plan, following the school template (`08 Методика/Шаблон плана урока`):
+ * always 5 stages (warm-up, new topic, practice, speaking, wrap-up — names and minutes are fixed by the school),
+ * plus the slides and words the student sees, and the tutor's checklist and homework.
+ */
+export const lessonPlanContentSchema = z.strictObject({
+  goal: optText(300),
+  stages: z
+    .array(
+      z.strictObject({
+        /** What the tutor says (the tutor's own script). */
+        say: z.array(text(300)).max(10).default([]),
+        /** What the student does in this stage. */
+        student: optText(300),
+        /** Model answers and corrections the tutor keeps at hand. */
+        keys: z.array(text(300)).max(10).default([]),
+      }),
+    )
+    .length(5),
+  slides: z
+    .array(z.strictObject({ title: text(120), lines: z.array(text(200)).max(8).default([]) }))
+    .max(20)
+    .default([]),
+  vocab: z
+    .array(z.strictObject({ en: text(60), tr: text(80) }))
+    .max(60)
+    .default([]),
+  checklist: z.array(text(200)).max(10).default([]),
+  homework: z.array(text(300)).max(10).default([]),
+});
+export type LessonPlanContent = z.output<typeof lessonPlanContentSchema>;
+
+export const PLAN_LEVELS = ['A1', 'A2', 'B1', 'B2', 'C1'] as const;
+
+export const lessonPlanInputSchema = z.strictObject({
+  title: text(120),
+  level: z.enum(PLAN_LEVELS).nullable().default(null),
+  content: lessonPlanContentSchema,
+});
+export type LessonPlanInput = z.output<typeof lessonPlanInputSchema>;
+
+type PlanRow = typeof lessonPlans.$inferSelect;
+
+export interface LessonPlanSummary {
+  id: string;
+  title: string;
+  level: string | null;
+  counts: { slides: number; words: number };
+  createdAt: string;
+  updatedAt: string;
+}
+export interface LessonPlanView extends LessonPlanSummary {
+  content: LessonPlanContent;
+}
+
+const content = (row: PlanRow) => row.content as LessonPlanContent;
+
+export function planSummary(row: PlanRow): LessonPlanSummary {
+  const c = content(row);
+  return {
+    id: row.id,
+    title: row.title,
+    level: row.level,
+    counts: { slides: c.slides.length, words: c.vocab.length },
+    createdAt: row.createdAt.toISOString(),
+    updatedAt: row.updatedAt.toISOString(),
+  };
+}
+
+/**
+ * The plan as one person in the lesson may see it. The student gets only what appears on the shared screen
+ * (title, goal, slides, words); the tutor's script, model answers, checklist and homework draft stay with the tutor.
+ */
+export function planView(row: PlanRow, as: 'tutor' | 'student'): LessonPlanView {
+  const c = content(row);
+  const shown: LessonPlanContent =
+    as === 'tutor'
+      ? c
+      : { goal: c.goal, slides: c.slides, vocab: c.vocab, stages: c.stages.map(() => ({ say: [], student: '', keys: [] })), checklist: [], homework: [] };
+  return { ...planSummary(row), content: shown };
+}
+
+/** A tutor's own lesson plans: write once, use in many lessons. */
+@Injectable()
+export class LessonPlansService {
+  constructor(
+    @Inject(DB) private readonly db: Db,
+    @Inject(CLOCK) private readonly clock: Clock,
+    @Inject(RateLimitService) private readonly limits: RateLimitService,
+  ) {}
+
+  async list(tutorId: string): Promise<LessonPlanSummary[]> {
+    await this.mustBeTutor(tutorId);
+    const rows = await this.db
+      .select()
+      .from(lessonPlans)
+      .where(eq(lessonPlans.tutorId, tutorId))
+      .orderBy(desc(lessonPlans.updatedAt))
+      .limit(RULES.lessons.maxPlansPerTutor);
+    return rows.map(planSummary);
+  }
+
+  async create(tutorId: string, input: LessonPlanInput): Promise<LessonPlanView> {
+    await this.writeLimit(tutorId);
+    await this.mustBeTutor(tutorId);
+    const [{ n } = { n: 0 }] = await this.db.select({ n: count() }).from(lessonPlans).where(eq(lessonPlans.tutorId, tutorId));
+    if (n >= RULES.lessons.maxPlansPerTutor) {
+      throw new ApiError(422, 'limit_reached', 'Too many lesson plans', { max: RULES.lessons.maxPlansPerTutor });
+    }
+    const now = this.clock.now();
+    const [row] = await this.db
+      .insert(lessonPlans)
+      .values({ tutorId, title: input.title, level: input.level, content: input.content, createdAt: now, updatedAt: now })
+      .returning();
+    return planView(row!, 'tutor');
+  }
+
+  async get(tutorId: string, id: string): Promise<LessonPlanView> {
+    return planView(await this.own(tutorId, id), 'tutor');
+  }
+
+  async update(tutorId: string, id: string, input: LessonPlanInput): Promise<LessonPlanView> {
+    await this.writeLimit(tutorId);
+    await this.own(tutorId, id);
+    const [row] = await this.db
+      .update(lessonPlans)
+      .set({ title: input.title, level: input.level, content: input.content, updatedAt: this.clock.now() })
+      .where(and(eq(lessonPlans.id, id), eq(lessonPlans.tutorId, tutorId)))
+      .returning();
+    return planView(row!, 'tutor');
+  }
+
+  /** Lessons that used the plan keep going without one (bookings.plan_id → null). */
+  async remove(tutorId: string, id: string): Promise<void> {
+    await this.own(tutorId, id);
+    await this.db.delete(lessonPlans).where(and(eq(lessonPlans.id, id), eq(lessonPlans.tutorId, tutorId)));
+  }
+
+  /** The plan if this tutor owns it; otherwise 404 (other tutors' plans are private). */
+  async own(tutorId: string, id: string): Promise<PlanRow> {
+    if (!z.uuid().safeParse(id).success) throw new ApiError(404, 'not_found', 'Lesson plan not found');
+    const [row] = await this.db
+      .select()
+      .from(lessonPlans)
+      .where(and(eq(lessonPlans.id, id), eq(lessonPlans.tutorId, tutorId)));
+    if (!row) throw new ApiError(404, 'not_found', 'Lesson plan not found');
+    return row;
+  }
+
+  private async mustBeTutor(userId: string) {
+    const rows = await this.db
+      .select()
+      .from(userRoles)
+      .where(and(eq(userRoles.userId, userId), eq(userRoles.role, 'tutor')));
+    if (!rows.length) throw new ApiError(403, 'forbidden', 'Only tutors have lesson plans');
+  }
+
+  private writeLimit(tutorId: string) {
+    return this.limits.hit([{ key: `plans:write:${tutorId}`, max: 120, windowSec: 3600 }]);
+  }
+}

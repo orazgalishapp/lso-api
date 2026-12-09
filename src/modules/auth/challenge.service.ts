@@ -53,6 +53,8 @@ export interface ChallengeView {
   codeLength: number;
   expiresInSec: number;
   resendAfterSec: number;
+  /** Only when DEV_SHOW_CODES is on (local testing, never in production). */
+  devCode?: string;
 }
 
 export interface VerifiedChallenge {
@@ -129,7 +131,7 @@ export class ChallengeService {
     };
     await this.save(record);
     await this.deliver(record, code, input.ip, input.userId ?? null, input.substituteEmail);
-    return this.view(record);
+    return this.withDevCode(this.view(record), code);
   }
 
   async resend(challengeId: string, ip: string, captchaToken?: string): Promise<ChallengeView> {
@@ -146,7 +148,7 @@ export class ChallengeService {
     record.resendAt = now + RULES.otp.resendAfterSec * 1000;
     await this.save(record);
     await this.deliver(record, code, ip, null);
-    return this.view(record);
+    return this.withDevCode(this.view(record), code);
   }
 
   /** `purposes`: which kinds this endpoint accepts; others look like an unknown challenge (and stay unused). */
@@ -227,7 +229,9 @@ export class ChallengeService {
             text:
               record.purpose === 'reauth'
                 ? texts.emailReauth(record.lang, code!, minutes)
-                : texts.emailCode(record.lang, code!, minutes),
+                : record.purpose === 'password_reset'
+                  ? texts.emailReset(record.lang, code!, minutes)
+                  : texts.emailCode(record.lang, code!, minutes),
             code: code!,
           };
       result = await this.email.send(msg);
@@ -263,6 +267,10 @@ export class ChallengeService {
     const raw = /^[0-9a-f-]{36}$/i.test(id) ? await this.kv.get(this.key(id)) : null;
     if (!raw) throw new ApiError(404, 'challenge_not_found', 'Challenge not found');
     return JSON.parse(raw) as ChallengeRecord;
+  }
+
+  private withDevCode(view: ChallengeView, code: string | null): ChallengeView {
+    return this.config.DEV_SHOW_CODES && code ? { ...view, devCode: code } : view;
   }
 
   private view(r: ChallengeRecord): ChallengeView {

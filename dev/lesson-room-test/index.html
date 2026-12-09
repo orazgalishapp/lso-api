@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LSO — тест комнаты урока</title>
+<!-- DEV ONLY. A bare test bench for the lesson room: real LiveKit video + slides and a game synced by data messages. -->
+<script src="vendor/livekit-client.umd.js"></script>
+<style>
+  :root { --bg:#121118; --panel:#1c1b24; --line:#2c2a38; --text:#f2f0f7; --mute:#9a97a8; --accent:#7c5cff; --ok:#2fbf71; --bad:#e5484d; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif; height:100vh; display:flex; flex-direction:column; }
+  button { font:inherit; border:0; border-radius:10px; padding:10px 14px; background:var(--line); color:var(--text); cursor:pointer; }
+  button:hover { filter:brightness(1.2); }
+  button.primary { background:var(--accent); }
+  button.danger { background:var(--bad); }
+  button.off { background:#3a2230; color:#ffb4bd; }
+  button:disabled { opacity:.4; cursor:default; }
+  .hidden { display:none !important; }
+
+  /* start screen */
+  #start { margin:auto; max-width:520px; padding:24px; text-align:center; }
+  #start h1 { font-size:24px; margin:0 0 8px; }
+  #start p { color:var(--mute); }
+  #start .roles { display:flex; gap:12px; justify-content:center; margin:24px 0 12px; }
+  #start .roles button { padding:16px 22px; font-size:16px; }
+
+  /* room */
+  header { display:flex; align-items:center; gap:12px; padding:10px 16px; border-bottom:1px solid var(--line); }
+  header .badge { padding:3px 10px; border-radius:99px; background:var(--accent); font-size:13px; }
+  header .status { color:var(--mute); font-size:13px; }
+  header .timer { margin-left:auto; font-variant-numeric:tabular-nums; color:var(--mute); }
+  main { flex:1; display:grid; grid-template-columns: minmax(0,1.15fr) minmax(0,1fr); gap:14px; padding:14px; min-height:0; }
+  .videos { position:relative; background:#000; border-radius:16px; overflow:hidden; min-height:0; }
+  .videos #remote video { width:100%; height:100%; object-fit:cover; }
+  .videos #remote { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; color:var(--mute); }
+  .videos #self { position:absolute; right:12px; bottom:12px; width:28%; aspect-ratio:4/3; border-radius:12px; overflow:hidden; background:#222; border:2px solid #fff3; }
+  .videos #self video { width:100%; height:100%; object-fit:cover; transform:scaleX(-1); }
+  .videos .label { position:absolute; left:12px; bottom:12px; background:#000a; padding:4px 10px; border-radius:8px; font-size:13px; }
+  .board { display:flex; flex-direction:column; gap:12px; min-height:0; }
+  .slide { flex:1; background:#fff; color:#1d1b2e; border-radius:16px; padding:28px 32px; display:flex; flex-direction:column; justify-content:center; min-height:0; overflow:auto; }
+  .slide .stage { font-size:12px; text-transform:uppercase; letter-spacing:.08em; color:#7c5cff; font-weight:600; }
+  .slide h2 { font-size:28px; margin:6px 0 14px; }
+  .slide p, .slide li { font-size:18px; }
+  .slide .opts { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:16px; }
+  .slide .opts button { background:#f1eefc; color:#1d1b2e; font-size:18px; padding:14px; }
+  .slide .opts button.right { background:#d4f5e2; }
+  .slide .opts button.wrong { background:#fde0e1; }
+  .slide .result { margin-top:14px; font-size:18px; font-weight:600; }
+  .tools { background:var(--panel); border-radius:16px; padding:12px; display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+  .tools .title { width:100%; font-size:12px; color:var(--mute); text-transform:uppercase; letter-spacing:.06em; }
+  #log { background:var(--panel); border-radius:16px; padding:10px 12px; font-size:13px; color:var(--mute); max-height:110px; overflow:auto; }
+  #log div b { color:var(--text); font-weight:500; }
+  footer { display:flex; gap:10px; justify-content:center; padding:10px; border-top:1px solid var(--line); }
+  @media (max-width: 900px) { main { grid-template-columns:1fr; grid-template-rows: 45vh auto; } }
+</style>
+</head>
+<body>
+
+<section id="start">
+  <h1>Тест комнаты урока</h1>
+  <p id="startInfo">Загрузка…</p>
+  <div class="roles">
+    <button class="primary" data-role="tutor">Я преподаватель</button>
+    <button class="primary" data-role="student">Я ученик</button>
+  </div>
+  <p>Откройте эту же страницу во второй вкладке (или в другом браузере) и войдите второй ролью.<br>Наушники уберут эхо, если обе вкладки на одном компьютере.</p>
+</section>
+
+<section id="room" class="hidden" style="display:flex;flex-direction:column;flex:1;min-height:0">
+  <header>
+    <strong>LSO English</strong>
+    <span class="badge" id="roleBadge"></span>
+    <span class="status" id="status">Подключение…</span>
+    <span class="timer" id="timer">00:00</span>
+  </header>
+  <main>
+    <div class="videos">
+      <div id="remote">Ждём второго участника…</div>
+      <div class="label hidden" id="remoteLabel"></div>
+      <div id="self"></div>
+    </div>
+    <div class="board">
+      <div class="slide" id="slide"></div>
+      <div class="tools hidden" id="tutorTools">
+        <div class="title">Панель преподавателя (ученик её не видит)</div>
+        <button id="prev">← Слайд</button>
+        <button id="next">Слайд →</button>
+        <button class="primary" id="game">▶ Мини-игра</button>
+        <button id="mistake">✓ Отметить ошибку</button>
+      </div>
+      <div id="log"></div>
+    </div>
+  </main>
+  <footer>
+    <button id="mic">🎙 Микрофон</button>
+    <button id="cam">📷 Камера</button>
+    <button class="danger" id="leave">Выйти</button>
+  </footer>
+</section>
+
+<script>
+const { Room, RoomEvent, Track } = LivekitClient;
+
+// ---- lesson content (in the real product this comes from the lesson plan) ----
+const SLIDES = [
+  { stage: 'Разминка · 5 мин', title: 'Have you ever…?', body: '<p>Talk for 1 minute:</p><ul><li>Have you ever been to Almaty?</li><li>Have you ever eaten beshbarmak abroad?</li></ul>' },
+  { stage: 'Правило · 10 мин', title: 'Present Perfect', body: '<p><b>have / has + V3</b></p><p>I <b>have seen</b> this film.<br>She <b>has finished</b> her work.</p><p>Опыт без точного времени · результат сейчас.</p>' },
+  { stage: 'Практика · 20 мин', title: 'Fix the mistake', body: '<p>❌ I have seen him yesterday.</p><p>✅ I <b>saw</b> him yesterday.</p><p>Точное время (yesterday, in 2020) → Past Simple.</p>' },
+  { stage: 'Итог · 5 мин', title: 'What have you learned?', body: '<p>Say 3 sentences about your week with <b>have / has + V3</b>.</p>' },
+];
+const GAME = { q: 'I ___ this film three times.', options: ['have seen', 'saw', 'have saw', 'seen'], right: 0 };
+
+// ---- state shared through data messages ----
+let state = { slide: 0, game: null }; // game: { answer: number|null }
+let room, role, startedAt = Date.now();
+const $ = (id) => document.getElementById(id);
+const enc = new TextEncoder(), dec = new TextDecoder();
+
+function log(html) {
+  const d = document.createElement('div');
+  d.innerHTML = `<span>${new Date().toLocaleTimeString('ru-RU')}</span> ${html}`;
+  $('log').prepend(d);
+}
+
+function send(msg) {
+  room.localParticipant.publishData(enc.encode(JSON.stringify(msg)), { reliable: true, topic: 'lesson' });
+}
+
+function render() {
+  const el = $('slide');
+  if (state.game) {
+    const g = state.game;
+    el.innerHTML = `<div class="stage">Мини-игра</div><h2>${GAME.q}</h2><div class="opts">${GAME.options
+      .map((o, i) => {
+        const cls = g.answer === null ? '' : i === GAME.right ? 'right' : i === g.answer ? 'wrong' : '';
+        return `<button data-i="${i}" class="${cls}" ${role !== 'student' || g.answer !== null ? 'disabled' : ''}>${o}</button>`;
+      })
+      .join('')}</div>${
+      g.answer === null
+        ? `<div class="result" style="color:#7a7790">${role === 'student' ? 'Выберите ответ' : 'Ждём ответ ученика…'}</div>`
+        : `<div class="result" style="color:${g.answer === GAME.right ? '#1f9d5a' : '#c9353b'}">${g.answer === GAME.right ? 'Верно! 🎉' : 'Неверно — правильно: have seen'}</div>`
+    }`;
+    el.querySelectorAll('.opts button').forEach((b) =>
+      b.addEventListener('click', () => {
+        state.game.answer = Number(b.dataset.i);
+        send({ type: 'game:answer', answer: state.game.answer });
+        render();
+      }),
+    );
+  } else {
+    const s = SLIDES[state.slide];
+    el.innerHTML = `<div class="stage">${s.stage} · слайд ${state.slide + 1}/${SLIDES.length}</div><h2>${s.title}</h2>${s.body}`;
+  }
+  $('prev').disabled = state.slide === 0 && !state.game;
+  $('next').disabled = state.slide === SLIDES.length - 1 && !state.game;
+}
+
+function onData(payload, participant) {
+  const msg = JSON.parse(dec.decode(payload));
+  const who = participant?.name ?? '—';
+  if (msg.type === 'state' && role === 'student') { state = msg.state; render(); }
+  if (msg.type === 'slide') { state = { slide: msg.slide, game: null }; render(); log(`<b>${who}</b> открыл(а) слайд ${msg.slide + 1}`); }
+  if (msg.type === 'game:start') { state.game = { answer: null }; render(); log(`<b>${who}</b> запустил(а) мини-игру`); }
+  if (msg.type === 'game:answer') {
+    state.game = { answer: msg.answer }; render();
+    log(`<b>${who}</b> ответил(а): «${GAME.options[msg.answer]}» — ${msg.answer === GAME.right ? 'верно' : 'неверно'}`);
+  }
+}
+
+// ---- video ----
+function attachRemote(track, participant) {
+  if (track.kind === Track.Kind.Video) {
+    const box = $('remote');
+    box.innerHTML = '';
+    box.appendChild(track.attach());
+    const r = participant.attributes?.role === 'tutor' ? 'преподаватель' : 'ученик';
+    $('remoteLabel').textContent = `${participant.name} · ${r}`;
+    $('remoteLabel').classList.remove('hidden');
+  } else if (track.kind === Track.Kind.Audio) {
+    document.body.appendChild(track.attach());
+  }
+}
+
+function setStatus() {
+  const others = room.remoteParticipants.size;
+  const other = [...room.remoteParticipants.values()][0];
+  if (other && !$('remote').querySelector('video')) $('remote').textContent = `${other.name} в комнате · камера выключена`;
+  if (!other && !$('remote').querySelector('video')) $('remote').textContent = 'Ждём второго участника…';
+  $('status').textContent = others ? 'В комнате 2 участника' : 'Вы одни в комнате — ждём второго';
+}
+
+async function join(ticket, r) {
+  role = r;
+  $('start').classList.add('hidden');
+  $('room').classList.remove('hidden');
+  $('roleBadge').textContent = role === 'tutor' ? 'Преподаватель' : 'Ученик';
+  if (role === 'tutor') $('tutorTools').classList.remove('hidden');
+  render();
+
+  room = new Room({ adaptiveStream: true, dynacast: true });
+  room
+    .on(RoomEvent.TrackSubscribed, (track, _pub, p) => attachRemote(track, p))
+    .on(RoomEvent.TrackUnsubscribed, (track) => { track.detach().forEach((e) => e.remove()); setStatus(); })
+    .on(RoomEvent.ParticipantConnected, (p) => {
+      log(`<b>${p.name}</b> вошёл(а) в комнату`);
+      setStatus();
+      // A late joiner gets the current slide or game from the tutor.
+      if (role === 'tutor') setTimeout(() => send({ type: 'state', state }), 500);
+    })
+    .on(RoomEvent.ParticipantDisconnected, (p) => {
+      log(`<b>${p.name}</b> вышел(а)`);
+      $('remote').innerHTML = '';
+      $('remoteLabel').classList.add('hidden');
+      setStatus();
+    })
+    .on(RoomEvent.DataReceived, onData)
+    .on(RoomEvent.Reconnecting, () => ($('status').textContent = 'Связь прервалась, переподключаемся…'))
+    .on(RoomEvent.Reconnected, setStatus)
+    .on(RoomEvent.Disconnected, () => ($('status').textContent = 'Отключено'));
+
+  try {
+    await room.connect(ticket.serverUrl, ticket.token);
+  } catch (e) {
+    $('status').textContent = 'Не удалось подключиться: ' + e.message;
+    return;
+  }
+  log(`Вы вошли как <b>${room.localParticipant.name}</b>`);
+  setStatus();
+  room.remoteParticipants.forEach((p) => p.trackPublications.forEach((pub) => pub.track && attachRemote(pub.track, p)));
+
+  try {
+    await room.localParticipant.enableCameraAndMicrophone();
+    const cam = room.localParticipant.getTrackPublication(Track.Source.Camera);
+    if (cam?.track) $('self').appendChild(cam.track.attach());
+  } catch (e) {
+    log('Камера/микрофон недоступны: ' + e.message);
+  }
+  setInterval(() => {
+    const s = Math.floor((Date.now() - startedAt) / 1000);
+    $('timer').textContent = `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+  }, 1000);
+}
+
+// ---- controls ----
+$('prev').onclick = () => { if (state.game) state.game = null; else state.slide--; send({ type: 'slide', slide: state.slide }); render(); };
+$('next').onclick = () => { if (state.game) state.game = null; else state.slide++; send({ type: 'slide', slide: state.slide }); render(); };
+$('game').onclick = () => { state.game = { answer: null }; send({ type: 'game:start' }); render(); log('Вы запустили мини-игру'); };
+$('mistake').onclick = () => log('Ошибка отмечена (в продукте уйдёт в профиль ошибок ученика)');
+$('mic').onclick = async () => {
+  const on = !room.localParticipant.isMicrophoneEnabled;
+  await room.localParticipant.setMicrophoneEnabled(on);
+  $('mic').classList.toggle('off', !on);
+};
+$('cam').onclick = async () => {
+  const on = !room.localParticipant.isCameraEnabled;
+  await room.localParticipant.setCameraEnabled(on);
+  $('cam').classList.toggle('off', !on);
+  $('self').style.visibility = on ? 'visible' : 'hidden';
+};
+$('leave').onclick = async () => { await room?.disconnect(); location.reload(); };
+
+// ---- start: tickets from the setup script ----
+let tickets;
+fetch('current.json', { cache: 'no-store' })
+  .then((r) => (r.ok ? r.json() : Promise.reject()))
+  .then((t) => {
+    tickets = t;
+    const until = new Date(new Date(t.tutor.expiresAt)).toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
+    $('startInfo').textContent = `Тестовый урок готов. Пропуска действуют до ${until}.`;
+  })
+  .catch(() => ($('startInfo').textContent = 'Нет тестового урока. Запустите в ~/lso-api: npm run dev:lesson-room'));
+document.querySelectorAll('[data-role]').forEach((b) =>
+  b.addEventListener('click', () => tickets && join(tickets[b.dataset.role], b.dataset.role)),
+);
+</script>
+</body>
+</html>
