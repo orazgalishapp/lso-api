@@ -19,5 +19,6 @@ COPY --chown=app:app drizzle ./drizzle
 USER app
 EXPOSE 3001
 HEALTHCHECK --interval=30s --timeout=5s --start-period=20s CMD wget -qO- http://127.0.0.1:3001/health >/dev/null || exit 1
-# Apply database migrations, then start. Migrations are idempotent.
-CMD ["sh", "-c", "node dist/scripts/migrate.js && exec node dist/src/main.js"]
+# Apply database migrations and load reference data (legal document versions, tariffs), then start.
+# Both steps are idempotent: they skip what is already there.
+CMD ["sh", "-c", "node dist/scripts/migrate.js && node dist/scripts/seed.js && exec node dist/src/main.js"]
