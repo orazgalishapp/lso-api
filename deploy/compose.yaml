@@ -1,0 +1,90 @@
+# UiLearn on one server: website (Next.js) + API (NestJS) + Caddy (HTTPS).
+# Closed beta (cheap start): PostgreSQL and KeyDB run on this same server, private to Docker (no open ports).
+# Later: point DATABASE_URL / REDIS_URL in .env.api to PS managed services and drop db/kv/backup here.
+# Started by remote-up.sh: docker compose up -d --build
+name: uilearn
+
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    restart: unless-stopped
+    env_file: .env.db
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U lso"]
+      interval: 5s
+      retries: 20
+
+  kv:
+    image: eqalpha/keydb:latest
+    restart: unless-stopped
+    command: ["keydb-server", "--appendonly", "yes", "--protected-mode", "no"]
+    volumes: [kvdata:/data]
+
+  # Daily database backup to /opt/uilearn/backups on the server, last 14 kept.
+  # Off-site copy (second provider) comes later.
+  backup:
+    image: pgvector/pgvector:pg16
+    restart: unless-stopped
+    env_file: .env.db
+    entrypoint:
+      - sh
+      - -c
+      - |
+        while true; do
+          PGPASSWORD="$$POSTGRES_PASSWORD" pg_dump -h db -U lso -Fc lso > /backups/lso-$$(date +%F).dump
+          ls -1t /backups/*.dump | tail -n +15 | xargs -r rm -f
+          sleep 86400
+        done
+    volumes: ["/opt/uilearn/backups:/backups"]
+    depends_on: { db: { condition: service_healthy } }
+
+  api:
+    build: ../api
+    restart: unless-stopped
+    env_file: .env.api
+    expose: ["3001"]
+    depends_on: { db: { condition: service_healthy }, kv: { condition: service_started } }
+
+  # Hourly: finish account deletions whose 30 days have passed.
+  purge:
+    build: ../api
+    restart: unless-stopped
+    env_file: .env.api
+    entrypoint: ["sh", "-c", "while true; do node dist/scripts/purge-deleted.js || true; sleep 3600; done"]
+    healthcheck: { disable: true }
+    depends_on: [api]
+
+  web:
+    build:
+      context: ../web
+      args: { LSO_API_URL: "http://api:3001" }
+    restart: unless-stopped
+    environment:
+      LSO_API_URL: http://api:3001
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-3.8-flash}
+      ELEVENLABS_API_KEY: ${ELEVENLABS_API_KEY:-}
+    expose: ["3000"]
+    depends_on: [api]
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on: [web]
+    ports: ["80:80", "443:443", "443:443/udp"]
+    environment:
+      SITE_ADDRESS: ${SITE_ADDRESS:-:80}
+      ACCESS: ${ACCESS:-password}
+      DEMO_USER: ${DEMO_USER:-uilearn}
+      DEMO_PASSWORD_HASH: ${DEMO_PASSWORD_HASH:-}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  pgdata:
+  kvdata:
+  caddy_data:
+  caddy_config:

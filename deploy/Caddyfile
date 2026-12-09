@@ -1,0 +1,27 @@
+# HTTPS (free Let's Encrypt certificate, renewed automatically), compression, optional site password.
+# SITE_ADDRESS: "uilearn.kz, www.uilearn.kz" once DNS points here; ":80" = plain HTTP by IP before that.
+# ACCESS: "password" (closed beta, only invited people) or "open".
+
+(password) {
+	basic_auth {
+		{$DEMO_USER} {$DEMO_PASSWORD_HASH}
+	}
+}
+
+(open) {
+}
+
+{$SITE_ADDRESS} {
+	import {$ACCESS}
+	encode zstd gzip
+	header {
+		-Server
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+		# Closed beta: keep out of Google until launch.
+		X-Robots-Tag "noindex, nofollow"
+	}
+	# The API is not public: the website forwards /api/v1/* to it inside the server.
+	reverse_proxy web:3000
+}
