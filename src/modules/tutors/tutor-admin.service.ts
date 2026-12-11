@@ -9,6 +9,7 @@ import type { Db } from '../../infra/db/db.js';
 import { tutorProfiles, tutorSubscriptionPayments, userRoles, users } from '../../infra/db/schema.js';
 
 const DAY = 86_400_000;
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 export type TutorStatus = 'applicant' | 'approved' | 'suspended' | 'disabled';
 
 /** Adds months in calendar terms (31 Jan + 1 month → 28/29 Feb), in UTC. */
@@ -58,12 +59,23 @@ export class TutorAdminService {
    * Gives an existing account the tutor role (status "applicant": not visible until approved and paid).
    * The account keeps any student role it had. Safe to run twice.
    */
+  /** Gives an existing account a role (admin, methodist…). Safe to run twice. */
+  async makeRole(contact: string, role: 'admin' | 'methodist') {
+    const phone = normalizeKzPhone(contact);
+    const where = UUID.test(contact) ? eq(users.id, contact) : phone ? eq(users.phoneE164, phone) : eq(users.email, normalizeEmail(contact));
+    const [u] = await this.db.select({ id: users.id }).from(users).where(and(where, eq(users.status, 'active')));
+    if (!u) throw new ApiError(404, 'not_found', `No active account with ${contact}`);
+    await this.db.insert(userRoles).values({ userId: u.id, role }).onConflictDoNothing();
+    return { id: u.id };
+  }
+
   async makeTutor(contact: string) {
     const phone = normalizeKzPhone(contact);
+    const where = UUID.test(contact) ? eq(users.id, contact) : phone ? eq(users.phoneE164, phone) : eq(users.email, normalizeEmail(contact));
     const [u] = await this.db
       .select({ id: users.id })
       .from(users)
-      .where(and(phone ? eq(users.phoneE164, phone) : eq(users.email, normalizeEmail(contact)), eq(users.status, 'active')));
+      .where(and(where, eq(users.status, 'active')));
     if (!u) throw new ApiError(404, 'not_found', `No active account with ${contact}`);
     await this.db.insert(userRoles).values({ userId: u.id, role: 'tutor' }).onConflictDoNothing();
     await this.db.insert(tutorProfiles).values({ userId: u.id }).onConflictDoNothing();
@@ -112,10 +124,10 @@ export class TutorAdminService {
     return (await this.list()).filter((t) => t.paidUntil && t.paidUntil.getTime() > now && t.paidUntil.getTime() - now <= days * DAY);
   }
 
-  /** A tutor by phone (+7…/8…) or email. */
+  /** A tutor by user id, phone (+7…/8…) or email. */
   private async find(contact: string): Promise<string> {
     const phone = normalizeKzPhone(contact);
-    const where = phone ? eq(users.phoneE164, phone) : eq(users.email, normalizeEmail(contact));
+    const where = UUID.test(contact) ? eq(users.id, contact) : phone ? eq(users.phoneE164, phone) : eq(users.email, normalizeEmail(contact));
     const [u] = await this.db
       .select({ id: users.id })
       .from(users)

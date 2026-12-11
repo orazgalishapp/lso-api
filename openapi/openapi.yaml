@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: LSO English API
-  version: 0.11.0
+  version: 0.12.0
   summary: Public API used by the LSO English website (Next.js).
   description: |
     Design-first contract between `lso-api` (NestJS) and `lso-web` (Next.js).
@@ -41,6 +41,8 @@ tags:
     description: Video and voice rooms (LiveKit, self-hosted in Kazakhstan)
   - name: webhooks
     description: Signed events from outside services (not called by the website)
+  - name: admin
+    description: Admin area. Special access — admin role and a 12-hour admin session (log in again after the role is granted); otherwise 404 / 403 reauth_required. Every action and every look at one person is logged.
 
 paths:
   /v1/legal/documents:
@@ -1449,6 +1451,278 @@ paths:
         '401': { $ref: '#/components/responses/Unauthorized' }
         '503': { $ref: '#/components/responses/ServiceUnavailable' }
 
+  /v1/admin/overview:
+    get:
+      tags: [admin]
+      operationId: adminOverview
+      summary: Numbers for the admin home page
+      security:
+        - sessionCookie: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AdminOverview' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '422': { $ref: '#/components/responses/Unprocessable' }
+
+  /v1/admin/users:
+    get:
+      tags: [admin]
+      operationId: adminListUsers
+      summary: Find people (name, email or phone; by role)
+      security:
+        - sessionCookie: []
+      parameters:
+        - { name: q, in: query, schema: { type: string, maxLength: 100 } }
+        - { name: role, in: query, schema: { type: string, enum: [student, tutor, methodist, admin] } }
+        - { name: limit, in: query, schema: { type: integer, minimum: 1, maximum: 200 } }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { type: object, required: [items], properties: { items: { type: array, items: { $ref: '#/components/schemas/AdminUser' } } } }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '422': { $ref: '#/components/responses/Unprocessable' }
+
+  /v1/admin/users/{id}:
+    get:
+      tags: [admin]
+      operationId: adminGetUser
+      summary: 'One person: profile, teacher data, lessons, subscription payments (logged as user.view)'
+      security:
+        - sessionCookie: []
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AdminUserDetail' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '422': { $ref: '#/components/responses/Unprocessable' }
+
+  /v1/admin/users/{id}/roles:
+    post:
+      tags: [admin]
+      operationId: adminSetRole
+      summary: Give or take a role (an admin cannot remove their own admin role)
+      security:
+        - sessionCookie: []
+      parameters:
+        - $ref: '#/components/parameters/XLsoClient'
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, additionalProperties: false, required: [role, granted], properties: { role: { type: string, enum: [student, tutor, methodist, admin] }, granted: { type: boolean } } }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AdminUserDetail' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '422': { $ref: '#/components/responses/Unprocessable' }
+
+  /v1/admin/users/{id}/block:
+    post:
+      tags: [admin]
+      operationId: adminBlockUser
+      summary: Block an account (all its sessions end at once)
+      security:
+        - sessionCookie: []
+      parameters:
+        - $ref: '#/components/parameters/XLsoClient'
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, additionalProperties: false, properties: { reason: { type: string, maxLength: 500 } } }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AdminUserDetail' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '422': { $ref: '#/components/responses/Unprocessable' }
+
+  /v1/admin/users/{id}/unblock:
+    post:
+      tags: [admin]
+      operationId: adminUnblockUser
+      summary: Unblock an account
+      security:
+        - sessionCookie: []
+      parameters:
+        - $ref: '#/components/parameters/XLsoClient'
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AdminUserDetail' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '422': { $ref: '#/components/responses/Unprocessable' }
+
+  /v1/admin/tutors:
+    get:
+      tags: [admin]
+      operationId: adminListTutors
+      summary: All teachers with status, subscription, price, Kaspi, lessons given
+      security:
+        - sessionCookie: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { type: object, required: [items], properties: { items: { type: array, items: { allOf: [{ $ref: '#/components/schemas/AdminUser' }, { type: object, required: [tutor, lessonsCompleted], properties: { tutor: { $ref: '#/components/schemas/AdminTutor' }, lessonsCompleted: { type: integer } } }] } } } }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '422': { $ref: '#/components/responses/Unprocessable' }
+
+  /v1/admin/tutors/{id}/status:
+    post:
+      tags: [admin]
+      operationId: adminSetTutorStatus
+      summary: Approve, suspend or disable a teacher
+      security:
+        - sessionCookie: []
+      parameters:
+        - $ref: '#/components/parameters/XLsoClient'
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, additionalProperties: false, required: [status], properties: { status: { type: string, enum: [applicant, approved, suspended, disabled] } } }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AdminUserDetail' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '422': { $ref: '#/components/responses/Unprocessable' }
+
+  /v1/admin/tutors/{id}/subscription:
+    post:
+      tags: [admin]
+      operationId: adminAddSubscription
+      summary: Record a subscription payment or a free trial (extends from the old end date)
+      security:
+        - sessionCookie: []
+      parameters:
+        - $ref: '#/components/parameters/XLsoClient'
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, additionalProperties: false, required: [months, amountKzt, method], properties: { months: { type: integer, minimum: 1, maximum: 24 }, amountKzt: { type: integer, minimum: 0 }, method: { type: string, enum: [manual, trial] }, note: { type: string, maxLength: 300 } } }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { type: object, required: [paidUntil, warning, detail], properties: { paidUntil: { type: string, format: date-time }, warning: { type: [string, 'null'] }, detail: { $ref: '#/components/schemas/AdminUserDetail' } } }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '422': { $ref: '#/components/responses/Unprocessable' }
+
+  /v1/admin/bookings:
+    get:
+      tags: [admin]
+      operationId: adminListBookings
+      summary: 'All lessons, with ''I paid'' / ''Received'' marks'
+      security:
+        - sessionCookie: []
+      parameters:
+        - { name: when, in: query, schema: { type: string, enum: [upcoming, past, all] } }
+        - { name: limit, in: query, schema: { type: integer, minimum: 1, maximum: 200 } }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { type: object, required: [items], properties: { items: { type: array, items: { $ref: '#/components/schemas/AdminBooking' } } } }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '422': { $ref: '#/components/responses/Unprocessable' }
+
+  /v1/admin/subscription-payments:
+    get:
+      tags: [admin]
+      operationId: adminListPayments
+      summary: Teacher subscription payments, newest first
+      security:
+        - sessionCookie: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { type: object, required: [items], properties: { items: { type: array, items: { allOf: [{ $ref: '#/components/schemas/AdminPayment' }, { type: object, required: [tutor], properties: { tutor: { $ref: '#/components/schemas/PersonRef' } } }] } } } }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '422': { $ref: '#/components/responses/Unprocessable' }
+
+  /v1/admin/audit-log:
+    get:
+      tags: [admin]
+      operationId: adminAuditLog
+      summary: The last 200 admin actions
+      security:
+        - sessionCookie: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { type: object, required: [items], properties: { items: { type: array, items: { $ref: '#/components/schemas/AdminAuditEntry' } } } }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '422': { $ref: '#/components/responses/Unprocessable' }
+
 components:
   securitySchemes:
     sessionCookie:
@@ -1563,6 +1837,114 @@ components:
           schema: { $ref: '#/components/schemas/ErrorResponse' }
 
   schemas:
+    PersonRef:
+      type: object
+      required: [id, displayName]
+      properties:
+        id: { type: string, format: uuid }
+        displayName: { type: string }
+    AdminOverview:
+      type: object
+      required: [users, students, tutors, tutorApplicants, tutorsWithPaidSubscription, upcomingLessons, lessonsCompleted30d, lessonsMarkedPaid30d, subscriptionRevenue30dKzt, subscriptionPriceKzt]
+      properties:
+        users: { type: integer }
+        students: { type: integer }
+        tutors: { type: integer }
+        tutorApplicants: { type: integer }
+        tutorsWithPaidSubscription: { type: integer }
+        upcomingLessons: { type: integer }
+        lessonsCompleted30d: { type: integer }
+        lessonsMarkedPaid30d: { type: integer }
+        subscriptionRevenue30dKzt: { type: integer }
+        subscriptionPriceKzt: { type: integer }
+    AdminUser:
+      type: object
+      required: [id, displayName, email, phone, status, roles, uiLang, createdAt]
+      properties:
+        id: { type: string, format: uuid }
+        displayName: { type: string }
+        email: { type: [string, 'null'] }
+        phone: { type: [string, 'null'] }
+        status: { type: string, enum: [active, blocked, deleting] }
+        roles: { type: array, items: { type: string } }
+        uiLang: { type: string }
+        createdAt: { type: string, format: date-time }
+    AdminTutor:
+      type: object
+      required: [status, bio, lessonPriceKzt, kaspiPhone, kaspiPayUrl, subscriptionPaidUntil, subscriptionActive]
+      properties:
+        status: { type: string, enum: [applicant, approved, suspended, disabled] }
+        bio: { type: string }
+        lessonPriceKzt: { type: [integer, 'null'] }
+        kaspiPhone: { type: [string, 'null'] }
+        kaspiPayUrl: { type: [string, 'null'] }
+        subscriptionPaidUntil: { type: [string, 'null'], format: date-time }
+        subscriptionActive: { type: boolean }
+    AdminBooking:
+      type: object
+      required: [id, status, startsAt, endsAt, student, tutor, studentPaidAt, tutorReceivedAt, cancelledAt, lateCancel]
+      properties:
+        id: { type: string, format: uuid }
+        status: { $ref: '#/components/schemas/BookingStatus' }
+        startsAt: { type: string, format: date-time }
+        endsAt: { type: string, format: date-time }
+        student: { $ref: '#/components/schemas/PersonRef' }
+        tutor: { $ref: '#/components/schemas/PersonRef' }
+        studentPaidAt: { type: [string, 'null'], format: date-time }
+        tutorReceivedAt: { type: [string, 'null'], format: date-time }
+        cancelledAt: { type: [string, 'null'], format: date-time }
+        lateCancel: { type: boolean }
+    AdminPayment:
+      type: object
+      required: [id, amountKzt, months, method, periodFrom, periodTo, note, createdAt]
+      properties:
+        id: { type: string, format: uuid }
+        amountKzt: { type: integer }
+        months: { type: integer }
+        method: { type: string, enum: [manual, trial] }
+        periodFrom: { type: string, format: date-time }
+        periodTo: { type: string, format: date-time }
+        note: { type: [string, 'null'] }
+        createdAt: { type: string, format: date-time }
+    AdminUserDetail:
+      type: object
+      required: [user, student, tutor, lessons, subscriptionPayments]
+      properties:
+        user:
+          allOf:
+            - $ref: '#/components/schemas/AdminUser'
+            - type: object
+              required: [birthDate, lastLoginAt, blockedReason]
+              properties:
+                birthDate: { type: [string, 'null'], format: date }
+                lastLoginAt: { type: [string, 'null'], format: date-time }
+                blockedReason: { type: [string, 'null'] }
+        student:
+          oneOf:
+            - type: object
+              required: [level, explainLang, goals, onboardingCompletedAt]
+              properties:
+                level: { type: [string, 'null'] }
+                explainLang: { type: string }
+                goals: { type: array, items: { type: string } }
+                onboardingCompletedAt: { type: [string, 'null'], format: date-time }
+            - type: 'null'
+        tutor:
+          oneOf:
+            - $ref: '#/components/schemas/AdminTutor'
+            - type: 'null'
+        lessons: { type: array, items: { $ref: '#/components/schemas/AdminBooking' } }
+        subscriptionPayments: { type: array, items: { $ref: '#/components/schemas/AdminPayment' } }
+    AdminAuditEntry:
+      type: object
+      required: [id, action, admin, target, details, createdAt]
+      properties:
+        id: { type: string, format: uuid }
+        action: { type: string }
+        admin: { oneOf: [{ $ref: '#/components/schemas/PersonRef' }, { type: 'null' }] }
+        target: { oneOf: [{ $ref: '#/components/schemas/PersonRef' }, { type: 'null' }] }
+        details: { type: [object, 'null'] }
+        createdAt: { type: string, format: date-time }
     Lang:
       type: string
       enum: [kk, ru]

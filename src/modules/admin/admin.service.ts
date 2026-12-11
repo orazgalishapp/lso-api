@@ -1,0 +1,341 @@
+import { Inject, Injectable } from '@nestjs/common';
+import { and, count, desc, eq, gt, ilike, inArray, isNotNull, ne, or, sql, type SQL } from 'drizzle-orm';
+import { z } from 'zod';
+import type { Clock } from '../../common/clock.js';
+import { ApiError } from '../../common/errors.js';
+import { CLOCK, DB } from '../../common/tokens.js';
+import { RULES } from '../../config/config.js';
+import type { Db } from '../../infra/db/db.js';
+import {
+  adminAuditLog,
+  bookings,
+  studentProfiles,
+  tutorProfiles,
+  tutorSubscriptionPayments,
+  userRoles,
+  users,
+} from '../../infra/db/schema.js';
+import { SessionService } from '../auth/session.service.js';
+import { TutorAdminService } from '../tutors/tutor-admin.service.js';
+
+const ROLES = ['student', 'tutor', 'methodist', 'admin'] as const;
+export const listUsersSchema = z.strictObject({
+  q: z.string().trim().max(100).optional(),
+  role: z.enum(ROLES).optional(),
+  limit: z.coerce.number().int().min(1).max(200).default(50),
+});
+export const roleSchema = z.strictObject({ role: z.enum(ROLES), granted: z.boolean() });
+export const blockSchema = z.strictObject({ reason: z.string().trim().max(500).optional() });
+export const tutorStatusSchema = z.strictObject({ status: z.enum(['applicant', 'approved', 'suspended', 'disabled']) });
+export const subscriptionSchema = z.strictObject({
+  months: z.number().int().min(1).max(24),
+  amountKzt: z.number().int().min(0).max(10_000_000),
+  method: z.enum(['manual', 'trial']),
+  note: z.string().trim().max(300).optional(),
+});
+export const bookingsQuerySchema = z.strictObject({
+  when: z.enum(['upcoming', 'past', 'all']).default('all'),
+  limit: z.coerce.number().int().min(1).max(200).default(100),
+});
+
+const iso = (d: Date | null | undefined) => d?.toISOString() ?? null;
+const ACTIVE = ['booked', 'in_progress'];
+
+export interface AdminCtx {
+  adminId: string;
+  ip: string;
+}
+
+/**
+ * The admin area: see everything, fix things. Reads of one person's details and every change are logged.
+ * Admins never see password hashes or session tokens.
+ */
+@Injectable()
+export class AdminService {
+  constructor(
+    @Inject(DB) private readonly db: Db,
+    @Inject(CLOCK) private readonly clock: Clock,
+    @Inject(SessionService) private readonly sessions: SessionService,
+    @Inject(TutorAdminService) private readonly tutorAdmin: TutorAdminService,
+  ) {}
+
+  async overview() {
+    const now = this.clock.now();
+    const monthAgo = new Date(now.getTime() - 30 * 86_400_000);
+    const n = async (q: Promise<{ n: number }[]>) => Number((await q)[0]?.n ?? 0);
+    const roleCount = (role: string) =>
+      n(
+        this.db
+          .select({ n: count() })
+          .from(userRoles)
+          .innerJoin(users, eq(users.id, userRoles.userId))
+          .where(and(eq(userRoles.role, role), ne(users.status, 'deleted'))),
+      );
+    const [allUsers, students, tutors, applicants, paidTutors, upcoming, done30, paidMarks, revenue30] = await Promise.all([
+      n(this.db.select({ n: count() }).from(users).where(ne(users.status, 'deleted'))),
+      roleCount('student'),
+      roleCount('tutor'),
+      n(this.db.select({ n: count() }).from(tutorProfiles).where(eq(tutorProfiles.status, 'applicant'))),
+      n(this.db.select({ n: count() }).from(tutorProfiles).where(gt(tutorProfiles.subscriptionPaidUntil, now))),
+      n(this.db.select({ n: count() }).from(bookings).where(and(inArray(bookings.status, ACTIVE), gt(bookings.endsAt, now)))),
+      n(this.db.select({ n: count() }).from(bookings).where(and(eq(bookings.status, 'completed'), gt(bookings.startsAt, monthAgo)))),
+      n(this.db.select({ n: count() }).from(bookings).where(and(isNotNull(bookings.studentPaidAt), gt(bookings.startsAt, monthAgo)))),
+      n(
+        this.db
+          .select({ n: sql<number>`coalesce(sum(${tutorSubscriptionPayments.amountKzt}), 0)` })
+          .from(tutorSubscriptionPayments)
+          .where(gt(tutorSubscriptionPayments.createdAt, monthAgo)),
+      ),
+    ]);
+    return {
+      users: allUsers,
+      students,
+      tutors,
+      tutorApplicants: applicants,
+      tutorsWithPaidSubscription: paidTutors,
+      upcomingLessons: upcoming,
+      lessonsCompleted30d: done30,
+      lessonsMarkedPaid30d: paidMarks,
+      subscriptionRevenue30dKzt: revenue30,
+      subscriptionPriceKzt: RULES.tutorSubscription.priceKzt,
+    };
+  }
+
+  async listUsers(input: z.output<typeof listUsersSchema>) {
+    const conds: SQL[] = [ne(users.status, 'deleted')];
+    if (input.q) {
+      const like = `%${input.q.replace(/[%_\\]/g, (c) => `\\${c}`)}%`;
+      conds.push(or(ilike(users.displayName, like), ilike(users.email, like), ilike(users.phoneE164, like))!);
+    }
+    if (input.role) {
+      conds.push(inArray(users.id, this.db.select({ id: userRoles.userId }).from(userRoles).where(eq(userRoles.role, input.role))));
+    }
+    const rows = await this.db
+      .select()
+      .from(users)
+      .where(and(...conds))
+      .orderBy(desc(users.createdAt))
+      .limit(input.limit);
+    const roles = await this.rolesOf(rows.map((r) => r.id));
+    return { items: rows.map((u) => this.userRow(u, roles.get(u.id) ?? [])) };
+  }
+
+  async userDetail(ctx: AdminCtx, id: string) {
+    const u = await this.user(id);
+    const [roles, [student], [tutor], lessons, payments] = await Promise.all([
+      this.rolesOf([id]),
+      this.db.select().from(studentProfiles).where(eq(studentProfiles.userId, id)),
+      this.db.select().from(tutorProfiles).where(eq(tutorProfiles.userId, id)),
+      this.db
+        .select()
+        .from(bookings)
+        .where(or(eq(bookings.studentId, id), eq(bookings.tutorId, id)))
+        .orderBy(desc(bookings.startsAt))
+        .limit(50),
+      this.db.select().from(tutorSubscriptionPayments).where(eq(tutorSubscriptionPayments.tutorId, id)).orderBy(desc(tutorSubscriptionPayments.createdAt)),
+    ]);
+    await this.log(ctx, 'user.view', id);
+    const names = await this.names(lessons.flatMap((b) => [b.studentId, b.tutorId]));
+    return {
+      user: { ...this.userRow(u, roles.get(id) ?? []), birthDate: u.birthDate, lastLoginAt: iso(u.lastLoginAt), blockedReason: u.blockedReason },
+      student: student
+        ? { level: student.level, explainLang: student.explainLang, goals: student.goals, onboardingCompletedAt: iso(student.onboardingCompletedAt) }
+        : null,
+      tutor: tutor ? this.tutorRow(tutor) : null,
+      lessons: lessons.map((b) => this.bookingRow(b, names)),
+      subscriptionPayments: payments.map((p) => this.paymentRow(p)),
+    };
+  }
+
+  async setRole(ctx: AdminCtx, id: string, role: (typeof ROLES)[number], granted: boolean) {
+    await this.user(id);
+    if (!granted && role === 'admin' && id === ctx.adminId) throw new ApiError(422, 'validation_failed', 'You cannot remove your own admin role');
+    if (granted) {
+      await this.db.insert(userRoles).values({ userId: id, role, grantedBy: ctx.adminId }).onConflictDoNothing();
+      if (role === 'tutor') await this.db.insert(tutorProfiles).values({ userId: id }).onConflictDoNothing();
+      if (role === 'student') await this.db.insert(studentProfiles).values({ userId: id, explainLang: 'ru' }).onConflictDoNothing();
+    } else {
+      await this.db.delete(userRoles).where(and(eq(userRoles.userId, id), eq(userRoles.role, role)));
+    }
+    await this.log(ctx, granted ? 'role.grant' : 'role.revoke', id, { role });
+    return this.userDetail(ctx, id);
+  }
+
+  async setBlocked(ctx: AdminCtx, id: string, blocked: boolean, reason?: string) {
+    const u = await this.user(id);
+    if (id === ctx.adminId) throw new ApiError(422, 'validation_failed', 'You cannot block yourself');
+    if (blocked && u.status !== 'active') throw new ApiError(422, 'validation_failed', `Account is ${u.status}`);
+    if (!blocked && u.status !== 'blocked') throw new ApiError(422, 'validation_failed', `Account is ${u.status}`);
+    const now = this.clock.now();
+    await this.db.transaction(async (tx) => {
+      await tx
+        .update(users)
+        .set({ status: blocked ? 'blocked' : 'active', blockedReason: blocked ? (reason ?? null) : null, updatedAt: now })
+        .where(eq(users.id, id));
+      if (blocked) await this.sessions.revokeAllForUser(id, tx);
+    });
+    await this.log(ctx, blocked ? 'user.block' : 'user.unblock', id, reason ? { reason } : undefined);
+    return this.userDetail(ctx, id);
+  }
+
+  async listTutors() {
+    const rows = await this.db
+      .select({ u: users, t: tutorProfiles })
+      .from(tutorProfiles)
+      .innerJoin(users, eq(users.id, tutorProfiles.userId))
+      .where(ne(users.status, 'deleted'))
+      .orderBy(desc(tutorProfiles.createdAt))
+      .limit(500);
+    const ids = rows.map((r) => r.u.id);
+    const lessonCounts = ids.length
+      ? await this.db
+          .select({ tutorId: bookings.tutorId, n: count() })
+          .from(bookings)
+          .where(and(inArray(bookings.tutorId, ids), eq(bookings.status, 'completed')))
+          .groupBy(bookings.tutorId)
+      : [];
+    return {
+      items: rows.map(({ u, t }) => ({
+        ...this.userRow(u, []),
+        tutor: this.tutorRow(t),
+        lessonsCompleted: Number(lessonCounts.find((c) => c.tutorId === u.id)?.n ?? 0),
+      })),
+    };
+  }
+
+  async setTutorStatus(ctx: AdminCtx, id: string, status: z.output<typeof tutorStatusSchema>['status']) {
+    await this.tutorAdmin.setStatus(id, status);
+    await this.log(ctx, 'tutor.status', id, { status });
+    return this.userDetail(ctx, id);
+  }
+
+  async addSubscription(ctx: AdminCtx, id: string, input: z.output<typeof subscriptionSchema>) {
+    const r = await this.tutorAdmin.addSubscription(id, input.months, input.amountKzt, input.method, input.note);
+    await this.log(ctx, 'tutor.subscription', id, { ...input, paidUntil: r.paidUntil.toISOString() });
+    return { paidUntil: r.paidUntil.toISOString(), warning: r.warning, detail: await this.userDetail(ctx, id) };
+  }
+
+  async listBookings(input: z.output<typeof bookingsQuerySchema>) {
+    const now = this.clock.now();
+    const where =
+      input.when === 'upcoming'
+        ? and(inArray(bookings.status, ACTIVE), gt(bookings.endsAt, now))
+        : input.when === 'past'
+          ? or(sql`${bookings.endsAt} <= ${now}`, sql`${bookings.status} not in ('booked','in_progress')`)
+          : undefined;
+    const rows = await this.db.select().from(bookings).where(where).orderBy(desc(bookings.startsAt)).limit(input.limit);
+    const names = await this.names(rows.flatMap((b) => [b.studentId, b.tutorId]));
+    return { items: rows.map((b) => this.bookingRow(b, names)) };
+  }
+
+  async listPayments() {
+    const rows = await this.db.select().from(tutorSubscriptionPayments).orderBy(desc(tutorSubscriptionPayments.createdAt)).limit(200);
+    const names = await this.names(rows.map((r) => r.tutorId));
+    return { items: rows.map((p) => ({ ...this.paymentRow(p), tutor: { id: p.tutorId, displayName: names.get(p.tutorId) ?? '' } })) };
+  }
+
+  async auditLog() {
+    const rows = await this.db.select().from(adminAuditLog).orderBy(desc(adminAuditLog.createdAt)).limit(200);
+    const names = await this.names(rows.flatMap((r) => [r.adminId, r.targetUserId].filter((x): x is string => !!x)));
+    return {
+      items: rows.map((r) => ({
+        id: r.id,
+        action: r.action,
+        admin: r.adminId ? { id: r.adminId, displayName: names.get(r.adminId) ?? '' } : null,
+        target: r.targetUserId ? { id: r.targetUserId, displayName: names.get(r.targetUserId) ?? '' } : null,
+        details: r.details ?? null,
+        createdAt: r.createdAt.toISOString(),
+      })),
+    };
+  }
+
+  // ------------------------------------------------------------ helpers
+
+  async log(ctx: AdminCtx | null, action: string, targetUserId: string | null, details?: Record<string, unknown>) {
+    await this.db.insert(adminAuditLog).values({
+      adminId: ctx?.adminId ?? null,
+      action,
+      targetUserId,
+      details: details ?? null,
+      ip: ctx?.ip ?? null,
+      createdAt: this.clock.now(),
+    });
+  }
+
+  private async user(id: string) {
+    if (!z.uuid().safeParse(id).success) throw new ApiError(404, 'not_found', 'User not found');
+    const [u] = await this.db.select().from(users).where(eq(users.id, id));
+    if (!u || u.status === 'deleted') throw new ApiError(404, 'not_found', 'User not found');
+    return u;
+  }
+
+  private async rolesOf(ids: string[]) {
+    const map = new Map<string, string[]>();
+    if (!ids.length) return map;
+    for (const r of await this.db.select().from(userRoles).where(inArray(userRoles.userId, ids))) {
+      map.set(r.userId, [...(map.get(r.userId) ?? []), r.role]);
+    }
+    return map;
+  }
+
+  private async names(ids: string[]) {
+    const uniq = [...new Set(ids)];
+    if (!uniq.length) return new Map<string, string>();
+    const rows = await this.db.select({ id: users.id, displayName: users.displayName }).from(users).where(inArray(users.id, uniq));
+    return new Map(rows.map((r) => [r.id, r.displayName]));
+  }
+
+  private userRow(u: typeof users.$inferSelect, roles: string[]) {
+    return {
+      id: u.id,
+      displayName: u.displayName,
+      email: u.email,
+      phone: u.phoneE164,
+      status: u.status,
+      roles,
+      uiLang: u.uiLang,
+      createdAt: u.createdAt.toISOString(),
+    };
+  }
+
+  private tutorRow(t: typeof tutorProfiles.$inferSelect) {
+    const until = t.subscriptionPaidUntil;
+    return {
+      status: t.status,
+      bio: t.bio ?? '',
+      lessonPriceKzt: t.lessonPriceKzt,
+      kaspiPhone: t.kaspiPhone,
+      kaspiPayUrl: t.kaspiPayUrl,
+      subscriptionPaidUntil: iso(until),
+      subscriptionActive: !!until && until > this.clock.now(),
+    };
+  }
+
+  private bookingRow(b: typeof bookings.$inferSelect, names: Map<string, string>) {
+    return {
+      id: b.id,
+      status: b.status,
+      startsAt: b.startsAt.toISOString(),
+      endsAt: b.endsAt.toISOString(),
+      student: { id: b.studentId, displayName: names.get(b.studentId) ?? '' },
+      tutor: { id: b.tutorId, displayName: names.get(b.tutorId) ?? '' },
+      studentPaidAt: iso(b.studentPaidAt),
+      tutorReceivedAt: iso(b.tutorReceivedAt),
+      cancelledAt: iso(b.cancelledAt),
+      lateCancel: b.lateCancel,
+    };
+  }
+
+  private paymentRow(p: typeof tutorSubscriptionPayments.$inferSelect) {
+    return {
+      id: p.id,
+      amountKzt: p.amountKzt,
+      months: p.months,
+      method: p.method,
+      periodFrom: p.periodFrom.toISOString(),
+      periodTo: p.periodTo.toISOString(),
+      note: p.note,
+      createdAt: p.createdAt.toISOString(),
+    };
+  }
+}

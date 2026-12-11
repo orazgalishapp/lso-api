@@ -81,12 +81,20 @@ voice AI teacher rooms (an AI agent joins instead of a tutor).
 npm run jobs:purge   # anonymise accounts whose 30-day deletion period is over, delete old webhook events; run hourly
 ```
 
-## Admin (tutors)
+## Admin
+
+**Website:** `/ru/admin` (or `/kk/admin`). Special access: the account needs the `admin` role **and** a fresh admin
+session (given at login to admins, 12 hours, no sliding). Non-admins get 404; an older session gets `reauth_required`
+(log out and in again). People, teachers (approve, subscriptions), lessons with payment marks, subscription payments
+and a log of every admin action — including every look at one person's card (`admin_audit_log`). API: `/v1/admin/*`.
+
+**Server command** (also logged):
 
 Business model: tutors pay UiLearn 14 673 ₸/month; students pay tutors directly via Kaspi (vault `10 Бэкенд/09`).
 Sign-in is by email only for now (`PHONE_AUTH=off`, the default; `tutors_only` / `everyone` turn SMS back on). Tutors sign up by email with `intent.role: tutor`.
 
 ```bash
+npm run admin -- make-admin you@mail.kz                # give an account full admin access (then log in again)
 npm run admin -- tutors                               # list: status, paid until, price, Kaspi set?
 npm run admin -- make-tutor teacher@mail.kz            # existing account → teacher (applicant)
 npm run admin -- approve +77011234567                 # show to students (also needs a paid subscription)
@@ -100,7 +108,7 @@ On the server: `docker compose exec api node dist/scripts/admin.js tutors`.
 ## Tests
 
 ```bash
-npm test          # 130 tests, no Docker needed
+npm test          # 132 tests, no Docker needed
 npm run typecheck
 ```
 

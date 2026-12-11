@@ -594,3 +594,22 @@ export const lessonRecordings = pgTable(
     check('lesson_recordings_status_ck', sql`${t.status} in ('recording','processing','ready','failed')`),
   ],
 );
+
+/**
+ * Every admin action (and every look at one person's details): who, what, when, from where.
+ * Required because admins see other people's personal data. Vault: `10 Бэкенд/10 …`.
+ */
+export const adminAuditLog = pgTable(
+  'admin_audit_log',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    adminId: uuid('admin_id').references(() => users.id, { onDelete: 'set null' }),
+    /** e.g. user.view, user.block, role.grant, tutor.status, tutor.subscription; cli.* when run on the server */
+    action: text('action').notNull(),
+    targetUserId: uuid('target_user_id').references(() => users.id, { onDelete: 'set null' }),
+    details: jsonb('details').$type<Record<string, unknown>>(),
+    ip: text('ip'),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index('admin_audit_log_created_ix').on(t.createdAt), index('admin_audit_log_target_ix').on(t.targetUserId, t.createdAt)],
+);

@@ -1,0 +1,99 @@
+import { Body, Controller, Get, HttpCode, Inject, Param, Post, Query, Req, Res, UseGuards } from '@nestjs/common';
+import type { Response } from 'express';
+import { type AppRequest, clientIp } from '../../common/http.js';
+import { parseBody } from '../../common/validation.js';
+import { SessionGuard } from '../auth/session.guard.js';
+import { AdminGuard } from './admin.guard.js';
+import {
+  AdminService,
+  blockSchema,
+  bookingsQuerySchema,
+  listUsersSchema,
+  roleSchema,
+  subscriptionSchema,
+  tutorStatusSchema,
+} from './admin.service.js';
+
+/** Admin area. Special access: admin role + 12-hour admin session (AdminGuard); every action is logged. */
+@Controller('v1/admin')
+@UseGuards(SessionGuard, AdminGuard)
+export class AdminController {
+  constructor(@Inject(AdminService) private readonly admin: AdminService) {}
+
+  private ctx(req: AppRequest, res: Response) {
+    res.setHeader('Cache-Control', 'private, no-store');
+    return { adminId: req.auth!.userId, ip: clientIp(req) };
+  }
+
+  @Get('overview')
+  overview(@Req() req: AppRequest, @Res({ passthrough: true }) res: Response) {
+    this.ctx(req, res);
+    return this.admin.overview();
+  }
+
+  @Get('users')
+  users(@Query() q: unknown, @Req() req: AppRequest, @Res({ passthrough: true }) res: Response) {
+    this.ctx(req, res);
+    return this.admin.listUsers(parseBody(listUsersSchema, q));
+  }
+
+  @Get('users/:id')
+  user(@Param('id') id: string, @Req() req: AppRequest, @Res({ passthrough: true }) res: Response) {
+    return this.admin.userDetail(this.ctx(req, res), id);
+  }
+
+  @Post('users/:id/roles')
+  @HttpCode(200)
+  role(@Param('id') id: string, @Body() body: unknown, @Req() req: AppRequest, @Res({ passthrough: true }) res: Response) {
+    const { role, granted } = parseBody(roleSchema, body);
+    return this.admin.setRole(this.ctx(req, res), id, role, granted);
+  }
+
+  @Post('users/:id/block')
+  @HttpCode(200)
+  block(@Param('id') id: string, @Body() body: unknown, @Req() req: AppRequest, @Res({ passthrough: true }) res: Response) {
+    return this.admin.setBlocked(this.ctx(req, res), id, true, parseBody(blockSchema, body ?? {}).reason);
+  }
+
+  @Post('users/:id/unblock')
+  @HttpCode(200)
+  unblock(@Param('id') id: string, @Req() req: AppRequest, @Res({ passthrough: true }) res: Response) {
+    return this.admin.setBlocked(this.ctx(req, res), id, false);
+  }
+
+  @Get('tutors')
+  tutors(@Req() req: AppRequest, @Res({ passthrough: true }) res: Response) {
+    this.ctx(req, res);
+    return this.admin.listTutors();
+  }
+
+  @Post('tutors/:id/status')
+  @HttpCode(200)
+  tutorStatus(@Param('id') id: string, @Body() body: unknown, @Req() req: AppRequest, @Res({ passthrough: true }) res: Response) {
+    return this.admin.setTutorStatus(this.ctx(req, res), id, parseBody(tutorStatusSchema, body).status);
+  }
+
+  @Post('tutors/:id/subscription')
+  @HttpCode(200)
+  subscription(@Param('id') id: string, @Body() body: unknown, @Req() req: AppRequest, @Res({ passthrough: true }) res: Response) {
+    return this.admin.addSubscription(this.ctx(req, res), id, parseBody(subscriptionSchema, body));
+  }
+
+  @Get('bookings')
+  bookings(@Query() q: unknown, @Req() req: AppRequest, @Res({ passthrough: true }) res: Response) {
+    this.ctx(req, res);
+    return this.admin.listBookings(parseBody(bookingsQuerySchema, q));
+  }
+
+  @Get('subscription-payments')
+  payments(@Req() req: AppRequest, @Res({ passthrough: true }) res: Response) {
+    this.ctx(req, res);
+    return this.admin.listPayments();
+  }
+
+  @Get('audit-log')
+  audit(@Req() req: AppRequest, @Res({ passthrough: true }) res: Response) {
+    this.ctx(req, res);
+    return this.admin.auditLog();
+  }
+}

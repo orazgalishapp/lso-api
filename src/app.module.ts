@@ -42,6 +42,9 @@ import { TariffsService } from './modules/tariffs/tariffs.service.js';
 import { MyScheduleController, TutorsController } from './modules/tutors/tutors.controller.js';
 import { TutorsService } from './modules/tutors/tutors.service.js';
 import { TutorAdminService } from './modules/tutors/tutor-admin.service.js';
+import { AdminController } from './modules/admin/admin.controller.js';
+import { AdminGuard } from './modules/admin/admin.guard.js';
+import { AdminService } from './modules/admin/admin.service.js';
 import { LiveKitService } from './modules/video/livekit.service.js';
 import { VideoController } from './modules/video/video.controller.js';
 import { VideoService } from './modules/video/video.service.js';
@@ -69,7 +72,7 @@ export class AppModule {
   static forRoot(deps: AppDeps): DynamicModule {
     return {
       module: AppModule,
-      controllers: [HealthController, LegalController, AuthController, MeController, SessionsController, OnboardingController, PrivacyController, TariffsController, LeadsController, VideoController, BookingsController, LessonPlansController, TutorsController, MyScheduleController, LiveKitWebhookController],
+      controllers: [HealthController, LegalController, AuthController, MeController, SessionsController, OnboardingController, PrivacyController, TariffsController, LeadsController, VideoController, BookingsController, LessonPlansController, TutorsController, MyScheduleController, LiveKitWebhookController, AdminController],
       providers: [
         { provide: CONFIG, useValue: deps.config },
         { provide: DB, useValue: deps.db },
@@ -103,6 +106,8 @@ export class AppModule {
         LessonPlansService,
         TutorsService,
         TutorAdminService,
+        AdminService,
+        AdminGuard,
         WebhookEventsService,
       ],
     };
