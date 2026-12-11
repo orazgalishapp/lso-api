@@ -47,8 +47,9 @@ export class AuthService {
   // ---------------------------------------------------------------- phone
 
   async startPhoneSignup(rawPhone: string, profile: SignupProfileInput, meta: RequestMeta, captchaToken?: string) {
-    // SMS costs money: students sign up with email; only tutors get a code by SMS.
-    if (this.config.PHONE_SIGNUP === 'tutors_only' && profile.intent?.role !== 'tutor') {
+    // SMS costs money: email only for now (PHONE_AUTH=off), or phone only for tutors.
+    if (this.config.PHONE_AUTH === 'off') this.phoneOff();
+    if (this.config.PHONE_AUTH === 'tutors_only' && profile.intent?.role !== 'tutor') {
       throw ApiError.validation([{ field: 'phone', code: 'validation_failed', params: { reason: 'phone_signup_tutors_only' } }]);
     }
     const phone = this.smsPhone(rawPhone);
@@ -57,6 +58,7 @@ export class AuthService {
   }
 
   async startPhoneLogin(rawPhone: string, meta: RequestMeta, captchaToken?: string) {
+    if (this.config.PHONE_AUTH === 'off') this.phoneOff();
     const phone = this.smsPhone(rawPhone);
     await this.limits.hit([{ key: `login:ip:${meta.ip}`, max: RULES.login.perIpPerHour, windowSec: 3600 }]);
     const user = await this.findBy('phone', phone);
@@ -294,6 +296,11 @@ export class AuthService {
       .from(users)
       .where(by === 'phone' ? eq(users.phoneE164, value) : eq(users.email, value));
     return user && user.status !== 'deleted' ? user : undefined;
+  }
+
+  /** Before any SMS or account lookup, so nothing is sent and nothing is revealed. */
+  private phoneOff(): never {
+    throw ApiError.validation([{ field: 'phone', code: 'validation_failed', params: { reason: 'phone_auth_disabled' } }]);
   }
 
   private assertNotBlocked(user: UserRow) {

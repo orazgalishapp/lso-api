@@ -25,3 +25,9 @@
 	# The API is not public: the website forwards /api/v1/* to it inside the server.
 	reverse_proxy web:3000
 }
+
+# Video signalling (LiveKit). No site password here: every connection needs a short-lived signed ticket from the API.
+{$RTC_ADDRESS} {
+	header -Server
+	reverse_proxy livekit:7880
+}

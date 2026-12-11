@@ -2,6 +2,7 @@
  * Admin commands for tutors (until there is an admin screen). Contact = the tutor's phone or email.
  *
  *   npm run admin -- tutors                                   list tutors, status, "paid until"
+ *   npm run admin -- make-tutor <contact>                      give an existing account the teacher role (then approve + trial)
  *   npm run admin -- approve  <contact>                       show the tutor to students (needs a paid subscription too)
  *   npm run admin -- suspend  <contact>                       hide the tutor
  *   npm run admin -- pay      <contact> <months> <amount₸> [note]   record a subscription payment (14 673 ₸ per month)
@@ -53,6 +54,9 @@ try {
         kaspi: [r.kaspiPhone ? 'phone' : '', r.kaspiPayUrl ? 'pay-link' : ''].filter(Boolean).join('+') || '—',
       })),
     );
+  } else if (cmd === 'make-tutor' && contact) {
+    await admin.makeTutor(contact);
+    console.log(`${contact}: is now a tutor (applicant). Next: approve, then trial or pay.`);
   } else if ((cmd === 'approve' || cmd === 'suspend') && contact) {
     await admin.setStatus(contact, cmd === 'approve' ? 'approved' : 'suspended');
     console.log(`${contact}: ${cmd === 'approve' ? 'approved' : 'suspended'}`);
@@ -63,7 +67,7 @@ try {
     const r = await admin.addSubscription(contact, Number(a), 0, 'trial', 'trial');
     console.log(`${contact}: free until ${day(r.paidUntil)}`);
   } else {
-    console.log('Usage: admin tutors | approve <contact> | suspend <contact> | pay <contact> <months> <amount> [note] | trial <contact> <months>');
+    console.log('Usage: admin tutors | make-tutor <contact> | approve <contact> | suspend <contact> | pay <contact> <months> <amount> [note] | trial <contact> <months>');
     code = 2;
   }
 } catch (e) {

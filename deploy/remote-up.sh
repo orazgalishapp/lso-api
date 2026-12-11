@@ -24,6 +24,44 @@ if [[ ! -f .env.api ]]; then
   mkdir -p /opt/uilearn/backups
 fi
 
+# Video (LiveKit): key pair once, kept in .env.api; livekit.yaml rebuilt from it on every deploy.
+if ! grep -q '^LIVEKIT_API_KEY=' .env.api || grep -q '^LIVEKIT_API_KEY=generated' .env.api; then
+  umask 077
+  sed -i '/^LIVEKIT_/d' .env.api
+  printf 'LIVEKIT_URL=http://livekit:7880\nLIVEKIT_PUBLIC_URL=wss://%s\nLIVEKIT_API_KEY=API%s\nLIVEKIT_API_SECRET=%s\n' \
+    "$(grep -oP '^RTC_ADDRESS=\K.*' .env 2>/dev/null || echo rtc.uilearn.kz)" "$(openssl rand -hex 6)" "$(openssl rand -hex 32)" >> .env.api
+  echo "  Video keys generated (in .env.api on the server)"
+fi
+LK_KEY=$(grep -oP '^LIVEKIT_API_KEY=\K.*' .env.api)
+LK_SECRET=$(grep -oP '^LIVEKIT_API_SECRET=\K.*' .env.api)
+# The server sits behind PS's NAT (private 192.168.x): browsers must be told the public IP.
+NODE_IP="${RTC_NODE_IP:-$(grep -oP '^RTC_NODE_IP=\K.*' .env 2>/dev/null || true)}"
+[[ -n "$NODE_IP" ]] || { echo "RTC_NODE_IP (public IP) is unknown; run deploy.sh with root@PUBLIC_IP"; exit 1; }
+grep -q '^RTC_NODE_IP=' .env || echo "RTC_NODE_IP=$NODE_IP" >> .env
+grep -q '^RTC_ADDRESS=' .env || echo "RTC_ADDRESS=rtc.uilearn.kz" >> .env
+umask 077
+cat > livekit.yaml <<YAML
+port: 7880
+rtc:
+  tcp_port: 7881
+  udp_port: 7882
+  use_external_ip: false
+  node_ip: $NODE_IP
+keys:
+  $LK_KEY: $LK_SECRET
+webhook:
+  api_key: $LK_KEY
+  urls:
+    - http://api:3001/v1/webhooks/livekit
+room:
+  empty_timeout: 300
+  max_participants: 3
+logging:
+  level: info
+YAML
+# LiveKit runs as a non-root user inside its container: it must be able to read its config.
+chmod 644 livekit.yaml
+
 docker compose up -d --build --remove-orphans
 docker image prune -f >/dev/null
 docker compose ps

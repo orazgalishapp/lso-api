@@ -23,8 +23,11 @@ const schema = z
     SESSION_COOKIE_SECURE: bool.default(true),
     TRUST_PROXY: z.string().default('loopback'),
     SMS_PROVIDER: z.enum(['log']).default('log'),
-    /** Who may sign up with a phone (SMS costs money): only tutors (students use email), or everyone. */
-    PHONE_SIGNUP: z.enum(['tutors_only', 'everyone']).default('tutors_only'),
+    /**
+     * Sign-in by phone (SMS costs money). off: email only, for everyone (founder's decision 2026-12-11);
+     * tutors_only: phone sign-up only for tutors; everyone: phone for all.
+     */
+    PHONE_AUTH: z.enum(['off', 'tutors_only', 'everyone']).default('off'),
     EMAIL_PROVIDER: z.enum(['log', 'smtp']).default('log'),
     /** EMAIL_PROVIDER=smtp: any SMTP server (a Kazakh mail service in production, Mailpit from docker compose locally). */
     SMTP_HOST: z.string().min(1).optional(),

@@ -55,6 +55,21 @@ services:
     healthcheck: { disable: true }
     depends_on: [api]
 
+  # Video lessons (LiveKit) on this same server, in Kazakhstan. Browsers connect to wss://rtc.uilearn.kz (through Caddy)
+  # and send audio/video straight to this server: UDP 7882 (normal) or TCP 7881 (when UDP is blocked).
+  # livekit.yaml (keys, public IP) is generated on the server by remote-up.sh and never leaves it.
+  # Recording (egress) is not here yet: it needs storage in Kazakhstan and more CPU.
+  livekit:
+    # Same pinned version as local development (docker-compose.yml).
+    image: livekit/livekit-server:v1.13.11
+    restart: unless-stopped
+    command: --config /etc/livekit.yaml
+    volumes: ["./livekit.yaml:/etc/livekit.yaml:ro"]
+    expose: ["7880"]
+    ports:
+      - "7881:7881"
+      - "7882:7882/udp"
+
   web:
     build:
       context: ../web
@@ -71,10 +86,11 @@ services:
   caddy:
     image: caddy:2-alpine
     restart: unless-stopped
-    depends_on: [web]
+    depends_on: [web, livekit]
     ports: ["80:80", "443:443", "443:443/udp"]
     environment:
       SITE_ADDRESS: ${SITE_ADDRESS:-:80}
+      RTC_ADDRESS: ${RTC_ADDRESS:-rtc.uilearn.kz}
       ACCESS: ${ACCESS:-password}
       DEMO_USER: ${DEMO_USER:-uilearn}
       DEMO_PASSWORD_HASH: ${DEMO_PASSWORD_HASH:-}

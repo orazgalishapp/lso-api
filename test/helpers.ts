@@ -60,7 +60,7 @@ export async function createTestApp(env: Record<string, string> = {}): Promise<T
     SESSION_COOKIE_SECURE: 'true',
     TRUST_PROXY: 'true',
     // Most tests make students by phone; the tutors-only rule has its own test.
-    PHONE_SIGNUP: 'everyone',
+    PHONE_AUTH: 'everyone',
     ...env,
   });
   const deps: AppDeps = {

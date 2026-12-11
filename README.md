@@ -84,10 +84,11 @@ npm run jobs:purge   # anonymise accounts whose 30-day deletion period is over, 
 ## Admin (tutors)
 
 Business model: tutors pay UiLearn 14 673 ₸/month; students pay tutors directly via Kaspi (vault `10 Бэкенд/09`).
-Phone sign-up (SMS) is for tutors only (`PHONE_SIGNUP=tutors_only`, the default); students sign up by email.
+Sign-in is by email only for now (`PHONE_AUTH=off`, the default; `tutors_only` / `everyone` turn SMS back on). Tutors sign up by email with `intent.role: tutor`.
 
 ```bash
 npm run admin -- tutors                               # list: status, paid until, price, Kaspi set?
+npm run admin -- make-tutor teacher@mail.kz            # existing account → teacher (applicant)
 npm run admin -- approve +77011234567                 # show to students (also needs a paid subscription)
 npm run admin -- suspend +77011234567
 npm run admin -- trial   +77011234567 1               # one free month

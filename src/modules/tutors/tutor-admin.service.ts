@@ -54,6 +54,22 @@ export class TutorAdminService {
     return rows;
   }
 
+  /**
+   * Gives an existing account the tutor role (status "applicant": not visible until approved and paid).
+   * The account keeps any student role it had. Safe to run twice.
+   */
+  async makeTutor(contact: string) {
+    const phone = normalizeKzPhone(contact);
+    const [u] = await this.db
+      .select({ id: users.id })
+      .from(users)
+      .where(and(phone ? eq(users.phoneE164, phone) : eq(users.email, normalizeEmail(contact)), eq(users.status, 'active')));
+    if (!u) throw new ApiError(404, 'not_found', `No active account with ${contact}`);
+    await this.db.insert(userRoles).values({ userId: u.id, role: 'tutor' }).onConflictDoNothing();
+    await this.db.insert(tutorProfiles).values({ userId: u.id }).onConflictDoNothing();
+    return { id: u.id };
+  }
+
   async setStatus(contact: string, status: TutorStatus) {
     const id = await this.find(contact);
     await this.db.update(tutorProfiles).set({ status, updatedAt: this.clock.now() }).where(eq(tutorProfiles.userId, id));

@@ -8,7 +8,7 @@ import { api, createTestApp, expectContract, freshPhone, lastCode, profile, sess
 let t: TestApp;
 let admin: TutorAdminService;
 beforeAll(async () => {
-  t = await createTestApp({ PHONE_SIGNUP: 'tutors_only' });
+  t = await createTestApp({ PHONE_AUTH: 'tutors_only' });
   admin = t.app.get(TutorAdminService);
 });
 afterAll(() => t.close());
@@ -35,6 +35,44 @@ beforeAll(async () => {
   everyone = await createTestApp();
 });
 afterAll(() => everyone.close());
+
+describe('email only (PHONE_AUTH=off, the default)', () => {
+  it('no sign-up or login by phone, no SMS; a teacher signs up by email; an admin can make any account a teacher', async () => {
+    const off = await createTestApp({ PHONE_AUTH: 'off' });
+    try {
+      const c = api(off);
+      const phone = freshPhone();
+      const signup = await c.post('/v1/auth/phone/start', { purpose: 'signup', phone, profile: profile({ intent: { role: 'tutor' } }) });
+      expect(signup.status).toBe(400);
+      expect(signup.body.error.fields).toEqual([{ field: 'phone', code: 'validation_failed', params: { reason: 'phone_auth_disabled' } }]);
+      const login = await c.post('/v1/auth/phone/start', { purpose: 'login', phone });
+      expect(login.body.error.fields[0].params.reason).toBe('phone_auth_disabled');
+      expect(off.sms.sent).toHaveLength(0);
+
+      // Teacher by email ("Become a teacher" → sign-up with intent.role = tutor).
+      const email = `teacher-${Date.now()}@mail.kz`;
+      const s = await c.post('/v1/auth/email/signup', { email, password: 'Tau-Samal-2026', profile: profile({ intent: { role: 'tutor' } }) });
+      expect(s.status).toBe(201);
+      const v = await c.post(`/v1/auth/challenges/${s.body.challengeId}/verify`, { code: lastCode(off.email, email) });
+      const cookie = sessionCookie(v);
+      expect((await c.get('/v1/me/tutor-profile', cookie)).body.status).toBe('applicant');
+
+      // A student account turned into a teacher by the admin; running it twice is fine.
+      const st = `student-${Date.now()}@mail.kz`;
+      const s2 = await c.post('/v1/auth/email/signup', { email: st, password: 'Tau-Samal-2026', profile: profile() });
+      const v2 = await c.post(`/v1/auth/challenges/${s2.body.challengeId}/verify`, { code: lastCode(off.email, st) });
+      const c2 = sessionCookie(v2);
+      expect((await c.get('/v1/me/tutor-profile', c2)).status).toBe(403);
+      const adm = off.app.get(TutorAdminService);
+      await adm.makeTutor(st.toUpperCase());
+      await adm.makeTutor(st);
+      expect((await c.get('/v1/me/tutor-profile', c2)).body.status).toBe('applicant');
+      await expect(adm.makeTutor('nobody@mail.kz')).rejects.toThrow('No active account');
+    } finally {
+      await off.close();
+    }
+  });
+});
 
 describe('SMS only for tutors', () => {
   it('a student cannot sign up by phone (no SMS is sent); a tutor can', async () => {

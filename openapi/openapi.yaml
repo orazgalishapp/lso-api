@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: LSO English API
-  version: 0.10.0
+  version: 0.11.0
   summary: Public API used by the LSO English website (Next.js).
   description: |
     Design-first contract between `lso-api` (NestJS) and `lso-web` (Next.js).
@@ -83,9 +83,10 @@ paths:
       summary: Send an SMS code for sign-up or login
       description: |
         `purpose=signup`: validates the profile (18+, required consents) before any SMS is sent.
-        SMS costs money, so sign-up by phone is for tutors only (`profile.intent.role: tutor`); students sign up
-        by email. Anyone else → `400 validation_failed` with `params.reason: phone_signup_tutors_only`, no SMS sent.
-        Login by phone still works for accounts that already have a phone.
+        **Phone sign-in is switched off for now (server setting `PHONE_AUTH=off`): sign up and log in by email.**
+        While off, every call → `400 validation_failed` with `params.reason: phone_auth_disabled`, no SMS sent.
+        Tutors sign up by email with `profile.intent.role: tutor`. (Setting `tutors_only`: phone sign-up only for
+        tutors, others get `phone_signup_tutors_only`.)
         If the number is already registered, the code is still sent and a correct code signs the
         user in to the existing account (no enumeration before the code).
 
