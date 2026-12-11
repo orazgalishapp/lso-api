@@ -130,9 +130,48 @@ export const tutorProfiles = pgTable(
     status: text('status').notNull().default('applicant'),
     /** "About me" shown to students in the catalogue (written by the tutor, up to 600 characters). */
     bio: text('bio'),
+    /** The tutor's own price for one lesson, in tenge. Students pay the tutor directly; null → "price on request". */
+    lessonPriceKzt: integer('lesson_price_kzt'),
+    /** Kaspi phone (+7…) for a direct transfer. Shown only to the tutor's own students with a lesson. */
+    kaspiPhone: text('kaspi_phone'),
+    /** Kaspi Pay remote-payment link of the tutor's own ИП (https://…kaspi.kz/…). */
+    kaspiPayUrl: text('kaspi_pay_url'),
+    /** The UiLearn subscription (RULES.tutorSubscription) is paid up to this moment. Null or past → hidden from the catalogue. */
+    subscriptionPaidUntil: timestamp('subscription_paid_until', { withTimezone: true }),
     ...timestamps,
   },
-  (t) => [check('tutor_profiles_status_ck', sql`${t.status} in ('applicant','approved','suspended','disabled')`)],
+  (t) => [
+    check('tutor_profiles_status_ck', sql`${t.status} in ('applicant','approved','suspended','disabled')`),
+    check('tutor_profiles_price_ck', sql`${t.lessonPriceKzt} is null or ${t.lessonPriceKzt} between 0 and 1000000`),
+  ],
+);
+
+/**
+ * Payments of the tutor subscription to UiLearn (14 673 ₸/month). Recorded by an admin in January (`npm run admin`),
+ * later by the payment provider. Vault: `10 Бэкенд/09 Модель — подписка для преподавателей`.
+ */
+export const tutorSubscriptionPayments = pgTable(
+  'tutor_subscription_payments',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    tutorId: uuid('tutor_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    amountKzt: integer('amount_kzt').notNull(),
+    months: integer('months').notNull(),
+    /** The paid period: from → to (the new subscriptionPaidUntil). */
+    periodFrom: timestamp('period_from', { withTimezone: true }).notNull(),
+    periodTo: timestamp('period_to', { withTimezone: true }).notNull(),
+    /** manual (admin) | trial (free period given by an admin) */
+    method: text('method').notNull().default('manual'),
+    note: text('note'),
+    ...timestamps,
+  },
+  (t) => [
+    index('tutor_subscription_payments_tutor_ix').on(t.tutorId, t.createdAt),
+    check('tutor_subscription_payments_method_ck', sql`${t.method} in ('manual','trial')`),
+    check('tutor_subscription_payments_amount_ck', sql`${t.amountKzt} >= 0 and ${t.months} between 1 and 24`),
+  ],
 );
 
 // ---------------------------------------------------------------- consents
@@ -491,6 +530,10 @@ export const bookings = pgTable(
     cancelReason: text('cancel_reason'),
     /** Cancelled less than RULES.lessons.freeCancelHours before the start (the payment module decides what that costs). */
     lateCancel: boolean('late_cancel').notNull().default(false),
+    /** The student pressed "I paid the tutor" (money goes directly to the tutor's Kaspi, never through UiLearn). */
+    studentPaidAt: timestamp('student_paid_at', { withTimezone: true }),
+    /** The tutor pressed "I received the payment". */
+    tutorReceivedAt: timestamp('tutor_received_at', { withTimezone: true }),
     ...timestamps,
   },
   (t) => [

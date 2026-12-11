@@ -17,6 +17,9 @@ data model, accounts and sign-in, API rules, first endpoints, open decisions.
 | Onboarding questionnaire | `GET /v1/me/onboarding`, `PUT /v1/me/onboarding` |
 | Privacy | `POST /v1/me/reauth`, `…/reauth/{id}/verify`, `POST /v1/me/deletion`, `…/deletion/cancel`, `POST /v1/me/data-export` |
 | Active sessions | `GET /v1/me/sessions`, `DELETE /v1/me/sessions/{id}`, `POST /v1/me/sessions/revoke-all` |
+| Tutor catalogue (only approved tutors with a paid subscription; price, payment methods) | `GET /v1/tutors`, `GET /v1/tutors/{id}`, `…/slots` |
+| Tutor's own profile: about me, price, Kaspi phone / Kaspi Pay link, subscription status | `GET /v1/me/tutor-profile`, `PUT /v1/me/tutor-profile` |
+| Lessons, incl. "I paid" / "I received" marks (students pay tutors directly) | `/v1/bookings…`, `POST /v1/bookings/{id}/payment/sent`, `…/payment/received` |
 | Tariffs | `GET /v1/tariffs` |
 | B2B requests | `POST /v1/b2b-leads` |
 | Video: "check camera and microphone" room | `POST /v1/video/device-check` |
@@ -78,10 +81,25 @@ voice AI teacher rooms (an AI agent joins instead of a tutor).
 npm run jobs:purge   # anonymise accounts whose 30-day deletion period is over, delete old webhook events; run hourly
 ```
 
+## Admin (tutors)
+
+Business model: tutors pay UiLearn 14 673 ₸/month; students pay tutors directly via Kaspi (vault `10 Бэкенд/09`).
+Phone sign-up (SMS) is for tutors only (`PHONE_SIGNUP=tutors_only`, the default); students sign up by email.
+
+```bash
+npm run admin -- tutors                               # list: status, paid until, price, Kaspi set?
+npm run admin -- approve +77011234567                 # show to students (also needs a paid subscription)
+npm run admin -- suspend +77011234567
+npm run admin -- trial   +77011234567 1               # one free month
+npm run admin -- pay     +77011234567 1 14673 "Kaspi 12.01"   # record a payment; extends from the old end date
+```
+
+On the server: `docker compose exec api node dist/scripts/admin.js tutors`.
+
 ## Tests
 
 ```bash
-npm test          # 91 tests, no Docker needed
+npm test          # 130 tests, no Docker needed
 npm run typecheck
 ```
 

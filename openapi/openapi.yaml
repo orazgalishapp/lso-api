@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: LSO English API
-  version: 0.9.0
+  version: 0.10.0
   summary: Public API used by the LSO English website (Next.js).
   description: |
     Design-first contract between `lso-api` (NestJS) and `lso-web` (Next.js).
@@ -83,6 +83,9 @@ paths:
       summary: Send an SMS code for sign-up or login
       description: |
         `purpose=signup`: validates the profile (18+, required consents) before any SMS is sent.
+        SMS costs money, so sign-up by phone is for tutors only (`profile.intent.role: tutor`); students sign up
+        by email. Anyone else → `400 validation_failed` with `params.reason: phone_signup_tutors_only`, no SMS sent.
+        Login by phone still works for accounts that already have a phone.
         If the number is already registered, the code is still sent and a correct code signs the
         user in to the existing account (no enumeration before the code).
 
@@ -782,6 +785,53 @@ paths:
         '403': { $ref: '#/components/responses/Forbidden' }
         '404': { $ref: '#/components/responses/NotFound' }
 
+  /v1/bookings/{bookingId}/payment/sent:
+    post:
+      tags: [lessons]
+      operationId: markBookingPaid
+      summary: Student — "I paid the tutor"
+      description: |
+        Students pay the tutor directly (Kaspi transfer or the tutor's Kaspi Pay link); UiLearn never receives this money.
+        Only the lesson's student. Cancelled lesson → `422 booking_not_cancellable`; the tutor → `403`.
+      security:
+        - sessionCookie: []
+      parameters:
+        - $ref: '#/components/parameters/XLsoClient'
+        - $ref: '#/components/parameters/BookingId'
+      responses:
+        '200':
+          description: Marked (pressing again keeps the first time)
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Booking' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '422': { $ref: '#/components/responses/Unprocessable' }
+
+  /v1/bookings/{bookingId}/payment/received:
+    post:
+      tags: [lessons]
+      operationId: confirmBookingPayment
+      summary: Tutor — "I received the payment"
+      description: |
+        Only the lesson's tutor; works even if the student has not pressed "I paid". Cancelled lesson → `422`.
+      security:
+        - sessionCookie: []
+      parameters:
+        - $ref: '#/components/parameters/XLsoClient'
+        - $ref: '#/components/parameters/BookingId'
+      responses:
+        '200':
+          description: Marked (pressing again keeps the first time)
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Booking' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '422': { $ref: '#/components/responses/Unprocessable' }
+
   /v1/bookings/{bookingId}/cancel:
     post:
       tags: [lessons]
@@ -1308,7 +1358,11 @@ paths:
     put:
       tags: [tutors]
       operationId: setMyTutorProfile
-      summary: Save "about me" (shown to students)
+      summary: Save "about me", lesson price and Kaspi payment details
+      description: |
+        Every field is optional: left out → unchanged, `null` → cleared. `kaspiPhone` must be a Kazakh number
+        (`phone_invalid` otherwise); `kaspiPayUrl` must be https on kaspi.kz. The Kaspi details are shown only to
+        the tutor's own students inside a booked lesson.
       security:
         - sessionCookie: []
       parameters:
@@ -1320,9 +1374,11 @@ paths:
             schema:
               type: object
               additionalProperties: false
-              required: [bio]
               properties:
                 bio: { type: string, maxLength: 600 }
+                lessonPriceKzt: { type: [integer, 'null'], minimum: 0, maximum: 1000000 }
+                kaspiPhone: { type: [string, 'null'], maxLength: 32 }
+                kaspiPayUrl: { type: [string, 'null'], maxLength: 500 }
       responses:
         '200':
           description: Saved
@@ -2126,7 +2182,7 @@ components:
 
     Booking:
       type: object
-      required: [id, kind, status, startsAt, endsAt, myRole, counterpart, room, recording, plan, cancelledAt, lateCancel, createdAt]
+      required: [id, kind, status, startsAt, endsAt, myRole, counterpart, room, recording, plan, cancelledAt, lateCancel, payment, createdAt]
       properties:
         id: { type: string, format: uuid }
         kind: { type: string, enum: [regular, trial, admission_trial, b2b] }
@@ -2167,7 +2223,25 @@ components:
             - type: 'null'
         cancelledAt: { type: [string, 'null'], format: date-time }
         lateCancel: { type: boolean }
+        payment:
+          type: object
+          description: |
+            Students pay the tutor directly; UiLearn never holds this money. `kaspiPhone` / `kaspiPayUrl` are filled
+            only for this lesson's student and only while the lesson is not cancelled.
+          required: [priceKzt, methods, kaspiPhone, kaspiPayUrl, studentPaidAt, tutorReceivedAt]
+          properties:
+            priceKzt: { type: [integer, 'null'], description: "The tutor's current price for one lesson" }
+            methods: { type: array, items: { $ref: '#/components/schemas/TutorPaymentMethod' } }
+            kaspiPhone: { type: [string, 'null'], description: E.164, for a Kaspi transfer }
+            kaspiPayUrl: { type: [string, 'null'], format: uri }
+            studentPaidAt: { type: [string, 'null'], format: date-time }
+            tutorReceivedAt: { type: [string, 'null'], format: date-time }
         createdAt: { type: string, format: date-time }
+
+    TutorPaymentMethod:
+      type: string
+      enum: [kaspi_transfer, kaspi_pay]
+      description: kaspi_transfer = to the tutor's Kaspi by phone; kaspi_pay = the Kaspi Pay link of the tutor's own ИП.
 
     LessonJoinTicket:
       allOf:
@@ -2300,12 +2374,15 @@ components:
 
     TutorCard:
       type: object
-      required: [id, displayName, bio, nextSlotAt]
+      required: [id, displayName, bio, nextSlotAt, lessonPriceKzt, paymentMethods]
+      description: Only approved tutors with a paid UiLearn subscription are listed. No Kaspi details here.
       properties:
         id: { type: string, format: uuid }
         displayName: { type: string, description: First name only }
         bio: { type: string }
         nextSlotAt: { type: [string, 'null'], format: date-time, description: First free start in the next 14 days }
+        lessonPriceKzt: { type: [integer, 'null'], description: Price of one lesson, paid to the tutor directly }
+        paymentMethods: { type: array, items: { $ref: '#/components/schemas/TutorPaymentMethod' } }
 
     AvailabilityRule:
       type: object
@@ -2336,7 +2413,20 @@ components:
 
     MyTutorProfile:
       type: object
-      required: [status, bio]
+      required: [status, bio, lessonPriceKzt, kaspiPhone, kaspiPayUrl, subscription]
       properties:
         status: { type: string, enum: [applicant, approved, suspended, disabled] }
         bio: { type: string }
+        lessonPriceKzt: { type: [integer, 'null'] }
+        kaspiPhone: { type: [string, 'null'], description: E.164 }
+        kaspiPayUrl: { type: [string, 'null'], format: uri }
+        subscription:
+          type: object
+          description: |
+            The UiLearn subscription (14 673 ₸/month). Students see the tutor only while it is `active` or `expiring`
+            (ends within 5 days). In January an admin records payments by hand.
+          required: [status, paidUntil, priceKzt]
+          properties:
+            status: { type: string, enum: [active, expiring, expired, none] }
+            paidUntil: { type: [string, 'null'], format: date-time }
+            priceKzt: { type: integer }

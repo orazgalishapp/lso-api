@@ -42,6 +42,20 @@ export class BookingsController {
     return this.bookings.cancel(req.auth!.userId, id, reason);
   }
 
+  /** The student: "I paid the tutor". */
+  @Post(':id/payment/sent')
+  @HttpCode(200)
+  paymentSent(@Param('id') id: string, @Req() req: AppRequest) {
+    return this.bookings.markPayment(req.auth!.userId, id, 'sent');
+  }
+
+  /** The tutor: "I received the payment". */
+  @Post(':id/payment/received')
+  @HttpCode(200)
+  paymentReceived(@Param('id') id: string, @Req() req: AppRequest) {
+    return this.bookings.markPayment(req.auth!.userId, id, 'received');
+  }
+
   @Put(':id/recording-consent')
   recordingConsent(@Param('id') id: string, @Body() body: unknown, @Req() req: AppRequest) {
     const { granted } = parseBody(consentSchema, body);

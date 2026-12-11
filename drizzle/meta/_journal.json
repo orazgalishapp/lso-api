@@ -50,6 +50,13 @@
       "when": 1796666422584,
       "tag": "0006_lesson_recordings",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1797020447665,
+      "tag": "0007_tutor_subscription",
+      "breakpoints": true
     }
   ]
 }

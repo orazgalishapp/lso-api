@@ -39,7 +39,7 @@ async function person(displayName = 'Айгерим Нурланқызы') {
 async function tutor() {
   const p = await person('Данияр Серікұлы');
   await t.db.insert(userRoles).values({ userId: p.userId, role: 'tutor' });
-  await t.db.insert(tutorProfiles).values({ userId: p.userId, status: 'approved' });
+  await t.db.insert(tutorProfiles).values({ userId: p.userId, status: 'approved', subscriptionPaidUntil: new Date('2030-01-01T00:00:00Z') });
   await t.db.insert(tutorAvailabilityRules).values([1, 2, 3, 4, 5, 6, 7].map((weekday) => ({ tutorId: p.userId, weekday, startMin: 0, endMin: 1440 })));
   return p;
 }

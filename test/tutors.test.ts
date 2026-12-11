@@ -33,7 +33,7 @@ async function person(displayName = 'Айгерим Нурланқызы') {
 async function tutor(status = 'approved', name = 'Данияр Серікұлы') {
   const p = await person(name);
   await t.db.insert(userRoles).values({ userId: p.userId, role: 'tutor' });
-  await t.db.insert(tutorProfiles).values({ userId: p.userId, status });
+  await t.db.insert(tutorProfiles).values({ userId: p.userId, status, subscriptionPaidUntil: new Date('2030-01-01T00:00:00Z') });
   return p;
 }
 
@@ -109,7 +109,7 @@ describe('the tutor’s week', () => {
     const bio = await tu.put('/v1/me/tutor-profile', { bio: '  Объясняю на казахском и русском.  ' });
     expect(bio.status).toBe(200);
     expectContract(bio, 'put', '/v1/me/tutor-profile');
-    expect(bio.body).toEqual({ status: 'approved', bio: 'Объясняю на казахском и русском.' });
+    expect(bio.body).toMatchObject({ status: 'approved', bio: 'Объясняю на казахском и русском.', subscription: { status: 'active', priceKzt: 14_673 } });
     expectContract(await tu.get('/v1/me/tutor-profile'), 'get', '/v1/me/tutor-profile');
   });
 
@@ -199,7 +199,7 @@ describe('finding a time and booking it', () => {
     expect(ids).not.toContain(applicant.userId);
     expect(ids.indexOf(free.userId)).toBeLessThan(ids.indexOf(busy.userId));
     const card = list.body.items.find((x: { id: string }) => x.id === free.userId);
-    expect(card).toEqual({ id: free.userId, displayName: 'Мадина', bio: 'IELTS 8.0', nextSlotAt: expect.any(String) });
+    expect(card).toEqual({ id: free.userId, displayName: 'Мадина', bio: 'IELTS 8.0', nextSlotAt: expect.any(String), lessonPriceKzt: null, paymentMethods: [] });
     expect(list.body.items.find((x: { id: string }) => x.id === busy.userId).nextSlotAt).toBeNull();
 
     // A tutor does not see themself; an applicant's page is not there.

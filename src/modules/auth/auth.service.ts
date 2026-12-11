@@ -47,6 +47,10 @@ export class AuthService {
   // ---------------------------------------------------------------- phone
 
   async startPhoneSignup(rawPhone: string, profile: SignupProfileInput, meta: RequestMeta, captchaToken?: string) {
+    // SMS costs money: students sign up with email; only tutors get a code by SMS.
+    if (this.config.PHONE_SIGNUP === 'tutors_only' && profile.intent?.role !== 'tutor') {
+      throw ApiError.validation([{ field: 'phone', code: 'validation_failed', params: { reason: 'phone_signup_tutors_only' } }]);
+    }
     const phone = this.smsPhone(rawPhone);
     const draft = await this.buildDraft(profile, phone, meta);
     return this.challenges.start({ channel: 'sms', purpose: 'signup', destination: phone, lang: draft.uiLang, ip: meta.ip, draft, ...(captchaToken ? { captchaToken } : {}) });

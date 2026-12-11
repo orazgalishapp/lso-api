@@ -64,7 +64,7 @@ async function lesson() {
   const s = await person();
   const tu = await person('Данияр Серікұлы');
   await t.db.insert(userRoles).values({ userId: tu.userId, role: 'tutor' });
-  await t.db.insert(tutorProfiles).values({ userId: tu.userId, status: 'approved' });
+  await t.db.insert(tutorProfiles).values({ userId: tu.userId, status: 'approved', subscriptionPaidUntil: new Date('2030-01-01T00:00:00Z') });
   await t.db.insert(tutorAvailabilityRules).values([1, 2, 3, 4, 5, 6, 7].map((weekday) => ({ tutorId: tu.userId, weekday, startMin: 0, endMin: 1440 })));
   const res = await s.post('/v1/bookings', { tutorId: tu.userId, startsAt: slot() });
   expect(res.status, JSON.stringify(res.body)).toBe(201);

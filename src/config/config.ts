@@ -23,6 +23,8 @@ const schema = z
     SESSION_COOKIE_SECURE: bool.default(true),
     TRUST_PROXY: z.string().default('loopback'),
     SMS_PROVIDER: z.enum(['log']).default('log'),
+    /** Who may sign up with a phone (SMS costs money): only tutors (students use email), or everyone. */
+    PHONE_SIGNUP: z.enum(['tutors_only', 'everyone']).default('tutors_only'),
     EMAIL_PROVIDER: z.enum(['log', 'smtp']).default('log'),
     /** EMAIL_PROVIDER=smtp: any SMTP server (a Kazakh mail service in production, Mailpit from docker compose locally). */
     SMTP_HOST: z.string().min(1).optional(),
@@ -129,6 +131,12 @@ export const RULES = {
     webhookRetentionDays: 30,
   },
   /** Lessons with a tutor. Values the vault calls "settings" live here until the admin settings screen exists. */
+  /** What a tutor pays UiLearn. Vault: `10 Бэкенд/09 Модель — подписка для преподавателей`. */
+  tutorSubscription: {
+    priceKzt: 14_673,
+    /** The catalogue warns the tutor this many days before the end. */
+    warnDays: 5,
+  },
   lessons: {
     durationMin: 50,
     /** Start times on a 15-minute grid (09:00, 09:15, …). */

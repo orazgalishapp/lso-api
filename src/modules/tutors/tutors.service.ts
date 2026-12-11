@@ -1,5 +1,6 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { and, asc, eq, gt, inArray, or, type SQL } from 'drizzle-orm';
+import { normalizeKzPhone } from '../../common/text.js';
 import { z } from 'zod';
 import type { Clock } from '../../common/clock.js';
 import { ApiError } from '../../common/errors.js';
@@ -24,7 +25,26 @@ export const timeOffSchema = z.strictObject({
   startsAt: z.iso.datetime({ offset: true }),
   endsAt: z.iso.datetime({ offset: true }),
 });
-export const tutorProfileSchema = z.strictObject({ bio: z.string().trim().max(600) });
+/** Kaspi Pay remote-payment link: https on kaspi.kz or a subdomain (pay.kaspi.kz …). */
+const kaspiPayUrl = z
+  .string()
+  .trim()
+  .max(500)
+  .refine((v) => {
+    try {
+      const u = new URL(v);
+      return u.protocol === 'https:' && (u.hostname === 'kaspi.kz' || u.hostname.endsWith('.kaspi.kz'));
+    } catch {
+      return false;
+    }
+  }, 'A https link on kaspi.kz');
+/** Every field is optional: left out → unchanged, null → cleared. */
+export const tutorProfileSchema = z.strictObject({
+  bio: z.string().trim().max(600).optional(),
+  lessonPriceKzt: z.number().int().min(0).max(1_000_000).nullable().optional(),
+  kaspiPhone: z.string().trim().max(32).nullable().optional(),
+  kaspiPayUrl: kaspiPayUrl.nullable().optional(),
+});
 export const slotsQuerySchema = z.strictObject({
   from: z.iso.date().optional(),
   days: z.coerce.number().int().min(1).max(L.slotsMaxDays).default(7),
@@ -41,7 +61,35 @@ export interface TutorCard {
   bio: string;
   /** The first free start time in the next 14 days, or null. */
   nextSlotAt: string | null;
+  /** Price of one lesson set by the tutor (paid to the tutor directly); null → not set. */
+  lessonPriceKzt: number | null;
+  /** How the tutor takes payment. The details themselves are shown only inside a booked lesson. */
+  paymentMethods: ('kaspi_transfer' | 'kaspi_pay')[];
 }
+
+export type PaymentMethod = TutorCard['paymentMethods'][number];
+export const paymentMethodsOf = (p: { kaspiPhone: string | null; kaspiPayUrl: string | null }): PaymentMethod[] => [
+  ...(p.kaspiPhone ? (['kaspi_transfer'] as const) : []),
+  ...(p.kaspiPayUrl ? (['kaspi_pay'] as const) : []),
+];
+
+export interface MyTutorProfile {
+  status: string;
+  bio: string;
+  lessonPriceKzt: number | null;
+  kaspiPhone: string | null;
+  kaspiPayUrl: string | null;
+  subscription: {
+    /** active: paid up; expiring: ends within warnDays; expired: ended; none: never paid. Students see the tutor only when active/expiring. */
+    status: 'active' | 'expiring' | 'expired' | 'none';
+    paidUntil: string | null;
+    priceKzt: number;
+  };
+}
+
+/** SQL condition: the tutor can be seen and booked now. Used by the catalogue and by booking. */
+export const bookableTutor = (now: Date) =>
+  and(eq(users.status, 'active'), eq(tutorProfiles.status, 'approved'), gt(tutorProfiles.subscriptionPaidUntil, now))!;
 
 const firstName = (displayName: string) => displayName.trim().split(/\s+/)[0] ?? '';
 
@@ -80,7 +128,7 @@ export class TutorsService {
         localDate(now.getTime(), L.tzOffsetMin),
         L.slotsMaxDays,
       );
-      return { id: t.id, displayName: firstName(t.displayName), bio: t.bio ?? '', nextSlotAt: next?.toISOString() ?? null };
+      return this.card(t, next?.toISOString() ?? null);
     });
     // Tutors with free time first, soonest first; then those without.
     const key = (c: TutorCard) => (c.nextSlotAt ? Date.parse(c.nextSlotAt) : Infinity);
@@ -91,7 +139,7 @@ export class TutorsService {
     const t = await this.approvedOne(tutorId);
     if (t.id === viewerId) throw new ApiError(404, 'not_found', 'Tutor not found');
     const [first] = (await this.slots(viewerId, tutorId, undefined, L.slotsMaxDays)).slots;
-    return { id: t.id, displayName: firstName(t.displayName), bio: t.bio ?? '', nextSlotAt: first ?? null };
+    return this.card(t, first ?? null);
   }
 
   /** Free start times for this viewer: the tutor's free time that also does not clash with the viewer's own lessons. */
@@ -194,20 +242,48 @@ export class TutorsService {
     return this.mySchedule(tutorId);
   }
 
-  async myProfile(tutorId: string) {
+  async myProfile(tutorId: string): Promise<MyTutorProfile> {
     await this.mustBeTutor(tutorId);
     const [p] = await this.db.select().from(tutorProfiles).where(eq(tutorProfiles.userId, tutorId));
-    return { status: p?.status ?? 'applicant', bio: p?.bio ?? '' };
+    const until = p?.subscriptionPaidUntil ?? null;
+    const now = this.clock.now().getTime();
+    const status = !until
+      ? 'none'
+      : until.getTime() <= now
+        ? 'expired'
+        : until.getTime() - now <= RULES.tutorSubscription.warnDays * 1440 * MIN
+          ? 'expiring'
+          : 'active';
+    return {
+      status: p?.status ?? 'applicant',
+      bio: p?.bio ?? '',
+      lessonPriceKzt: p?.lessonPriceKzt ?? null,
+      kaspiPhone: p?.kaspiPhone ?? null,
+      kaspiPayUrl: p?.kaspiPayUrl ?? null,
+      subscription: { status, paidUntil: until?.toISOString() ?? null, priceKzt: RULES.tutorSubscription.priceKzt },
+    };
   }
 
-  async setBio(tutorId: string, bio: string) {
+  async setProfile(tutorId: string, input: z.output<typeof tutorProfileSchema>): Promise<MyTutorProfile> {
     await this.writeLimit(tutorId);
     await this.mustBeTutor(tutorId);
+    const set: Partial<typeof tutorProfiles.$inferInsert> = {};
+    if (input.bio !== undefined) set.bio = input.bio || null;
+    if (input.lessonPriceKzt !== undefined) set.lessonPriceKzt = input.lessonPriceKzt;
+    if (input.kaspiPayUrl !== undefined) set.kaspiPayUrl = input.kaspiPayUrl || null;
+    if (input.kaspiPhone !== undefined) {
+      if (input.kaspiPhone === null || input.kaspiPhone === '') set.kaspiPhone = null;
+      else {
+        const phone = normalizeKzPhone(input.kaspiPhone);
+        if (!phone) throw ApiError.validation([{ field: 'kaspiPhone', code: 'phone_invalid' }]);
+        set.kaspiPhone = phone;
+      }
+    }
     const now = this.clock.now();
     await this.db
       .insert(tutorProfiles)
-      .values({ userId: tutorId, bio: bio || null, createdAt: now, updatedAt: now })
-      .onConflictDoUpdate({ target: tutorProfiles.userId, set: { bio: bio || null, updatedAt: now } });
+      .values({ userId: tutorId, ...set, createdAt: now, updatedAt: now })
+      .onConflictDoUpdate({ target: tutorProfiles.userId, set: { ...set, updatedAt: now } });
     return this.myProfile(tutorId);
   }
 
@@ -228,13 +304,35 @@ export class TutorsService {
     });
   }
 
+  private card(
+    t: { id: string; displayName: string; bio: string | null; lessonPriceKzt: number | null; kaspiPhone: string | null; kaspiPayUrl: string | null },
+    nextSlotAt: string | null,
+  ): TutorCard {
+    return {
+      id: t.id,
+      displayName: firstName(t.displayName),
+      bio: t.bio ?? '',
+      nextSlotAt,
+      lessonPriceKzt: t.lessonPriceKzt,
+      paymentMethods: paymentMethodsOf(t),
+    };
+  }
+
+  /** Tutors students can see and book: approved, active account, UiLearn subscription paid up. */
   private approved(extra?: SQL) {
     return this.db
-      .select({ id: users.id, displayName: users.displayName, bio: tutorProfiles.bio })
+      .select({
+        id: users.id,
+        displayName: users.displayName,
+        bio: tutorProfiles.bio,
+        lessonPriceKzt: tutorProfiles.lessonPriceKzt,
+        kaspiPhone: tutorProfiles.kaspiPhone,
+        kaspiPayUrl: tutorProfiles.kaspiPayUrl,
+      })
       .from(users)
       .innerJoin(tutorProfiles, eq(tutorProfiles.userId, users.id))
       .innerJoin(userRoles, and(eq(userRoles.userId, users.id), eq(userRoles.role, 'tutor')))
-      .where(and(eq(users.status, 'active'), eq(tutorProfiles.status, 'approved'), extra))
+      .where(and(bookableTutor(this.clock.now()), extra))
       .limit(500);
   }
 

@@ -41,6 +41,7 @@ import { TariffsController } from './modules/tariffs/tariffs.controller.js';
 import { TariffsService } from './modules/tariffs/tariffs.service.js';
 import { MyScheduleController, TutorsController } from './modules/tutors/tutors.controller.js';
 import { TutorsService } from './modules/tutors/tutors.service.js';
+import { TutorAdminService } from './modules/tutors/tutor-admin.service.js';
 import { LiveKitService } from './modules/video/livekit.service.js';
 import { VideoController } from './modules/video/video.controller.js';
 import { VideoService } from './modules/video/video.service.js';
@@ -101,6 +102,7 @@ export class AppModule {
         RecordingsService,
         LessonPlansService,
         TutorsService,
+        TutorAdminService,
         WebhookEventsService,
       ],
     };

@@ -61,6 +61,6 @@ export class MyScheduleController {
 
   @Put('tutor-profile')
   setProfile(@Body() body: unknown, @Req() req: AppRequest) {
-    return this.tutors.setBio(req.auth!.userId, parseBody(tutorProfileSchema, body).bio);
+    return this.tutors.setProfile(req.auth!.userId, parseBody(tutorProfileSchema, body));
   }
 }

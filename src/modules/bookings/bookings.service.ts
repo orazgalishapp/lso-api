@@ -13,7 +13,7 @@ import { type JoinTicket, LiveKitService } from '../video/livekit.service.js';
 import { LessonPlansService, type LessonPlanView, planView } from './lesson-plans.service.js';
 import { RecordingsService } from './recordings.service.js';
 import { fitsSchedule } from '../tutors/slots.js';
-import { TutorsService } from '../tutors/tutors.service.js';
+import { bookableTutor, paymentMethodsOf, type PaymentMethod, TutorsService } from '../tutors/tutors.service.js';
 
 const L = RULES.lessons;
 const MIN = 60_000;
@@ -47,8 +47,22 @@ export interface BookingView {
   plan: { id: string; title: string } | null;
   cancelledAt: string | null;
   lateCancel: boolean;
+  /**
+   * Students pay the tutor directly (Kaspi); UiLearn never holds the money. The Kaspi details are shown
+   * only to this lesson's student and only while the lesson is not cancelled.
+   */
+  payment: {
+    priceKzt: number | null;
+    methods: PaymentMethod[];
+    kaspiPhone: string | null;
+    kaspiPayUrl: string | null;
+    studentPaidAt: string | null;
+    tutorReceivedAt: string | null;
+  };
   createdAt: string;
 }
+
+const CANCELLED = ['cancelled_by_student', 'cancelled_by_tutor'];
 
 export interface LessonJoinTicket extends JoinTicket {
   bookingId: string;
@@ -91,7 +105,7 @@ export class BookingsService {
       .from(users)
       .innerJoin(tutorProfiles, eq(tutorProfiles.userId, users.id))
       .innerJoin(userRoles, and(eq(userRoles.userId, users.id), eq(userRoles.role, 'tutor')))
-      .where(and(eq(users.id, input.tutorId), eq(users.status, 'active'), eq(tutorProfiles.status, 'approved')));
+      .where(and(eq(users.id, input.tutorId), bookableTutor(this.clock.now())));
     if (!tutor) throw new ApiError(404, 'not_found', 'Tutor not found');
 
     const now = this.clock.now();
@@ -196,6 +210,25 @@ export class BookingsService {
     return this.get(userId, id);
   }
 
+  /**
+   * "I paid" (student) or "I received it" (tutor). Only marks; the money never passes through UiLearn.
+   * Pressing again keeps the first time. Not for cancelled lessons.
+   */
+  async markPayment(userId: string, id: string, step: 'sent' | 'received'): Promise<BookingView> {
+    const b = await this.own(userId, id);
+    const need: Role = step === 'sent' ? 'student' : 'tutor';
+    if (this.roleIn(b, userId) !== need) {
+      throw new ApiError(403, 'forbidden', step === 'sent' ? 'Only the student marks the payment as sent' : 'Only the tutor confirms the payment');
+    }
+    if (CANCELLED.includes(b.status)) {
+      throw new ApiError(422, 'booking_not_cancellable', 'The lesson is cancelled', { status: b.status });
+    }
+    const now = this.clock.now();
+    const set = step === 'sent' ? (b.studentPaidAt ? null : { studentPaidAt: now }) : b.tutorReceivedAt ? null : { tutorReceivedAt: now };
+    if (set) await this.db.update(bookings).set({ ...set, updatedAt: now }).where(eq(bookings.id, id));
+    return this.get(userId, id);
+  }
+
   /** The tutor picks (or clears) the plan for a lesson that has not ended. */
   async setPlan(userId: string, id: string, planId: string | null): Promise<BookingView> {
     const b = await this.own(userId, id);
@@ -272,6 +305,22 @@ export class BookingsService {
 
   // ------------------------------------------------------------ helpers
 
+  private paymentView(
+    b: BookingRow,
+    myRole: Role,
+    t: { lessonPriceKzt: number | null; kaspiPhone: string | null; kaspiPayUrl: string | null } | undefined,
+  ): BookingView['payment'] {
+    const show = myRole === 'student' && !CANCELLED.includes(b.status);
+    return {
+      priceKzt: t?.lessonPriceKzt ?? null,
+      methods: t ? paymentMethodsOf(t) : [],
+      kaspiPhone: show ? (t?.kaspiPhone ?? null) : null,
+      kaspiPayUrl: show ? (t?.kaspiPayUrl ?? null) : null,
+      studentPaidAt: b.studentPaidAt?.toISOString() ?? null,
+      tutorReceivedAt: b.tutorReceivedAt?.toISOString() ?? null,
+    };
+  }
+
   private roleIn(b: BookingRow, userId: string): Role | null {
     return b.studentId === userId ? 'student' : b.tutorId === userId ? 'tutor' : null;
   }
@@ -294,12 +343,22 @@ export class BookingsService {
     const ids = rows.map((b) => b.id);
     const otherIds = [...new Set(rows.map((b) => (b.studentId === userId ? b.tutorId : b.studentId)))];
     const planIds = [...new Set(rows.map((b) => b.planId).filter((p): p is string => !!p))];
-    const [people, consents, plans] = await Promise.all([
+    const tutorIds = [...new Set(rows.map((b) => b.tutorId))];
+    const [people, consents, plans, tutorRows] = await Promise.all([
       this.db.select({ id: users.id, displayName: users.displayName }).from(users).where(inArray(users.id, otherIds)),
       this.db.select().from(recordingConsents).where(inArray(recordingConsents.bookingId, ids)),
       planIds.length
         ? this.db.select({ id: lessonPlans.id, title: lessonPlans.title }).from(lessonPlans).where(inArray(lessonPlans.id, planIds))
         : Promise.resolve([]),
+      this.db
+        .select({
+          userId: tutorProfiles.userId,
+          lessonPriceKzt: tutorProfiles.lessonPriceKzt,
+          kaspiPhone: tutorProfiles.kaspiPhone,
+          kaspiPayUrl: tutorProfiles.kaspiPayUrl,
+        })
+        .from(tutorProfiles)
+        .where(inArray(tutorProfiles.userId, tutorIds)),
     ]);
     const nameOf = new Map(people.map((p) => [p.id, firstName(p.displayName)]));
     return rows.map((b) => {
@@ -322,6 +381,7 @@ export class BookingsService {
         plan: plans.find((p) => p.id === b.planId) ?? null,
         cancelledAt: b.cancelledAt?.toISOString() ?? null,
         lateCancel: b.lateCancel,
+        payment: this.paymentView(b, myRole, tutorRows.find((t) => t.userId === b.tutorId)),
         createdAt: b.createdAt.toISOString(),
       };
     });

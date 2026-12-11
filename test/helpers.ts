@@ -59,6 +59,8 @@ export async function createTestApp(env: Record<string, string> = {}): Promise<T
     ALLOWED_ORIGINS: 'http://localhost:3000',
     SESSION_COOKIE_SECURE: 'true',
     TRUST_PROXY: 'true',
+    // Most tests make students by phone; the tutors-only rule has its own test.
+    PHONE_SIGNUP: 'everyone',
     ...env,
   });
   const deps: AppDeps = {
