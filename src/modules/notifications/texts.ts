@@ -12,6 +12,8 @@ export interface NoticeVars {
   /** Subscription end date, e.g. "15.12.2026". */
   until?: string;
   strikes?: number;
+  /** Why UiLearn cancelled a lesson (written by the admin). */
+  reason?: string;
   link: string;
 }
 
@@ -30,6 +32,10 @@ export const notice: Record<string, (lang: Lang, v: NoticeVars) => Text> = {
     lang === 'kk'
       ? { subject: `UiLearn: сабақ болмайды — ${v.when}`, text: `${v.name} ${v.when} сабақты болдырмады.${footer(lang, v.link)}` }
       : { subject: `UiLearn: урок отменён — ${v.when}`, text: `${v.name} отменил(а) урок ${v.when}.${footer(lang, v.link)}` },
+  booking_cancelled_admin: (lang, v) =>
+    lang === 'kk'
+      ? { subject: `UiLearn: сабақ болмайды — ${v.when}`, text: `UiLearn ${v.when} сабағын (${v.name}) болдырмады.${v.reason ? ` Себебі: ${v.reason}` : ''}\nСұрақтар болса, осы хатқа жауап беріңіз.${footer(lang, v.link)}` }
+      : { subject: `UiLearn: урок отменён — ${v.when}`, text: `UiLearn отменил урок ${v.when} (${v.name}).${v.reason ? ` Причина: ${v.reason}` : ''}\nЕсли есть вопросы, ответьте на это письмо.${footer(lang, v.link)}` },
   booking_paid_marked: (lang, v) =>
     lang === 'kk'
       ? { subject: 'UiLearn: оқушы төлегенін белгіледі', text: `${v.name} ${v.when} сабағы үшін «Төледім» деп белгіледі. Kaspi-ді тексеріп, «Төлем алдым» басыңыз.${footer(lang, v.link)}` }

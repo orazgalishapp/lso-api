@@ -68,7 +68,7 @@ export interface BookingView {
   createdAt: string;
 }
 
-const CANCELLED = ['cancelled_by_student', 'cancelled_by_tutor'];
+const CANCELLED = ['cancelled_by_student', 'cancelled_by_tutor', 'cancelled_by_admin'];
 
 /** Things other modules (notifications) react to. */
 export type BookingEvent =
@@ -225,6 +225,30 @@ export class BookingsService {
     if (byTutor) await this.strikeCheck(byTutor);
     await this.onEvent({ type: 'booking.cancelled', bookingId: id, actorId: userId });
     return this.get(userId, id);
+  }
+
+  /**
+   * Admin cancels a lesson (e.g. after a complaint, or a tutor who cannot be reached). Both people get an email.
+   * Not a "late cancel" by anyone and no strike: the admin decided. Returns the row before and after for the audit log.
+   */
+  async adminCancel(adminId: string, id: string, reason: string) {
+    const now = this.clock.now();
+    const before = await this.db.transaction(async (tx) => {
+      const [b] = await tx.select().from(bookings).where(eq(bookings.id, id)).for('update');
+      if (!b) throw new ApiError(404, 'not_found', 'Lesson not found');
+      if (!(ACTIVE as readonly string[]).includes(b.status) || b.endsAt <= now) {
+        throw new ApiError(422, 'booking_not_cancellable', 'Only a lesson that is booked or running can be cancelled', { status: b.status });
+      }
+      await tx
+        .update(bookings)
+        .set({ status: 'cancelled_by_admin', cancelledAt: now, cancelledBy: adminId, cancelReason: reason, lateCancel: false, updatedAt: now })
+        .where(eq(bookings.id, id));
+      return b;
+    });
+    await this.recordings.sync(id);
+    await this.onEvent({ type: 'booking.cancelled', bookingId: id, actorId: adminId });
+    const [after] = await this.db.select().from(bookings).where(eq(bookings.id, id));
+    return { before: { status: before.status }, after: { status: after!.status, reason }, studentId: before.studentId, tutorId: before.tutorId };
   }
 
   async setRecordingConsent(userId: string, id: string, granted: boolean): Promise<BookingView> {

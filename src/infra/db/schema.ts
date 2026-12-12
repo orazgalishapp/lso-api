@@ -539,7 +539,7 @@ export const bookings = pgTable(
     kind: text('kind').notNull().default('regular'),
     startsAt: timestamp('starts_at', { withTimezone: true }).notNull(),
     endsAt: timestamp('ends_at', { withTimezone: true }).notNull(),
-    /** booked | in_progress | completed | cancelled_by_student | cancelled_by_tutor | no_show_student | no_show_tutor | missed (nobody came) | disputed */
+    /** booked | in_progress | completed | cancelled_by_student | cancelled_by_tutor | cancelled_by_admin | no_show_student | no_show_tutor | missed (nobody came) | disputed */
     status: text('status').notNull().default('booked'),
     /** LiveKit room name: `lesson_<id>`. */
     roomName: text('room_name').notNull(),
@@ -570,7 +570,7 @@ export const bookings = pgTable(
     check('bookings_kind_ck', sql`${t.kind} in ('regular','trial','admission_trial','b2b')`),
     check(
       'bookings_status_ck',
-      sql`${t.status} in ('booked','in_progress','completed','cancelled_by_student','cancelled_by_tutor','no_show_student','no_show_tutor','missed','disputed')`,
+      sql`${t.status} in ('booked','in_progress','completed','cancelled_by_student','cancelled_by_tutor','cancelled_by_admin','no_show_student','no_show_tutor','missed','disputed')`,
     ),
     check('bookings_source_ck', sql`${t.source} in ('catalog','tutor_invite')`),
     check('bookings_time_ck', sql`${t.endsAt} > ${t.startsAt}`),

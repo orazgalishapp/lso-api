@@ -10,6 +10,9 @@ import {
   adminAuditLog,
   bookings,
   complaints,
+  consentDocuments,
+  dataRequests,
+  userConsents,
   studentProfiles,
   tutorProfiles,
   tutorSubscriptionPayments,
@@ -20,6 +23,9 @@ import { SessionService } from '../auth/session.service.js';
 import { TutorAdminService } from '../tutors/tutor-admin.service.js';
 import { TutorStrikesService } from '../tutors/tutor-strikes.service.js';
 import { adminListSchema, adminStatusSchema, ComplaintsService } from '../complaints/complaints.service.js';
+import { BookingsService } from '../bookings/bookings.service.js';
+import { NotificationsService } from '../notifications/notifications.service.js';
+import { AccountDeletionService } from '../privacy/account-deletion.service.js';
 
 const ROLES = ['student', 'tutor', 'methodist', 'admin'] as const;
 export const listUsersSchema = z.strictObject({
@@ -43,6 +49,16 @@ export const documentCheckSchema = z.strictObject({
 export const refundSchema = z.strictObject({
   amountKzt: z.number().int().min(1).max(10_000_000),
   reason: z.string().trim().min(3).max(300),
+});
+export const adminCancelSchema = z.strictObject({ reason: z.string().trim().min(3).max(500) });
+export const adminDeleteSchema = z.strictObject({
+  /** How the person asked and how the admin checked it is them, e.g. "email from the account address 12.12". */
+  reason: z.string().trim().min(5).max(500),
+});
+export const dataRequestsQuerySchema = z.strictObject({
+  status: z.enum(['scheduled', 'cancelled', 'completed']).optional(),
+  kind: z.enum(['export', 'delete']).optional(),
+  limit: z.coerce.number().int().min(1).max(200).default(100),
 });
 export { adminListSchema as complaintsQuerySchema, adminStatusSchema as complaintStatusSchema };
 export const bookingsQuerySchema = z.strictObject({
@@ -71,7 +87,92 @@ export class AdminService {
     @Inject(TutorAdminService) private readonly tutorAdmin: TutorAdminService,
     @Inject(TutorStrikesService) private readonly strikes: TutorStrikesService,
     @Inject(ComplaintsService) private readonly complaintsSvc: ComplaintsService,
+    @Inject(BookingsService) private readonly bookingsSvc: BookingsService,
+    @Inject(NotificationsService) private readonly notificationsSvc: NotificationsService,
+    @Inject(AccountDeletionService) private readonly deletion: AccountDeletionService,
   ) {}
+
+  /** Admin cancels a lesson; both people get an email with the reason. */
+  async cancelBooking(ctx: AdminCtx, id: string, input: z.output<typeof adminCancelSchema>) {
+    if (!z.uuid().safeParse(id).success) throw new ApiError(404, 'not_found', 'Lesson not found');
+    const r = await this.bookingsSvc.adminCancel(ctx.adminId, id, input.reason);
+    await this.log(ctx, 'booking.cancel', r.studentId, { bookingId: id, tutorId: r.tutorId, before: r.before, after: r.after });
+    const [b] = await this.db.select().from(bookings).where(eq(bookings.id, id));
+    const names = await this.names([b!.studentId, b!.tutorId]);
+    return this.bookingRow(b!, names);
+  }
+
+  /** Every consent answer of one person, newest first (what, which version, yes/no, when, from where). Logged. */
+  async userConsents(ctx: AdminCtx, id: string) {
+    await this.user(id);
+    const rows = await this.db
+      .select({ c: userConsents, d: consentDocuments })
+      .from(userConsents)
+      .innerJoin(consentDocuments, eq(consentDocuments.id, userConsents.documentId))
+      .where(eq(userConsents.userId, id))
+      .orderBy(desc(userConsents.createdAt));
+    await this.log(ctx, 'user.consents_view', id);
+    return {
+      items: rows.map(({ c, d }) => ({
+        kind: d.kind,
+        version: d.version,
+        granted: c.granted,
+        source: c.source,
+        ip: c.ip,
+        createdAt: c.createdAt.toISOString(),
+      })),
+    };
+  }
+
+  /** Export and deletion requests: who, what, when it is due. Names only (no contacts). */
+  async dataRequests(input: z.output<typeof dataRequestsQuerySchema>) {
+    const where = and(
+      input.status ? eq(dataRequests.status, input.status) : undefined,
+      input.kind ? eq(dataRequests.kind, input.kind) : undefined,
+    );
+    const rows = await this.db.select().from(dataRequests).where(where).orderBy(desc(dataRequests.createdAt)).limit(input.limit);
+    const names = await this.names(rows.map((r) => r.userId));
+    return {
+      items: rows.map((r) => ({
+        id: r.id,
+        user: { id: r.userId, displayName: names.get(r.userId) ?? '' },
+        kind: r.kind,
+        status: r.status,
+        scheduledFor: iso(r.scheduledFor),
+        completedAt: iso(r.completedAt),
+        createdAt: r.createdAt.toISOString(),
+      })),
+    };
+  }
+
+  /** The person asked (outside the site) to delete their account: same 30-day path as doing it themselves. */
+  async deleteUser(ctx: AdminCtx, id: string, input: z.output<typeof adminDeleteSchema>) {
+    const u = await this.user(id);
+    if (id === ctx.adminId) throw new ApiError(422, 'validation_failed', 'You cannot delete your own account here');
+    const r = await this.deletion.requestByAdmin(id);
+    await this.log(ctx, 'user.delete_request', id, { reason: input.reason, before: { status: u.status }, after: { status: r.status, scheduledAt: r.scheduledAt } });
+    return r;
+  }
+
+  /**
+   * Read-only look at what this person sees in the app (to help them on the phone): their lessons, settings, consents.
+   * No way to act as them. Logged.
+   */
+  async viewAs(ctx: AdminCtx, id: string) {
+    const u = await this.user(id);
+    const [roles, upcoming, past, settings] = await Promise.all([
+      this.rolesOf([id]),
+      this.bookingsSvc.list(id, 'upcoming'),
+      this.bookingsSvc.list(id, 'past'),
+      this.notificationsSvc.getSettings(id),
+    ]);
+    await this.log(ctx, 'user.view_as', id);
+    return {
+      user: { id: u.id, displayName: u.displayName, uiLang: u.uiLang, status: u.status, roles: roles.get(id) ?? [] },
+      lessons: { upcoming, past },
+      notificationSettings: settings,
+    };
+  }
 
   async overview() {
     const now = this.clock.now();
@@ -217,6 +318,7 @@ export class AdminService {
   async setRole(ctx: AdminCtx, id: string, role: (typeof ROLES)[number], granted: boolean) {
     await this.user(id);
     if (!granted && role === 'admin' && id === ctx.adminId) throw new ApiError(422, 'validation_failed', 'You cannot remove your own admin role');
+    const before = (await this.rolesOf([id])).get(id) ?? [];
     if (granted) {
       await this.db.insert(userRoles).values({ userId: id, role, grantedBy: ctx.adminId }).onConflictDoNothing();
       if (role === 'tutor') await this.db.insert(tutorProfiles).values({ userId: id }).onConflictDoNothing();
@@ -224,7 +326,8 @@ export class AdminService {
     } else {
       await this.db.delete(userRoles).where(and(eq(userRoles.userId, id), eq(userRoles.role, role)));
     }
-    await this.log(ctx, granted ? 'role.grant' : 'role.revoke', id, { role });
+    const after = (await this.rolesOf([id])).get(id) ?? [];
+    await this.log(ctx, granted ? 'role.grant' : 'role.revoke', id, { role, before: { roles: before }, after: { roles: after } });
     return this.userDetail(ctx, id);
   }
 
@@ -241,7 +344,11 @@ export class AdminService {
         .where(eq(users.id, id));
       if (blocked) await this.sessions.revokeAllForUser(id, tx);
     });
-    await this.log(ctx, blocked ? 'user.block' : 'user.unblock', id, reason ? { reason } : undefined);
+    await this.log(ctx, blocked ? 'user.block' : 'user.unblock', id, {
+      ...(reason ? { reason } : {}),
+      before: { status: u.status },
+      after: { status: blocked ? 'blocked' : 'active' },
+    });
     return this.userDetail(ctx, id);
   }
 
@@ -271,14 +378,21 @@ export class AdminService {
   }
 
   async setTutorStatus(ctx: AdminCtx, id: string, status: z.output<typeof tutorStatusSchema>['status']) {
+    const [prev] = await this.db.select({ status: tutorProfiles.status }).from(tutorProfiles).where(eq(tutorProfiles.userId, id));
     await this.tutorAdmin.setStatus(id, status);
-    await this.log(ctx, 'tutor.status', id, { status });
+    await this.log(ctx, 'tutor.status', id, { status, before: { status: prev?.status ?? null }, after: { status } });
     return this.userDetail(ctx, id);
   }
 
   async addSubscription(ctx: AdminCtx, id: string, input: z.output<typeof subscriptionSchema>) {
+    const [prev] = await this.db.select({ paidUntil: tutorProfiles.subscriptionPaidUntil }).from(tutorProfiles).where(eq(tutorProfiles.userId, id));
     const r = await this.tutorAdmin.addSubscription(id, input.months, input.amountKzt, input.method, input.note);
-    await this.log(ctx, 'tutor.subscription', id, { ...input, paidUntil: r.paidUntil.toISOString() });
+    await this.log(ctx, 'tutor.subscription', id, {
+      ...input,
+      paidUntil: r.paidUntil.toISOString(),
+      before: { paidUntil: iso(prev?.paidUntil) },
+      after: { paidUntil: r.paidUntil.toISOString() },
+    });
     return { paidUntil: r.paidUntil.toISOString(), warning: r.warning, detail: await this.userDetail(ctx, id) };
   }
 

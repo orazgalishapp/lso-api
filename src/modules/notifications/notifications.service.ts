@@ -27,6 +27,7 @@ const SETTING_OF: Record<string, keyof Settings | null> = {
   booking_created: 'lessonUpdates',
   booking_cancelled: 'lessonUpdates',
   booking_paid_marked: 'lessonUpdates',
+  booking_cancelled_admin: null,
   lesson_reminder_24h: 'lessonReminders',
   lesson_reminder_1h: 'lessonReminders',
   subscription_7d: 'subscriptionReminders',
@@ -134,7 +135,10 @@ export class NotificationsService implements OnModuleInit {
     if (!b) return;
     const other = e.actorId === b.studentId ? b.tutorId : b.studentId;
     if (e.type === 'booking.created') await this.enqueue(b.tutorId, 'booking_created', `booking_created:${b.id}`, { bookingId: b.id });
-    if (e.type === 'booking.cancelled') await this.enqueue(other, 'booking_cancelled', `booking_cancelled:${b.id}`, { bookingId: b.id });
+    if (e.type === 'booking.cancelled' && b.status === 'cancelled_by_admin') {
+      // Cancelled by UiLearn: both people hear, with the reason.
+      for (const u of [b.studentId, b.tutorId]) await this.enqueue(u, 'booking_cancelled_admin', `booking_cancelled_admin:${b.id}:${u}`, { bookingId: b.id });
+    } else if (e.type === 'booking.cancelled') await this.enqueue(other, 'booking_cancelled', `booking_cancelled:${b.id}`, { bookingId: b.id });
     if (e.type === 'booking.paid_marked') await this.enqueue(b.tutorId, 'booking_paid_marked', `booking_paid_marked:${b.id}`, { bookingId: b.id });
   }
 
@@ -266,7 +270,7 @@ export class NotificationsService implements OnModuleInit {
       if (row.kind.startsWith('lesson_reminder') && b.status !== 'booked') return null;
       const otherId = b.studentId === u.id ? b.tutorId : b.studentId;
       const [o] = await this.db.select({ displayName: users.displayName }).from(users).where(eq(users.id, otherId));
-      vars = { ...vars, name: firstName(o?.displayName ?? ''), when: localWhen(b.startsAt) };
+      vars = { ...vars, name: firstName(o?.displayName ?? ''), when: localWhen(b.startsAt), reason: b.cancelReason ?? '' };
     }
     if (p.until) vars = { ...vars, until: localDay(new Date(p.until)), link: `${site}/${lang}/app/lessons/schedule` };
     if (row.kind === 'admin_tutor_strikes' && p.tutorId) {

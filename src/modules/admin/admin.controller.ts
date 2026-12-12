@@ -5,6 +5,9 @@ import { parseBody } from '../../common/validation.js';
 import { SessionGuard } from '../auth/session.guard.js';
 import { AdminGuard } from './admin.guard.js';
 import {
+  adminCancelSchema,
+  adminDeleteSchema,
+  dataRequestsQuerySchema,
   AdminService,
   blockSchema,
   bookingsQuerySchema,
@@ -117,6 +120,34 @@ export class AdminController {
   @HttpCode(200)
   documentCheck(@Param('id') id: string, @Body() body: unknown, @Req() req: AppRequest, @Res({ passthrough: true }) res: Response) {
     return this.admin.documentCheck(this.ctx(req, res), id, parseBody(documentCheckSchema, body));
+  }
+
+  @Post('bookings/:id/cancel')
+  @HttpCode(200)
+  cancelBooking(@Param('id') id: string, @Body() body: unknown, @Req() req: AppRequest, @Res({ passthrough: true }) res: Response) {
+    return this.admin.cancelBooking(this.ctx(req, res), id, parseBody(adminCancelSchema, body));
+  }
+
+  @Get('users/:id/consents')
+  userConsents(@Param('id') id: string, @Req() req: AppRequest, @Res({ passthrough: true }) res: Response) {
+    return this.admin.userConsents(this.ctx(req, res), id);
+  }
+
+  @Get('users/:id/view')
+  viewAs(@Param('id') id: string, @Req() req: AppRequest, @Res({ passthrough: true }) res: Response) {
+    return this.admin.viewAs(this.ctx(req, res), id);
+  }
+
+  @Post('users/:id/delete')
+  @HttpCode(200)
+  deleteUser(@Param('id') id: string, @Body() body: unknown, @Req() req: AppRequest, @Res({ passthrough: true }) res: Response) {
+    return this.admin.deleteUser(this.ctx(req, res), id, parseBody(adminDeleteSchema, body));
+  }
+
+  @Get('data-requests')
+  dataRequests(@Query() q: unknown, @Req() req: AppRequest, @Res({ passthrough: true }) res: Response) {
+    this.ctx(req, res);
+    return this.admin.dataRequests(parseBody(dataRequestsQuerySchema, q));
   }
 
   @Post('subscription-payments/:id/refund')

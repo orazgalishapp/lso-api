@@ -42,6 +42,22 @@ export class AccountDeletionService {
 
   async request(userId: string, sessionId: string, res: Response) {
     await this.reauth.require(sessionId);
+    const r = await this.schedule(userId);
+    await this.reauth.consume(sessionId);
+    this.sessions.clearCookie(res);
+    return r;
+  }
+
+  /**
+   * The person asked UiLearn to delete their account (by email, phone, letter) and the admin checked it is them.
+   * Same as the person doing it themselves: 30 days to change their mind (they can sign in and cancel), sessions end,
+   * an email is sent. The admin's reason goes to the audit log, not here.
+   */
+  async requestByAdmin(userId: string) {
+    return this.schedule(userId);
+  }
+
+  private async schedule(userId: string) {
     const now = this.clock.now();
     const scheduledAt = new Date(now.getTime() + RULES.deletionGraceDays * DAY);
     const user = await this.db.transaction(async (tx) => {
@@ -61,8 +77,6 @@ export class AccountDeletionService {
       await this.sessions.revokeAllForUser(userId, tx);
       return u;
     });
-    await this.reauth.consume(sessionId);
-    this.sessions.clearCookie(res);
     if (user.email) {
       const lang = user.uiLang as Lang;
       const date = localDate(scheduledAt, RULES.timezone);

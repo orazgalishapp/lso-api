@@ -1,0 +1,2 @@
+ALTER TABLE "bookings" DROP CONSTRAINT "bookings_status_ck";--> statement-breakpoint
+ALTER TABLE "bookings" ADD CONSTRAINT "bookings_status_ck" CHECK ("bookings"."status" in ('booked','in_progress','completed','cancelled_by_student','cancelled_by_tutor','cancelled_by_admin','no_show_student','no_show_tutor','missed','disputed'));

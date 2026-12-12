@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: LSO English API
-  version: 0.14.0
+  version: 0.15.0
   summary: Public API used by the LSO English website (Next.js).
   description: |
     Design-first contract between `lso-api` (NestJS) and `lso-web` (Next.js).
@@ -2011,6 +2011,120 @@ paths:
         '401': { $ref: '#/components/responses/Unauthorized' }
         '403': { $ref: '#/components/responses/Forbidden' }
 
+  /v1/admin/bookings/{id}/cancel:
+    post:
+      tags: [admin]
+      operationId: adminCancelBooking
+      summary: Cancel a booked or running lesson (both people get an email with the reason; no strike for anyone)
+      security:
+        - sessionCookie: []
+      parameters:
+        - $ref: '#/components/parameters/XLsoClient'
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, additionalProperties: false, required: [reason], properties: { reason: { type: string, minLength: 3, maxLength: 500 } } }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AdminBooking' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '422': { $ref: '#/components/responses/Unprocessable' }
+
+  /v1/admin/users/{id}/consents:
+    get:
+      tags: [admin]
+      operationId: adminUserConsents
+      summary: Every consent answer of one person, newest first (logged)
+      security:
+        - sessionCookie: []
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { type: object, required: [items], properties: { items: { type: array, items: { $ref: '#/components/schemas/AdminConsent' } } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /v1/admin/users/{id}/view:
+    get:
+      tags: [admin]
+      operationId: adminViewAs
+      summary: Read-only look at what this person sees (lessons, email settings). No acting as them. Logged.
+      security:
+        - sessionCookie: []
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AdminViewAs' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /v1/admin/users/{id}/delete:
+    post:
+      tags: [admin]
+      operationId: adminDeleteUser
+      summary: The person asked outside the site to delete their account; same 30-day path as doing it themselves
+      description: Refused with 422 `account_has_future_lessons` while a teacher has future lessons, and `validation_failed` for your own account.
+      security:
+        - sessionCookie: []
+      parameters:
+        - $ref: '#/components/parameters/XLsoClient'
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, additionalProperties: false, required: [reason], properties: { reason: { type: string, minLength: 5, maxLength: 500, description: 'How they asked and how you checked it is them' } } }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { type: object, required: [status, scheduledAt], properties: { status: { type: string, enum: [deleting] }, scheduledAt: { type: string, format: date-time } } }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '422': { $ref: '#/components/responses/Unprocessable' }
+
+  /v1/admin/data-requests:
+    get:
+      tags: [admin]
+      operationId: adminDataRequests
+      summary: Data export and account deletion requests
+      security:
+        - sessionCookie: []
+      parameters:
+        - { name: status, in: query, schema: { type: string, enum: [scheduled, cancelled, completed] } }
+        - { name: kind, in: query, schema: { type: string, enum: [export, delete] } }
+        - { name: limit, in: query, schema: { type: integer, minimum: 1, maximum: 200, default: 100 } }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { type: object, required: [items], properties: { items: { type: array, items: { $ref: '#/components/schemas/AdminDataRequest' } } } }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+
 components:
   securitySchemes:
     sessionCookie:
@@ -2891,7 +3005,7 @@ components:
       description: |
         After the room closes the lesson gets its outcome from who entered: both → `completed`; only the student →
         `no_show_tutor`; only the tutor → `no_show_student`; nobody → `missed`.
-      enum: [booked, in_progress, completed, cancelled_by_student, cancelled_by_tutor, no_show_student, no_show_tutor, missed, disputed]
+      enum: [booked, in_progress, completed, cancelled_by_student, cancelled_by_tutor, cancelled_by_admin, no_show_student, no_show_tutor, missed, disputed]
 
     Booking:
       type: object
@@ -3216,3 +3330,47 @@ components:
         lessonReminders: { type: boolean, description: 24 hours and 1 hour before a lesson }
         lessonUpdates: { type: boolean, description: 'New booking (tutor), cancellation (the other side), "I paid" (tutor)' }
         subscriptionReminders: { type: boolean, description: 'Tutors: 7 days and 1 day before the UiLearn subscription ends, and when it has ended' }
+
+    AdminConsent:
+      type: object
+      required: [kind, version, granted, source, ip, createdAt]
+      properties:
+        kind: { $ref: '#/components/schemas/ConsentKind' }
+        version: { type: string }
+        granted: { type: boolean }
+        source: { type: string, description: 'signup | settings | lesson | company_join' }
+        ip: { type: [string, 'null'] }
+        createdAt: { type: string, format: date-time }
+
+    AdminDataRequest:
+      type: object
+      required: [id, user, kind, status, scheduledFor, completedAt, createdAt]
+      properties:
+        id: { type: string, format: uuid }
+        user: { type: object, required: [id, displayName], properties: { id: { type: string, format: uuid }, displayName: { type: string } } }
+        kind: { type: string, enum: [export, delete] }
+        status: { type: string, enum: [scheduled, cancelled, completed] }
+        scheduledFor: { type: [string, 'null'], format: date-time }
+        completedAt: { type: [string, 'null'], format: date-time }
+        createdAt: { type: string, format: date-time }
+
+    AdminViewAs:
+      type: object
+      required: [user, lessons, notificationSettings]
+      properties:
+        user:
+          type: object
+          required: [id, displayName, uiLang, status, roles]
+          properties:
+            id: { type: string, format: uuid }
+            displayName: { type: string }
+            uiLang: { type: string, enum: [kk, ru] }
+            status: { type: string }
+            roles: { type: array, items: { type: string } }
+        lessons:
+          type: object
+          required: [upcoming, past]
+          properties:
+            upcoming: { type: array, items: { $ref: '#/components/schemas/Booking' } }
+            past: { type: array, items: { $ref: '#/components/schemas/Booking' } }
+        notificationSettings: { $ref: '#/components/schemas/NotificationSettings' }
