@@ -15,3 +15,9 @@ One line per change, newest last. Details: `git log`, and the vault folder `10 �
 - 2026-12-11 `101cd58` Admin area with action log, `make-admin` command.
 - 2026-12-12 `e5858cf` `test-lesson` admin command for trying the video room.
 - 2026-12-12 Script to set the SMTP password on the server; this changelog.
+- 2026-12-12 `8251bd0` Lawyer tasks Б1–Б9: complaints, my consents, invite links, lesson outcomes (no-show), refunds, document check, retention.
+- 2026-12-12 `2908818` Email notifications and reminders; tutor subscription reminders; lapsed tutor leaves the catalogue.
+- 2026-12-12 `cc66c64` Encrypted off-site backups, monthly restore test, Telegram alerts, S3 recordings, security headers, common passwords.
+- 2026-12-12 `85b846f` Admin: cancel a lesson, consent history, data requests, delete on request, view as user, before/after in the log.
+- 2026-12-12 `a9d9274` AI gateway and AI lesson builder (fake AI until decision №4).
+- 2026-12-12 `df69df7` Level test, my words, my mistakes, progress, plan limits in one place.

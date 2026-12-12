@@ -5,7 +5,7 @@ Backend for LSO English: a NestJS modular monolith on PostgreSQL 16 (+ pgvector)
 Product and design docs (Russian) live in the Obsidian vault, folder `10 Бэкенд/`:
 data model, accounts and sign-in, API rules, first endpoints, open decisions.
 
-## What is implemented (step 4)
+## What is implemented
 
 | Area | Endpoints |
 |---|---|
@@ -24,7 +24,15 @@ data model, accounts and sign-in, API rules, first endpoints, open decisions.
 | B2B requests | `POST /v1/b2b-leads` |
 | Video: "check camera and microphone" room | `POST /v1/video/device-check` |
 | Webhooks from LiveKit (signed, saved in `webhook_events`) | `POST /v1/webhooks/livekit` |
-| Health (not in the public contract) | `GET /health` |
+| My consents (see, give, withdraw optional ones) | `GET /v1/me/consents`, `POST /v1/me/consents` |
+| Complaints about a lesson (both sides; admin resolves) | `POST/GET /v1/bookings/{id}/complaints`, `POST /v1/complaints/{id}/reply` |
+| Email settings (reminders 24 h / 1 h, lesson updates, subscription) | `GET/PUT /v1/me/notification-settings` |
+| AI lesson builder (teacher subscription; fake AI until decision №4) | `POST /v1/lesson-plans/generate` |
+| Level test A1–B1 (adaptive, resume within 24 h, once in 30 days) | `POST/GET /v1/level-test`, `POST /v1/level-test/{id}/answers` |
+| My words (spaced repetition), my mistakes | `/v1/me/words…`, `POST /v1/me/words/{id}/review`, `/v1/me/mistakes…` |
+| Progress (streak, minutes, lessons, level history) | `GET /v1/me/progress`, `POST /v1/me/activity` |
+| Admin: users, tutors, lessons, payments, refunds, complaints, document check, cancel a lesson, consent history, data requests, delete on request, view as user, audit log | `/v1/admin/…` |
+| Health: database, KeyDB, LiveKit (not in the public contract) | `GET /health` |
 
 The contract is [`openapi/openapi.yaml`](openapi/openapi.yaml). **Change it first, then the code.**
 The tests validate every response against it, and check that the error-code list matches `src/common/errors.ts`.
@@ -78,8 +86,17 @@ voice AI teacher rooms (an AI agent joins instead of a tutor).
 ## Jobs
 
 ```bash
-npm run jobs:purge   # anonymise accounts whose 30-day deletion period is over, delete old webhook events; run hourly
+npm run jobs   # every 5 min on the server (compose service `purge`): close finished lessons (completed / no-show / missed),
+               # send emails and reminders, anonymise deleted accounts, delete old recordings and webhook events,
+               # trim journals (consents 3 y after deletion, admin log 3 y, codes 90 d, ended sessions 30 d)
 ```
+
+## AI
+
+All model calls go through `AiGatewayService` (`src/modules/ai`): plan limits, personal data removed, a pseudonym
+instead of the person, the answer checked against a schema, usage logged (tokens, cost in tiyn; never the text).
+`AI_PROVIDER=fake` (default) answers locally. `anthropic` (official SDK, `AI_MODEL`, default `claude-opus-5-5`) needs
+`ANTHROPIC_API_KEY` and `AI_EXTERNAL_APPROVED=true`; the config refuses to start without both (decision №4 first).
 
 ## Admin
 
@@ -109,7 +126,7 @@ On the server: `docker compose exec api node dist/scripts/admin.js tutors`.
 ## Tests
 
 ```bash
-npm test          # 132 tests, no Docker needed
+npm test          # 169 tests, no Docker needed
 npm run typecheck
 ```
 
@@ -146,6 +163,5 @@ test/                     end-to-end and unit tests
   (`src/infra/messaging`, `src/common/captcha.ts`), implementations log only.
 - Redis cache for sessions (sessions are read from Postgres on each request; fine at this scale).
 - Per-browser SMS limit (needs a device cookie, agreed with the Frontend chat).
-- Full common-password list: set `PASSWORD_DENYLIST_PATH` to a ~100k-line file.
 - Companies and HR, billing. Data export is built on request (move to a background job + 24 h link when data grows).
-- Behind the Next.js proxy, set `TRUST_PROXY` so client IPs (used for rate limits) are correct.
+- Course (modules → lessons → steps), chat with Асель, games and stories: next (vault `10 Бэкенд/12 План`).
