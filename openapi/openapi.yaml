@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: LSO English API
-  version: 0.13.0
+  version: 0.14.0
   summary: Public API used by the LSO English website (Next.js).
   description: |
     Design-first contract between `lso-api` (NestJS) and `lso-web` (Next.js).
@@ -1964,6 +1964,53 @@ paths:
         '404': { $ref: '#/components/responses/NotFound' }
         '422': { $ref: '#/components/responses/Unprocessable' }
 
+  /v1/me/notification-settings:
+    get:
+      tags: [me]
+      operationId: getNotificationSettings
+      summary: Which emails I get
+      security:
+        - sessionCookie: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/NotificationSettings' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+    put:
+      tags: [me]
+      operationId: setNotificationSettings
+      summary: Switch email groups on or off (fields left out stay as they are)
+      description: |
+        Emails about complaints and from the admin cannot be switched off. Emails are sent within ~5 minutes of the event
+        (the background jobs run every 5 minutes); reminders 24 hours and 1 hour before a lesson.
+      security:
+        - sessionCookie: []
+      parameters:
+        - $ref: '#/components/parameters/XLsoClient'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              properties:
+                lessonReminders: { type: boolean }
+                lessonUpdates: { type: boolean }
+                subscriptionReminders: { type: boolean }
+      responses:
+        '200':
+          description: Saved
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/NotificationSettings' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+
 components:
   securitySchemes:
     sessionCookie:
@@ -3161,3 +3208,11 @@ components:
             startsAt: { type: string, format: date-time }
             studentPaidAt: { type: [string, 'null'], format: date-time }
             tutorReceivedAt: { type: [string, 'null'], format: date-time }
+
+    NotificationSettings:
+      type: object
+      required: [lessonReminders, lessonUpdates, subscriptionReminders]
+      properties:
+        lessonReminders: { type: boolean, description: 24 hours and 1 hour before a lesson }
+        lessonUpdates: { type: boolean, description: 'New booking (tutor), cancellation (the other side), "I paid" (tutor)' }
+        subscriptionReminders: { type: boolean, description: 'Tutors: 7 days and 1 day before the UiLearn subscription ends, and when it has ended' }

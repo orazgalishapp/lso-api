@@ -71,6 +71,13 @@
       "when": 1797107906734,
       "tag": "0009_legal_tasks",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1797108557923,
+      "tag": "0010_notifications",
+      "breakpoints": true
     }
   ]
 }

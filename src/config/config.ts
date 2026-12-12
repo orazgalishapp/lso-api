@@ -21,6 +21,8 @@ const schema = z
           .filter(Boolean),
       ),
     SESSION_COOKIE_SECURE: bool.default(true),
+    /** The website address, for links in emails. */
+    SITE_URL: z.url().default('http://localhost:3000'),
     TRUST_PROXY: z.string().default('loopback'),
     SMS_PROVIDER: z.enum(['log']).default('log'),
     /**
@@ -177,6 +179,17 @@ export const RULES = {
     /** Lesson plans one tutor can keep. */
     maxPlansPerTutor: 200,
     joinsPerUserPerHour: 60,
+  },
+  /** Notification emails. */
+  notifications: {
+    /** Lesson reminders: this long before the start (each only if the lesson was booked earlier than that). */
+    reminderHours: [24, 1],
+    /** Tutor subscription: days before the end (and on the day it ends). */
+    subscriptionDays: [7, 1],
+    maxAttempts: 5,
+    /** Retry after 5, 10, 20, 40 minutes. */
+    retryBaseMin: 5,
+    batch: 100,
   },
   /** Complaints about a lesson (offer for students п. 5). */
   complaints: { windowDays: 14, textMax: 2000, replyMax: 2000, perUserPerDay: 10 },

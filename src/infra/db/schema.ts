@@ -680,3 +680,51 @@ export const complaints = pgTable(
     check('complaints_status_ck', sql`${t.status} in ('new','in_review','resolved','rejected')`),
   ],
 );
+
+// ---------------------------------------------------------------- notifications
+
+/**
+ * Outgoing notifications (email for now), a queue in Postgres: the jobs runner claims due rows with
+ * FOR UPDATE SKIP LOCKED, sends, and retries with backoff. `dedupe_key` is unique, so the same event never sends twice.
+ * Chosen over BullMQ: no extra process, works the same on KeyDB, survives restarts, easy to see for an admin.
+ */
+export const notifications = pgTable(
+  'notifications',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    userId: uuid('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    /** booking_created | booking_cancelled | booking_paid_marked | lesson_reminder_24h | lesson_reminder_1h | subscription_7d | … */
+    kind: text('kind').notNull(),
+    dedupeKey: text('dedupe_key').notNull(),
+    channel: text('channel').notNull().default('email'),
+    /** Ids and times only (no names or contacts): the text is built when sending, in the person's language. */
+    payload: jsonb('payload').$type<Record<string, unknown>>().notNull(),
+    /** queued | sending | sent | skipped | failed */
+    status: text('status').notNull().default('queued'),
+    attempts: integer('attempts').notNull().default(0),
+    sendAfter: timestamp('send_after', { withTimezone: true }).notNull(),
+    sentAt: timestamp('sent_at', { withTimezone: true }),
+    lastError: text('last_error'),
+    ...timestamps,
+  },
+  (t) => [
+    uniqueIndex('notifications_dedupe_uq').on(t.dedupeKey),
+    index('notifications_due_ix').on(t.status, t.sendAfter),
+    index('notifications_user_ix').on(t.userId, t.createdAt),
+    check('notifications_status_ck', sql`${t.status} in ('queued','sending','sent','skipped','failed')`),
+    check('notifications_channel_ck', sql`${t.channel} in ('email')`),
+  ],
+);
+
+/** What a person wants to receive. No row = defaults (everything on). */
+export const notificationSettings = pgTable('notification_settings', {
+  userId: uuid('user_id')
+    .primaryKey()
+    .references(() => users.id, { onDelete: 'cascade' }),
+  lessonReminders: boolean('lesson_reminders').notNull().default(true),
+  lessonUpdates: boolean('lesson_updates').notNull().default(true),
+  subscriptionReminders: boolean('subscription_reminders').notNull().default(true),
+  ...timestamps,
+});

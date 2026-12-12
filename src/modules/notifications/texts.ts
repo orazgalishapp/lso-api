@@ -1,0 +1,70 @@
+import type { Lang } from '../../infra/messaging/senders.js';
+
+/**
+ * Notification emails (kk / ru). Drafts: the Kazakh texts need a native speaker's review.
+ * Only first names, times and links: no phone numbers, emails or Kaspi details in emails.
+ */
+export interface NoticeVars {
+  /** The other person's first name. */
+  name?: string;
+  /** Lesson start, Almaty time, e.g. "15.12, 19:00". */
+  when?: string;
+  /** Subscription end date, e.g. "15.12.2026". */
+  until?: string;
+  strikes?: number;
+  link: string;
+}
+
+type Text = { subject: string; text: string };
+const footer = (lang: Lang, link: string) =>
+  lang === 'kk'
+    ? `\n\n${link}\n\nХабарламаларды баптауларда өшіруге болады. UiLearn`
+    : `\n\n${link}\n\nУведомления можно отключить в настройках. UiLearn`;
+
+export const notice: Record<string, (lang: Lang, v: NoticeVars) => Text> = {
+  booking_created: (lang, v) =>
+    lang === 'kk'
+      ? { subject: `UiLearn: жаңа сабақ — ${v.when}`, text: `${v.name} сізге ${v.when} сабаққа жазылды.${footer(lang, v.link)}` }
+      : { subject: `UiLearn: новый урок — ${v.when}`, text: `${v.name} записался(-ась) к вам на урок ${v.when}.${footer(lang, v.link)}` },
+  booking_cancelled: (lang, v) =>
+    lang === 'kk'
+      ? { subject: `UiLearn: сабақ болмайды — ${v.when}`, text: `${v.name} ${v.when} сабақты болдырмады.${footer(lang, v.link)}` }
+      : { subject: `UiLearn: урок отменён — ${v.when}`, text: `${v.name} отменил(а) урок ${v.when}.${footer(lang, v.link)}` },
+  booking_paid_marked: (lang, v) =>
+    lang === 'kk'
+      ? { subject: 'UiLearn: оқушы төлегенін белгіледі', text: `${v.name} ${v.when} сабағы үшін «Төледім» деп белгіледі. Kaspi-ді тексеріп, «Төлем алдым» басыңыз.${footer(lang, v.link)}` }
+      : { subject: 'UiLearn: ученик отметил оплату', text: `${v.name} отметил(а) «Я оплатил(а)» за урок ${v.when}. Проверьте Kaspi и нажмите «Оплату получил(а)».${footer(lang, v.link)}` },
+  lesson_reminder_24h: (lang, v) =>
+    lang === 'kk'
+      ? { subject: `UiLearn: ертең сабақ — ${v.when}`, text: `Еске саламыз: ${v.name} екеуіңіздің сабағыңыз ${v.when}.${footer(lang, v.link)}` }
+      : { subject: `UiLearn: завтра урок — ${v.when}`, text: `Напоминаем: урок с ${v.name} — ${v.when}.${footer(lang, v.link)}` },
+  lesson_reminder_1h: (lang, v) =>
+    lang === 'kk'
+      ? { subject: 'UiLearn: сабақ бір сағаттан кейін', text: `${v.name} екеуіңіздің сабағыңыз ${v.when} басталады. Бөлме 10 минут бұрын ашылады.${footer(lang, v.link)}` }
+      : { subject: 'UiLearn: урок через час', text: `Урок с ${v.name} начнётся в ${v.when}. Комната откроется за 10 минут.${footer(lang, v.link)}` },
+  subscription_7d: (lang, v) =>
+    lang === 'kk'
+      ? { subject: 'UiLearn: жазылым 7 күннен кейін аяқталады', text: `UiLearn жазылымыңыз ${v.until} дейін төленген. Оқушылар сізді каталогта көре беруі үшін уақытында төлеңіз.${footer(lang, v.link)}` }
+      : { subject: 'UiLearn: подписка закончится через 7 дней', text: `Ваша подписка UiLearn оплачена до ${v.until}. Оплатите вовремя, чтобы ученики продолжали видеть вас в каталоге.${footer(lang, v.link)}` },
+  subscription_1d: (lang, v) =>
+    lang === 'kk'
+      ? { subject: 'UiLearn: жазылым ертең аяқталады', text: `UiLearn жазылымыңыз ${v.until} аяқталады. Содан кейін жаңа оқушылар сізге жазыла алмайды (бұрынғы сабақтар қалады).${footer(lang, v.link)}` }
+      : { subject: 'UiLearn: подписка заканчивается завтра', text: `Ваша подписка UiLearn заканчивается ${v.until}. После этого новые ученики не смогут записаться (уже назначенные уроки останутся).${footer(lang, v.link)}` },
+  subscription_ended: (lang, v) =>
+    lang === 'kk'
+      ? { subject: 'UiLearn: жазылым аяқталды', text: `UiLearn жазылымыңыз аяқталды, сіз каталогта көрінбейсіз. Бұрын жазылған сабақтар өтеді. Төлегеннен кейін профиль қайта көрінеді.${footer(lang, v.link)}` }
+      : { subject: 'UiLearn: подписка закончилась', text: `Ваша подписка UiLearn закончилась, вас не видно в каталоге. Уже назначенные уроки состоятся. После оплаты профиль снова появится.${footer(lang, v.link)}` },
+  complaint_received: (lang, v) =>
+    lang === 'kk'
+      ? { subject: 'UiLearn: сабақ туралы шағым', text: `${v.when} сабағы туралы шағым келді. Жауап жазуға болады — әкімші екі жақты да қарайды.${footer(lang, v.link)}` }
+      : { subject: 'UiLearn: жалоба по уроку', text: `По уроку ${v.when} поступила жалоба. Вы можете ответить — администратор рассмотрит обе стороны.${footer(lang, v.link)}` },
+  complaint_status: (lang, v) =>
+    lang === 'kk'
+      ? { subject: 'UiLearn: шағым бойынша шешім', text: `${v.when} сабағы туралы шағым бойынша әкімші шешім қабылдады.${footer(lang, v.link)}` }
+      : { subject: 'UiLearn: решение по жалобе', text: `Администратор принял решение по жалобе на урок ${v.when}.${footer(lang, v.link)}` },
+  admin_complaint: (_lang, v) => ({ subject: 'UiLearn админ: новая жалоба', text: `Новая жалоба по уроку ${v.when}.\n\n${v.link}` }),
+  admin_tutor_strikes: (_lang, v) => ({
+    subject: 'UiLearn админ: преподаватель пропускает уроки',
+    text: `${v.name}: ${v.strikes} неявки или поздние отмены за 30 дней. Решение за вами (автоматически ничего не отключено).\n\n${v.link}`,
+  }),
+};
