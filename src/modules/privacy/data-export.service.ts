@@ -20,6 +20,11 @@ import {
   userConsents,
   userRoles,
   users,
+  aiUsage,
+  dailyActivity,
+  testAttempts,
+  userMistakes,
+  userWords,
 } from '../../infra/db/schema.js';
 import { ChallengeService } from '../auth/challenge.service.js';
 import { RecordingsService } from '../bookings/recordings.service.js';
@@ -184,6 +189,19 @@ export class DataExportService {
         })),
       ),
     };
+    // Learning: words, mistakes, level tests, practice days, AI usage (no texts are stored).
+    const [words, mistakes, tests, days, ai] = await Promise.all([
+      this.db.select().from(userWords).where(eq(userWords.userId, userId)),
+      this.db.select().from(userMistakes).where(eq(userMistakes.userId, userId)),
+      this.db.select().from(testAttempts).where(eq(testAttempts.userId, userId)),
+      this.db.select().from(dailyActivity).where(eq(dailyActivity.userId, userId)),
+      this.db.select().from(aiUsage).where(eq(aiUsage.userId, userId)),
+    ]);
+    files['my_words.json'] = json(words.map((w) => ({ en: w.en, tr: w.tr, example: w.example, source: w.source, dueAt: w.dueAt, reps: w.reps, added: w.createdAt })));
+    files['my_mistakes.json'] = json(mistakes.map((m) => ({ topic: m.tag, wrong: m.wrong, right: m.right, source: m.source, markedBy: m.markedBy, at: m.createdAt })));
+    files['level_tests.json'] = json(tests.map((x) => ({ status: x.status, level: x.resultLevel, scores: x.scores, weakTopics: x.weakTags, started: x.createdAt, finished: x.finishedAt })));
+    files['practice_days.json'] = json(days.map((d) => ({ day: d.day, minutes: d.minutes, speakingMinutes: d.speakingMinutes })));
+    files['ai_usage.json'] = json(ai.map((a) => ({ feature: a.feature, provider: a.provider, model: a.model, ok: a.ok, at: a.createdAt })));
     const zip = zipSync(files, { level: 6, mtime: now });
     await this.db.insert(dataRequests).values({ userId, kind: 'export', status: 'completed', completedAt: now, createdAt: now, updatedAt: now });
     return { filename: `lso-my-data-${now.toISOString().slice(0, 10)}.zip`, zip };

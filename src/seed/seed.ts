@@ -1,6 +1,7 @@
 import { and, eq } from 'drizzle-orm';
 import type { Db } from '../infra/db/db.js';
-import { consentDocuments, tariffLimits, tariffPrices, tariffs } from '../infra/db/schema.js';
+import { consentDocuments, tariffLimits, tariffPrices, tariffs, testQuestions } from '../infra/db/schema.js';
+import { testQuestionsSeed } from './test-questions.js';
 import { consentDocumentsSeed, tariffsSeed } from './data.js';
 
 /** Seeded prices are valid from a fixed date, not from the moment the seed ran. */
@@ -31,6 +32,20 @@ export async function seedReferenceData(db: Db) {
           .where(and(eq(tariffLimits.tariffCode, t.code), eq(tariffLimits.feature, feature)));
         if (existing.length === 0) await tx.insert(tariffLimits).values({ tariffCode: t.code, feature, value });
       }
+    }
+    // Level test bank: missing questions are added by code; edited ones are kept (the methodist owns them).
+    for (const q of testQuestionsSeed) {
+      await tx
+        .insert(testQuestions)
+        .values({
+          code: q.code,
+          section: q.section,
+          level: q.level,
+          type: 'choice',
+          body: { question: q.q, options: q.o, answer: q.a, explain: { kk: q.kk, ru: q.ru } },
+          grammarTags: q.tags ?? [],
+        })
+        .onConflictDoNothing();
     }
   });
 }

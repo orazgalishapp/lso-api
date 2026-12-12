@@ -92,6 +92,13 @@
       "when": 1797109559175,
       "tag": "0012_ai_usage",
       "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1797109926098,
+      "tag": "0013_learning_core",
+      "breakpoints": true
     }
   ]
 }

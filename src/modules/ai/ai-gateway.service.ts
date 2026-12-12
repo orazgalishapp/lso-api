@@ -8,18 +8,19 @@ import { RateLimitService } from '../../common/rate-limit.service.js';
 import { CLOCK, CONFIG, DB } from '../../common/tokens.js';
 import { type AppConfig, RULES } from '../../config/config.js';
 import type { Db } from '../../infra/db/db.js';
-import { aiUsage, tariffLimits } from '../../infra/db/schema.js';
+import { aiUsage } from '../../infra/db/schema.js';
+import { EntitlementsService } from '../learning/entitlements.service.js';
 import { type AiProvider, AiProviderError, aiProviderFor } from './ai-provider.js';
 import { scrubPii } from './pii.js';
 
 export type AiFeature = 'lesson_plan' | 'chat' | 'game' | 'story';
 
-/** Which tariff limit row caps each feature per day, and the fallback when the row is missing. */
-const DAILY: Record<AiFeature, { tariff: string; feature: string; fallback: number }> = {
-  lesson_plan: { tariff: 'teacher', feature: 'ai_lesson_plans_per_day', fallback: RULES.ai.lessonPlansPerDay },
-  chat: { tariff: 'free', feature: 'ai_chat_sessions_per_day', fallback: 1 },
-  game: { tariff: 'free', feature: 'games_per_day', fallback: 3 },
-  story: { tariff: 'free', feature: 'stories_per_day', fallback: 3 },
+/** Which tariff limit caps each feature per day (EntitlementsService picks the person's tariff). */
+const DAILY: Record<AiFeature, string> = {
+  lesson_plan: 'ai_lesson_plans_per_day',
+  chat: 'ai_chat_sessions_per_day',
+  game: 'games_per_day',
+  story: 'stories_per_day',
 };
 
 export interface AiCall<T> {
@@ -48,6 +49,7 @@ export class AiGatewayService {
     @Inject(CLOCK) private readonly clock: Clock,
     @Inject(CONFIG) private readonly config: AppConfig,
     @Inject(RateLimitService) private readonly limits: RateLimitService,
+    @Inject(EntitlementsService) private readonly entitlements: EntitlementsService,
   ) {
     this.provider = aiProviderFor(config);
   }
@@ -58,13 +60,8 @@ export class AiGatewayService {
   }
 
   /** How many calls are left today for this feature (null = unlimited). */
-  async remainingToday(userId: string, feature: AiFeature, tariffCode?: string): Promise<{ used: number; max: number | null }> {
-    const d = DAILY[feature];
-    const [row] = await this.db
-      .select({ value: tariffLimits.value })
-      .from(tariffLimits)
-      .where(and(eq(tariffLimits.tariffCode, tariffCode ?? d.tariff), eq(tariffLimits.feature, d.feature)));
-    const max = row ? row.value : d.fallback;
+  async remainingToday(userId: string, feature: AiFeature): Promise<{ used: number; max: number | null }> {
+    const { max } = await this.entitlements.limit(userId, DAILY[feature]);
     const since = new Date(this.clock.now().getTime() - 86_400_000);
     const [used] = await this.db
       .select({ n: count() })

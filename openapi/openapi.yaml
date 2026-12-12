@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: LSO English API
-  version: 0.16.0
+  version: 0.17.0
   summary: Public API used by the LSO English website (Next.js).
   description: |
     Design-first contract between `lso-api` (NestJS) and `lso-web` (Next.js).
@@ -21,6 +21,8 @@ servers:
   - url: http://localhost:3001
     description: Local development
 tags:
+  - name: learning
+    description: Level test, my words, my mistakes, progress
   - name: legal
     description: Legal documents and consent versions
   - name: auth
@@ -2172,6 +2174,239 @@ paths:
         '401': { $ref: '#/components/responses/Unauthorized' }
         '403': { $ref: '#/components/responses/Forbidden' }
 
+  /v1/level-test:
+    post:
+      tags: [learning]
+      operationId: startLevelTest
+      summary: 'Start the level test, or resume the open one (kept 24 h)'
+      description: 'Once in 30 days after a finished test (`422 limit_reached`, `params.retakeAfter`).'
+      security:
+        - sessionCookie: []
+      parameters:
+        - $ref: '#/components/parameters/XLsoClient'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/LevelTest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '422': { $ref: '#/components/responses/Unprocessable' }
+    get:
+      tags: [learning]
+      operationId: getLevelTest
+      summary: 'The test in progress, or the latest result'
+      security:
+        - sessionCookie: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/LevelTest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /v1/level-test/{id}/answers:
+    post:
+      tags: [learning]
+      operationId: answerLevelTest
+      summary: 'Answer the question on screen (or "Не знаю"); returns the next question or the result'
+      description: 'Only the current question can be answered (`422 validation_failed`, `params.questionId` = the current one). Finishing sets the profile level (`levelSource: test`) and adds wrong grammar answers to my mistakes.'
+      security:
+        - sessionCookie: []
+      parameters:
+        - $ref: '#/components/parameters/XLsoClient'
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, additionalProperties: false, required: [questionId], properties: { questionId: { type: string, format: uuid }, choice: { type: integer, minimum: 0, maximum: 9 }, skipped: { type: boolean, default: false }, listens: { type: integer, minimum: 0, maximum: 2 }, ms: { type: integer, minimum: 0 } } }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/LevelTest' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '422': { $ref: '#/components/responses/Unprocessable' }
+
+  /v1/me/words:
+    get:
+      tags: [learning]
+      operationId: listMyWords
+      summary: 'My words (newest first), or the ones to review now (`due=true`, oldest due first)'
+      security:
+        - sessionCookie: []
+      parameters:
+        - { name: due, in: query, schema: { type: string, enum: ['true', 'false'], default: 'false' } }
+        - { name: limit, in: query, schema: { type: integer, minimum: 1, maximum: 200, default: 50 } }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/MyWords' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+    post:
+      tags: [learning]
+      operationId: addMyWord
+      summary: 'Add a word (the same word again returns the existing one)'
+      security:
+        - sessionCookie: []
+      parameters:
+        - $ref: '#/components/parameters/XLsoClient'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, additionalProperties: false, required: [en, tr], properties: { en: { type: string, minLength: 1, maxLength: 60 }, tr: { type: string, minLength: 1, maxLength: 80 }, example: { type: string, maxLength: 200 }, source: { type: string, enum: [lesson, ai_chat, story, game, tutor, self, test], default: self } } }
+      responses:
+        '201':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/MyWord' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '422': { $ref: '#/components/responses/Unprocessable' }
+        '429': { $ref: '#/components/responses/TooManyRequests' }
+
+  /v1/me/words/{id}/review:
+    post:
+      tags: [learning]
+      operationId: reviewMyWord
+      summary: 'One review: Не помню (again) / Трудно (hard) / Помню (good) / Легко (easy)'
+      security:
+        - sessionCookie: []
+      parameters:
+        - $ref: '#/components/parameters/XLsoClient'
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, additionalProperties: false, required: [grade], properties: { grade: { type: string, enum: [again, hard, good, easy] } } }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/MyWord' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /v1/me/words/{id}:
+    delete:
+      tags: [learning]
+      operationId: deleteMyWord
+      summary: 'Remove a word'
+      security:
+        - sessionCookie: []
+      parameters:
+        - $ref: '#/components/parameters/XLsoClient'
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        '204': { description: Done }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /v1/me/mistakes:
+    get:
+      tags: [learning]
+      operationId: getMyMistakes
+      summary: 'My mistakes by topic, and the latest ones'
+      security:
+        - sessionCookie: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/MyMistakes' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+    post:
+      tags: [learning]
+      operationId: addMyMistake
+      summary: '"В мои ошибки": add a mistake myself'
+      security:
+        - sessionCookie: []
+      parameters:
+        - $ref: '#/components/parameters/XLsoClient'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, additionalProperties: false, required: [tag, wrong, right], properties: { tag: { type: string, pattern: '^[a-z0-9_]{2,40}$' }, wrong: { type: string, minLength: 1, maxLength: 300 }, right: { type: string, minLength: 1, maxLength: 300 }, explain: { type: object, additionalProperties: false, properties: { kk: { type: string, maxLength: 500 }, ru: { type: string, maxLength: 500 } } } } }
+      responses:
+        '201':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/MyMistakes' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '429': { $ref: '#/components/responses/TooManyRequests' }
+
+  /v1/me/mistakes/{id}:
+    delete:
+      tags: [learning]
+      operationId: deleteMyMistake
+      summary: 'Remove a mistake from my profile'
+      security:
+        - sessionCookie: []
+      parameters:
+        - $ref: '#/components/parameters/XLsoClient'
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        '204': { description: Done }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /v1/me/progress:
+    get:
+      tags: [learning]
+      operationId: getMyProgress
+      summary: 'Progress page: streak, minutes (8 weeks), lessons done, words, mistakes, level history'
+      security:
+        - sessionCookie: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Progress' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+
+  /v1/me/activity:
+    post:
+      tags: [learning]
+      operationId: recordActivity
+      summary: 'Report practice time (call every few minutes while practising; Almaty day)'
+      security:
+        - sessionCookie: []
+      parameters:
+        - $ref: '#/components/parameters/XLsoClient'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, additionalProperties: false, required: [minutes], properties: { minutes: { type: integer, minimum: 1, maximum: 30 }, speakingMinutes: { type: integer, minimum: 0, maximum: 30, default: 0 } } }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Progress' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+
 components:
   securitySchemes:
     sessionCookie:
@@ -3466,3 +3701,102 @@ components:
             upcoming: { type: array, items: { $ref: '#/components/schemas/Booking' } }
             past: { type: array, items: { $ref: '#/components/schemas/Booking' } }
         notificationSettings: { $ref: '#/components/schemas/NotificationSettings' }
+
+    LevelTest:
+      type: object
+      additionalProperties: false
+      required: [id, status, expiresAt, progress, question, result]
+      properties:
+        id: { type: string, format: uuid }
+        status: { type: string, enum: [in_progress, finished, expired] }
+        expiresAt: { type: string, format: date-time }
+        progress: { type: object, required: [answered, total], properties: { answered: { type: integer }, total: { type: integer } } }
+        question:
+          type: [object, 'null']
+          description: The question on screen (English). No answer key.
+          required: [id, seq, section, type, question, options]
+          properties:
+            id: { type: string, format: uuid }
+            seq: { type: integer }
+            section: { type: string, enum: [vocab, grammar, listening] }
+            type: { type: string, enum: [choice, gap] }
+            question: { type: string }
+            options: { type: array, items: { type: string } }
+        result:
+          type: [object, 'null']
+          required: [level, scores, weakTags, finishedAt, retakeAfter]
+          properties:
+            level: { type: string, enum: [A1, A2, B1] }
+            scores: { type: object, additionalProperties: { type: integer, minimum: 0, maximum: 100 }, description: Percent right per section }
+            weakTags: { type: array, items: { type: string }, description: Up to 3 grammar topics to work on }
+            finishedAt: { type: string, format: date-time }
+            retakeAfter: { type: string, format: date-time }
+
+    MyWord:
+      type: object
+      required: [id, en, tr, example, source, dueAt, intervalDays, reps, lapses, lastGrade, youglishUrl]
+      properties:
+        id: { type: string, format: uuid }
+        en: { type: string }
+        tr: { type: string }
+        example: { type: [string, 'null'] }
+        source: { type: string }
+        dueAt: { type: string, format: date-time }
+        intervalDays: { type: number }
+        reps: { type: integer }
+        lapses: { type: integer }
+        lastGrade: { type: [string, 'null'], enum: [again, hard, good, easy, null] }
+        youglishUrl: { type: string, format: uri }
+
+    MyWords:
+      type: object
+      required: [items, total, dueNow]
+      properties:
+        items: { type: array, items: { $ref: '#/components/schemas/MyWord' } }
+        total: { type: integer }
+        dueNow: { type: integer }
+
+    MyMistakes:
+      type: object
+      required: [topics, recent]
+      properties:
+        topics:
+          type: array
+          items:
+            type: object
+            required: [tag, total, last30Days, lastAt]
+            properties: { tag: { type: string }, total: { type: integer }, last30Days: { type: integer }, lastAt: { type: string, format: date-time } }
+        recent:
+          type: array
+          items:
+            type: object
+            required: [id, tag, source, wrong, right, explain, markedBy, createdAt]
+            properties:
+              id: { type: string, format: uuid }
+              tag: { type: string }
+              source: { type: string }
+              wrong: { type: string }
+              right: { type: string }
+              explain: { type: [object, 'null'], properties: { kk: { type: string }, ru: { type: string } } }
+              markedBy: { type: string, enum: [ai, tutor, self, system] }
+              createdAt: { type: string, format: date-time }
+
+    Progress:
+      type: object
+      required: [today, streakDays, totalMinutes, weeks, lessonsCompleted, words, mistakes, levelHistory]
+      properties:
+        today: { type: object, required: [day, minutes], properties: { day: { type: string, format: date }, minutes: { type: integer } } }
+        streakDays: { type: integer }
+        totalMinutes: { type: integer }
+        weeks:
+          type: array
+          items:
+            type: object
+            required: [weekStart, minutes, speakingMinutes]
+            properties: { weekStart: { type: string, format: date }, minutes: { type: integer }, speakingMinutes: { type: integer } }
+        lessonsCompleted: { type: integer }
+        words: { type: integer }
+        mistakes: { type: integer }
+        levelHistory:
+          type: array
+          items: { type: object, required: [level, at], properties: { level: { type: string }, at: { type: string, format: date-time } } }

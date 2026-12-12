@@ -16,6 +16,7 @@ import {
   jsonb,
   pgTable,
   primaryKey,
+  real,
   text,
   time,
   timestamp,
@@ -755,4 +756,152 @@ export const aiUsage = pgTable(
     createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
   },
   (t) => [index('ai_usage_user_feature_ix').on(t.userId, t.feature, t.createdAt)],
+);
+
+// ---------------------------------------------------------------- learning (vault `01.2 Обучение`)
+
+/** Level test question bank. `body` holds the question (English), options, key and explanation {kk, ru}. */
+export const testQuestions = pgTable(
+  'test_questions',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    /** Stable code from the seed, e.g. `pl-a1-g-01` (the seed adds missing ones by code). */
+    code: text('code').notNull().unique(),
+    /** placement | tutor_english */
+    kind: text('kind').notNull().default('placement'),
+    /** vocab | grammar | listening */
+    section: text('section').notNull(),
+    level: text('level').notNull(),
+    /** choice | gap */
+    type: text('type').notNull(),
+    body: jsonb('body').notNull(),
+    grammarTags: text('grammar_tags').array().notNull().default(sql`'{}'::text[]`),
+    /** draft | active | disabled */
+    status: text('status').notNull().default('active'),
+    timesAnswered: integer('times_answered').notNull().default(0),
+    timesCorrect: integer('times_correct').notNull().default(0),
+    ...timestamps,
+  },
+  (t) => [
+    index('test_questions_pick_ix').on(t.kind, t.status, t.level, t.section),
+    check('test_questions_section_ck', sql`${t.section} in ('vocab','grammar','listening')`),
+    check('test_questions_level_ck', sql`${t.level} in ('A1','A2','B1','B2','C1')`),
+    check('test_questions_type_ck', sql`${t.type} in ('choice','gap')`),
+    check('test_questions_status_ck', sql`${t.status} in ('draft','active','disabled')`),
+  ],
+);
+
+export const testAttempts = pgTable(
+  'test_attempts',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    userId: uuid('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    kind: text('kind').notNull().default('placement'),
+    /** in_progress | finished | expired */
+    status: text('status').notNull().default('in_progress'),
+    /** Where the adaptive walk is now. */
+    currentLevel: text('current_level').notNull(),
+    resultLevel: text('result_level'),
+    /** Percent correct per section, e.g. {"vocab": 70, "grammar": 55}. */
+    scores: jsonb('scores'),
+    weakTags: text('weak_tags').array().notNull().default(sql`'{}'::text[]`),
+    algoVersion: integer('algo_version').notNull().default(1),
+    expiresAt: timestamp('expires_at', { withTimezone: true }).notNull(),
+    finishedAt: timestamp('finished_at', { withTimezone: true }),
+    ...timestamps,
+  },
+  (t) => [
+    index('test_attempts_user_ix').on(t.userId, t.kind, t.createdAt),
+    check('test_attempts_status_ck', sql`${t.status} in ('in_progress','finished','expired')`),
+  ],
+);
+
+export const testAnswers = pgTable(
+  'test_answers',
+  {
+    attemptId: uuid('attempt_id')
+      .notNull()
+      .references(() => testAttempts.id, { onDelete: 'cascade' }),
+    questionId: uuid('question_id')
+      .notNull()
+      .references(() => testQuestions.id),
+    seq: integer('seq').notNull(),
+    /** The level the question was asked at (for the result). */
+    level: text('level').notNull(),
+    answer: jsonb('answer'),
+    isCorrect: boolean('is_correct').notNull(),
+    skipped: boolean('skipped').notNull().default(false),
+    listens: integer('listens').notNull().default(0),
+    ms: integer('ms'),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [primaryKey({ columns: [t.attemptId, t.questionId] }), uniqueIndex('test_answers_seq_ux').on(t.attemptId, t.seq)],
+);
+
+/** Spaced repetition: a word the student is learning (SM-2 style). */
+export const userWords = pgTable(
+  'user_words',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    userId: uuid('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    en: text('en').notNull(),
+    /** Lower-case `en` for "already in my words". */
+    enKey: text('en_key').notNull(),
+    tr: text('tr').notNull(),
+    example: text('example'),
+    /** lesson | ai_chat | story | game | tutor | self | test */
+    source: text('source').notNull(),
+    dueAt: timestamp('due_at', { withTimezone: true }).notNull(),
+    intervalDays: real('interval_days').notNull().default(0),
+    ease: real('ease').notNull().default(2.5),
+    reps: integer('reps').notNull().default(0),
+    lapses: integer('lapses').notNull().default(0),
+    /** again | hard | good | easy */
+    lastGrade: text('last_grade'),
+    ...timestamps,
+  },
+  (t) => [uniqueIndex('user_words_key_ux').on(t.userId, t.enKey), index('user_words_due_ix').on(t.userId, t.dueAt)],
+);
+
+/** One marked mistake ("было → стало"). Vectors (pgvector) come with the AI chat. */
+export const userMistakes = pgTable(
+  'user_mistakes',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    userId: uuid('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    /** Grammar topic code, e.g. `articles`, `present_perfect`. */
+    tag: text('tag').notNull(),
+    /** ai_chat | exercise | game | story | lesson | test | self */
+    source: text('source').notNull(),
+    sourceId: uuid('source_id'),
+    wrong: text('wrong').notNull(),
+    right: text('right').notNull(),
+    explain: jsonb('explain'),
+    /** ai | tutor | self | system */
+    markedBy: text('marked_by').notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index('user_mistakes_user_ix').on(t.userId, t.tag, t.createdAt)],
+);
+
+/** One row per student per day (Almaty date): what feeds the streak and the 8-week chart. */
+export const dailyActivity = pgTable(
+  'daily_activity',
+  {
+    userId: uuid('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    day: date('day', { mode: 'string' }).notNull(),
+    minutes: integer('minutes').notNull().default(0),
+    speakingMinutes: integer('speaking_minutes').notNull().default(0),
+    activities: integer('activities').notNull().default(0),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [primaryKey({ columns: [t.userId, t.day] })],
 );

@@ -8,7 +8,7 @@ import { ApiError } from '../../common/errors.js';
 import { localDate } from '../../common/text.js';
 import { CLOCK, CONFIG, DB, EMAIL_SENDER } from '../../common/tokens.js';
 import type { Db } from '../../infra/db/db.js';
-import { authSessions, bookings, dataRequests, lessonPlans, tutorAvailabilityRules, tutorTimeOff, otpRequests, studentProfiles, tutorProfiles, userConsents, userRoles, users } from '../../infra/db/schema.js';
+import { authSessions, bookings, dailyActivity, dataRequests, notificationSettings, testAttempts, userMistakes, userWords, lessonPlans, tutorAvailabilityRules, tutorTimeOff, otpRequests, studentProfiles, tutorProfiles, userConsents, userRoles, users } from '../../infra/db/schema.js';
 import { type EmailSender, type Lang, texts } from '../../infra/messaging/senders.js';
 import { SessionService } from '../auth/session.service.js';
 import { RecordingsService } from '../bookings/recordings.service.js';
@@ -143,6 +143,12 @@ export class AccountDeletionService {
       await tx.delete(studentProfiles).where(eq(studentProfiles.userId, userId));
       await tx.delete(tutorProfiles).where(eq(tutorProfiles.userId, userId));
       await tx.delete(userRoles).where(eq(userRoles.userId, userId));
+      // Learning data is personal: gone. (ai_usage keeps tokens and cost for the books; it has no text.)
+      await tx.delete(userWords).where(eq(userWords.userId, userId));
+      await tx.delete(userMistakes).where(eq(userMistakes.userId, userId));
+      await tx.delete(testAttempts).where(eq(testAttempts.userId, userId));
+      await tx.delete(dailyActivity).where(eq(dailyActivity.userId, userId));
+      await tx.delete(notificationSettings).where(eq(notificationSettings.userId, userId));
       await tx.update(otpRequests).set({ userId: null }).where(eq(otpRequests.userId, userId));
       // Future lessons can't happen without this person: free the tutor's time and tell the other side via status.
       for (const [col, status] of [
