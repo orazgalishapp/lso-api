@@ -21,3 +21,4 @@ One line per change, newest last. Details: `git log`, and the vault folder `10 Ð
 - 2026-12-12 `85b846f` Admin: cancel a lesson, consent history, data requests, delete on request, view as user, before/after in the log.
 - 2026-12-12 `a9d9274` AI gateway and AI lesson builder (fake AI until decision â„–4).
 - 2026-12-12 `df69df7` Level test, my words, my mistakes, progress, plan limits in one place.
+- 2026-12-12 Decisions 1B and 4A: real AI only after the `ai_external_processing` consent; sign-up from 16 (`under_16`). API 0.18.0.

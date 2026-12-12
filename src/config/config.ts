@@ -176,7 +176,8 @@ export const RULES = {
   deletionGraceDays: 30,
   exportsPerDay: 1,
   underageBlockSec: 24 * 60 * 60,
-  minAge: 18,
+  /** Decision 4A (2026-12-12): 16+ only, no parent-consent flow. */
+  minAge: 16,
   password: { minLength: 8, maxLength: 128 },
   leadsPerIpPerHour: 5,
   idempotencyTtlSec: 24 * 60 * 60,

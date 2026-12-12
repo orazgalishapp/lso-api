@@ -3,7 +3,7 @@ export const ERROR_CODES = [
   'validation_failed',
   'phone_invalid',
   'email_invalid',
-  'under_18',
+  'under_16',
   'consent_required',
   'consent_outdated',
   'code_invalid',

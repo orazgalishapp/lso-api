@@ -209,7 +209,7 @@ export class AuthService {
     return phone;
   }
 
-  /** Validates the sign-up form: birth date, 18+, consents, chosen plan. Nothing is stored. */
+  /** Validates the sign-up form: birth date, 16+ (RULES.minAge), consents, chosen plan. Nothing is stored. */
   private async buildDraft(p: SignupProfileInput, destination: string, meta: RequestMeta): Promise<SignupDraft> {
     const now = this.clock.now();
     if (!isValidBirthDate(p.birthDate, now)) {
@@ -218,7 +218,7 @@ export class AuthService {
     const underageKey = `underage:${hmac(this.config.OTP_PEPPER, `dest:${destination}`)}`;
     if ((await this.kv.get(underageKey)) || ageOn(p.birthDate, now) < RULES.minAge) {
       await this.kv.set(underageKey, '1', RULES.underageBlockSec);
-      throw new ApiError(422, 'under_18', 'Sign-up is available from 18', undefined, [{ field: 'profile.birthDate', code: 'under_18' }]);
+      throw new ApiError(422, 'under_16', `Sign-up is available from ${RULES.minAge}`, { minAge: RULES.minAge }, [{ field: 'profile.birthDate', code: 'under_16' }]);
     }
     const docs = await this.legal.resolveAccepted(
       p.acceptedDocuments.filter((d) => d.kind !== 'marketing'),

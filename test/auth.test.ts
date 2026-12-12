@@ -72,26 +72,26 @@ describe('phone sign-up', () => {
     expect(JSON.stringify(journal)).not.toContain(phone.slice(2)); // only a hash of the number
   });
 
-  it('refuses under-18 without sending an SMS, and blocks retries with another date for 24h', async () => {
+  it('refuses under-16 without sending an SMS, and blocks retries with another date for 24h', async () => {
     const c = api(t);
     const phone = freshPhone();
     const sent = t.sms.sent.length;
-    const res = await c.post(START, { purpose: 'signup', phone, profile: profile({ birthDate: '2010-01-01' }) });
+    const res = await c.post(START, { purpose: 'signup', phone, profile: profile({ birthDate: '2012-01-01' }) });
     expect(res.status).toBe(422);
     expectContract(res, 'post', START);
-    expect(res.body.error.code).toBe('under_18');
+    expect(res.body.error.code).toBe('under_16');
     expect(t.sms.sent.length).toBe(sent);
     const retry = await c.post(START, { purpose: 'signup', phone, profile: profile() });
-    expect(retry.body.error.code).toBe('under_18');
+    expect(retry.body.error.code).toBe('under_16');
   });
 
-  it('counts 18 years by the date in Almaty', async () => {
-    // Clock is 2026-12-03 11:00 in Almaty. Born 2008-12-03 → exactly 18 today.
+  it('counts 16 years by the date in Almaty', async () => {
+    // Clock is 2026-12-03 11:00 in Almaty. Born 2010-12-03 → exactly 16 today.
     const c = api(t);
-    const ok = await c.post(START, { purpose: 'signup', phone: freshPhone(), profile: profile({ birthDate: '2008-12-03' }) });
+    const ok = await c.post(START, { purpose: 'signup', phone: freshPhone(), profile: profile({ birthDate: '2010-12-03' }) });
     expect(ok.status).toBe(201);
-    const young = await c.post(START, { purpose: 'signup', phone: freshPhone(), profile: profile({ birthDate: '2008-12-04' }) });
-    expect(young.body.error.code).toBe('under_18');
+    const young = await c.post(START, { purpose: 'signup', phone: freshPhone(), profile: profile({ birthDate: '2010-12-04' }) });
+    expect(young.body.error.code).toBe('under_16');
   });
 
   it('requires the mandatory consents in their current versions', async () => {

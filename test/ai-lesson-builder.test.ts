@@ -1,6 +1,6 @@
 import { eq } from 'drizzle-orm';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { aiUsage, tariffLimits, tutorProfiles, userRoles } from '../src/infra/db/schema.js';
+import { aiUsage, tariffLimits, tutorProfiles, userRoles, consentDocuments } from '../src/infra/db/schema.js';
 import { AiGatewayService } from '../src/modules/ai/ai-gateway.service.js';
 import { type AiJsonRequest, AiProviderError, type AiProvider } from '../src/modules/ai/ai-provider.js';
 import { scrubPii } from '../src/modules/ai/pii.js';
@@ -108,6 +108,12 @@ describe('AI lesson builder (fake provider)', () => {
     const before = (await tu.get('/v1/lesson-plans')).body.items.length;
     try {
       gw.provider = { name: 'anthropic', json: async () => Promise.reject(new AiProviderError('refused')) };
+      // Decision 1B: a real AI abroad needs the consent first.
+      const noConsent = await tu.post('/v1/lesson-plans/generate', ask);
+      expect(noConsent.status).toBe(422);
+      expect(noConsent.body.error).toMatchObject({ code: 'consent_required', params: { kinds: ['ai_external_processing'] } });
+      const [doc] = await t.db.select().from(consentDocuments).where(eq(consentDocuments.kind, 'ai_external_processing'));
+      expect((await tu.post('/v1/me/consents', { documents: [{ kind: 'ai_external_processing', version: doc!.version, granted: true }] })).status).toBe(200);
       const r = await tu.post('/v1/lesson-plans/generate', ask);
       expect(r.status).toBe(502);
       expect(r.body.error).toMatchObject({ code: 'ai_failed', params: { reason: 'refused' } });

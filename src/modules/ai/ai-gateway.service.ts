@@ -10,6 +10,10 @@ import { type AppConfig, RULES } from '../../config/config.js';
 import type { Db } from '../../infra/db/db.js';
 import { aiUsage } from '../../infra/db/schema.js';
 import { EntitlementsService } from '../learning/entitlements.service.js';
+import { LegalService } from '../legal/legal.service.js';
+
+/** Decision 1B (2026-12-12): data goes to the AI abroad only after this consent (scrubbed, pseudonym). */
+export const AI_CONSENT = 'ai_external_processing';
 import { type AiProvider, AiProviderError, aiProviderFor } from './ai-provider.js';
 import { scrubPii } from './pii.js';
 
@@ -50,6 +54,7 @@ export class AiGatewayService {
     @Inject(CONFIG) private readonly config: AppConfig,
     @Inject(RateLimitService) private readonly limits: RateLimitService,
     @Inject(EntitlementsService) private readonly entitlements: EntitlementsService,
+    @Inject(LegalService) private readonly legal: LegalService,
   ) {
     this.provider = aiProviderFor(config);
   }
@@ -74,6 +79,10 @@ export class AiGatewayService {
     await this.limits.hit([{ key: `ai:${call.feature}:${call.userId}`, max: RULES.ai.lessonPlansPerHour, windowSec: 3600 }]);
     const { used, max } = await this.remainingToday(call.userId, call.feature);
     if (max !== null && used >= max) throw new ApiError(422, 'limit_reached', 'Daily AI limit reached', { feature: call.feature, max });
+    // The local fake AI sends nothing anywhere; a real provider abroad needs the person's consent.
+    if (this.provider.name !== 'fake' && !(await this.legal.granted(call.userId, AI_CONSENT))) {
+      throw new ApiError(422, 'consent_required', 'Agree to AI processing first', { kinds: [AI_CONSENT] });
+    }
 
     const started = Date.now();
     const req = {

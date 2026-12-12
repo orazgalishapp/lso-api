@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: LSO English API
-  version: 0.17.0
+  version: 0.18.0
   summary: Public API used by the LSO English website (Next.js).
   description: |
     Design-first contract between `lso-api` (NestJS) and `lso-web` (Next.js).
@@ -2503,7 +2503,7 @@ components:
         application/json:
           schema: { $ref: '#/components/schemas/ErrorResponse' }
     Unprocessable:
-      description: Business rule failed (`under_18`, `consent_required`, `consent_outdated`, `booking_time_invalid`, `booking_not_cancellable`, `room_not_open`, `lesson_finished`, `limit_reached`, `complaint_not_allowed`, `account_has_future_lessons`)
+      description: Business rule failed (`under_16`, `consent_required`, `consent_outdated`, `booking_time_invalid`, `booking_not_cancellable`, `room_not_open`, `lesson_finished`, `limit_reached`, `complaint_not_allowed`, `account_has_future_lessons`)
       content:
         application/json:
           schema: { $ref: '#/components/schemas/ErrorResponse' }
@@ -2679,7 +2679,7 @@ components:
         - validation_failed
         - phone_invalid
         - email_invalid
-        - under_18
+        - under_16
         - consent_required
         - consent_outdated
         - code_invalid
@@ -2822,7 +2822,7 @@ components:
         birthDate:
           type: string
           format: date
-          description: Must be 18+ by the date in Asia/Almaty, otherwise `422 under_18` and nothing is stored.
+          description: Must be 16+ by the date in Asia/Almaty, otherwise `422 under_16` (`params.minAge`) and nothing is stored.
         explainLang: { $ref: '#/components/schemas/Lang' }
         uiLang: { $ref: '#/components/schemas/Lang' }
         acceptedDocuments:
