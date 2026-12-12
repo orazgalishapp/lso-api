@@ -8,6 +8,7 @@
  *   npm run admin -- suspend  <contact>                       hide the tutor
  *   npm run admin -- pay      <contact> <months> <amount₸> [note]   record a subscription payment (14 673 ₸ per month)
  *   npm run admin -- trial    <contact> <months>              free period, recorded as a trial
+ *   npm run admin -- test-lesson <tutor> <student> [minutes]   a lesson starting in N minutes (default 5) to test the video room
  *
  * On the server: `docker compose exec api node dist/scripts/admin.js tutors`.
  */
@@ -20,6 +21,7 @@ import { RedisKv } from '../src/infra/kv/redis-kv.js';
 import { LogLeadNotifier } from '../src/infra/messaging/lead-notifier.js';
 import { LogEmailSender, LogSmsSender } from '../src/infra/messaging/senders.js';
 import { AdminService } from '../src/modules/admin/admin.service.js';
+import { BookingsService } from '../src/modules/bookings/bookings.service.js';
 import { TutorAdminService } from '../src/modules/tutors/tutor-admin.service.js';
 
 const [cmd, contact, a, b, ...rest] = process.argv.slice(2);
@@ -78,8 +80,15 @@ try {
     const r = await admin.addSubscription(contact, Number(a), 0, 'trial', 'trial');
     await log('cli.tutor_subscription', { method: 'trial', months: Number(a), paidUntil: r.paidUntil.toISOString() });
     console.log(`${contact}: free until ${day(r.paidUntil)}`);
+  } else if (cmd === 'test-lesson' && contact && a) {
+    const r = await app.get(BookingsService).createTestLesson(contact, a, b === undefined ? 5 : Number(b));
+    await log('cli.test_lesson', { student: a, bookingId: r.id, startsAt: r.startsAt.toISOString() });
+    const t = (d: Date) => d.toLocaleTimeString('ru-RU', { timeZone: 'Asia/Almaty', hour: '2-digit', minute: '2-digit' });
+    console.log(`Test lesson ${r.id}`);
+    console.log(`  starts ${t(r.startsAt)} Almaty time; the room is open ${t(r.opensAt)}–${t(r.closesAt)}`);
+    console.log(`  both people: sign in and open "Мои уроки" → the lesson → "Войти в урок"`);
   } else {
-    console.log('Usage: admin tutors | make-admin <contact> | make-tutor <contact> | approve <contact> | suspend <contact> | pay <contact> <months> <amount> [note] | trial <contact> <months>');
+    console.log('Usage: admin tutors | make-admin <contact> | make-tutor <contact> | approve <contact> | suspend <contact> | pay <contact> <months> <amount> [note] | trial <contact> <months> | test-lesson <tutor> <student> [minutes]');
     code = 2;
   }
 } catch (e) {

@@ -6,6 +6,7 @@ import request from 'supertest';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { bookings, tutorAvailabilityRules, tutorProfiles, userRoles, users, webhookEvents } from '../src/infra/db/schema.js';
 import { AccountDeletionService } from '../src/modules/privacy/account-deletion.service.js';
+import { BookingsService } from '../src/modules/bookings/bookings.service.js';
 import { api, createTestApp, expectContract, freshPhone, lastCode, profile, sessionCookie, type TestApp } from './helpers.js';
 
 const KEY = 'test-key';
@@ -42,6 +43,7 @@ async function person(displayName = 'Айгерим Нурланқызы') {
   const cookie = sessionCookie(v);
   return {
     userId,
+    phone,
     cookie,
     post: (path: string, body?: unknown, headers?: Record<string, string>) => c.post(path, body, { cookie, headers }),
     put: (path: string, body: unknown) => c.put(path, body, { cookie }),
@@ -370,5 +372,28 @@ describe('privacy', () => {
     const other = await person();
     expect((await other.post('/v1/bookings', { tutorId: tu.userId, startsAt })).status).toBe(201);
     expect((await tu.get(`/v1/bookings/${b.id}`)).body.counterpart.displayName).toBe('deleted');
+  });
+});
+
+describe('test lesson (admin command)', () => {
+  it('starts in a few minutes, both can join right away; a clash is refused', async () => {
+    const tu = await tutor();
+    const st = await person();
+    const svc = t.app.get(BookingsService);
+
+    const r = await svc.createTestLesson(tu.phone, st.phone, 5);
+    expect(r.startsAt.getTime() - t.clock.now().getTime()).toBeLessThanOrEqual(6 * 60_000);
+    expect(r.opensAt.getTime()).toBeLessThanOrEqual(t.clock.now().getTime()); // room already open
+
+    const sj = await st.post(`/v1/bookings/${r.id}/join`);
+    expect(sj.status, JSON.stringify(sj.body)).toBe(201);
+    expect(sj.body.role).toBe('student');
+    const tj = await tu.post(`/v1/bookings/${r.id}/join`);
+    expect(tj.status).toBe(201);
+    expect(tj.body.role).toBe('tutor');
+
+    await expect(svc.createTestLesson(tu.phone, st.phone, 10)).rejects.toMatchObject({ code: 'slot_taken' });
+    await expect(svc.createTestLesson(st.phone, tu.phone, 5)).rejects.toMatchObject({ code: 'not_found' }); // roles swapped
+    await expect(svc.createTestLesson(tu.phone, st.phone, 500)).rejects.toMatchObject({ code: 'validation_failed' });
   });
 });

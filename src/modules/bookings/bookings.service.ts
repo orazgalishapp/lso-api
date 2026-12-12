@@ -4,6 +4,7 @@ import { TrackSource } from 'livekit-server-sdk';
 import { z } from 'zod';
 import type { Clock } from '../../common/clock.js';
 import { ApiError } from '../../common/errors.js';
+import { normalizeEmail, normalizeKzPhone } from '../../common/text.js';
 import { RateLimitService } from '../../common/rate-limit.service.js';
 import { CLOCK, DB } from '../../common/tokens.js';
 import { RULES } from '../../config/config.js';
@@ -250,6 +251,51 @@ export class BookingsService {
   }
 
   /** A ticket into this lesson's room: only the student and the tutor, only while the room is open. */
+  /**
+   * Admin/CLI only: a lesson that starts in a few minutes, for testing the video room with two real people.
+   * Skips the "2 hours ahead", 30-minute grid and tutor-schedule rules; still refuses a clash with another lesson.
+   */
+  async createTestLesson(tutorContact: string, studentContact: string, startInMin: number) {
+    if (!Number.isInteger(startInMin) || startInMin < 0 || startInMin > 120) {
+      throw ApiError.validation([{ field: 'startInMin', code: 'validation_failed' }]);
+    }
+    const tutorId = await this.userWithRole(tutorContact, 'tutor');
+    const studentId = await this.userWithRole(studentContact, 'student');
+    if (tutorId === studentId) throw ApiError.validation([{ field: 'student', code: 'validation_failed' }]);
+    const now = this.clock.now();
+    const startsAt = new Date(Math.ceil((now.getTime() + startInMin * MIN) / MIN) * MIN);
+    const id = crypto.randomUUID();
+    try {
+      await this.db.insert(bookings).values({
+        id,
+        studentId,
+        tutorId,
+        kind: 'regular',
+        startsAt,
+        endsAt: new Date(startsAt.getTime() + L.durationMin * MIN),
+        roomName: `lesson_${id}`,
+        createdAt: now,
+        updatedAt: now,
+      });
+    } catch (err) {
+      if (isExclusionViolation(err)) throw new ApiError(409, 'slot_taken', 'The tutor or the student already has a lesson at this time');
+      throw err;
+    }
+    const { opensAt, closesAt } = roomWindow({ startsAt, endsAt: new Date(startsAt.getTime() + L.durationMin * MIN) });
+    return { id, startsAt, opensAt, closesAt };
+  }
+
+  private async userWithRole(contact: string, role: 'tutor' | 'student') {
+    const phone = normalizeKzPhone(contact);
+    const [u] = await this.db
+      .select({ id: users.id })
+      .from(users)
+      .innerJoin(userRoles, and(eq(userRoles.userId, users.id), eq(userRoles.role, role)))
+      .where(and(phone ? eq(users.phoneE164, phone) : eq(users.email, normalizeEmail(contact)), eq(users.status, 'active')));
+    if (!u) throw new ApiError(404, 'not_found', `No active ${role} with ${contact}`);
+    return u.id;
+  }
+
   async join(userId: string, id: string): Promise<LessonJoinTicket> {
     await this.limits.hit([{ key: `bookings:join:${userId}`, max: L.joinsPerUserPerHour, windowSec: 3600 }]);
     const b = await this.own(userId, id);

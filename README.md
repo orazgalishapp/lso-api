@@ -101,6 +101,7 @@ npm run admin -- approve +77011234567                 # show to students (also n
 npm run admin -- suspend +77011234567
 npm run admin -- trial   +77011234567 1               # one free month
 npm run admin -- pay     +77011234567 1 14673 "Kaspi 12.01"   # record a payment; extends from the old end date
+npm run admin -- test-lesson teacher@mail.kz student@mail.kz 5   # test the video room: lesson in 5 min, room opens now
 ```
 
 On the server: `docker compose exec api node dist/scripts/admin.js tutors`.
