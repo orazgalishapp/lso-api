@@ -10,7 +10,7 @@ import { LogSmsSender } from './infra/messaging/senders.js';
 import { emailSenderFor } from './infra/messaging/smtp-email.js';
 
 const config = loadConfig();
-const { db, close } = createDb(config.DATABASE_URL);
+const { db, close } = createDb(config.DATABASE_URL, config.DB_POOL_MAX);
 const kv = new RedisKv(config.REDIS_URL);
 const email = emailSenderFor(config);
 const app = await createApp({

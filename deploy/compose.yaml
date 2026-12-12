@@ -8,6 +8,7 @@ services:
   db:
     image: pgvector/pgvector:pg16
     restart: unless-stopped
+    mem_limit: 1g
     env_file: .env.db
     volumes: [pgdata:/var/lib/postgresql/data]
     healthcheck:
@@ -18,6 +19,7 @@ services:
   kv:
     image: eqalpha/keydb:latest
     restart: unless-stopped
+    mem_limit: 256m
     command: ["keydb-server", "--appendonly", "yes", "--protected-mode", "no"]
     volumes: [kvdata:/data]
 
@@ -26,6 +28,7 @@ services:
   backup:
     image: pgvector/pgvector:pg16
     restart: unless-stopped
+    mem_limit: 256m
     env_file: .env.db
     entrypoint:
       - sh
@@ -42,6 +45,7 @@ services:
   api:
     build: ../api
     restart: unless-stopped
+    mem_limit: 768m
     env_file: .env.api
     expose: ["3001"]
     depends_on: { db: { condition: service_healthy }, kv: { condition: service_started } }
@@ -51,6 +55,7 @@ services:
   purge:
     build: ../api
     restart: unless-stopped
+    mem_limit: 384m
     env_file: .env.api
     entrypoint: ["sh", "-c", "while true; do node dist/scripts/jobs.js || true; sleep 300; done"]
     healthcheck: { disable: true }
@@ -76,6 +81,7 @@ services:
       context: ../web
       args: { LSO_API_URL: "http://api:3001" }
     restart: unless-stopped
+    mem_limit: 1g
     environment:
       LSO_API_URL: http://api:3001
       GEMINI_API_KEY: ${GEMINI_API_KEY:-}
@@ -87,6 +93,7 @@ services:
   caddy:
     image: caddy:2-alpine
     restart: unless-stopped
+    mem_limit: 128m
     depends_on: [web, livekit]
     ports: ["80:80", "443:443", "443:443/udp"]
     environment:

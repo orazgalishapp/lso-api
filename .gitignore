@@ -8,3 +8,8 @@ coverage/
 .DS_Store
 dev/lesson-room-test/current.json
 .recordings/
+
+# Secrets on the server only
+deploy/.env.backup
+deploy/.env.monitor
+deploy/backup-recipients.txt

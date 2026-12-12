@@ -27,7 +27,7 @@ grep -q 'ARG LSO_API_URL' "$TMP/web/Dockerfile" || \
 echo "→ Copying to $SERVER"
 rsync -az --delete "$TMP/api/" "$SERVER:/opt/uilearn/api/"
 rsync -az --delete "$TMP/web/" "$SERVER:/opt/uilearn/web/"
-rsync -az --exclude .env --exclude .env.api --exclude .env.db --exclude livekit.yaml "$API_DIR/deploy/" "$SERVER:/opt/uilearn/deploy/"
+rsync -az --exclude .env --exclude .env.api --exclude .env.db --exclude .env.backup --exclude .env.monitor --exclude backup-recipients.txt --exclude livekit.yaml "$API_DIR/deploy/" "$SERVER:/opt/uilearn/deploy/"
 
 echo "→ Building and starting (3–8 minutes)"
 ssh "$SERVER" "RTC_NODE_IP=${SERVER#*@} bash /opt/uilearn/deploy/remote-up.sh"

@@ -16,6 +16,8 @@ COPY --from=build --chown=app:app /app/node_modules ./node_modules
 COPY --from=build --chown=app:app /app/dist ./dist
 COPY --chown=app:app package.json ./
 COPY --chown=app:app drizzle ./drizzle
+# Common passwords refused at sign-up (PASSWORD_DENYLIST_PATH=/app/data/common-passwords.txt).
+COPY --chown=app:app data ./data
 USER app
 EXPOSE 3001
 HEALTHCHECK --interval=30s --timeout=5s --start-period=20s CMD wget -qO- http://127.0.0.1:3001/health >/dev/null || exit 1

@@ -12,6 +12,10 @@
 }
 
 {$SITE_ADDRESS} {
+	# For an outside uptime monitor: answers without the beta password and without touching the app.
+	handle /healthz {
+		respond "ok" 200
+	}
 	import {$ACCESS}
 	encode zstd gzip
 	header {
@@ -19,6 +23,11 @@
 		Strict-Transport-Security "max-age=31536000"
 		X-Content-Type-Options nosniff
 		Referrer-Policy strict-origin-when-cross-origin
+		# Nobody may show our pages inside their frame (click-jacking).
+		X-Frame-Options DENY
+		# Camera and microphone only for our own pages (lessons, AI voice); nothing else.
+		Permissions-Policy "camera=(self), microphone=(self), geolocation=(), payment=()"
+		Cross-Origin-Opener-Policy same-origin
 		# Closed beta: keep out of Google until launch.
 		X-Robots-Tag "noindex, nofollow"
 	}

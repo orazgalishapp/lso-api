@@ -110,12 +110,11 @@ export class LiveKitService {
   }
 
   /**
-   * Starts recording a room into one MP4 (both people side by side). `filepath` is where Egress writes it.
+   * Starts recording a room into one MP4 (both people side by side). `file` says where Egress puts it (folder or S3 bucket).
    * Returns LiveKit's id for the recording job.
    */
-  async startRecording(room: string, filepath: string, layout: string): Promise<string> {
+  async startRecording(room: string, file: EncodedFileOutput, layout: string): Promise<string> {
     this.requireEnabled();
-    const file = new EncodedFileOutput({ fileType: EncodedFileType.MP4, filepath });
     const info = await this.egress!.startRoomCompositeEgress(room, { file }, { layout });
     return info.egressId;
   }

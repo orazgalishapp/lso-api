@@ -1,6 +1,4 @@
 import { createReadStream } from 'node:fs';
-import { rm, stat } from 'node:fs/promises';
-import path from 'node:path';
 import { Inject, Injectable, Logger } from '@nestjs/common';
 import { and, eq, inArray, lt, or } from 'drizzle-orm';
 import { EgressStatus, type EgressInfo } from 'livekit-server-sdk';
@@ -12,6 +10,7 @@ import { type AppConfig, RULES } from '../../config/config.js';
 import type { Db } from '../../infra/db/db.js';
 import { bookings, lessonRecordings, recordingConsents } from '../../infra/db/schema.js';
 import { LiveKitService } from '../video/livekit.service.js';
+import { type RecordingStorage, recordingStorageFor } from '../../infra/storage/recording-storage.js';
 
 const R = RULES.recordings;
 const MIN = 60_000;
@@ -43,7 +42,7 @@ const view = (r: RecordingRow): RecordingView => ({
  * - `sync(bookingId)` is called after every consent change and when someone enters the room: starts or stops.
  * - LiveKit's webhook (`egress_*`) says when the file is ready.
  * - Only the student and the tutor of the lesson can list, watch or delete it. Auto-deleted after `keepDays`.
- * Development: files in a local folder (RECORDINGS_DIR). Production: S3 storage in Kazakhstan (not built yet).
+ * Storage (RecordingStorage): a local folder in development, S3-compatible storage in Kazakhstan in production.
  */
 @Injectable()
 export class RecordingsService {
@@ -54,10 +53,15 @@ export class RecordingsService {
     @Inject(CLOCK) private readonly clock: Clock,
     @Inject(CONFIG) private readonly config: AppConfig,
     @Inject(LiveKitService) private readonly livekit: LiveKitService,
-  ) {}
+  ) {
+    this.storage = recordingStorageFor(config);
+  }
+
+  /** Swappable in tests. */
+  storage: RecordingStorage | null;
 
   get enabled(): boolean {
-    return this.livekit.enabled && Boolean(this.config.RECORDINGS_DIR);
+    return this.livekit.enabled && Boolean(this.storage);
   }
 
   /** Starts or stops the recording of one lesson so it matches the two consents. Never throws: consent is saved anyway. */
@@ -79,7 +83,7 @@ export class RecordingsService {
         if (wanted && running.length === 0 && rows.filter((r) => r.status !== 'failed').length < R.maxPerLesson) {
           const id = crypto.randomUUID();
           const fileKey = `${id}.mp4`;
-          const egressId = await this.livekit.startRecording(b.roomName, `${this.config.RECORDINGS_EGRESS_DIR}/${fileKey}`, R.layout);
+          const egressId = await this.livekit.startRecording(b.roomName, this.storage!.egressOutput(fileKey), R.layout);
           await tx.insert(lessonRecordings).values({
             id,
             bookingId: b.id,
@@ -159,14 +163,17 @@ export class RecordingsService {
     return { items: rows.map(view) };
   }
 
-  /** The ready file of one recording of this lesson (the caller has checked the person is in the lesson). */
-  async file(bookingId: string, recordingId: string): Promise<{ path: string; size: number }> {
+  /**
+   * The ready file of one recording of this lesson (the caller has checked the person is in the lesson):
+   * a local path to stream, or a signed link to S3 valid for 10 minutes.
+   */
+  async file(bookingId: string, recordingId: string): Promise<{ path: string; size: number } | { url: string }> {
     const r = await this.one(bookingId, recordingId);
-    if (r.status !== 'ready' || !this.config.RECORDINGS_DIR) throw new ApiError(404, 'not_found', 'Recording not found');
-    const p = this.localPath(r.fileKey);
-    const s = await stat(p).catch(() => null);
-    if (!s?.isFile()) throw new ApiError(404, 'not_found', 'Recording not found');
-    return { path: p, size: s.size };
+    if (r.status !== 'ready' || !this.storage) throw new ApiError(404, 'not_found', 'Recording not found');
+    if (this.storage.signedUrl) return { url: await this.storage.signedUrl(r.fileKey, 600) };
+    const size = await this.storage.size(r.fileKey);
+    if (size === null) throw new ApiError(404, 'not_found', 'Recording not found');
+    return { path: this.storage.localPath!(r.fileKey), size };
   }
 
   /** Byte range reader for the HTTP layer (seeking in the video). */
@@ -234,21 +241,13 @@ export class RecordingsService {
     return r;
   }
 
-  private localPath(fileKey: string): string {
-    // fileKey is always "<uuid>.mp4" (made here), but never let a name leave the folder.
-    const dir = path.resolve(this.config.RECORDINGS_DIR!);
-    const p = path.resolve(dir, path.basename(fileKey));
-    return p;
-  }
-
   /** Egress writes "<egressId>.json" next to the file (room and people ids). We keep that in the database: drop it. */
   private async removeManifest(egressId: string): Promise<void> {
-    if (!this.config.RECORDINGS_DIR || !/^EG_[A-Za-z0-9]+$/.test(egressId)) return;
-    await rm(this.localPath(`${egressId}.json`), { force: true }).catch(() => undefined);
+    if (!this.storage || !/^EG_[A-Za-z0-9]+$/.test(egressId)) return;
+    await this.storage.remove(`${egressId}.json`);
   }
 
   private async removeFile(fileKey: string): Promise<void> {
-    if (!this.config.RECORDINGS_DIR) return;
-    await rm(this.localPath(fileKey), { force: true }).catch(() => undefined);
+    await this.storage?.remove(fileKey);
   }
 }

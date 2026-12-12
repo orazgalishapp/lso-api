@@ -74,8 +74,11 @@ export class BookingsController {
   @Get(':id/recordings/:recordingId/file')
   async recordingFile(@Param('id') id: string, @Param('recordingId') recId: string, @Req() req: AppRequest, @Res() res: Response) {
     await this.bookings.assertInLesson(req.auth!.userId, id);
-    const { path, size } = await this.recordings.file(id, recId);
+    const found = await this.recordings.file(id, recId);
     res.setHeader('Cache-Control', 'private, no-store');
+    // S3: a 10-minute signed link; the browser's video player follows it (and seeks with Range there).
+    if ('url' in found) return res.redirect(302, found.url);
+    const { path, size } = found;
     res.setHeader('Content-Type', 'video/mp4');
     res.setHeader('Accept-Ranges', 'bytes');
     res.setHeader('Content-Disposition', 'inline; filename="lso-lesson.mp4"');

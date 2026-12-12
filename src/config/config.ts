@@ -60,6 +60,18 @@ const schema = z
      */
     RECORDINGS_DIR: z.string().min(1).optional(),
     RECORDINGS_EGRESS_DIR: z.string().min(1).default('/out'),
+    /**
+     * Where recordings are kept: local (the RECORDINGS_DIR folder, development) or s3 (S3-compatible storage in Kazakhstan,
+     * e.g. PS Object Storage). With s3 the five S3_* values below are needed; keys are set on the server, never in git.
+     */
+    RECORDINGS_STORAGE: z.enum(['local', 's3']).default('local'),
+    S3_ENDPOINT: z.url().optional(),
+    S3_REGION: z.string().min(1).default('kz-ala-1'),
+    S3_RECORDINGS_BUCKET: z.string().min(3).optional(),
+    S3_ACCESS_KEY_ID: z.string().min(1).optional(),
+    S3_SECRET_ACCESS_KEY: z.string().min(1).optional(),
+    /** Database connections per process. */
+    DB_POOL_MAX: z.coerce.number().int().min(1).max(100).default(10),
   })
   .superRefine((c, ctx) => {
     if (c.NODE_ENV === 'production' && c.DEV_LOG_CODES) {
@@ -86,6 +98,9 @@ const schema = z
     }
     if (c.NODE_ENV === 'production' && !lk.every(Boolean)) {
       ctx.addIssue({ code: 'custom', message: 'LiveKit (LIVEKIT_*) is required in production', path: ['LIVEKIT_URL'] });
+    }
+    if (c.RECORDINGS_STORAGE === 's3' && !(c.S3_ENDPOINT && c.S3_RECORDINGS_BUCKET && c.S3_ACCESS_KEY_ID && c.S3_SECRET_ACCESS_KEY)) {
+      ctx.addIssue({ code: 'custom', message: 'RECORDINGS_STORAGE=s3 needs S3_ENDPOINT, S3_RECORDINGS_BUCKET, S3_ACCESS_KEY_ID, S3_SECRET_ACCESS_KEY', path: ['RECORDINGS_STORAGE'] });
     }
     if (c.NODE_ENV === 'production' && c.RECORDINGS_DIR) {
       ctx.addIssue({ code: 'custom', message: 'Local recording files are for development only; production needs storage in Kazakhstan', path: ['RECORDINGS_DIR'] });

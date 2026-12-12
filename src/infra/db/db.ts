@@ -6,8 +6,9 @@ export type Db = NodePgDatabase<typeof schema>;
 /** Same API inside a transaction. */
 export type DbOrTx = Db | Parameters<Parameters<Db['transaction']>[0]>[0];
 
-export function createDb(url: string): { db: Db; close: () => Promise<void> } {
-  const pool = new pg.Pool({ connectionString: url, max: 10 });
+export function createDb(url: string, max = 10): { db: Db; close: () => Promise<void> } {
+  // A dead connection must fail fast instead of hanging a request; idle ones are returned after 30 s.
+  const pool = new pg.Pool({ connectionString: url, max, connectionTimeoutMillis: 5_000, idleTimeoutMillis: 30_000 });
   const db = drizzle(pool, { schema });
   return { db, close: () => pool.end() };
 }

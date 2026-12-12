@@ -109,7 +109,7 @@ describe('recording a lesson', () => {
     await joined(b.id, s.userId);
     expect(start).toHaveBeenCalledTimes(1);
     expect(start.mock.calls[0]![0]).toBe(`lesson_${b.id}`);
-    expect(start.mock.calls[0]![1]).toMatch(/^\/out\/[0-9a-f-]{36}\.mp4$/);
+    expect((start.mock.calls[0]![1] as { filepath: string }).filepath).toMatch(/^\/out\/[0-9a-f-]{36}\.mp4$/);
     const [rec] = await rows(b.id);
     expect(rec).toMatchObject({ status: 'recording', egressId: `EG_${egressN}` });
 

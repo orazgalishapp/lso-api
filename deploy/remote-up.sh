@@ -31,6 +31,21 @@ if ! grep -q '^CONSENT_EMAIL_PEPPER=' .env.api; then
   echo "  Consent journal secret generated (in .env.api on the server)"
 fi
 
+# Links in emails point to the website.
+grep -q '^SITE_URL=' .env.api || echo "SITE_URL=https://uilearn.kz" >> .env.api
+grep -q '^PASSWORD_DENYLIST_PATH=' .env.api || echo "PASSWORD_DENYLIST_PATH=/app/data/common-passwords.txt" >> .env.api
+
+# Scheduled server tasks (UTC): off-site backup nightly, restore test monthly, monitoring every 5 minutes.
+command -v age >/dev/null || apt-get install -yq age >/dev/null
+cat > /etc/cron.d/uilearn <<'CRON'
+SHELL=/bin/bash
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+30 21 * * * root /opt/uilearn/deploy/backup-offsite.sh >> /var/log/uilearn-backup.log 2>&1
+0 22 2 * * root /opt/uilearn/deploy/restore-test.sh >> /var/log/uilearn-restore-test.log 2>&1
+*/5 * * * * root /opt/uilearn/deploy/monitor.sh >> /var/log/uilearn-monitor.log 2>&1
+CRON
+chmod 644 /etc/cron.d/uilearn
+
 # Video (LiveKit): key pair once, kept in .env.api; livekit.yaml rebuilt from it on every deploy.
 if ! grep -q '^LIVEKIT_API_KEY=' .env.api || grep -q '^LIVEKIT_API_KEY=generated' .env.api; then
   umask 077
