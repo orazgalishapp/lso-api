@@ -2,12 +2,23 @@ import { Body, Controller, Delete, Get, HttpCode, Inject, Param, Post, Put, Req,
 import type { AppRequest } from '../../common/http.js';
 import { parseBody } from '../../common/validation.js';
 import { SessionGuard } from '../auth/session.guard.js';
+import { generatePlanSchema, LessonPlanGeneratorService } from './lesson-plan-generator.service.js';
 import { lessonPlanInputSchema, LessonPlansService } from './lesson-plans.service.js';
 
 @Controller('v1/lesson-plans')
 @UseGuards(SessionGuard)
 export class LessonPlansController {
-  constructor(@Inject(LessonPlansService) private readonly plans: LessonPlansService) {}
+  constructor(
+    @Inject(LessonPlansService) private readonly plans: LessonPlansService,
+    @Inject(LessonPlanGeneratorService) private readonly generator: LessonPlanGeneratorService,
+  ) {}
+
+  /** AI drafts a plan from a topic; saved as the tutor's own plan (teacher subscription, daily limit). */
+  @Post('generate')
+  @HttpCode(201)
+  generate(@Body() body: unknown, @Req() req: AppRequest) {
+    return this.generator.generate(req.auth!.userId, parseBody(generatePlanSchema, body));
+  }
 
   @Get()
   async list(@Req() req: AppRequest) {

@@ -88,6 +88,18 @@ const noAi = { ai_chat_sessions_per_day: 0, ai_voice_minutes_per_month: 0, games
 
 export const tariffsSeed: TariffSeed[] = [
   {
+    // The teacher's UiLearn subscription (paid via tutor_subscription_payments, not this table). Only its AI limits live here.
+    code: 'teacher',
+    audience: 'individual',
+    kind: 'subscription',
+    title: { kk: 'Оқытушы жазылымы', ru: 'Подписка преподавателя' },
+    description: null,
+    public: false,
+    sort: 100,
+    prices: [],
+    limits: { ai_lesson_plans_per_day: 10 },
+  },
+  {
     code: 'free',
     audience: 'individual',
     kind: 'subscription',

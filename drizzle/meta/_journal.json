@@ -85,6 +85,13 @@
       "when": 1797109287031,
       "tag": "0011_admin_cancel",
       "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1797109559175,
+      "tag": "0012_ai_usage",
+      "breakpoints": true
     }
   ]
 }

@@ -23,6 +23,7 @@
     "jobs": "tsx --env-file=.env scripts/jobs.ts"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.20.0",
     "@aws-sdk/client-s3": "^3.1189.0",
     "@aws-sdk/s3-request-presigner": "^3.1189.0",
     "@nestjs/common": "^12.6.3",

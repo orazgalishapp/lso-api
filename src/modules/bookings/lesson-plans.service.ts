@@ -37,11 +37,38 @@ export const lessonPlanContentSchema = z.strictObject({
     .max(20)
     .default([]),
   vocab: z
-    .array(z.strictObject({ en: text(60), tr: text(80) }))
+    .array(
+      z.strictObject({
+        en: text(60),
+        tr: text(80),
+        /** Both glosses, when known (AI plans fill them). */
+        kk: text(80).optional(),
+        ru: text(80).optional(),
+        example: text(200).optional(),
+        /** "Find in video": a YouGlish search link (link only, no API). */
+        youglishUrl: z.url().max(300).optional(),
+      }),
+    )
     .max(60)
     .default([]),
   checklist: z.array(text(200)).max(10).default([]),
   homework: z.array(text(300)).max(10).default([]),
+  /** The grammar point of the lesson, explained in both languages. */
+  grammar: z
+    .strictObject({ title: text(120), explain: z.strictObject({ kk: optText(600), ru: optText(600) }), examples: z.array(text(200)).max(8).default([]) })
+    .nullable()
+    .default(null),
+  /** Exercises with answers (answers are the tutor's only). */
+  exercises: z
+    .array(z.strictObject({ instruction: text(200), items: z.array(z.strictObject({ prompt: text(200), answer: text(200) })).max(12).default([]) }))
+    .max(8)
+    .default([]),
+  /** Picture ideas for slides (a description for the tutor; no images are generated). */
+  images: z
+    .array(z.strictObject({ slide: z.number().int().min(0).max(19), prompt: text(200) }))
+    .max(20)
+    .default([]),
+  durationMin: z.number().int().min(15).max(120).nullable().default(null),
 });
 export type LessonPlanContent = z.output<typeof lessonPlanContentSchema>;
 
@@ -68,7 +95,11 @@ export interface LessonPlanView extends LessonPlanSummary {
   content: LessonPlanContent;
 }
 
-const content = (row: PlanRow) => row.content as LessonPlanContent;
+/** Plans saved before the AI fields existed get the defaults. */
+const content = (row: PlanRow): LessonPlanContent => {
+  const c = row.content as Partial<LessonPlanContent>;
+  return { grammar: null, exercises: [], images: [], durationMin: null, ...c } as LessonPlanContent;
+};
 
 export function planSummary(row: PlanRow): LessonPlanSummary {
   const c = content(row);
@@ -91,7 +122,19 @@ export function planView(row: PlanRow, as: 'tutor' | 'student'): LessonPlanView 
   const shown: LessonPlanContent =
     as === 'tutor'
       ? c
-      : { goal: c.goal, slides: c.slides, vocab: c.vocab, stages: c.stages.map(() => ({ say: [], student: '', keys: [] })), checklist: [], homework: [] };
+      : {
+          goal: c.goal,
+          slides: c.slides,
+          vocab: c.vocab,
+          grammar: c.grammar ?? null,
+          stages: c.stages.map(() => ({ say: [], student: '', keys: [] })),
+          checklist: [],
+          homework: [],
+          // Exercises without the answers.
+          exercises: (c.exercises ?? []).map((e) => ({ instruction: e.instruction, items: e.items.map((i) => ({ prompt: i.prompt, answer: '' })) })),
+          images: [],
+          durationMin: c.durationMin ?? null,
+        };
   return { ...planSummary(row), content: shown };
 }
 

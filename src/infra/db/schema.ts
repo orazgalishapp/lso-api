@@ -728,3 +728,31 @@ export const notificationSettings = pgTable('notification_settings', {
   subscriptionReminders: boolean('subscription_reminders').notNull().default(true),
   ...timestamps,
 });
+
+/**
+ * One call to an AI model (vault `06 ИИ-учитель`). Never the prompt or the answer (decision №5 open): only who, what for,
+ * which model, tokens, cost and time — for limits, the bill and spotting abuse. Kept with the account (deleted with it).
+ */
+export const aiUsage = pgTable(
+  'ai_usage',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    userId: uuid('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    /** lesson_plan | chat | game | story */
+    feature: text('feature').notNull(),
+    provider: text('provider').notNull(),
+    model: text('model').notNull(),
+    inputTokens: integer('input_tokens').notNull().default(0),
+    outputTokens: integer('output_tokens').notNull().default(0),
+    /** Cost in tiyn (1/100 tenge), rounded up. */
+    costTiyn: integer('cost_tiyn').notNull().default(0),
+    latencyMs: integer('latency_ms').notNull(),
+    ok: boolean('ok').notNull(),
+    /** Short error kind, never model text. */
+    error: text('error'),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index('ai_usage_user_feature_ix').on(t.userId, t.feature, t.createdAt)],
+);

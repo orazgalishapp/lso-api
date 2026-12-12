@@ -52,6 +52,8 @@ import { NotificationSettingsController } from './modules/notifications/notifica
 import { NotificationsService } from './modules/notifications/notifications.service.js';
 import { AdminGuard } from './modules/admin/admin.guard.js';
 import { AdminService } from './modules/admin/admin.service.js';
+import { AiGatewayService } from './modules/ai/ai-gateway.service.js';
+import { LessonPlanGeneratorService } from './modules/bookings/lesson-plan-generator.service.js';
 import { LiveKitService } from './modules/video/livekit.service.js';
 import { VideoController } from './modules/video/video.controller.js';
 import { VideoService } from './modules/video/video.service.js';
@@ -112,6 +114,8 @@ export class AppModule {
         BookingsService,
         RecordingsService,
         LessonPlansService,
+        AiGatewayService,
+        LessonPlanGeneratorService,
         TutorsService,
         TutorAdminService,
         AdminService,

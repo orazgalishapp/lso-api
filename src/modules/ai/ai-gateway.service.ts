@@ -1,0 +1,124 @@
+import { createHmac } from 'node:crypto';
+import { Inject, Injectable, Logger } from '@nestjs/common';
+import { and, count, eq, gt } from 'drizzle-orm';
+import type { z } from 'zod';
+import type { Clock } from '../../common/clock.js';
+import { ApiError } from '../../common/errors.js';
+import { RateLimitService } from '../../common/rate-limit.service.js';
+import { CLOCK, CONFIG, DB } from '../../common/tokens.js';
+import { type AppConfig, RULES } from '../../config/config.js';
+import type { Db } from '../../infra/db/db.js';
+import { aiUsage, tariffLimits } from '../../infra/db/schema.js';
+import { type AiProvider, AiProviderError, aiProviderFor } from './ai-provider.js';
+import { scrubPii } from './pii.js';
+
+export type AiFeature = 'lesson_plan' | 'chat' | 'game' | 'story';
+
+/** Which tariff limit row caps each feature per day, and the fallback when the row is missing. */
+const DAILY: Record<AiFeature, { tariff: string; feature: string; fallback: number }> = {
+  lesson_plan: { tariff: 'teacher', feature: 'ai_lesson_plans_per_day', fallback: RULES.ai.lessonPlansPerDay },
+  chat: { tariff: 'free', feature: 'ai_chat_sessions_per_day', fallback: 1 },
+  game: { tariff: 'free', feature: 'games_per_day', fallback: 3 },
+  story: { tariff: 'free', feature: 'stories_per_day', fallback: 3 },
+};
+
+export interface AiCall<T> {
+  userId: string;
+  feature: AiFeature;
+  system: string;
+  prompt: string;
+  schema: Record<string, unknown>;
+  /** The answer must pass this too (lengths, counts) before anyone sees it. */
+  validate: z.ZodType<T>;
+  hints?: Record<string, unknown>;
+}
+
+/**
+ * The only door to AI models. Every call: daily limit → personal data removed → pseudonym instead of the person →
+ * provider → answer checked against the schema → usage logged (model, tokens, cost in tiyn, time; never the text).
+ */
+@Injectable()
+export class AiGatewayService {
+  private readonly log = new Logger('AI');
+  /** Swappable in tests. */
+  provider: AiProvider;
+
+  constructor(
+    @Inject(DB) private readonly db: Db,
+    @Inject(CLOCK) private readonly clock: Clock,
+    @Inject(CONFIG) private readonly config: AppConfig,
+    @Inject(RateLimitService) private readonly limits: RateLimitService,
+  ) {
+    this.provider = aiProviderFor(config);
+  }
+
+  pseudonym(userId: string): string {
+    const pepper = this.config.AI_PSEUDONYM_PEPPER ?? this.config.OTP_PEPPER;
+    return 'u_' + createHmac('sha256', pepper).update(`ai:${userId}`).digest('hex').slice(0, 24);
+  }
+
+  /** How many calls are left today for this feature (null = unlimited). */
+  async remainingToday(userId: string, feature: AiFeature, tariffCode?: string): Promise<{ used: number; max: number | null }> {
+    const d = DAILY[feature];
+    const [row] = await this.db
+      .select({ value: tariffLimits.value })
+      .from(tariffLimits)
+      .where(and(eq(tariffLimits.tariffCode, tariffCode ?? d.tariff), eq(tariffLimits.feature, d.feature)));
+    const max = row ? row.value : d.fallback;
+    const since = new Date(this.clock.now().getTime() - 86_400_000);
+    const [used] = await this.db
+      .select({ n: count() })
+      .from(aiUsage)
+      .where(and(eq(aiUsage.userId, userId), eq(aiUsage.feature, feature), eq(aiUsage.ok, true), gt(aiUsage.createdAt, since)));
+    return { used: Number(used?.n ?? 0), max };
+  }
+
+  async json<T>(call: AiCall<T>): Promise<{ data: T; model: string }> {
+    await this.limits.hit([{ key: `ai:${call.feature}:${call.userId}`, max: RULES.ai.lessonPlansPerHour, windowSec: 3600 }]);
+    const { used, max } = await this.remainingToday(call.userId, call.feature);
+    if (max !== null && used >= max) throw new ApiError(422, 'limit_reached', 'Daily AI limit reached', { feature: call.feature, max });
+
+    const started = Date.now();
+    const req = {
+      task: call.feature,
+      system: call.system,
+      prompt: scrubPii(call.prompt),
+      schema: call.schema,
+      pseudonym: this.pseudonym(call.userId),
+      hints: call.hints,
+    };
+    const record = async (ok: boolean, model: string, inTok: number, outTok: number, error: string | null) => {
+      const p = RULES.ai.priceUsdPerMTok;
+      const usd = this.provider.name === 'fake' ? 0 : (inTok * p.input + outTok * p.output) / 1e6;
+      await this.db.insert(aiUsage).values({
+        userId: call.userId,
+        feature: call.feature,
+        provider: this.provider.name,
+        model,
+        inputTokens: inTok,
+        outputTokens: outTok,
+        costTiyn: Math.ceil(usd * this.config.AI_USD_KZT * 100),
+        latencyMs: Date.now() - started,
+        ok,
+        error,
+        createdAt: this.clock.now(),
+      });
+    };
+    let res;
+    try {
+      res = await this.provider.json(req);
+    } catch (err) {
+      const kind = err instanceof AiProviderError ? err.kind : 'unavailable';
+      await record(false, this.config.AI_MODEL, 0, 0, kind);
+      this.log.warn(`${call.feature} failed: ${kind}`);
+      throw new ApiError(kind === 'rate_limited' ? 503 : 502, 'ai_failed', 'The AI could not answer, try again', { reason: kind });
+    }
+    const parsed = call.validate.safeParse(res.json);
+    if (!parsed.success) {
+      await record(false, res.model, res.inputTokens, res.outputTokens, 'schema');
+      throw new ApiError(502, 'ai_failed', 'The AI answer was not usable, try again', { reason: 'schema' });
+    }
+    await record(true, res.model, res.inputTokens, res.outputTokens, null);
+    return { data: parsed.data, model: res.model };
+  }
+}

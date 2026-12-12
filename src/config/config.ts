@@ -11,6 +11,21 @@ const schema = z
     DATABASE_URL: z.string().min(1),
     REDIS_URL: z.string().min(1),
     OTP_PEPPER: z.string().min(32, 'OTP_PEPPER must be at least 32 characters'),
+    /**
+     * AI (vault 05, decision №4 "data to a foreign AI"). `fake` = built-in deterministic answers, nothing leaves the server.
+     * `anthropic` needs the key AND AI_EXTERNAL_APPROVED=true (set only after decision №4 and the updated privacy policy).
+     */
+    AI_PROVIDER: z.enum(['fake', 'anthropic']).default('fake'),
+    AI_EXTERNAL_APPROVED: z
+      .enum(['true', 'false'])
+      .default('false')
+      .transform((v) => v === 'true'),
+    ANTHROPIC_API_KEY: z.string().min(10).optional(),
+    AI_MODEL: z.string().min(3).default('claude-opus-5-5'),
+    /** For the cost log only (USD → tenge). Update now and then. */
+    AI_USD_KZT: z.coerce.number().positive().default(520),
+    /** Secret for pseudonyms sent to the AI provider instead of user ids. Falls back to OTP_PEPPER. */
+    AI_PSEUDONYM_PEPPER: z.string().min(32).optional(),
     ALLOWED_ORIGINS: z
       .string()
       .default('http://localhost:3000')
@@ -99,6 +114,12 @@ const schema = z
     if (c.NODE_ENV === 'production' && !lk.every(Boolean)) {
       ctx.addIssue({ code: 'custom', message: 'LiveKit (LIVEKIT_*) is required in production', path: ['LIVEKIT_URL'] });
     }
+    if (c.AI_PROVIDER === 'anthropic' && !c.ANTHROPIC_API_KEY) {
+      ctx.addIssue({ code: 'custom', message: 'AI_PROVIDER=anthropic needs ANTHROPIC_API_KEY', path: ['ANTHROPIC_API_KEY'] });
+    }
+    if (c.AI_PROVIDER === 'anthropic' && !c.AI_EXTERNAL_APPROVED) {
+      ctx.addIssue({ code: 'custom', message: 'AI_PROVIDER=anthropic needs AI_EXTERNAL_APPROVED=true (decision №4 first)', path: ['AI_PROVIDER'] });
+    }
     if (c.RECORDINGS_STORAGE === 's3' && !(c.S3_ENDPOINT && c.S3_RECORDINGS_BUCKET && c.S3_ACCESS_KEY_ID && c.S3_SECRET_ACCESS_KEY)) {
       ctx.addIssue({ code: 'custom', message: 'RECORDINGS_STORAGE=s3 needs S3_ENDPOINT, S3_RECORDINGS_BUCKET, S3_ACCESS_KEY_ID, S3_SECRET_ACCESS_KEY', path: ['RECORDINGS_STORAGE'] });
     }
@@ -123,6 +144,15 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
 
 /** Product rules that the admin will later edit in app_settings. */
 export const RULES = {
+  ai: {
+    /** Daily AI lesson plans per tutor when the tariff table has no row (`teacher` tariff, feature ai_lesson_plans_per_day). */
+    lessonPlansPerDay: 10,
+    lessonPlansPerHour: 20,
+    maxOutputTokens: 16_000,
+    /** USD per million tokens, for the cost log (claude-opus-5-5 list price). */
+    priceUsdPerMTok: { input: 4, output: 20 } as Record<'input' | 'output', number>,
+    timeoutMs: 120_000,
+  },
   otp: {
     codeLength: 6,
     smsTtlSec: 5 * 60,

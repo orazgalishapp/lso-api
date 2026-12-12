@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: LSO English API
-  version: 0.15.0
+  version: 0.16.0
   summary: Public API used by the LSO English website (Next.js).
   description: |
     Design-first contract between `lso-api` (NestJS) and `lso-web` (Next.js).
@@ -1097,6 +1097,53 @@ paths:
         '403': { $ref: '#/components/responses/Forbidden' }
         '422': { $ref: '#/components/responses/Unprocessable' }
         '429': { $ref: '#/components/responses/TooManyRequests' }
+
+  /v1/lesson-plans/generate:
+    post:
+      tags: [lessons]
+      operationId: generateLessonPlan
+      summary: AI drafts a lesson plan from a topic; it is saved as the tutor's own plan to edit
+      description: |
+        Part of the teacher subscription (`403 subscription_required` when it has ended). Daily limit from the `teacher`
+        tariff (`422 limit_reached`, `params.max`), at most 20 an hour (`429`). The AI never gets the tutor's name or
+        contacts. Words come with Kazakh and Russian glosses and a YouGlish link ("find in video"). If the AI fails or its
+        answer does not fit the template: `502 ai_failed` (`params.reason`), nothing is saved and it does not count.
+        Takes 10–60 seconds with a real model: show progress.
+      security:
+        - sessionCookie: []
+      parameters:
+        - $ref: '#/components/parameters/XLsoClient'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [topic, level]
+              properties:
+                topic: { type: string, minLength: 3, maxLength: 200 }
+                level: { type: string, enum: [A1, A2, B1, B2, C1] }
+                goal: { type: string, maxLength: 300 }
+                durationMin: { type: integer, enum: [30, 45, 50, 60], default: 50 }
+                explainLang: { type: string, enum: [kk, ru], default: ru }
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/LessonPlan' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '422': { $ref: '#/components/responses/Unprocessable' }
+        '429': { $ref: '#/components/responses/TooManyRequests' }
+        '502':
+          description: The AI did not give a usable answer (`ai_failed`)
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ErrorResponse' }
+        '503': { $ref: '#/components/responses/ServiceUnavailable' }
 
   /v1/lesson-plans/{planId}:
     parameters:
@@ -2429,6 +2476,8 @@ components:
         - lesson_finished
         - complaint_not_allowed
         - account_has_future_lessons
+        - subscription_required
+        - ai_failed
 
     FieldError:
       type: object
@@ -3121,8 +3170,51 @@ components:
             properties:
               en: { type: string, minLength: 1, maxLength: 60 }
               tr: { type: string, minLength: 1, maxLength: 80, description: Translation in the student's language }
+              kk: { type: string, minLength: 1, maxLength: 80 }
+              ru: { type: string, minLength: 1, maxLength: 80 }
+              example: { type: string, minLength: 1, maxLength: 200 }
+              youglishUrl: { type: string, format: uri, maxLength: 300, description: '"Find in video" (YouGlish search link)' }
         checklist: { type: array, maxItems: 10, items: { type: string, minLength: 1, maxLength: 200 } }
         homework: { type: array, maxItems: 10, items: { type: string, minLength: 1, maxLength: 300 } }
+        grammar:
+          type: [object, 'null']
+          additionalProperties: false
+          required: [title, explain]
+          properties:
+            title: { type: string, minLength: 1, maxLength: 120 }
+            explain:
+              type: object
+              additionalProperties: false
+              properties: { kk: { type: string, maxLength: 600 }, ru: { type: string, maxLength: 600 } }
+            examples: { type: array, maxItems: 8, items: { type: string, minLength: 1, maxLength: 200 } }
+        exercises:
+          type: array
+          maxItems: 8
+          description: The student's copy has empty answers.
+          items:
+            type: object
+            additionalProperties: false
+            required: [instruction]
+            properties:
+              instruction: { type: string, minLength: 1, maxLength: 200 }
+              items:
+                type: array
+                maxItems: 12
+                items:
+                  type: object
+                  additionalProperties: false
+                  required: [prompt, answer]
+                  properties: { prompt: { type: string, minLength: 1, maxLength: 200 }, answer: { type: string, maxLength: 200 } }
+        images:
+          type: array
+          maxItems: 20
+          description: Picture ideas for slides (text only, tutor-only).
+          items:
+            type: object
+            additionalProperties: false
+            required: [slide, prompt]
+            properties: { slide: { type: integer, minimum: 0, maximum: 19 }, prompt: { type: string, minLength: 1, maxLength: 200 } }
+        durationMin: { type: [integer, 'null'], minimum: 15, maximum: 120 }
 
     LessonPlanInput:
       type: object
