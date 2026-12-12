@@ -16,7 +16,6 @@
 	handle /healthz {
 		respond "ok" 200
 	}
-	import {$ACCESS}
 	encode zstd gzip
 	header {
 		-Server
@@ -32,7 +31,11 @@
 		X-Robots-Tag "noindex, nofollow"
 	}
 	# The API is not public: the website forwards /api/v1/* to it inside the server.
-	reverse_proxy web:3000
+	# The beta password applies to everything except /healthz (basic_auth inside this handle).
+	handle {
+		import {$ACCESS}
+		reverse_proxy web:3000
+	}
 }
 
 # Video signalling (LiveKit). No site password here: every connection needs a short-lived signed ticket from the API.
