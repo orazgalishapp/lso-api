@@ -1,6 +1,7 @@
 import { Logger } from '@nestjs/common';
 import nodemailer, { type Transporter } from 'nodemailer';
-import type { EmailMessage, EmailSender, SendResult } from './senders.js';
+import type { AppConfig } from '../../config/config.js';
+import { type EmailMessage, type EmailSender, LogEmailSender, type SendResult } from './senders.js';
 
 export interface SmtpOptions {
   host: string;
@@ -45,4 +46,20 @@ export class SmtpEmailSender implements EmailSender {
   close() {
     this.transport.close();
   }
+}
+
+/** The email sender the config asks for: SMTP, or the console logger in development. */
+export function emailSenderFor(config: AppConfig): EmailSender {
+  return config.EMAIL_PROVIDER === 'smtp'
+    ? new SmtpEmailSender({
+        host: config.SMTP_HOST!,
+        port: config.SMTP_PORT,
+        secure: config.SMTP_SECURE,
+        // In production the code must never travel unencrypted.
+        requireTLS: config.NODE_ENV === 'production' && !config.SMTP_SECURE,
+        user: config.SMTP_USER,
+        pass: config.SMTP_PASS,
+        from: config.EMAIL_FROM,
+      })
+    : new LogEmailSender(config.DEV_LOG_CODES);
 }

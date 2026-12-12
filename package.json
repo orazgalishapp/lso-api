@@ -19,7 +19,8 @@
     "test:watch": "vitest",
     "jobs:purge": "tsx --env-file=.env scripts/purge-deleted.ts",
     "admin": "tsx --env-file=.env scripts/admin.ts",
-    "dev:lesson-room": "tsx --env-file=.env dev/lesson-room-setup.ts"
+    "dev:lesson-room": "tsx --env-file=.env dev/lesson-room-setup.ts",
+    "jobs": "tsx --env-file=.env scripts/jobs.ts"
   },
   "dependencies": {
     "@nestjs/common": "^12.6.3",

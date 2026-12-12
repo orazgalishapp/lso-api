@@ -1,14 +1,14 @@
-import { randomUUID } from 'node:crypto';
+import { createHmac, randomUUID } from 'node:crypto';
 import { Inject, Injectable, Logger } from '@nestjs/common';
-import { and, eq, lte } from 'drizzle-orm';
+import { and, count, eq, gt, inArray, lte } from 'drizzle-orm';
 import type { Response } from 'express';
-import { RULES } from '../../config/config.js';
+import { type AppConfig, RULES } from '../../config/config.js';
 import type { Clock } from '../../common/clock.js';
 import { ApiError } from '../../common/errors.js';
 import { localDate } from '../../common/text.js';
-import { CLOCK, DB, EMAIL_SENDER } from '../../common/tokens.js';
+import { CLOCK, CONFIG, DB, EMAIL_SENDER } from '../../common/tokens.js';
 import type { Db } from '../../infra/db/db.js';
-import { authSessions, bookings, dataRequests, lessonPlans, tutorAvailabilityRules, tutorTimeOff, otpRequests, studentProfiles, tutorProfiles, userRoles, users } from '../../infra/db/schema.js';
+import { authSessions, bookings, dataRequests, lessonPlans, tutorAvailabilityRules, tutorTimeOff, otpRequests, studentProfiles, tutorProfiles, userConsents, userRoles, users } from '../../infra/db/schema.js';
 import { type EmailSender, type Lang, texts } from '../../infra/messaging/senders.js';
 import { SessionService } from '../auth/session.service.js';
 import { RecordingsService } from '../bookings/recordings.service.js';
@@ -31,7 +31,14 @@ export class AccountDeletionService {
     @Inject(SessionService) private readonly sessions: SessionService,
     @Inject(ReauthService) private readonly reauth: ReauthService,
     @Inject(RecordingsService) private readonly recordings: RecordingsService,
+    @Inject(CONFIG) private readonly config: AppConfig,
   ) {}
+
+  /** HMAC of a contact with the server secret, kept in the consent journal after anonymisation (lawyer task Б6). */
+  subjectHash(contact: string): string | null {
+    const pepper = this.config.CONSENT_EMAIL_PEPPER;
+    return pepper ? createHmac('sha256', pepper).update(contact.trim().toLowerCase()).digest('hex') : null;
+  }
 
   async request(userId: string, sessionId: string, res: Response) {
     await this.reauth.require(sessionId);
@@ -40,7 +47,15 @@ export class AccountDeletionService {
     const user = await this.db.transaction(async (tx) => {
       const [u] = await tx.select().from(users).where(eq(users.id, userId)).for('update');
       if (!u || u.status !== 'active') throw new ApiError(403, 'forbidden', 'Account cannot be deleted in this state');
-      // TODO(tutors/billing): refuse while a tutor has unpaid earnings or future lessons (spec, section 8.5).
+      // A tutor first cancels (or gives) their future lessons: students must not be left waiting. No earnings are held
+      // by UiLearn (students pay tutors directly), so there is nothing else to settle.
+      const [future] = await tx
+        .select({ n: count() })
+        .from(bookings)
+        .where(and(eq(bookings.tutorId, userId), inArray(bookings.status, ['booked', 'in_progress']), gt(bookings.endsAt, now)));
+      if (Number(future?.n ?? 0) > 0) {
+        throw new ApiError(422, 'account_has_future_lessons', 'Cancel your future lessons with students first', { lessons: Number(future!.n) });
+      }
       await tx.update(users).set({ status: 'deleting', deletionScheduledAt: scheduledAt, updatedAt: now }).where(eq(users.id, userId));
       await tx.insert(dataRequests).values({ userId, kind: 'delete', status: 'scheduled', scheduledFor: scheduledAt, createdAt: now, updatedAt: now });
       await this.sessions.revokeAllForUser(userId, tx);
@@ -106,6 +121,10 @@ export class AccountDeletionService {
     return this.db.transaction(async (tx) => {
       const [u] = await tx.select().from(users).where(eq(users.id, userId)).for('update');
       if (!u || u.status !== 'deleting' || !u.deletionScheduledAt || u.deletionScheduledAt > now) return false;
+      // The consent journal is kept (RULES.retention); it keeps only a keyed hash of the address, not the address.
+      const contact = u.email ?? u.phoneE164;
+      const hash = contact ? this.subjectHash(contact) : null;
+      if (hash) await tx.update(userConsents).set({ subjectHash: hash }).where(eq(userConsents.userId, userId));
       await tx.delete(authSessions).where(eq(authSessions.userId, userId));
       await tx.delete(studentProfiles).where(eq(studentProfiles.userId, userId));
       await tx.delete(tutorProfiles).where(eq(tutorProfiles.userId, userId));

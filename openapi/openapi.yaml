@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: LSO English API
-  version: 0.12.0
+  version: 0.13.0
   summary: Public API used by the LSO English website (Next.js).
   description: |
     Design-first contract between `lso-api` (NestJS) and `lso-web` (Next.js).
@@ -41,6 +41,8 @@ tags:
     description: Video and voice rooms (LiveKit, self-hosted in Kazakhstan)
   - name: webhooks
     description: Signed events from outside services (not called by the website)
+  - name: complaints
+    description: Complaints about a lesson (either person, until 14 days after it), the other side's answer
   - name: admin
     description: Admin area. Special access — admin role and a 12-hour admin session (log in again after the role is granted); otherwise 404 / 403 reauth_required. Every action and every look at one person is logged.
 
@@ -566,6 +568,11 @@ paths:
                   scheduledAt: { type: string, format: date-time, description: When the data will be erased }
         '401': { $ref: '#/components/responses/Unauthorized' }
         '403': { $ref: '#/components/responses/Forbidden' }
+        '422':
+          description: 'A tutor with future lessons (`account_has_future_lessons`, `params.lessons`): cancel them first.'
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ErrorResponse' }
 
   /v1/me/deletion/cancel:
     post:
@@ -1365,7 +1372,8 @@ paths:
       description: |
         Every field is optional: left out → unchanged, `null` → cleared. `kaspiPhone` must be a Kazakh number
         (`phone_invalid` otherwise); `kaspiPayUrl` must be https on kaspi.kz. The Kaspi details are shown only to
-        the tutor's own students inside a booked lesson.
+        the tutor's own students inside a booked lesson, and only after the tutor agreed to it: saving a number without the
+        consent `tutor_payment_display` (`POST /v1/me/consents`) → `422 consent_required`.
       security:
         - sessionCookie: []
       parameters:
@@ -1391,6 +1399,7 @@ paths:
         '400': { $ref: '#/components/responses/BadRequest' }
         '401': { $ref: '#/components/responses/Unauthorized' }
         '403': { $ref: '#/components/responses/Forbidden' }
+        '422': { $ref: '#/components/responses/Unprocessable' }
 
   /v1/bookings/{bookingId}/join:
     post:
@@ -1723,6 +1732,238 @@ paths:
         '404': { $ref: '#/components/responses/NotFound' }
         '422': { $ref: '#/components/responses/Unprocessable' }
 
+  /v1/me/consents:
+    get:
+      tags: [me]
+      operationId: listMyConsents
+      summary: My answers to the current version of each document
+      security:
+        - sessionCookie: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { type: object, required: [items], properties: { items: { type: array, items: { $ref: '#/components/schemas/MyConsent' } } } }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '422': { $ref: '#/components/responses/Unprocessable' }
+
+    post:
+      tags: [me]
+      operationId: setMyConsents
+      summary: Accept new document versions, switch the newsletter, agree to show my Kaspi number
+      description: |
+        Every answer is a new journal row (nothing is overwritten). `version` must be the current one (`422 consent_outdated`).
+        The main documents (`personal_data`, `offer`, `rules`) can only be accepted here; to withdraw them, delete the account (`422 validation_failed`).
+        After the lawyer publishes new versions, `GET /v1/me` returns `next.kind = accept_terms`: show the documents and send them here.
+      security:
+        - sessionCookie: []
+      parameters:
+        - $ref: '#/components/parameters/XLsoClient'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, additionalProperties: false, required: [documents], properties: { documents: { type: array, minItems: 1, items: { type: object, additionalProperties: false, required: [kind, version, granted], properties: { kind: { type: string, enum: [personal_data, offer, rules, marketing, ai_external_processing, tutor_contract, tutor_payment_display] }, version: { type: string }, granted: { type: boolean } } } } } }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { type: object, required: [items], properties: { items: { type: array, items: { $ref: '#/components/schemas/MyConsent' } } } }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '422': { $ref: '#/components/responses/Unprocessable' }
+
+  /v1/bookings/{bookingId}/complaints:
+    get:
+      tags: [complaints]
+      operationId: listLessonComplaints
+      summary: Complaints on this lesson that I wrote or that are about me
+      security:
+        - sessionCookie: []
+      parameters:
+        - $ref: '#/components/parameters/BookingId'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { type: object, required: [items], properties: { items: { type: array, items: { $ref: '#/components/schemas/Complaint' } } } }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '422': { $ref: '#/components/responses/Unprocessable' }
+
+    post:
+      tags: [complaints]
+      operationId: createComplaint
+      summary: Complain about a lesson
+      description: |
+        The student or the tutor of the lesson, once each, from the lesson start until 14 days after its end.
+        Otherwise `422 complaint_not_allowed` with `params.reason`: `too_early`, `too_late` or `exists`. The admin is told.
+      security:
+        - sessionCookie: []
+      parameters:
+        - $ref: '#/components/parameters/XLsoClient'
+        - $ref: '#/components/parameters/BookingId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, additionalProperties: false, required: [type, text], properties: { type: { type: string, enum: [lesson_not_held, paid_no_lesson, behaviour, other] }, text: { type: string, minLength: 10, maxLength: 2000 } } }
+      responses:
+        '201':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Complaint' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '422': { $ref: '#/components/responses/Unprocessable' }
+
+  /v1/complaints/{complaintId}/reply:
+    post:
+      tags: [complaints]
+      operationId: replyToComplaint
+      summary: The other person answers a complaint (once)
+      description: |
+        Only the person the complaint is about. Twice or after it is closed → `422 complaint_not_allowed` (`replied`, `closed`).
+      security:
+        - sessionCookie: []
+      parameters:
+        - $ref: '#/components/parameters/XLsoClient'
+        - { name: complaintId, in: path, required: true, schema: { type: string, format: uuid } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, additionalProperties: false, required: [text], properties: { text: { type: string, minLength: 1, maxLength: 2000 } } }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Complaint' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '422': { $ref: '#/components/responses/Unprocessable' }
+
+  /v1/admin/complaints:
+    get:
+      tags: [admin]
+      operationId: adminListComplaints
+      summary: Complaints, newest first
+      security:
+        - sessionCookie: []
+      parameters:
+        - { name: status, in: query, schema: { type: string, enum: [new, in_review, resolved, rejected] } }
+        - { name: limit, in: query, schema: { type: integer, minimum: 1, maximum: 200 } }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { type: object, required: [items], properties: { items: { type: array, items: { $ref: '#/components/schemas/AdminComplaint' } } } }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '422': { $ref: '#/components/responses/Unprocessable' }
+
+  /v1/admin/complaints/{id}/status:
+    post:
+      tags: [admin]
+      operationId: adminSetComplaintStatus
+      summary: Take a complaint into review, resolve or reject it (the resolution text is shown to both people)
+      security:
+        - sessionCookie: []
+      parameters:
+        - $ref: '#/components/parameters/XLsoClient'
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, additionalProperties: false, required: [status], properties: { status: { type: string, enum: [in_review, resolved, rejected] }, resolution: { type: string, maxLength: 2000 } } }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AdminComplaint' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '422': { $ref: '#/components/responses/Unprocessable' }
+
+  /v1/admin/tutors/{id}/document-check:
+    post:
+      tags: [admin]
+      operationId: adminTutorDocumentCheck
+      summary: Record that the teacher's identity document was seen (type + last 4 characters only, no copy)
+      security:
+        - sessionCookie: []
+      parameters:
+        - $ref: '#/components/parameters/XLsoClient'
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, additionalProperties: false, required: [documentType, last4], properties: { documentType: { type: string, enum: [id_card, passport, residence_permit] }, last4: { type: string, pattern: '^[0-9A-Za-z]{4}$' } } }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AdminUserDetail' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '422': { $ref: '#/components/responses/Unprocessable' }
+
+  /v1/admin/subscription-payments/{id}/refund:
+    post:
+      tags: [admin]
+      operationId: adminRefundSubscription
+      summary: Return money for one subscription payment; the paid period is shortened in proportion
+      description: |
+        Only for `manual` payments; partial refunds add up to at most the amount paid (`422 validation_failed`, `params.maxKzt`).
+      security:
+        - sessionCookie: []
+      parameters:
+        - $ref: '#/components/parameters/XLsoClient'
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, additionalProperties: false, required: [amountKzt, reason], properties: { amountKzt: { type: integer, minimum: 1 }, reason: { type: string, minLength: 3, maxLength: 300 } } }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { type: object, required: [paidUntil, hint, daysSincePayment, detail], properties: { paidUntil: { type: string, format: date-time }, hint: { type: string, enum: [within_7_days, after_7_days], description: 'The tutor offer promises a full refund within 7 days of paying; advice only' }, daysSincePayment: { type: integer }, detail: { $ref: '#/components/schemas/AdminUserDetail' } } }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '422': { $ref: '#/components/responses/Unprocessable' }
+
 components:
   securitySchemes:
     sessionCookie:
@@ -1819,7 +2060,7 @@ components:
         application/json:
           schema: { $ref: '#/components/schemas/ErrorResponse' }
     Unprocessable:
-      description: Business rule failed (`under_18`, `consent_required`, `consent_outdated`, `booking_time_invalid`, `booking_not_cancellable`, `room_not_open`, `lesson_finished`, `limit_reached`)
+      description: Business rule failed (`under_18`, `consent_required`, `consent_outdated`, `booking_time_invalid`, `booking_not_cancellable`, `room_not_open`, `lesson_finished`, `limit_reached`, `complaint_not_allowed`, `account_has_future_lessons`)
       content:
         application/json:
           schema: { $ref: '#/components/schemas/ErrorResponse' }
@@ -1845,7 +2086,7 @@ components:
         displayName: { type: string }
     AdminOverview:
       type: object
-      required: [users, students, tutors, tutorApplicants, tutorsWithPaidSubscription, upcomingLessons, lessonsCompleted30d, lessonsMarkedPaid30d, subscriptionRevenue30dKzt, subscriptionPriceKzt]
+      required: [users, students, tutors, tutorApplicants, tutorsWithPaidSubscription, upcomingLessons, lessonsCompleted30d, lessonsMarkedPaid30d, subscriptionRevenue30dKzt, subscriptionPriceKzt, openComplaints, tutorStrikeAlerts, subscriptionsEndingSoon]
       properties:
         users: { type: integer }
         students: { type: integer }
@@ -1855,8 +2096,28 @@ components:
         upcomingLessons: { type: integer }
         lessonsCompleted30d: { type: integer }
         lessonsMarkedPaid30d: { type: integer }
-        subscriptionRevenue30dKzt: { type: integer }
+        subscriptionRevenue30dKzt: { type: integer, description: Payments minus refunds }
         subscriptionPriceKzt: { type: integer }
+        openComplaints: { type: integer, description: new + in_review }
+        tutorStrikeAlerts:
+          type: array
+          description: Teachers with 3+ no-shows or late cancellations in 30 days. Never switched off automatically.
+          items:
+            type: object
+            required: [tutor, strikes, windowDays]
+            properties:
+              tutor: { $ref: '#/components/schemas/PersonRef' }
+              strikes: { type: integer }
+              windowDays: { type: integer }
+        subscriptionsEndingSoon:
+          type: array
+          description: Paid subscriptions that end within 7 days
+          items:
+            type: object
+            required: [tutor, paidUntil]
+            properties:
+              tutor: { $ref: '#/components/schemas/PersonRef' }
+              paidUntil: { type: string, format: date-time }
     AdminUser:
       type: object
       required: [id, displayName, email, phone, status, roles, uiLang, createdAt]
@@ -1871,7 +2132,7 @@ components:
         createdAt: { type: string, format: date-time }
     AdminTutor:
       type: object
-      required: [status, bio, lessonPriceKzt, kaspiPhone, kaspiPayUrl, subscriptionPaidUntil, subscriptionActive]
+      required: [status, bio, lessonPriceKzt, kaspiPhone, kaspiPayUrl, subscriptionPaidUntil, subscriptionActive, documentCheck]
       properties:
         status: { type: string, enum: [applicant, approved, suspended, disabled] }
         bio: { type: string }
@@ -1880,6 +2141,16 @@ components:
         kaspiPayUrl: { type: [string, 'null'] }
         subscriptionPaidUntil: { type: [string, 'null'], format: date-time }
         subscriptionActive: { type: boolean }
+        documentCheck:
+          description: Identity document seen by an admin. Only the type and last 4 characters; no copy is kept.
+          oneOf:
+            - type: object
+              required: [documentType, last4, checkedAt]
+              properties:
+                documentType: { type: string, enum: [id_card, passport, residence_permit] }
+                last4: { type: string }
+                checkedAt: { type: [string, 'null'], format: date-time }
+            - type: 'null'
     AdminBooking:
       type: object
       required: [id, status, startsAt, endsAt, student, tutor, studentPaidAt, tutorReceivedAt, cancelledAt, lateCancel]
@@ -1896,12 +2167,13 @@ components:
         lateCancel: { type: boolean }
     AdminPayment:
       type: object
-      required: [id, amountKzt, months, method, periodFrom, periodTo, note, createdAt]
+      required: [id, amountKzt, months, method, periodFrom, periodTo, note, refundOf, createdAt]
       properties:
         id: { type: string, format: uuid }
-        amountKzt: { type: integer }
-        months: { type: integer }
-        method: { type: string, enum: [manual, trial] }
+        amountKzt: { type: integer, description: For a refund, the money returned (positive) }
+        months: { type: integer, description: 0 for a refund }
+        method: { type: string, enum: [manual, trial, refund] }
+        refundOf: { type: [string, 'null'], format: uuid, description: The payment a refund is for }
         periodFrom: { type: string, format: date-time }
         periodTo: { type: string, format: date-time }
         note: { type: [string, 'null'] }
@@ -1994,6 +2266,8 @@ components:
         - room_not_open
         - limit_reached
         - lesson_finished
+        - complaint_not_allowed
+        - account_has_future_lessons
 
     FieldError:
       type: object
@@ -2047,6 +2321,11 @@ components:
         - ai_analysis_recording
         - ai_external_processing
         - tutor_contract
+        - tutor_payment_display
+        - social_login_google
+        - social_login_telegram
+        - social_login_vk_id
+        - social_login_yandex
         - b2b_lead_processing
         - employer_progress_sharing
 
@@ -2558,18 +2837,23 @@ components:
         tutorId: { type: string, format: uuid }
         startsAt: { type: string, format: date-time, description: 'With offset, e.g. `2026-12-10T19:00:00+05:00`' }
         kind: { type: string, enum: [regular], default: regular }
+        inviteCode: { type: string, minLength: 4, maxLength: 32, description: "From the tutor's invite link `?invite=…`" }
 
     BookingStatus:
       type: string
-      enum: [booked, in_progress, completed, cancelled_by_student, cancelled_by_tutor, no_show_student, no_show_tutor, disputed]
+      description: |
+        After the room closes the lesson gets its outcome from who entered: both → `completed`; only the student →
+        `no_show_tutor`; only the tutor → `no_show_student`; nobody → `missed`.
+      enum: [booked, in_progress, completed, cancelled_by_student, cancelled_by_tutor, no_show_student, no_show_tutor, missed, disputed]
 
     Booking:
       type: object
-      required: [id, kind, status, startsAt, endsAt, myRole, counterpart, room, recording, plan, cancelledAt, lateCancel, payment, createdAt]
+      required: [id, kind, status, source, startsAt, endsAt, myRole, counterpart, room, recording, plan, cancelledAt, lateCancel, payment, createdAt]
       properties:
         id: { type: string, format: uuid }
         kind: { type: string, enum: [regular, trial, admission_trial, b2b] }
         status: { $ref: '#/components/schemas/BookingStatus' }
+        source: { type: string, enum: [catalog, tutor_invite], description: "tutor_invite = the student came through the tutor's own invite link (now or in an earlier lesson)" }
         startsAt: { type: string, format: date-time }
         endsAt: { type: string, format: date-time }
         myRole: { type: string, enum: [student, tutor] }
@@ -2796,13 +3080,16 @@ components:
 
     MyTutorProfile:
       type: object
-      required: [status, bio, lessonPriceKzt, kaspiPhone, kaspiPayUrl, subscription]
+      required: [status, bio, lessonPriceKzt, kaspiPhone, kaspiPayUrl, kaspiPhoneShown, inviteCode, documentChecked, subscription]
       properties:
         status: { type: string, enum: [applicant, approved, suspended, disabled] }
         bio: { type: string }
         lessonPriceKzt: { type: [integer, 'null'] }
         kaspiPhone: { type: [string, 'null'], description: E.164 }
         kaspiPayUrl: { type: [string, 'null'], format: uri }
+        kaspiPhoneShown: { type: boolean, description: 'False while there is a number but no consent `tutor_payment_display`: students do not see it' }
+        inviteCode: { type: string, description: "Personal invite link: `/{lang}/tutors/{myId}?invite={inviteCode}`" }
+        documentChecked: { type: boolean, description: An admin has seen the identity document }
         subscription:
           type: object
           description: |
@@ -2813,3 +3100,64 @@ components:
             status: { type: string, enum: [active, expiring, expired, none] }
             paidUntil: { type: [string, 'null'], format: date-time }
             priceKzt: { type: integer }
+
+    MyConsent:
+      type: object
+      required: [kind, version, title, url, required, granted, answeredAt]
+      properties:
+        kind: { $ref: '#/components/schemas/ConsentKind' }
+        version: { type: string }
+        title: { $ref: '#/components/schemas/Localized' }
+        url: { $ref: '#/components/schemas/Localized' }
+        required: { type: boolean, description: Needed to use the platform }
+        granted: { type: [boolean, 'null'], description: My latest answer to this version; null = not answered }
+        answeredAt: { type: [string, 'null'], format: date-time }
+
+    ComplaintType:
+      type: string
+      enum: [lesson_not_held, paid_no_lesson, behaviour, other]
+
+    ComplaintStatus:
+      type: string
+      enum: [new, in_review, resolved, rejected]
+
+    Complaint:
+      type: object
+      required: [id, bookingId, mine, type, text, status, reply, repliedAt, resolution, createdAt]
+      properties:
+        id: { type: string, format: uuid }
+        bookingId: { type: string, format: uuid }
+        mine: { type: boolean, description: I wrote it (false = it is about me and I can reply) }
+        type: { $ref: '#/components/schemas/ComplaintType' }
+        text: { type: string }
+        status: { $ref: '#/components/schemas/ComplaintStatus' }
+        reply: { type: [string, 'null'] }
+        repliedAt: { type: [string, 'null'], format: date-time }
+        resolution: { type: [string, 'null'], description: "The admin's decision" }
+        createdAt: { type: string, format: date-time }
+
+    AdminComplaint:
+      type: object
+      required: [id, type, text, status, reply, repliedAt, resolution, handledAt, createdAt, author, against, authorRole, booking]
+      properties:
+        id: { type: string, format: uuid }
+        type: { $ref: '#/components/schemas/ComplaintType' }
+        text: { type: string }
+        status: { $ref: '#/components/schemas/ComplaintStatus' }
+        reply: { type: [string, 'null'] }
+        repliedAt: { type: [string, 'null'], format: date-time }
+        resolution: { type: [string, 'null'] }
+        handledAt: { type: [string, 'null'], format: date-time }
+        createdAt: { type: string, format: date-time }
+        author: { $ref: '#/components/schemas/PersonRef' }
+        against: { $ref: '#/components/schemas/PersonRef' }
+        authorRole: { type: string, enum: [student, tutor] }
+        booking:
+          type: object
+          required: [id, status, startsAt, studentPaidAt, tutorReceivedAt]
+          properties:
+            id: { type: string, format: uuid }
+            status: { $ref: '#/components/schemas/BookingStatus' }
+            startsAt: { type: string, format: date-time }
+            studentPaidAt: { type: [string, 'null'], format: date-time }
+            tutorReceivedAt: { type: [string, 'null'], format: date-time }

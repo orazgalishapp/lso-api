@@ -1,5 +1,6 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { and, asc, eq, gt, inArray, or, type SQL } from 'drizzle-orm';
+import { randomBytes } from 'node:crypto';
+import { and, asc, eq, gt, inArray, or, sql, type SQL } from 'drizzle-orm';
 import { normalizeKzPhone } from '../../common/text.js';
 import { z } from 'zod';
 import type { Clock } from '../../common/clock.js';
@@ -9,9 +10,11 @@ import { CLOCK, DB } from '../../common/tokens.js';
 import { RULES } from '../../config/config.js';
 import type { Db } from '../../infra/db/db.js';
 import { bookings, tutorAvailabilityRules, tutorProfiles, tutorTimeOff, userRoles, users } from '../../infra/db/schema.js';
+import { LegalService } from '../legal/legal.service.js';
 import { addDays, type Busy, freeSlots, localDate, type Rule, toHhmm, toMin } from './slots.js';
 
 const L = RULES.lessons;
+export const PAYMENT_DISPLAY = 'tutor_payment_display';
 const MIN = 60_000;
 const ACTIVE = ['booked', 'in_progress'];
 
@@ -79,6 +82,11 @@ export interface MyTutorProfile {
   lessonPriceKzt: number | null;
   kaspiPhone: string | null;
   kaspiPayUrl: string | null;
+  /** False while the tutor has a Kaspi number but has not agreed to show it: students then do not see it. */
+  kaspiPhoneShown: boolean;
+  /** For the personal invite link `/tutors/{id}?invite=CODE` (students who book through it are the tutor's own). */
+  inviteCode: string;
+  documentChecked: boolean;
   subscription: {
     /** active: paid up; expiring: ends within warnDays; expired: ended; none: never paid. Students see the tutor only when active/expiring. */
     status: 'active' | 'expiring' | 'expired' | 'none';
@@ -90,6 +98,12 @@ export interface MyTutorProfile {
 /** SQL condition: the tutor can be seen and booked now. Used by the catalogue and by booking. */
 export const bookableTutor = (now: Date) =>
   and(eq(users.status, 'active'), eq(tutorProfiles.status, 'approved'), gt(tutorProfiles.subscriptionPaidUntil, now))!;
+
+/** 10 characters from an alphabet without look-alikes (no 0/O, 1/l/I). */
+export function newInviteCode(): string {
+  const abc = 'abcdefghjkmnpqrstuvwxyz23456789';
+  return [...randomBytes(10)].map((b) => abc[b % abc.length]).join('');
+}
 
 const firstName = (displayName: string) => displayName.trim().split(/\s+/)[0] ?? '';
 
@@ -103,7 +117,13 @@ export class TutorsService {
     @Inject(DB) private readonly db: Db,
     @Inject(CLOCK) private readonly clock: Clock,
     @Inject(RateLimitService) private readonly limits: RateLimitService,
+    @Inject(LegalService) private readonly legal: LegalService,
   ) {}
+
+  /** Kaspi numbers students may see: only of tutors who agreed (consent `tutor_payment_display`, lawyer task Б4). */
+  async kaspiVisible(tutorIds: string[]): Promise<Set<string>> {
+    return this.legal.grantedUsers(tutorIds, PAYMENT_DISPLAY);
+  }
 
   // ------------------------------------------------------------ for students
 
@@ -244,7 +264,16 @@ export class TutorsService {
 
   async myProfile(tutorId: string): Promise<MyTutorProfile> {
     await this.mustBeTutor(tutorId);
-    const [p] = await this.db.select().from(tutorProfiles).where(eq(tutorProfiles.userId, tutorId));
+    let [p] = await this.db.select().from(tutorProfiles).where(eq(tutorProfiles.userId, tutorId));
+    if (!p?.inviteCode) {
+      const now = this.clock.now();
+      await this.db
+        .insert(tutorProfiles)
+        .values({ userId: tutorId, inviteCode: newInviteCode(), createdAt: now, updatedAt: now })
+        .onConflictDoUpdate({ target: tutorProfiles.userId, set: { inviteCode: newInviteCode(), updatedAt: now }, where: sql`${tutorProfiles.inviteCode} is null` });
+      [p] = await this.db.select().from(tutorProfiles).where(eq(tutorProfiles.userId, tutorId));
+    }
+    const shown = !!p?.kaspiPhone && (await this.legal.granted(tutorId, PAYMENT_DISPLAY));
     const until = p?.subscriptionPaidUntil ?? null;
     const now = this.clock.now().getTime();
     const status = !until
@@ -260,6 +289,9 @@ export class TutorsService {
       lessonPriceKzt: p?.lessonPriceKzt ?? null,
       kaspiPhone: p?.kaspiPhone ?? null,
       kaspiPayUrl: p?.kaspiPayUrl ?? null,
+      kaspiPhoneShown: shown,
+      inviteCode: p!.inviteCode!,
+      documentChecked: !!p?.documentCheckedAt,
       subscription: { status, paidUntil: until?.toISOString() ?? null, priceKzt: RULES.tutorSubscription.priceKzt },
     };
   }
@@ -276,6 +308,12 @@ export class TutorsService {
       else {
         const phone = normalizeKzPhone(input.kaspiPhone);
         if (!phone) throw ApiError.validation([{ field: 'kaspiPhone', code: 'phone_invalid' }]);
+        if (!(await this.legal.granted(tutorId, PAYMENT_DISPLAY))) {
+          // Ask first (checkbox → POST /v1/me/consents), then save the number.
+          throw new ApiError(422, 'consent_required', 'Agree to show the Kaspi number to your students first', { kinds: [PAYMENT_DISPLAY] }, [
+            { field: 'kaspiPhone', code: 'consent_required', params: { kinds: [PAYMENT_DISPLAY] } },
+          ]);
+        }
         set.kaspiPhone = phone;
       }
     }
@@ -319,8 +357,8 @@ export class TutorsService {
   }
 
   /** Tutors students can see and book: approved, active account, UiLearn subscription paid up. */
-  private approved(extra?: SQL) {
-    return this.db
+  private async approved(extra?: SQL) {
+    const rows = await this.db
       .select({
         id: users.id,
         displayName: users.displayName,
@@ -334,6 +372,8 @@ export class TutorsService {
       .innerJoin(userRoles, and(eq(userRoles.userId, users.id), eq(userRoles.role, 'tutor')))
       .where(and(bookableTutor(this.clock.now()), extra))
       .limit(500);
+    const ok = await this.kaspiVisible(rows.filter((r) => r.kaspiPhone).map((r) => r.id));
+    return rows.map((r) => (ok.has(r.id) ? r : { ...r, kaspiPhone: null }));
   }
 
   private async approvedOne(tutorId: string) {

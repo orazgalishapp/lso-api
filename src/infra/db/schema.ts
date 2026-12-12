@@ -138,9 +138,21 @@ export const tutorProfiles = pgTable(
     kaspiPayUrl: text('kaspi_pay_url'),
     /** The UiLearn subscription (RULES.tutorSubscription) is paid up to this moment. Null or past → hidden from the catalogue. */
     subscriptionPaidUntil: timestamp('subscription_paid_until', { withTimezone: true }),
+    /** Code in the tutor's personal invite link. Students who book through it are the tutor's own (`bookings.source = tutor_invite`). */
+    inviteCode: text('invite_code'),
+    /**
+     * Identity document check (lawyer task Б5): only who checked, when, the type and the last 4 digits.
+     * A copy or photo of the document is never stored.
+     */
+    documentType: text('document_type'),
+    documentLast4: text('document_last4'),
+    documentCheckedAt: timestamp('document_checked_at', { withTimezone: true }),
+    documentCheckedBy: uuid('document_checked_by').references(() => users.id, { onDelete: 'set null' }),
     ...timestamps,
   },
   (t) => [
+    uniqueIndex('tutor_profiles_invite_uq').on(t.inviteCode),
+    check('tutor_profiles_document_ck', sql`${t.documentType} is null or (${t.documentType} in ('id_card','passport','residence_permit') and ${t.documentLast4} ~ '^[0-9A-Z]{4}$')`),
     check('tutor_profiles_status_ck', sql`${t.status} in ('applicant','approved','suspended','disabled')`),
     check('tutor_profiles_price_ck', sql`${t.lessonPriceKzt} is null or ${t.lessonPriceKzt} between 0 and 1000000`),
   ],
@@ -162,15 +174,20 @@ export const tutorSubscriptionPayments = pgTable(
     /** The paid period: from → to (the new subscriptionPaidUntil). */
     periodFrom: timestamp('period_from', { withTimezone: true }).notNull(),
     periodTo: timestamp('period_to', { withTimezone: true }).notNull(),
-    /** manual (admin) | trial (free period given by an admin) */
+    /** manual (admin) | trial (free period given by an admin) | refund (money returned; the period is shortened) */
     method: text('method').notNull().default('manual'),
+    /** For a refund: the payment it returns money for. */
+    refundOf: uuid('refund_of'),
     note: text('note'),
     ...timestamps,
   },
   (t) => [
     index('tutor_subscription_payments_tutor_ix').on(t.tutorId, t.createdAt),
-    check('tutor_subscription_payments_method_ck', sql`${t.method} in ('manual','trial')`),
-    check('tutor_subscription_payments_amount_ck', sql`${t.amountKzt} >= 0 and ${t.months} between 1 and 24`),
+    check('tutor_subscription_payments_method_ck', sql`${t.method} in ('manual','trial','refund')`),
+    check(
+      'tutor_subscription_payments_amount_ck',
+      sql`${t.amountKzt} >= 0 and ((${t.method} = 'refund' and ${t.months} = 0) or (${t.method} <> 'refund' and ${t.months} between 1 and 24))`,
+    ),
   ],
 );
 
@@ -210,6 +227,11 @@ export const userConsents = pgTable(
     source: text('source').notNull(),
     ip: text('ip'),
     userAgent: text('user_agent'),
+    /**
+     * Filled when the account is anonymised: HMAC of the email (or phone) with the server secret CONSENT_EMAIL_PEPPER,
+     * so the consent can still be proven for RULES.retention.consentYearsAfterDeletion years without keeping the address.
+     */
+    subjectHash: text('subject_hash'),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
   },
   (t) => [index('user_consents_user_doc_ix').on(t.userId, t.documentId)],
@@ -517,7 +539,7 @@ export const bookings = pgTable(
     kind: text('kind').notNull().default('regular'),
     startsAt: timestamp('starts_at', { withTimezone: true }).notNull(),
     endsAt: timestamp('ends_at', { withTimezone: true }).notNull(),
-    /** booked | in_progress | completed | cancelled_by_student | cancelled_by_tutor | no_show_student | no_show_tutor | disputed */
+    /** booked | in_progress | completed | cancelled_by_student | cancelled_by_tutor | no_show_student | no_show_tutor | missed (nobody came) | disputed */
     status: text('status').notNull().default('booked'),
     /** LiveKit room name: `lesson_<id>`. */
     roomName: text('room_name').notNull(),
@@ -530,6 +552,11 @@ export const bookings = pgTable(
     cancelReason: text('cancel_reason'),
     /** Cancelled less than RULES.lessons.freeCancelHours before the start (the payment module decides what that costs). */
     lateCancel: boolean('late_cancel').notNull().default(false),
+    /** catalog: the student found the tutor on UiLearn; tutor_invite: came through the tutor's own invite link (lawyer task Б1). */
+    source: text('source').notNull().default('catalog'),
+    /** First time each person entered the room (LiveKit webhook). Decides completed / no-show when the room closes. */
+    studentJoinedAt: timestamp('student_joined_at', { withTimezone: true }),
+    tutorJoinedAt: timestamp('tutor_joined_at', { withTimezone: true }),
     /** The student pressed "I paid the tutor" (money goes directly to the tutor's Kaspi, never through UiLearn). */
     studentPaidAt: timestamp('student_paid_at', { withTimezone: true }),
     /** The tutor pressed "I received the payment". */
@@ -543,8 +570,9 @@ export const bookings = pgTable(
     check('bookings_kind_ck', sql`${t.kind} in ('regular','trial','admission_trial','b2b')`),
     check(
       'bookings_status_ck',
-      sql`${t.status} in ('booked','in_progress','completed','cancelled_by_student','cancelled_by_tutor','no_show_student','no_show_tutor','disputed')`,
+      sql`${t.status} in ('booked','in_progress','completed','cancelled_by_student','cancelled_by_tutor','no_show_student','no_show_tutor','missed','disputed')`,
     ),
+    check('bookings_source_ck', sql`${t.source} in ('catalog','tutor_invite')`),
     check('bookings_time_ck', sql`${t.endsAt} > ${t.startsAt}`),
     check('bookings_people_ck', sql`${t.studentId} <> ${t.tutorId}`),
   ],
@@ -612,4 +640,43 @@ export const adminAuditLog = pgTable(
     createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
   },
   (t) => [index('admin_audit_log_created_ix').on(t.createdAt), index('admin_audit_log_target_ix').on(t.targetUserId, t.createdAt)],
+);
+
+/**
+ * A complaint about one lesson (lawyer task Б3, offer for students п. 5). Either person in the lesson can file one,
+ * from the lesson start until RULES.complaints.windowDays after its end; the other person can answer once;
+ * an admin moves it new → in_review → resolved | rejected.
+ */
+export const complaints = pgTable(
+  'complaints',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    bookingId: uuid('booking_id')
+      .notNull()
+      .references(() => bookings.id, { onDelete: 'cascade' }),
+    authorId: uuid('author_id')
+      .notNull()
+      .references(() => users.id),
+    againstId: uuid('against_id')
+      .notNull()
+      .references(() => users.id),
+    /** lesson_not_held | paid_no_lesson | behaviour | other */
+    type: text('type').notNull(),
+    text: text('text').notNull(),
+    /** new | in_review | resolved | rejected */
+    status: text('status').notNull().default('new'),
+    reply: text('reply'),
+    repliedAt: timestamp('replied_at', { withTimezone: true }),
+    /** The admin's decision, shown to both people. */
+    resolution: text('resolution'),
+    handledBy: uuid('handled_by').references(() => users.id, { onDelete: 'set null' }),
+    handledAt: timestamp('handled_at', { withTimezone: true }),
+    ...timestamps,
+  },
+  (t) => [
+    uniqueIndex('complaints_booking_author_uq').on(t.bookingId, t.authorId),
+    index('complaints_status_ix').on(t.status, t.createdAt),
+    check('complaints_type_ck', sql`${t.type} in ('lesson_not_held','paid_no_lesson','behaviour','other')`),
+    check('complaints_status_ck', sql`${t.status} in ('new','in_review','resolved','rejected')`),
+  ],
 );

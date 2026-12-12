@@ -118,6 +118,69 @@ export class TutorAdminService {
     });
   }
 
+  /**
+   * Lawyer task Б5: records that an admin saw the tutor's identity document. Only the type and the last 4 characters
+   * are kept, never a copy. `adminId` is null when run from the server command line.
+   */
+  async documentCheck(contact: string, type: 'id_card' | 'passport' | 'residence_permit', last4: string, adminId: string | null) {
+    const value = last4.trim().toUpperCase();
+    if (!/^[0-9A-Z]{4}$/.test(value)) throw ApiError.validation([{ field: 'last4', code: 'validation_failed' }]);
+    const id = await this.find(contact);
+    const now = this.clock.now();
+    const [before] = await this.db.select().from(tutorProfiles).where(eq(tutorProfiles.userId, id));
+    await this.db
+      .update(tutorProfiles)
+      .set({ documentType: type, documentLast4: value, documentCheckedAt: now, documentCheckedBy: adminId, updatedAt: now })
+      .where(eq(tutorProfiles.userId, id));
+    return { id, before: before?.documentType ? { type: before.documentType, last4: before.documentLast4 } : null, after: { type, last4: value } };
+  }
+
+  /**
+   * Lawyer task Б7: money returned for one subscription payment. The paid period is shortened in proportion
+   * (the whole amount → the whole period that payment bought). Several partial refunds are allowed up to the amount paid.
+   * `hint` tells the admin about the 7-day rule in the tutor offer (full refund within 7 days of paying); it is advice, not automatic.
+   */
+  async refund(paymentId: string, amountKzt: number, reason: string) {
+    if (!UUID.test(paymentId)) throw new ApiError(404, 'not_found', 'Payment not found');
+    if (!Number.isInteger(amountKzt) || amountKzt < 1) throw ApiError.validation([{ field: 'amountKzt', code: 'validation_failed' }]);
+    const now = this.clock.now();
+    return this.db.transaction(async (tx) => {
+      const [p] = await tx.select().from(tutorSubscriptionPayments).where(eq(tutorSubscriptionPayments.id, paymentId)).for('update');
+      if (!p || p.method !== 'manual') throw new ApiError(404, 'not_found', 'Payment not found');
+      const done = await tx
+        .select({ amount: tutorSubscriptionPayments.amountKzt })
+        .from(tutorSubscriptionPayments)
+        .where(eq(tutorSubscriptionPayments.refundOf, p.id));
+      const left = p.amountKzt - done.reduce((a, r) => a + r.amount, 0);
+      if (amountKzt > left) throw new ApiError(422, 'validation_failed', 'More than was paid', { maxKzt: left });
+      const [tp] = await tx.select().from(tutorProfiles).where(eq(tutorProfiles.userId, p.tutorId)).for('update');
+      const oldUntil = tp?.subscriptionPaidUntil ?? now;
+      const removeMs = p.amountKzt > 0 ? Math.round(((p.periodTo.getTime() - p.periodFrom.getTime()) * amountKzt) / p.amountKzt) : 0;
+      const newUntil = new Date(oldUntil.getTime() - removeMs);
+      await tx.insert(tutorSubscriptionPayments).values({
+        tutorId: p.tutorId,
+        amountKzt,
+        months: 0,
+        periodFrom: newUntil,
+        periodTo: oldUntil,
+        method: 'refund',
+        refundOf: p.id,
+        note: reason,
+        createdAt: now,
+        updatedAt: now,
+      });
+      await tx.update(tutorProfiles).set({ subscriptionPaidUntil: newUntil, updatedAt: now }).where(eq(tutorProfiles.userId, p.tutorId));
+      const daysSincePayment = Math.floor((now.getTime() - p.createdAt.getTime()) / DAY);
+      return {
+        tutorId: p.tutorId,
+        paidUntilBefore: oldUntil,
+        paidUntil: newUntil,
+        daysSincePayment,
+        hint: daysSincePayment <= 7 ? ('within_7_days' as const) : ('after_7_days' as const),
+      };
+    });
+  }
+
   /** Tutors whose subscription ends within `days` (for a reminder). */
   async endingSoon(days: number) {
     const now = this.clock.now().getTime();

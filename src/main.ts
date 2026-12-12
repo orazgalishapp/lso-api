@@ -6,25 +6,13 @@ import { loadConfig } from './config/config.js';
 import { createDb } from './infra/db/db.js';
 import { RedisKv } from './infra/kv/redis-kv.js';
 import { LogLeadNotifier } from './infra/messaging/lead-notifier.js';
-import { type EmailSender, LogEmailSender, LogSmsSender } from './infra/messaging/senders.js';
-import { SmtpEmailSender } from './infra/messaging/smtp-email.js';
+import { LogSmsSender } from './infra/messaging/senders.js';
+import { emailSenderFor } from './infra/messaging/smtp-email.js';
 
 const config = loadConfig();
 const { db, close } = createDb(config.DATABASE_URL);
 const kv = new RedisKv(config.REDIS_URL);
-const email: EmailSender =
-  config.EMAIL_PROVIDER === 'smtp'
-    ? new SmtpEmailSender({
-        host: config.SMTP_HOST!,
-        port: config.SMTP_PORT,
-        secure: config.SMTP_SECURE,
-        // In production the code must never travel unencrypted.
-        requireTLS: config.NODE_ENV === 'production' && !config.SMTP_SECURE,
-        user: config.SMTP_USER,
-        pass: config.SMTP_PASS,
-        from: config.EMAIL_FROM,
-      })
-    : new LogEmailSender(config.DEV_LOG_CODES);
+const email = emailSenderFor(config);
 const app = await createApp({
   config,
   db,

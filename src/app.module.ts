@@ -37,12 +37,17 @@ import { AccountDeletionService } from './modules/privacy/account-deletion.servi
 import { DataExportService } from './modules/privacy/data-export.service.js';
 import { PrivacyController } from './modules/privacy/privacy.controller.js';
 import { ReauthService } from './modules/privacy/reauth.service.js';
+import { RetentionService } from './modules/privacy/retention.service.js';
 import { TariffsController } from './modules/tariffs/tariffs.controller.js';
 import { TariffsService } from './modules/tariffs/tariffs.service.js';
 import { MyScheduleController, TutorsController } from './modules/tutors/tutors.controller.js';
 import { TutorsService } from './modules/tutors/tutors.service.js';
 import { TutorAdminService } from './modules/tutors/tutor-admin.service.js';
 import { AdminController } from './modules/admin/admin.controller.js';
+import { ComplaintsController } from './modules/complaints/complaints.controller.js';
+import { ComplaintsService } from './modules/complaints/complaints.service.js';
+import { ConsentsController } from './modules/consents/consents.controller.js';
+import { TutorStrikesService } from './modules/tutors/tutor-strikes.service.js';
 import { AdminGuard } from './modules/admin/admin.guard.js';
 import { AdminService } from './modules/admin/admin.service.js';
 import { LiveKitService } from './modules/video/livekit.service.js';
@@ -72,7 +77,7 @@ export class AppModule {
   static forRoot(deps: AppDeps): DynamicModule {
     return {
       module: AppModule,
-      controllers: [HealthController, LegalController, AuthController, MeController, SessionsController, OnboardingController, PrivacyController, TariffsController, LeadsController, VideoController, BookingsController, LessonPlansController, TutorsController, MyScheduleController, LiveKitWebhookController, AdminController],
+      controllers: [HealthController, LegalController, AuthController, MeController, SessionsController, OnboardingController, PrivacyController, TariffsController, LeadsController, VideoController, BookingsController, LessonPlansController, TutorsController, MyScheduleController, LiveKitWebhookController, AdminController, ComplaintsController, ConsentsController],
       providers: [
         { provide: CONFIG, useValue: deps.config },
         { provide: DB, useValue: deps.db },
@@ -93,6 +98,7 @@ export class AppModule {
         ReauthService,
         AccountDeletionService,
         DataExportService,
+        RetentionService,
         ChallengeService,
         SessionService,
         SessionGuard,
@@ -108,6 +114,8 @@ export class AppModule {
         TutorAdminService,
         AdminService,
         AdminGuard,
+        TutorStrikesService,
+        ComplaintsService,
         WebhookEventsService,
       ],
     };

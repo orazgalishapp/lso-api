@@ -46,12 +46,13 @@ services:
     expose: ["3001"]
     depends_on: { db: { condition: service_healthy }, kv: { condition: service_started } }
 
-  # Hourly: finish account deletions whose 30 days have passed.
+  # Background jobs every 5 minutes (scripts/jobs.ts): close finished lessons, reminders, finish account deletions,
+  # delete expired recordings and old journal rows. (The service keeps its old name "purge".)
   purge:
     build: ../api
     restart: unless-stopped
     env_file: .env.api
-    entrypoint: ["sh", "-c", "while true; do node dist/scripts/purge-deleted.js || true; sleep 3600; done"]
+    entrypoint: ["sh", "-c", "while true; do node dist/scripts/jobs.js || true; sleep 300; done"]
     healthcheck: { disable: true }
     depends_on: [api]
 

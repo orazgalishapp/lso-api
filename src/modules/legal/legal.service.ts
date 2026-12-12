@@ -81,6 +81,60 @@ export class LegalService {
     );
   }
 
+  /** The user's latest answer for the current version of each kind (null = never answered). */
+  async answers(userId: string, kinds?: string[]): Promise<Map<string, { doc: ConsentDocument; granted: boolean | null; at: Date | null }>> {
+    const docs = await this.current(kinds);
+    const out = new Map(docs.map((d) => [d.kind, { doc: d, granted: null as boolean | null, at: null as Date | null }]));
+    if (!docs.length) return out;
+    const rows = await this.db
+      .select({ documentId: userConsents.documentId, granted: userConsents.granted, createdAt: userConsents.createdAt })
+      .from(userConsents)
+      .where(and(eq(userConsents.userId, userId), inArray(userConsents.documentId, docs.map((d) => d.id))))
+      .orderBy(desc(userConsents.createdAt));
+    for (const d of docs) {
+      const r = rows.find((x) => x.documentId === d.id);
+      if (r) out.set(d.kind, { doc: d, granted: r.granted, at: r.createdAt });
+    }
+    return out;
+  }
+
+  /** True only if the user said yes to the current version of this kind and has not withdrawn it. */
+  async granted(userId: string, kind: string): Promise<boolean> {
+    return (await this.answers(userId, [kind])).get(kind)?.granted === true;
+  }
+
+  /** Of these people, those whose latest answer to the current version of `kind` is yes. */
+  async grantedUsers(userIds: string[], kind: string): Promise<Set<string>> {
+    const [doc] = await this.current([kind]);
+    const ids = [...new Set(userIds)];
+    if (!doc || !ids.length) return new Set();
+    const rows = await this.db
+      .select({ userId: userConsents.userId, granted: userConsents.granted })
+      .from(userConsents)
+      .where(and(inArray(userConsents.userId, ids), eq(userConsents.documentId, doc.id)))
+      .orderBy(desc(userConsents.createdAt));
+    const latest = new Map<string, boolean>();
+    for (const r of rows) if (!latest.has(r.userId)) latest.set(r.userId, r.granted);
+    return new Set([...latest].filter(([, g]) => g).map(([id]) => id));
+  }
+
+  /**
+   * Lawyer task Б8: publishes a new version of documents (all current kinds by default) once the lawyer approved the texts
+   * on the website. From `at`, everyone is asked to accept the required ones again (`next.kind = accept_terms`).
+   * Safe to run twice (an existing kind+version is skipped).
+   */
+  async publishVersion(version: string, kinds?: string[], at = this.clock.now()) {
+    if (!/^\d{4}-\d{2}-\d{2}(-[a-z0-9]+)?$/.test(version)) throw new Error('version must look like 2027-01-15');
+    const docs = await this.current(kinds);
+    if (kinds?.length && docs.length !== kinds.length) throw new Error(`unknown kinds: ${kinds.filter((k) => !docs.some((d) => d.kind === k)).join(', ')}`);
+    const rows = await this.db
+      .insert(consentDocuments)
+      .values(docs.map((d) => ({ kind: d.kind, version, title: d.title, url: d.url, requiredForSignup: d.requiredForSignup, publishedAt: at })))
+      .onConflictDoNothing()
+      .returning({ kind: consentDocuments.kind });
+    return rows.map((r) => r.kind);
+  }
+
   /** Required documents whose current version the user has not accepted yet. */
   async toAccept(userId: string): Promise<ConsentDocument[]> {
     const required = await this.current([...REQUIRED_SIGNUP_KINDS]);

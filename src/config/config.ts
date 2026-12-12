@@ -41,6 +41,11 @@ const schema = z
     DEV_SHOW_CODES: bool.default(false),
     SMS_DAILY_BUDGET: z.coerce.number().int().nonnegative().default(2000),
     PASSWORD_DENYLIST_PATH: z.string().optional(),
+    /**
+     * Secret for the hash kept in the consent journal after an account is anonymised (lawyer task Б6).
+     * Never in git; set on the server with deploy/set-secret.sh. Required in production.
+     */
+    CONSENT_EMAIL_PEPPER: z.string().min(32, 'CONSENT_EMAIL_PEPPER must be at least 32 characters').optional(),
     /** Video (LiveKit). All four are needed; without them video endpoints answer 503 (refused in production). */
     LIVEKIT_URL: z.url().optional(),
     LIVEKIT_PUBLIC_URL: z.url().optional(),
@@ -63,6 +68,9 @@ const schema = z
     }
     if (c.NODE_ENV === 'production' && (c.SMS_PROVIDER === 'log' || c.EMAIL_PROVIDER === 'log')) {
       ctx.addIssue({ code: 'custom', message: 'Real SMS and email providers are required in production' });
+    }
+    if (c.NODE_ENV === 'production' && !c.CONSENT_EMAIL_PEPPER) {
+      ctx.addIssue({ code: 'custom', message: 'CONSENT_EMAIL_PEPPER is required in production', path: ['CONSENT_EMAIL_PEPPER'] });
     }
     if (c.EMAIL_PROVIDER === 'smtp' && !c.SMTP_HOST) {
       ctx.addIssue({ code: 'custom', message: 'SMTP_HOST is required when EMAIL_PROVIDER=smtp', path: ['SMTP_HOST'] });
@@ -169,6 +177,24 @@ export const RULES = {
     /** Lesson plans one tutor can keep. */
     maxPlansPerTutor: 200,
     joinsPerUserPerHour: 60,
+  },
+  /** Complaints about a lesson (offer for students п. 5). */
+  complaints: { windowDays: 14, textMax: 2000, replyMax: 2000, perUserPerDay: 10 },
+  /**
+   * Tutor reliability (lawyer task Б2): no-shows and late cancellations by the tutor in the last `windowDays`.
+   * At `alertAt` the admin is told; the platform never switches a tutor off by itself.
+   */
+  tutorStrikes: { windowDays: 30, alertAt: 3 },
+  /** How long journals are kept (lawyer tasks Б6, Б9). Deleted by the hourly jobs. */
+  retention: {
+    /** Consent journal: this many years after the account was anonymised. */
+    consentYearsAfterDeletion: 3,
+    /** Admin action log: this many years from each entry. */
+    adminLogYears: 3,
+    /** Journal of sent codes. */
+    otpDays: 90,
+    /** Ended (expired or revoked) sign-in sessions. */
+    endedSessionDays: 30,
   },
   /** Lesson recordings (only when both people said yes). */
   recordings: {

@@ -64,6 +64,13 @@
       "when": 1797023126264,
       "tag": "0008_admin_audit_log",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1797107906734,
+      "tag": "0009_legal_tasks",
+      "breakpoints": true
     }
   ]
 }

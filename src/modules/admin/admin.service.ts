@@ -1,5 +1,5 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { and, count, desc, eq, gt, ilike, inArray, isNotNull, ne, or, sql, type SQL } from 'drizzle-orm';
+import { and, count, desc, eq, gt, ilike, inArray, isNotNull, lte, ne, or, sql, type SQL } from 'drizzle-orm';
 import { z } from 'zod';
 import type { Clock } from '../../common/clock.js';
 import { ApiError } from '../../common/errors.js';
@@ -9,6 +9,7 @@ import type { Db } from '../../infra/db/db.js';
 import {
   adminAuditLog,
   bookings,
+  complaints,
   studentProfiles,
   tutorProfiles,
   tutorSubscriptionPayments,
@@ -17,6 +18,8 @@ import {
 } from '../../infra/db/schema.js';
 import { SessionService } from '../auth/session.service.js';
 import { TutorAdminService } from '../tutors/tutor-admin.service.js';
+import { TutorStrikesService } from '../tutors/tutor-strikes.service.js';
+import { adminListSchema, adminStatusSchema, ComplaintsService } from '../complaints/complaints.service.js';
 
 const ROLES = ['student', 'tutor', 'methodist', 'admin'] as const;
 export const listUsersSchema = z.strictObject({
@@ -33,6 +36,15 @@ export const subscriptionSchema = z.strictObject({
   method: z.enum(['manual', 'trial']),
   note: z.string().trim().max(300).optional(),
 });
+export const documentCheckSchema = z.strictObject({
+  documentType: z.enum(['id_card', 'passport', 'residence_permit']),
+  last4: z.string().trim().regex(/^[0-9A-Za-z]{4}$/),
+});
+export const refundSchema = z.strictObject({
+  amountKzt: z.number().int().min(1).max(10_000_000),
+  reason: z.string().trim().min(3).max(300),
+});
+export { adminListSchema as complaintsQuerySchema, adminStatusSchema as complaintStatusSchema };
 export const bookingsQuerySchema = z.strictObject({
   when: z.enum(['upcoming', 'past', 'all']).default('all'),
   limit: z.coerce.number().int().min(1).max(200).default(100),
@@ -57,6 +69,8 @@ export class AdminService {
     @Inject(CLOCK) private readonly clock: Clock,
     @Inject(SessionService) private readonly sessions: SessionService,
     @Inject(TutorAdminService) private readonly tutorAdmin: TutorAdminService,
+    @Inject(TutorStrikesService) private readonly strikes: TutorStrikesService,
+    @Inject(ComplaintsService) private readonly complaintsSvc: ComplaintsService,
   ) {}
 
   async overview() {
@@ -82,10 +96,28 @@ export class AdminService {
       n(this.db.select({ n: count() }).from(bookings).where(and(isNotNull(bookings.studentPaidAt), gt(bookings.startsAt, monthAgo)))),
       n(
         this.db
-          .select({ n: sql<number>`coalesce(sum(${tutorSubscriptionPayments.amountKzt}), 0)` })
+          .select({
+            n: sql<number>`coalesce(sum(case when ${tutorSubscriptionPayments.method} = 'refund' then -${tutorSubscriptionPayments.amountKzt} else ${tutorSubscriptionPayments.amountKzt} end), 0)`,
+          })
           .from(tutorSubscriptionPayments)
           .where(gt(tutorSubscriptionPayments.createdAt, monthAgo)),
       ),
+    ]);
+    const [strikeAlerts, openComplaints, endingSoon] = await Promise.all([
+      this.strikes.alerts(),
+      n(this.db.select({ n: count() }).from(complaints).where(inArray(complaints.status, ['new', 'in_review']))),
+      this.db
+        .select({ id: users.id, displayName: users.displayName, paidUntil: tutorProfiles.subscriptionPaidUntil })
+        .from(tutorProfiles)
+        .innerJoin(users, eq(users.id, tutorProfiles.userId))
+        .where(
+          and(
+            ne(users.status, 'deleted'),
+            gt(tutorProfiles.subscriptionPaidUntil, now),
+            lte(tutorProfiles.subscriptionPaidUntil, new Date(now.getTime() + 7 * 86_400_000)),
+          ),
+        )
+        .orderBy(tutorProfiles.subscriptionPaidUntil),
     ]);
     return {
       users: allUsers,
@@ -98,7 +130,42 @@ export class AdminService {
       lessonsMarkedPaid30d: paidMarks,
       subscriptionRevenue30dKzt: revenue30,
       subscriptionPriceKzt: RULES.tutorSubscription.priceKzt,
+      openComplaints,
+      tutorStrikeAlerts: strikeAlerts,
+      subscriptionsEndingSoon: endingSoon.map((t) => ({ tutor: { id: t.id, displayName: t.displayName }, paidUntil: t.paidUntil!.toISOString() })),
     };
+  }
+
+  // ------------------------------------------------------------ complaints (lawyer task Б3)
+
+  complaints(input: z.output<typeof adminListSchema>) {
+    return this.complaintsSvc.adminList(input);
+  }
+
+  async setComplaintStatus(ctx: AdminCtx, id: string, input: z.output<typeof adminStatusSchema>) {
+    const { before, item } = await this.complaintsSvc.adminSetStatus(ctx.adminId, id, input);
+    await this.log(ctx, 'complaint.status', item.author.id, { complaintId: id, before, after: { status: item.status, resolution: item.resolution } });
+    return item;
+  }
+
+  // ------------------------------------------------------------ tutor documents and refunds (Б5, Б7)
+
+  async documentCheck(ctx: AdminCtx, id: string, input: z.output<typeof documentCheckSchema>) {
+    const r = await this.tutorAdmin.documentCheck(id, input.documentType, input.last4, ctx.adminId);
+    await this.log(ctx, 'tutor.document_check', r.id, { before: r.before, after: r.after });
+    return this.userDetail(ctx, r.id);
+  }
+
+  async refund(ctx: AdminCtx, paymentId: string, input: z.output<typeof refundSchema>) {
+    const r = await this.tutorAdmin.refund(paymentId, input.amountKzt, input.reason);
+    await this.log(ctx, 'tutor.subscription_refund', r.tutorId, {
+      paymentId,
+      amountKzt: input.amountKzt,
+      reason: input.reason,
+      before: { paidUntil: r.paidUntilBefore.toISOString() },
+      after: { paidUntil: r.paidUntil.toISOString() },
+    });
+    return { paidUntil: r.paidUntil.toISOString(), hint: r.hint, daysSincePayment: r.daysSincePayment, detail: await this.userDetail(ctx, r.tutorId) };
   }
 
   async listUsers(input: z.output<typeof listUsersSchema>) {
@@ -308,6 +375,7 @@ export class AdminService {
       kaspiPayUrl: t.kaspiPayUrl,
       subscriptionPaidUntil: iso(until),
       subscriptionActive: !!until && until > this.clock.now(),
+      documentCheck: t.documentType ? { documentType: t.documentType, last4: t.documentLast4 ?? '', checkedAt: iso(t.documentCheckedAt) } : null,
     };
   }
 
@@ -335,6 +403,7 @@ export class AdminService {
       periodFrom: p.periodFrom.toISOString(),
       periodTo: p.periodTo.toISOString(),
       note: p.note,
+      refundOf: p.refundOf,
       createdAt: p.createdAt.toISOString(),
     };
   }

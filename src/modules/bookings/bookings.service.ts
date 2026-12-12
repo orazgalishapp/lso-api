@@ -1,5 +1,5 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { and, asc, desc, eq, gt, inArray, lte, not, or } from 'drizzle-orm';
+import { and, asc, desc, eq, gt, inArray, isNull, lte, not, or } from 'drizzle-orm';
 import { TrackSource } from 'livekit-server-sdk';
 import { z } from 'zod';
 import type { Clock } from '../../common/clock.js';
@@ -15,6 +15,7 @@ import { LessonPlansService, type LessonPlanView, planView } from './lesson-plan
 import { RecordingsService } from './recordings.service.js';
 import { fitsSchedule } from '../tutors/slots.js';
 import { bookableTutor, paymentMethodsOf, type PaymentMethod, TutorsService } from '../tutors/tutors.service.js';
+import { TutorStrikesService } from '../tutors/tutor-strikes.service.js';
 
 const L = RULES.lessons;
 const MIN = 60_000;
@@ -25,6 +26,8 @@ export const createBookingSchema = z.strictObject({
   startsAt: z.iso.datetime({ offset: true }),
   /** Only regular lessons for now; trial and B2B lessons come with payments. */
   kind: z.literal('regular').default('regular'),
+  /** From the tutor's personal invite link (`?invite=…`): the lesson is marked `source: tutor_invite`. */
+  inviteCode: z.string().trim().min(4).max(32).optional(),
 });
 export const cancelSchema = z.strictObject({ reason: z.string().trim().max(500).optional() });
 export const consentSchema = z.strictObject({ granted: z.boolean() });
@@ -38,6 +41,8 @@ export interface BookingView {
   id: string;
   kind: string;
   status: string;
+  /** catalog | tutor_invite (lawyer task Б1). */
+  source: string;
   startsAt: string;
   endsAt: string;
   myRole: Role;
@@ -64,6 +69,11 @@ export interface BookingView {
 }
 
 const CANCELLED = ['cancelled_by_student', 'cancelled_by_tutor'];
+
+/** Things other modules (notifications) react to. */
+export type BookingEvent =
+  | { type: 'booking.created' | 'booking.cancelled' | 'booking.paid_marked'; bookingId: string; actorId: string | null }
+  | { type: 'tutor.strikes_alert'; tutorId: string; strikes: number };
 
 export interface LessonJoinTicket extends JoinTicket {
   bookingId: string;
@@ -95,14 +105,18 @@ export class BookingsService {
     @Inject(LessonPlansService) private readonly plans: LessonPlansService,
     @Inject(TutorsService) private readonly tutors: TutorsService,
     @Inject(RecordingsService) private readonly recordings: RecordingsService,
+    @Inject(TutorStrikesService) private readonly strikes: TutorStrikesService,
   ) {}
+
+  /** Optional hook: the notifications module tells people about changes. Set at start-up (avoids a circular import). */
+  onEvent: (e: BookingEvent) => Promise<void> = async () => {};
 
   async create(studentId: string, input: z.output<typeof createBookingSchema>): Promise<BookingView> {
     await this.limits.hit([{ key: `bookings:create:${studentId}`, max: L.bookingsPerUserPerHour, windowSec: 3600 }]);
     if (!(await this.hasRole(studentId, 'student'))) throw new ApiError(403, 'forbidden', 'Only students can book lessons');
     if (input.tutorId === studentId) throw new ApiError(404, 'not_found', 'Tutor not found');
     const [tutor] = await this.db
-      .select({ id: users.id })
+      .select({ id: users.id, inviteCode: tutorProfiles.inviteCode })
       .from(users)
       .innerJoin(tutorProfiles, eq(tutorProfiles.userId, users.id))
       .innerJoin(userRoles, and(eq(userRoles.userId, users.id), eq(userRoles.role, 'tutor')))
@@ -132,6 +146,18 @@ export class BookingsService {
       });
     }
 
+    // Invited once → this student stays the tutor's own for later lessons too.
+    let source: 'catalog' | 'tutor_invite' = 'catalog';
+    if (input.inviteCode && tutor.inviteCode && input.inviteCode === tutor.inviteCode) source = 'tutor_invite';
+    else {
+      const [prev] = await this.db
+        .select({ id: bookings.id })
+        .from(bookings)
+        .where(and(eq(bookings.studentId, studentId), eq(bookings.tutorId, tutor.id), eq(bookings.source, 'tutor_invite')))
+        .limit(1);
+      if (prev) source = 'tutor_invite';
+    }
+
     const id = crypto.randomUUID();
     try {
       await this.db.insert(bookings).values({
@@ -139,6 +165,7 @@ export class BookingsService {
         studentId,
         tutorId: tutor.id,
         kind: input.kind,
+        source,
         startsAt,
         endsAt: new Date(startsAt.getTime() + L.durationMin * MIN),
         roomName: `lesson_${id}`,
@@ -149,6 +176,7 @@ export class BookingsService {
       if (isExclusionViolation(err)) throw new ApiError(409, 'slot_taken', 'The tutor or you already have a lesson at this time');
       throw err;
     }
+    await this.onEvent({ type: 'booking.created', bookingId: id, actorId: studentId });
     return this.get(studentId, id);
   }
 
@@ -174,7 +202,7 @@ export class BookingsService {
 
   async cancel(userId: string, id: string, reason?: string): Promise<BookingView> {
     const now = this.clock.now();
-    await this.db.transaction(async (tx) => {
+    const byTutor = await this.db.transaction(async (tx) => {
       const [b] = await tx.select().from(bookings).where(eq(bookings.id, id)).for('update');
       const role = b && this.roleIn(b, userId);
       if (!b || !role) throw new ApiError(404, 'not_found', 'Lesson not found');
@@ -192,7 +220,10 @@ export class BookingsService {
           updatedAt: now,
         })
         .where(eq(bookings.id, id));
+      return role === 'tutor' ? b.tutorId : null;
     });
+    if (byTutor) await this.strikeCheck(byTutor);
+    await this.onEvent({ type: 'booking.cancelled', bookingId: id, actorId: userId });
     return this.get(userId, id);
   }
 
@@ -226,7 +257,10 @@ export class BookingsService {
     }
     const now = this.clock.now();
     const set = step === 'sent' ? (b.studentPaidAt ? null : { studentPaidAt: now }) : b.tutorReceivedAt ? null : { tutorReceivedAt: now };
-    if (set) await this.db.update(bookings).set({ ...set, updatedAt: now }).where(eq(bookings.id, id));
+    if (set) {
+      await this.db.update(bookings).set({ ...set, updatedAt: now }).where(eq(bookings.id, id));
+      if (step === 'sent') await this.onEvent({ type: 'booking.paid_marked', bookingId: id, actorId: userId });
+    }
     return this.get(userId, id);
   }
 
@@ -329,6 +363,16 @@ export class BookingsService {
   /** From the LiveKit webhook: the first person entering a lesson room starts the lesson. Returns true if it acted. */
   async onRoomEvent(e: { type: string; roomName?: string; identity?: string; at: Date }): Promise<boolean> {
     if (e.type !== 'participant_joined' || !e.roomName?.startsWith('lesson_') || !e.identity) return false;
+    // Who came (first time only): decides "completed" or "no-show" when the room closes.
+    for (const [col, joined] of [
+      [bookings.studentId, bookings.studentJoinedAt],
+      [bookings.tutorId, bookings.tutorJoinedAt],
+    ] as const) {
+      await this.db
+        .update(bookings)
+        .set(joined === bookings.studentJoinedAt ? { studentJoinedAt: e.at } : { tutorJoinedAt: e.at })
+        .where(and(eq(bookings.roomName, e.roomName), eq(col, e.identity), isNull(joined)));
+    }
     const rows = await this.db
       .update(bookings)
       .set({ status: 'in_progress', startedAt: e.at, updatedAt: this.clock.now() })
@@ -342,6 +386,39 @@ export class BookingsService {
       )
       .returning({ id: bookings.id });
     return rows.length > 0;
+  }
+
+  /**
+   * Job (every few minutes): lessons whose room has closed get their outcome from who entered the room:
+   * both → completed; only the student → no_show_tutor (a strike, lawyer task Б2); only the tutor → no_show_student;
+   * nobody → missed. Returns how many lessons were closed.
+   */
+  async closeFinished(limit = 200): Promise<number> {
+    const now = this.clock.now();
+    const closedBefore = new Date(now.getTime() - L.roomClosesAfterMin * MIN);
+    const due = await this.db
+      .select()
+      .from(bookings)
+      .where(and(inArray(bookings.status, [...ACTIVE]), lte(bookings.endsAt, closedBefore)))
+      .limit(limit);
+    let n = 0;
+    for (const b of due) {
+      const status = b.studentJoinedAt && b.tutorJoinedAt ? 'completed' : b.studentJoinedAt ? 'no_show_tutor' : b.tutorJoinedAt ? 'no_show_student' : 'missed';
+      const done = await this.db
+        .update(bookings)
+        .set({ status, updatedAt: now })
+        .where(and(eq(bookings.id, b.id), inArray(bookings.status, [...ACTIVE])))
+        .returning({ id: bookings.id });
+      if (!done.length) continue;
+      n += 1;
+      if (status === 'no_show_tutor') await this.strikeCheck(b.tutorId);
+    }
+    return n;
+  }
+
+  private async strikeCheck(tutorId: string) {
+    const n = await this.strikes.check(tutorId);
+    if (n !== null) await this.onEvent({ type: 'tutor.strikes_alert', tutorId, strikes: n });
   }
 
   /** Throws 404 unless this person is the lesson's student or tutor. */
@@ -390,7 +467,7 @@ export class BookingsService {
     const otherIds = [...new Set(rows.map((b) => (b.studentId === userId ? b.tutorId : b.studentId)))];
     const planIds = [...new Set(rows.map((b) => b.planId).filter((p): p is string => !!p))];
     const tutorIds = [...new Set(rows.map((b) => b.tutorId))];
-    const [people, consents, plans, tutorRows] = await Promise.all([
+    const [people, consents, plans, tutorRows, kaspiOk] = await Promise.all([
       this.db.select({ id: users.id, displayName: users.displayName }).from(users).where(inArray(users.id, otherIds)),
       this.db.select().from(recordingConsents).where(inArray(recordingConsents.bookingId, ids)),
       planIds.length
@@ -405,7 +482,9 @@ export class BookingsService {
         })
         .from(tutorProfiles)
         .where(inArray(tutorProfiles.userId, tutorIds)),
+      this.tutors.kaspiVisible(tutorIds),
     ]);
+    for (const t of tutorRows) if (!kaspiOk.has(t.userId)) t.kaspiPhone = null;
     const nameOf = new Map(people.map((p) => [p.id, firstName(p.displayName)]));
     return rows.map((b) => {
       const myRole = this.roleIn(b, userId)!;
@@ -418,6 +497,7 @@ export class BookingsService {
         id: b.id,
         kind: b.kind,
         status: b.status,
+        source: b.source,
         startsAt: b.startsAt.toISOString(),
         endsAt: b.endsAt.toISOString(),
         myRole,

@@ -8,6 +8,10 @@ import {
   AdminService,
   blockSchema,
   bookingsQuerySchema,
+  complaintStatusSchema,
+  complaintsQuerySchema,
+  documentCheckSchema,
+  refundSchema,
   listUsersSchema,
   roleSchema,
   subscriptionSchema,
@@ -95,5 +99,29 @@ export class AdminController {
   audit(@Req() req: AppRequest, @Res({ passthrough: true }) res: Response) {
     this.ctx(req, res);
     return this.admin.auditLog();
+  }
+
+  @Get('complaints')
+  complaints(@Query() q: unknown, @Req() req: AppRequest, @Res({ passthrough: true }) res: Response) {
+    this.ctx(req, res);
+    return this.admin.complaints(parseBody(complaintsQuerySchema, q));
+  }
+
+  @Post('complaints/:id/status')
+  @HttpCode(200)
+  complaintStatus(@Param('id') id: string, @Body() body: unknown, @Req() req: AppRequest, @Res({ passthrough: true }) res: Response) {
+    return this.admin.setComplaintStatus(this.ctx(req, res), id, parseBody(complaintStatusSchema, body));
+  }
+
+  @Post('tutors/:id/document-check')
+  @HttpCode(200)
+  documentCheck(@Param('id') id: string, @Body() body: unknown, @Req() req: AppRequest, @Res({ passthrough: true }) res: Response) {
+    return this.admin.documentCheck(this.ctx(req, res), id, parseBody(documentCheckSchema, body));
+  }
+
+  @Post('subscription-payments/:id/refund')
+  @HttpCode(200)
+  refund(@Param('id') id: string, @Body() body: unknown, @Req() req: AppRequest, @Res({ passthrough: true }) res: Response) {
+    return this.admin.refund(this.ctx(req, res), id, parseBody(refundSchema, body));
   }
 }

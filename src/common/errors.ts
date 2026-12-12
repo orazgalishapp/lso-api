@@ -33,6 +33,8 @@ export const ERROR_CODES = [
   'room_not_open',
   'limit_reached',
   'lesson_finished',
+  'complaint_not_allowed',
+  'account_has_future_lessons',
 ] as const;
 export type ErrorCode = (typeof ERROR_CODES)[number];
 

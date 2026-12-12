@@ -93,14 +93,24 @@ describe('tutor profile: price and Kaspi', () => {
     const tu = await signUp('tutor', 'Мадина');
     const empty = await tu.get('/v1/me/tutor-profile');
     expectContract(empty, 'get', '/v1/me/tutor-profile');
-    expect(empty.body).toEqual({
+    expect(empty.body).toMatchObject({
       status: 'applicant',
       bio: '',
       lessonPriceKzt: null,
       kaspiPhone: null,
       kaspiPayUrl: null,
+      kaspiPhoneShown: false,
+      documentChecked: false,
       subscription: { status: 'none', paidUntil: null, priceKzt: 14_673 },
     });
+    expect(empty.body.inviteCode).toMatch(/^[a-z2-9]{10}$/);
+
+    // A Kaspi number needs the tutor's consent to show it to their students first (lawyer task Б4).
+    const noConsent = await tu.put('/v1/me/tutor-profile', { kaspiPhone: '8 701 555 12 34' });
+    expect(noConsent.status).toBe(422);
+    expectContract(noConsent, 'put', '/v1/me/tutor-profile');
+    expect(noConsent.body.error).toMatchObject({ code: 'consent_required', params: { kinds: ['tutor_payment_display'] } });
+    await tu.post('/v1/me/consents', { documents: [{ kind: 'tutor_payment_display', version: '2026-12-01', granted: true }] });
 
     const ok = await tu.put('/v1/me/tutor-profile', { lessonPriceKzt: 5000, kaspiPhone: '8 701 555 12 34', kaspiPayUrl: 'https://pay.kaspi.kz/pay/abc123' });
     expect(ok.status).toBe(200);
@@ -190,6 +200,7 @@ describe('paying the tutor directly', () => {
     const st = await person('student', 'Асхат');
     const stranger = await person('student', 'Бөтен');
     await tu.put('/v1/me/schedule', { rules: [{ weekday: 5, start: '18:00', end: '21:00' }] });
+    await tu.post('/v1/me/consents', { documents: [{ kind: 'tutor_payment_display', version: '2026-12-01', granted: true }] });
     await tu.put('/v1/me/tutor-profile', { lessonPriceKzt: 6000, kaspiPhone: '+7 701 555 99 88', kaspiPayUrl: 'https://kaspi.kz/pay/teacher-ip' });
     await eAdmin.setStatus(tu.phone, 'approved');
     await eAdmin.addSubscription(tu.phone, 1, 14_673, 'manual');

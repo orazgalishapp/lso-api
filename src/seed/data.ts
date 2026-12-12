@@ -42,6 +42,13 @@ export const consentDocumentsSeed = [
     requiredForSignup: false,
   },
   {
+    // Lawyer task Б4: the tutor agrees that their own students see the Kaspi number (asked when the number is entered).
+    kind: 'tutor_payment_display',
+    title: { kk: 'Kaspi нөмірін өз оқушыларыма көрсетуге келісім', ru: 'Согласие показывать номер Kaspi моим ученикам' },
+    url: page('tutor-agreement'),
+    requiredForSignup: false,
+  },
+  {
     kind: 'tutor_contract',
     title: { kk: 'Оқытушымен шарт', ru: 'Договор с преподавателем' },
     url: page('tutor-agreement'),

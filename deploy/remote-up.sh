@@ -24,6 +24,13 @@ if [[ ! -f .env.api ]]; then
   mkdir -p /opt/uilearn/backups
 fi
 
+# Secret for the consent journal of deleted accounts (lawyer task Б6): generated once here, never leaves the server.
+if ! grep -q '^CONSENT_EMAIL_PEPPER=' .env.api; then
+  umask 077
+  echo "CONSENT_EMAIL_PEPPER=$(openssl rand -hex 32)" >> .env.api
+  echo "  Consent journal secret generated (in .env.api on the server)"
+fi
+
 # Video (LiveKit): key pair once, kept in .env.api; livekit.yaml rebuilt from it on every deploy.
 if ! grep -q '^LIVEKIT_API_KEY=' .env.api || grep -q '^LIVEKIT_API_KEY=generated' .env.api; then
   umask 077
