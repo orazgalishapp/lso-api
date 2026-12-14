@@ -85,5 +85,15 @@ YAML
 chmod 644 livekit.yaml
 
 docker compose up -d --build --remove-orphans
+
+# Caddy reads its Caddyfile only when it starts, and the file is mounted on its own, so after rsync replaces it
+# the running Caddy still sees the old copy. Restart Caddy when the file changed since its last restart
+# (the site is offline for a few seconds; unchanged file = no restart).
+CADDY_SUM=$(sha256sum Caddyfile | cut -d' ' -f1)
+if [[ "$(cat .caddyfile.sum 2>/dev/null)" != "$CADDY_SUM" ]]; then
+  echo "  Caddyfile changed: restarting Caddy"
+  docker compose restart caddy
+  echo "$CADDY_SUM" > .caddyfile.sum
+fi
 docker image prune -f >/dev/null
 docker compose ps
