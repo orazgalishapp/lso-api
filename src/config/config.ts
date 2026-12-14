@@ -24,6 +24,12 @@ const schema = z
     AI_MODEL: z.string().min(3).default('claude-opus-5-5'),
     /** For the cost log only (USD → tenge). Update now and then. */
     AI_USD_KZT: z.coerce.number().positive().default(520),
+    /**
+     * Speaking club partner voices (ElevenLabs). Only the partner's English line is sent, never the student's voice or
+     * words. No key = the site uses the browser's own voice.
+     */
+    ELEVENLABS_API_KEY: z.preprocess((v) => (v === '' ? undefined : v), z.string().min(10).optional()),
+    ELEVENLABS_MODEL: z.string().min(3).default('eleven_flash_v2_5'),
     /** Secret for pseudonyms sent to the AI provider instead of user ids. Falls back to OTP_PEPPER. */
     AI_PSEUDONYM_PEPPER: z.string().min(32).optional(),
     ALLOWED_ORIGINS: z
@@ -151,6 +157,8 @@ export const RULES = {
     /** Daily AI lesson plans per tutor when the tariff table has no row (`teacher` tariff, feature ai_lesson_plans_per_day). */
     lessonPlansPerDay: 10,
     lessonPlansPerHour: 20,
+    /** Speaking club: AI turns per person per hour (the daily cap is the tariff's club_turns_per_day). */
+    clubTurnsPerHour: 120,
     maxOutputTokens: 16_000,
     /** USD per million tokens, for the cost log (claude-opus-5-5 list price). */
     priceUsdPerMTok: { input: 4, output: 20 } as Record<'input' | 'output', number>,

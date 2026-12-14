@@ -5,6 +5,7 @@ import { parseBody } from '../../common/validation.js';
 import { AdminGuard } from '../admin/admin.guard.js';
 import { AdminService } from '../admin/admin.service.js';
 import { SessionGuard } from '../auth/session.guard.js';
+import { ClubService, clubReplySchema, clubTtsSchema } from './club.service.js';
 import {
   ContentService,
   gameRequestSchema,
@@ -61,6 +62,30 @@ export class ContentController {
   @HttpCode(201)
   report(@Body() body: unknown, @Req() req: AppRequest) {
     return this.content.report(req.auth!.userId, parseBody(reportSchema, body));
+  }
+}
+
+/** The speaking club: the AI partner's turn and the partner's voice. Signed-in only (nobody else spends the AI or voice budget). */
+@Controller('v1/club')
+@UseGuards(SessionGuard)
+export class ClubController {
+  constructor(@Inject(ClubService) private readonly club: ClubService) {}
+
+  @Post('reply')
+  @HttpCode(200)
+  reply(@Body() body: unknown, @Req() req: AppRequest) {
+    return this.club.reply(req.auth!.userId, parseBody(clubReplySchema, body));
+  }
+
+  /** 200 audio/mpeg, or 204 with `x-tts-fallback: <reason>` — the site then uses the browser's own voice. */
+  @Post('tts')
+  async tts(@Body() body: unknown, @Req() req: AppRequest, @Res() res: Response) {
+    const r = await this.club.voice(req.auth!.userId, parseBody(clubTtsSchema, body));
+    if ('audio' in r) {
+      res.status(200).set({ 'Content-Type': 'audio/mpeg', 'Cache-Control': 'private, max-age=3600' }).send(r.audio);
+    } else {
+      res.status(204).set('x-tts-fallback', r.fallback).end();
+    }
   }
 }
 

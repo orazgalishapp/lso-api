@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: LSO English API
-  version: 0.19.0
+  version: 0.20.0
   summary: Public API used by the LSO English website (Next.js).
   description: |
     Design-first contract between `lso-api` (NestJS) and `lso-web` (Next.js).
@@ -2451,6 +2451,96 @@ paths:
         '429': { $ref: '#/components/responses/TooManyRequests' }
         '502': { $ref: '#/components/responses/ServiceUnavailable' }
 
+  /v1/club/reply:
+    post:
+      tags: [content]
+      operationId: clubReply
+      summary: "The speaking club partner's next turn (AI through the gateway, or the site's own rules)"
+      description: |
+        The student's words (as recognised from speech, contacts removed by the site and again by the gateway) and the
+        last 12 turns go to the AI with the topic and the partner's persona — never a name or id; no text is stored.
+        Always 200. `source: ai` counts one turn of `club_turns_per_day`. `source: demo` = the site answers with its
+        built-in rules this turn: `note: demo` (local fake AI), `consent_required` (AI not allowed yet — nothing sent),
+        `limit_reached` (with `remaining`), `ai_failed`.
+      security:
+        - sessionCookie: []
+      parameters:
+        - $ref: '#/components/parameters/XLsoClient'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [topic, partner, text]
+              properties:
+                topic: { type: string, maxLength: 60 }
+                partner: { type: string, maxLength: 40 }
+                mode: { type: string, enum: [discuss, debate] }
+                side: { type: integer, enum: [0, 1] }
+                strict: { type: string, enum: [soft, balanced, strict] }
+                history:
+                  type: array
+                  maxItems: 60
+                  items:
+                    type: object
+                    additionalProperties: false
+                    required: [who, text]
+                    properties:
+                      who: { type: string, enum: [student, partner] }
+                      text: { type: string, maxLength: 1000 }
+                text: { type: string, minLength: 1, maxLength: 600 }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ClubReplyResponse' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '429': { $ref: '#/components/responses/TooManyRequests' }
+
+  /v1/club/tts:
+    post:
+      tags: [content]
+      operationId: clubVoice
+      summary: "The partner's line read aloud (ElevenLabs)"
+      description: |
+        Only the partner's English line is sent (contacts removed); the voice is chosen by partner id on the server.
+        Same line again → from memory, not counted. 204 with `x-tts-fallback` (`no_key`, `no_voice`, `el_<status>`,
+        `el_failed`) → the site uses the browser's own voice.
+      security:
+        - sessionCookie: []
+      parameters:
+        - $ref: '#/components/parameters/XLsoClient'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [partner, text]
+              properties:
+                partner: { type: string, maxLength: 40 }
+                text: { type: string, minLength: 1, maxLength: 800 }
+                slow: { type: boolean }
+      responses:
+        '200':
+          description: MP3 audio
+          content:
+            audio/mpeg:
+              schema: { type: string, format: binary }
+        '204':
+          description: No real voice — use the browser voice
+          headers:
+            x-tts-fallback:
+              schema: { type: string }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '429': { $ref: '#/components/responses/TooManyRequests' }
+
   /v1/stories:
     post:
       tags: [content]
@@ -4082,6 +4172,39 @@ components:
         level: { type: string }
         rule: { $ref: '#/components/schemas/L10n' }
         stages: { type: array, items: { type: object, required: [rounds], properties: { rounds: { type: array, items: { type: object } } } } }
+    ClubReplyResponse:
+      type: object
+      required: [source]
+      properties:
+        source: { type: string, enum: [ai, demo] }
+        note: { type: string, enum: [demo, consent_required, limit_reached, ai_failed] }
+        lines:
+          type: array
+          items:
+            type: object
+            required: [en, ru, kk]
+            properties:
+              en: { type: string }
+              ru: { type: string }
+              kk: { type: string }
+        fixed: { type: string }
+        fixes:
+          type: array
+          items:
+            type: object
+            required: [wrong, right, why]
+            properties:
+              wrong: { type: string }
+              right: { type: string }
+              why:
+                type: object
+                required: [ru, kk]
+                properties:
+                  ru: { type: string }
+                  kk: { type: string }
+        emotion: { type: string, enum: [happy, proud, thinking, surprised, laughing, encouraging] }
+        argument: { type: boolean }
+        remaining: { $ref: '#/components/schemas/AiRemaining' }
     GameResponse:
       type: object
       required: [game, source, remaining]

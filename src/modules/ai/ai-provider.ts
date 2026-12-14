@@ -14,6 +14,8 @@ export interface AiJsonRequest {
   pseudonym: string;
   /** Extra values the fake provider may use (never sent anywhere). */
   hints?: Record<string, unknown>;
+  /** Thinking effort; default medium. */
+  effort?: 'low' | 'medium';
 }
 
 export interface AiJsonResult {
@@ -82,7 +84,7 @@ export class AnthropicAiProvider implements AiProvider {
         betas: ['server-side-fallback-2026-07-01'],
         fallbacks: 'default',
         thinking: { type: 'adaptive' },
-        output_config: { effort: 'medium', format: { type: 'json_schema', schema: req.schema } },
+        output_config: { effort: req.effort ?? 'medium', format: { type: 'json_schema', schema: req.schema } },
         metadata: { user_id: req.pseudonym },
         system: req.system,
         messages: [{ role: 'user', content: req.prompt }],

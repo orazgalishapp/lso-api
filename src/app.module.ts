@@ -58,7 +58,8 @@ import { LearningController } from './modules/learning/learning.controller.js';
 import { LevelTestService } from './modules/learning/level-test.service.js';
 import { ProgressService } from './modules/learning/progress.service.js';
 import { WordsService } from './modules/learning/words.service.js';
-import { ContentAdminController, ContentController } from './modules/content/content.controller.js';
+import { ClubController, ContentAdminController, ContentController } from './modules/content/content.controller.js';
+import { ClubService } from './modules/content/club.service.js';
 import { ContentService } from './modules/content/content.service.js';
 import { GameWriterService } from './modules/content/game-writer.service.js';
 import { StoryWriterService } from './modules/content/story-writer.service.js';
@@ -90,7 +91,7 @@ export class AppModule {
   static forRoot(deps: AppDeps): DynamicModule {
     return {
       module: AppModule,
-      controllers: [HealthController, LegalController, AuthController, MeController, SessionsController, OnboardingController, PrivacyController, TariffsController, LeadsController, VideoController, BookingsController, LessonPlansController, TutorsController, MyScheduleController, LiveKitWebhookController, AdminController, ComplaintsController, ConsentsController, NotificationSettingsController, LearningController, ContentController, ContentAdminController],
+      controllers: [HealthController, LegalController, AuthController, MeController, SessionsController, OnboardingController, PrivacyController, TariffsController, LeadsController, VideoController, BookingsController, LessonPlansController, TutorsController, MyScheduleController, LiveKitWebhookController, AdminController, ComplaintsController, ConsentsController, NotificationSettingsController, LearningController, ContentController, ContentAdminController, ClubController],
       providers: [
         { provide: CONFIG, useValue: deps.config },
         { provide: DB, useValue: deps.db },
@@ -130,6 +131,7 @@ export class AppModule {
         GameWriterService,
         StoryWriterService,
         ContentService,
+        ClubService,
         ProgressService,
         LessonPlanGeneratorService,
         TutorsService,

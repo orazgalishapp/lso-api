@@ -84,7 +84,7 @@ type TariffSeed = {
   limits: Record<string, number | null>;
 };
 
-const noAi = { ai_chat_sessions_per_day: 0, ai_voice_minutes_per_month: 0, games_per_day: 3, stories_per_day: 3, offline_cache: 0 };
+const noAi = { ai_chat_sessions_per_day: 0, club_turns_per_day: 0, ai_voice_minutes_per_month: 0, games_per_day: 3, stories_per_day: 3, offline_cache: 0 };
 
 export const tariffsSeed: TariffSeed[] = [
   {
@@ -112,6 +112,8 @@ export const tariffsSeed: TariffSeed[] = [
     limits: {
       trial_days: 7,
       ai_chat_sessions_per_day: 1,
+      // Speaking club AI turns (one student phrase = one turn). Placeholder until decision №2.
+      club_turns_per_day: 30,
       ai_voice_minutes_per_month: 0,
       games_per_day: 3,
       stories_per_day: 3,
@@ -133,6 +135,7 @@ export const tariffsSeed: TariffSeed[] = [
     ],
     limits: {
       ai_chat_sessions_per_day: null,
+      club_turns_per_day: 300,
       ai_voice_minutes_per_month: 60,
       games_per_day: 10,
       stories_per_day: 10,
@@ -159,6 +162,7 @@ export const tariffsSeed: TariffSeed[] = [
     ],
     limits: {
       ai_chat_sessions_per_day: null,
+      club_turns_per_day: 300,
       ai_voice_minutes_per_month: 120,
       games_per_day: 10,
       stories_per_day: 10,
@@ -197,6 +201,7 @@ export const tariffsSeed: TariffSeed[] = [
     ],
     limits: {
       ai_chat_sessions_per_day: null,
+      club_turns_per_day: 300,
       ai_voice_minutes_per_month: 60,
       games_per_day: 10,
       stories_per_day: 10,
@@ -221,6 +226,7 @@ export const tariffsSeed: TariffSeed[] = [
     ],
     limits: {
       ai_chat_sessions_per_day: null,
+      club_turns_per_day: 300,
       ai_voice_minutes_per_month: 120,
       games_per_day: 10,
       stories_per_day: 10,
@@ -242,6 +248,7 @@ export const tariffsSeed: TariffSeed[] = [
     prices: [],
     limits: {
       ai_chat_sessions_per_day: null,
+      club_turns_per_day: 300,
       ai_voice_minutes_per_month: 120,
       games_per_day: 10,
       stories_per_day: 10,

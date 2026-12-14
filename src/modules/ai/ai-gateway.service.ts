@@ -17,7 +17,7 @@ export const AI_CONSENT = 'ai_external_processing';
 import { type AiProvider, AiProviderError, aiProviderFor } from './ai-provider.js';
 import { scrubPii } from './pii.js';
 
-export type AiFeature = 'lesson_plan' | 'chat' | 'game' | 'story';
+export type AiFeature = 'lesson_plan' | 'chat' | 'game' | 'story' | 'club';
 
 /** Which tariff limit caps each feature per day (EntitlementsService picks the person's tariff). */
 const DAILY: Record<AiFeature, string> = {
@@ -25,6 +25,7 @@ const DAILY: Record<AiFeature, string> = {
   chat: 'ai_chat_sessions_per_day',
   game: 'games_per_day',
   story: 'stories_per_day',
+  club: 'club_turns_per_day',
 };
 
 export interface AiCall<T> {
@@ -36,6 +37,8 @@ export interface AiCall<T> {
   /** The answer must pass this too (lengths, counts) before anyone sees it. */
   validate: z.ZodType<T>;
   hints?: Record<string, unknown>;
+  /** How hard the model thinks (default medium). The speaking club uses low: a turn must come back in seconds. */
+  effort?: 'low' | 'medium';
   /**
    * A second pass or a retry inside the same request (the game checker, a rewrite): logged as `<feature>_extra`
    * and not counted against the daily limit, so one game is one game for the student.
@@ -89,7 +92,7 @@ export class AiGatewayService {
   }
 
   async json<T>(call: AiCall<T>): Promise<{ data: T; model: string }> {
-    await this.limits.hit([{ key: `ai:${call.feature}${call.extra ? '_extra' : ''}:${call.userId}`, max: RULES.ai.lessonPlansPerHour * (call.extra ? 3 : 1), windowSec: 3600 }]);
+    await this.limits.hit([{ key: `ai:${call.feature}${call.extra ? '_extra' : ''}:${call.userId}`, max: (call.feature === 'club' ? RULES.ai.clubTurnsPerHour : RULES.ai.lessonPlansPerHour) * (call.extra ? 3 : 1), windowSec: 3600 }]);
     if (!call.extra) {
       const { used, max } = await this.remainingToday(call.userId, call.feature);
       if (max !== null && used >= max) throw new ApiError(422, 'limit_reached', 'Daily AI limit reached', { feature: call.feature, max });
@@ -107,6 +110,7 @@ export class AiGatewayService {
       schema: call.schema,
       pseudonym: this.pseudonym(call.userId),
       hints: call.hints,
+      effort: call.effort,
     };
     const record = async (ok: boolean, model: string, inTok: number, outTok: number, error: string | null) => {
       const p = RULES.ai.priceUsdPerMTok;

@@ -47,6 +47,9 @@ services:
     restart: unless-stopped
     mem_limit: 768m
     env_file: .env.api
+    environment:
+      # Speaking club partner voices (from deploy/.env; empty = the site uses the browser voice).
+      ELEVENLABS_API_KEY: ${ELEVENLABS_API_KEY:-}
     expose: ["3001"]
     depends_on: { db: { condition: service_healthy }, kv: { condition: service_started } }
 
@@ -84,9 +87,6 @@ services:
     mem_limit: 1g
     environment:
       LSO_API_URL: http://api:3001
-      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
-      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-3.8-flash}
-      ELEVENLABS_API_KEY: ${ELEVENLABS_API_KEY:-}
     expose: ["3000"]
     depends_on: [api]
 
