@@ -21,7 +21,11 @@ import {
   userRoles,
   users,
   aiUsage,
+  contentReports,
   dailyActivity,
+  gameResults,
+  storyBooks,
+  storyChapters,
   testAttempts,
   userMistakes,
   userWords,
@@ -190,18 +194,28 @@ export class DataExportService {
       ),
     };
     // Learning: words, mistakes, level tests, practice days, AI usage (no texts are stored).
-    const [words, mistakes, tests, days, ai] = await Promise.all([
+    const [words, mistakes, tests, days, ai, books, games, reports] = await Promise.all([
       this.db.select().from(userWords).where(eq(userWords.userId, userId)),
       this.db.select().from(userMistakes).where(eq(userMistakes.userId, userId)),
       this.db.select().from(testAttempts).where(eq(testAttempts.userId, userId)),
       this.db.select().from(dailyActivity).where(eq(dailyActivity.userId, userId)),
       this.db.select().from(aiUsage).where(eq(aiUsage.userId, userId)),
+      this.db
+        .select({ book: storyBooks, chapter: storyChapters.chapter, story: storyChapters.story })
+        .from(storyBooks)
+        .leftJoin(storyChapters, eq(storyChapters.bookId, storyBooks.id))
+        .where(eq(storyBooks.userId, userId)),
+      this.db.select().from(gameResults).where(eq(gameResults.userId, userId)),
+      this.db.select().from(contentReports).where(eq(contentReports.userId, userId)),
     ]);
     files['my_words.json'] = json(words.map((w) => ({ en: w.en, tr: w.tr, example: w.example, source: w.source, dueAt: w.dueAt, reps: w.reps, added: w.createdAt })));
     files['my_mistakes.json'] = json(mistakes.map((m) => ({ topic: m.tag, wrong: m.wrong, right: m.right, source: m.source, markedBy: m.markedBy, at: m.createdAt })));
     files['level_tests.json'] = json(tests.map((x) => ({ status: x.status, level: x.resultLevel, scores: x.scores, weakTopics: x.weakTags, started: x.createdAt, finished: x.finishedAt })));
     files['practice_days.json'] = json(days.map((d) => ({ day: d.day, minutes: d.minutes, speakingMinutes: d.speakingMinutes })));
     files['ai_usage.json'] = json(ai.map((a) => ({ feature: a.feature, provider: a.provider, model: a.model, ok: a.ok, at: a.createdAt })));
+    files['my_books.json'] = json(books.map((b) => ({ book: b.book.title, topic: b.book.topic, created: b.book.createdAt, chapter: b.chapter, story: b.story })));
+    files['games_played.json'] = json(games.map((g) => ({ game: g.template, topic: g.topic, level: g.level, score: g.score, maxScore: g.maxScore, correct: g.correct, total: g.total, minutes: g.minutes, at: g.createdAt })));
+    files['reported_mistakes.json'] = json(reports.map((r) => ({ kind: r.kind, topic: r.topic, comment: r.comment, status: r.status, at: r.createdAt })));
     const zip = zipSync(files, { level: 6, mtime: now });
     await this.db.insert(dataRequests).values({ userId, kind: 'export', status: 'completed', completedAt: now, createdAt: now, updatedAt: now });
     return { filename: `lso-my-data-${now.toISOString().slice(0, 10)}.zip`, zip };
@@ -235,6 +249,11 @@ lesson_plans.json      — ваши планы уроков (для препод
 tutor_schedule.json    — «о себе», расписание недели и отпуск (для преподавателей).
 lesson_recordings.json — записи уроков (если оба согласились): когда, сколько длились, когда удалятся.
                          Само видео смотрите и скачивайте в «Мои уроки».
+my_words.json / my_mistakes.json / level_tests.json / practice_days.json — слова, ошибки, тесты уровня, минуты по дням.
+my_books.json          — ваши книги: истории и главы.
+games_played.json      — сыгранные игры: тема, очки, сколько минут.
+reported_mistakes.json — ваши сообщения об ошибках в играх и историях.
+ai_usage.json          — когда вы пользовались ИИ (без текстов).
 
 Файлы .csv открываются в Excel, файлы .json — в любом текстовом редакторе.
 Пароль хранится только в виде необратимого отпечатка, поэтому его в выгрузке нет.
@@ -254,6 +273,11 @@ lesson_plans.json      — сіздің сабақ жоспарларыңыз (�
 tutor_schedule.json    — «өзім туралы», апта кестесі және демалыс (мұғалімдер үшін).
 lesson_recordings.json — сабақ жазбалары (екеуі келіскен болса): қашан, қанша уақыт, қашан өшіріледі.
                          Бейненің өзін «Менің сабақтарым» бөлімінде көріп, жүктеп алыңыз.
+my_words.json / my_mistakes.json / level_tests.json / practice_days.json — сөздер, қателер, деңгей тесттері, күндік минуттар.
+my_books.json          — кітаптарыңыз: әңгімелер мен тараулар.
+games_played.json      — ойналған ойындар: тақырып, ұпай, неше минут.
+reported_mistakes.json — ойындар мен әңгімелердегі қателер туралы хабарламаларыңыз.
+ai_usage.json          — ЖИ-ді қашан қолданғаныңыз (мәтінсіз).
 
 .csv файлдары Excel-де, .json файлдары кез келген мәтіндік редакторда ашылады.
 Құпиясөз тек қайтымсыз із түрінде сақталады, сондықтан ол мұнда жоқ.

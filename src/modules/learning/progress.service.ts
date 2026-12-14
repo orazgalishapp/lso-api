@@ -6,7 +6,7 @@ import { CLOCK, DB } from '../../common/tokens.js';
 import { RULES } from '../../config/config.js';
 import { localDate } from '../../common/text.js';
 import type { Db } from '../../infra/db/db.js';
-import { bookings, dailyActivity, testAttempts, userMistakes, userWords } from '../../infra/db/schema.js';
+import { bookings, dailyActivity, gameResults, testAttempts, userMistakes, userWords } from '../../infra/db/schema.js';
 
 export const activitySchema = z.strictObject({
   minutes: z.number().int().min(1).max(RULES.progress.maxMinutesPerPing),
@@ -67,7 +67,7 @@ export class ProgressService {
       const inWeek = days.filter((d) => d.day >= start && d.day < end);
       weeks.push({ weekStart: start, minutes: inWeek.reduce((s, d) => s + d.minutes, 0), speakingMinutes: inWeek.reduce((s, d) => s + d.speakingMinutes, 0) });
     }
-    const [[lessons], [words], [mistakes], levels] = await Promise.all([
+    const [[lessons], [words], [mistakes], levels, [games]] = await Promise.all([
       this.db.select({ n: count() }).from(bookings).where(and(eq(bookings.studentId, userId), inArray(bookings.status, ['completed']))),
       this.db.select({ n: count() }).from(userWords).where(eq(userWords.userId, userId)),
       this.db.select({ n: count() }).from(userMistakes).where(eq(userMistakes.userId, userId)),
@@ -76,6 +76,7 @@ export class ProgressService {
         .from(testAttempts)
         .where(and(eq(testAttempts.userId, userId), eq(testAttempts.status, 'finished')))
         .orderBy(asc(testAttempts.finishedAt)),
+      this.db.select({ n: count() }).from(gameResults).where(eq(gameResults.userId, userId)),
     ]);
     const todayRow = days.find((d) => d.day === today);
     return {
@@ -86,6 +87,7 @@ export class ProgressService {
       lessonsCompleted: Number(lessons?.n ?? 0),
       words: Number(words?.n ?? 0),
       mistakes: Number(mistakes?.n ?? 0),
+      gamesPlayed: Number(games?.n ?? 0),
       levelHistory: levels.filter((l) => l.level && l.at).map((l) => ({ level: l.level!, at: l.at!.toISOString() })),
     };
   }

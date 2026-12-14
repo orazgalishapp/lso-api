@@ -905,3 +905,118 @@ export const dailyActivity = pgTable(
   },
   (t) => [primaryKey({ columns: [t.userId, t.day] })],
 );
+
+// ---------------------------------------------------------------- games and stories (vault `07 Игры и истории`)
+
+/**
+ * The shared library of AI-written games and stories. The same topic + level + format is served from here, so a
+ * second student does not cost a new AI call. Only the topic text the student typed (scrubbed of contacts) is kept,
+ * never who asked. `status`: checked = passed the second AI pass; approved = a methodologist pinned it;
+ * hidden = taken down after a report (never served again).
+ */
+export const generatedContent = pgTable(
+  'generated_content',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    /** game | story */
+    kind: text('kind').notNull(),
+    /** Lookup key: kind-specific (format, level, length… and the normalised topic). */
+    key: text('key').notNull(),
+    topic: text('topic').notNull(),
+    level: text('level').notNull(),
+    /** Game template id or story format. */
+    template: text('template').notNull(),
+    body: jsonb('body').notNull(),
+    /** checked | approved | hidden */
+    status: text('status').notNull().default('checked'),
+    /** ai | sample */
+    source: text('source').notNull().default('ai'),
+    served: integer('served').notNull().default(0),
+    ...timestamps,
+  },
+  (t) => [index('generated_content_key_ix').on(t.kind, t.key, t.status)],
+);
+
+/** A student's book: chapters of one story, continued with the AI (the passport keeps the plot). */
+export const storyBooks = pgTable(
+  'story_books',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    userId: uuid('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    title: text('title').notNull(),
+    format: text('format').notNull(),
+    level: text('level').notNull(),
+    topic: text('topic').notNull(),
+    /** The questionnaire answers (topic, mood, length…), used for the next chapter. */
+    answers: jsonb('answers').notNull(),
+    ...timestamps,
+  },
+  (t) => [index('story_books_user_ix').on(t.userId, t.updatedAt)],
+);
+
+export const storyChapters = pgTable(
+  'story_chapters',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    bookId: uuid('book_id')
+      .notNull()
+      .references(() => storyBooks.id, { onDelete: 'cascade' }),
+    chapter: integer('chapter').notNull(),
+    story: jsonb('story').notNull(),
+    contentId: uuid('content_id').references(() => generatedContent.id, { onDelete: 'set null' }),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [uniqueIndex('story_chapters_book_ux').on(t.bookId, t.chapter)],
+);
+
+/** One finished game: feeds "games played" on the progress page (minutes go to daily_activity, mistakes to user_mistakes). */
+export const gameResults = pgTable(
+  'game_results',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    userId: uuid('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    template: text('template').notNull(),
+    topic: text('topic').notNull(),
+    level: text('level').notNull(),
+    score: integer('score').notNull(),
+    maxScore: integer('max_score').notNull(),
+    correct: integer('correct').notNull(),
+    total: integer('total').notNull(),
+    minutes: integer('minutes').notNull(),
+    contentId: uuid('content_id').references(() => generatedContent.id, { onDelete: 'set null' }),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index('game_results_user_ix').on(t.userId, t.createdAt)],
+);
+
+/** «Сообщить об ошибке» in a game or story → the admin/methodologist queue, with a copy of what the student saw. */
+export const contentReports = pgTable(
+  'content_reports',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    userId: uuid('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    /** game | story */
+    kind: text('kind').notNull(),
+    contentId: uuid('content_id').references(() => generatedContent.id, { onDelete: 'set null' }),
+    /** The game or story JSON exactly as shown. */
+    body: jsonb('body').notNull(),
+    topic: text('topic').notNull(),
+    level: text('level').notNull(),
+    template: text('template').notNull(),
+    /** Where (stage/round or block), optional. */
+    place: text('place'),
+    comment: text('comment'),
+    /** open | hidden (content taken down) | dismissed */
+    status: text('status').notNull().default('open'),
+    resolvedBy: uuid('resolved_by').references(() => users.id, { onDelete: 'set null' }),
+    resolvedAt: timestamp('resolved_at', { withTimezone: true }),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index('content_reports_status_ix').on(t.status, t.createdAt)],
+);

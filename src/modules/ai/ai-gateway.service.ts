@@ -36,7 +36,15 @@ export interface AiCall<T> {
   /** The answer must pass this too (lengths, counts) before anyone sees it. */
   validate: z.ZodType<T>;
   hints?: Record<string, unknown>;
+  /**
+   * A second pass or a retry inside the same request (the game checker, a rewrite): logged as `<feature>_extra`
+   * and not counted against the daily limit, so one game is one game for the student.
+   */
+  extra?: boolean;
 }
+
+/** What a feature may do for this person right now: the local fake AI, real AI, or real AI waiting for consent. */
+export type AiReadiness = 'fake' | 'consent_required' | 'ready';
 
 /**
  * The only door to AI models. Every call: daily limit → personal data removed → pseudonym instead of the person →
@@ -75,10 +83,17 @@ export class AiGatewayService {
     return { used: Number(used?.n ?? 0), max };
   }
 
+  async readiness(userId: string): Promise<AiReadiness> {
+    if (this.provider.name === 'fake') return 'fake';
+    return (await this.legal.granted(userId, AI_CONSENT)) ? 'ready' : 'consent_required';
+  }
+
   async json<T>(call: AiCall<T>): Promise<{ data: T; model: string }> {
-    await this.limits.hit([{ key: `ai:${call.feature}:${call.userId}`, max: RULES.ai.lessonPlansPerHour, windowSec: 3600 }]);
-    const { used, max } = await this.remainingToday(call.userId, call.feature);
-    if (max !== null && used >= max) throw new ApiError(422, 'limit_reached', 'Daily AI limit reached', { feature: call.feature, max });
+    await this.limits.hit([{ key: `ai:${call.feature}${call.extra ? '_extra' : ''}:${call.userId}`, max: RULES.ai.lessonPlansPerHour * (call.extra ? 3 : 1), windowSec: 3600 }]);
+    if (!call.extra) {
+      const { used, max } = await this.remainingToday(call.userId, call.feature);
+      if (max !== null && used >= max) throw new ApiError(422, 'limit_reached', 'Daily AI limit reached', { feature: call.feature, max });
+    }
     // The local fake AI sends nothing anywhere; a real provider abroad needs the person's consent.
     if (this.provider.name !== 'fake' && !(await this.legal.granted(call.userId, AI_CONSENT))) {
       throw new ApiError(422, 'consent_required', 'Agree to AI processing first', { kinds: [AI_CONSENT] });
@@ -86,7 +101,7 @@ export class AiGatewayService {
 
     const started = Date.now();
     const req = {
-      task: call.feature,
+      task: call.extra ? `${call.feature}_extra` : call.feature,
       system: call.system,
       prompt: scrubPii(call.prompt),
       schema: call.schema,
@@ -98,7 +113,7 @@ export class AiGatewayService {
       const usd = this.provider.name === 'fake' ? 0 : (inTok * p.input + outTok * p.output) / 1e6;
       await this.db.insert(aiUsage).values({
         userId: call.userId,
-        feature: call.feature,
+        feature: call.extra ? `${call.feature}_extra` : call.feature,
         provider: this.provider.name,
         model,
         inputTokens: inTok,

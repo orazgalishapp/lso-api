@@ -37,6 +37,8 @@ export const ERROR_CODES = [
   'account_has_future_lessons',
   'subscription_required',
   'ai_failed',
+  'off_topic',
+  'continue_needs_ai',
 ] as const;
 export type ErrorCode = (typeof ERROR_CODES)[number];
 
