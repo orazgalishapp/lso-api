@@ -32,6 +32,8 @@ import {
 } from '../../infra/db/schema.js';
 import { ChallengeService } from '../auth/challenge.service.js';
 import { RecordingsService } from '../bookings/recordings.service.js';
+import { CourseService } from '../course/course.service.js';
+import { LessonNotesService } from '../bookings/lesson-notes.service.js';
 
 const DAY = 24 * 60 * 60 * 1000;
 
@@ -47,6 +49,8 @@ export class DataExportService {
     @Inject(CLOCK) private readonly clock: Clock,
     @Inject(ChallengeService) private readonly challenges: ChallengeService,
     @Inject(RecordingsService) private readonly recordings: RecordingsService,
+    @Inject(LessonNotesService) private readonly lessonNotes: LessonNotesService,
+    @Inject(CourseService) private readonly course: CourseService,
   ) {}
 
   async build(userId: string): Promise<{ filename: string; zip: Uint8Array }> {
@@ -192,6 +196,8 @@ export class DataExportService {
           deleteAfter: r.deleteAfter,
         })),
       ),
+      'lesson_notes.json': json(await this.lessonNotes.forUser(userId)),
+      'course_steps.json': json(await this.course.forUser(userId)),
     };
     // Learning: words, mistakes, level tests, practice days, AI usage (no texts are stored).
     const [words, mistakes, tests, days, ai, books, games, reports] = await Promise.all([
@@ -248,6 +254,8 @@ lessons.csv            — уроки с преподавателем: врем�
 lesson_plans.json      — ваши планы уроков (для преподавателей).
 tutor_schedule.json    — «о себе», расписание недели и отпуск (для преподавателей).
 lesson_recordings.json — записи уроков (если оба согласились): когда, сколько длились, когда удалятся.
+lesson_notes.json — конспекты уроков: слова, ошибки, слайды и игры, которые отметил преподаватель, и когда.
+course_steps.json — путь по курсу: какие уроки платформы пройдены, где остановились и заметки преподавателя.
                          Само видео смотрите и скачивайте в «Мои уроки».
 my_words.json / my_mistakes.json / level_tests.json / practice_days.json — слова, ошибки, тесты уровня, минуты по дням.
 my_books.json          — ваши книги: истории и главы.
@@ -272,6 +280,8 @@ lessons.csv            — мұғаліммен сабақтар: уақыты, 
 lesson_plans.json      — сіздің сабақ жоспарларыңыз (мұғалімдер үшін).
 tutor_schedule.json    — «өзім туралы», апта кестесі және демалыс (мұғалімдер үшін).
 lesson_recordings.json — сабақ жазбалары (екеуі келіскен болса): қашан, қанша уақыт, қашан өшіріледі.
+lesson_notes.json — сабақ конспектілері: мұғалім белгілеген сөздер, қателер, слайдтар мен ойындар және уақыты.
+course_steps.json — курс бойынша жол: платформаның қай сабақтары өтілді, қай жерде тоқтады және мұғалімнің жазбалары.
                          Бейненің өзін «Менің сабақтарым» бөлімінде көріп, жүктеп алыңыз.
 my_words.json / my_mistakes.json / level_tests.json / practice_days.json — сөздер, қателер, деңгей тесттері, күндік минуттар.
 my_books.json          — кітаптарыңыз: әңгімелер мен тараулар.

@@ -31,6 +31,7 @@ export const ERROR_CODES = [
   'booking_time_invalid',
   'booking_not_cancellable',
   'room_not_open',
+  'lesson_not_editable',
   'limit_reached',
   'lesson_finished',
   'complaint_not_allowed',

@@ -5,6 +5,8 @@ import { IdempotencyService } from '../../common/idempotency.service.js';
 import { parseBody } from '../../common/validation.js';
 import { SessionGuard } from '../auth/session.guard.js';
 import { RecordingsService } from './recordings.service.js';
+import { addNoteSchema, LessonNotesService } from './lesson-notes.service.js';
+import { z } from 'zod';
 import { BookingsService, cancelSchema, consentSchema, createBookingSchema, listSchema, setPlanSchema } from './bookings.service.js';
 
 @Controller('v1/bookings')
@@ -14,6 +16,7 @@ export class BookingsController {
     @Inject(BookingsService) private readonly bookings: BookingsService,
     @Inject(IdempotencyService) private readonly idempotency: IdempotencyService,
     @Inject(RecordingsService) private readonly recordings: RecordingsService,
+    @Inject(LessonNotesService) private readonly notes: LessonNotesService,
   ) {}
 
   @Post()
@@ -28,6 +31,13 @@ export class BookingsController {
   async list(@Query() query: unknown, @Req() req: AppRequest) {
     const { when } = parseBody(listSchema, query);
     return { items: await this.bookings.list(req.auth!.userId, when) };
+  }
+
+  /** «Все уроки с …»: all lessons between me and one person, with every word and mistake marked in them. */
+  @Get('together')
+  together(@Query() query: unknown, @Req() req: AppRequest) {
+    const { with: other } = parseBody(z.strictObject({ with: z.string() }), query);
+    return this.notes.together(req.auth!.userId, other);
   }
 
   @Get(':id')
@@ -106,6 +116,25 @@ export class BookingsController {
   async recordingDelete(@Param('id') id: string, @Param('recordingId') recId: string, @Req() req: AppRequest) {
     await this.bookings.assertInLesson(req.auth!.userId, id);
     await this.recordings.remove(id, recId);
+  }
+
+  /** «Конспект урока»: what the tutor marked, each with its moment (bookmarks in the recording). */
+  @Get(':id/notes')
+  notesList(@Param('id') id: string, @Req() req: AppRequest) {
+    return this.notes.list(req.auth!.userId, id);
+  }
+
+  /** The tutor marks a word, mistake, slide, stage or game round. Words and mistakes also go to the student's lists. */
+  @Post(':id/notes')
+  @HttpCode(201)
+  noteAdd(@Param('id') id: string, @Body() body: unknown, @Req() req: AppRequest) {
+    return this.notes.add(req.auth!.userId, id, parseBody(addNoteSchema, body));
+  }
+
+  @Delete(':id/notes/:noteId')
+  @HttpCode(204)
+  async noteRemove(@Param('id') id: string, @Param('noteId') noteId: string, @Req() req: AppRequest) {
+    await this.notes.remove(req.auth!.userId, id, noteId);
   }
 
   @Get(':id/plan')

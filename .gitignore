@@ -13,3 +13,4 @@ dev/lesson-room-test/current.json
 deploy/.env.backup
 deploy/.env.monitor
 deploy/backup-recipients.txt
+dev/test-logins.local.txt

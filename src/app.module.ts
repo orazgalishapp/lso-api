@@ -21,6 +21,7 @@ import { SessionService } from './modules/auth/session.service.js';
 import { BookingsController } from './modules/bookings/bookings.controller.js';
 import { BookingsService } from './modules/bookings/bookings.service.js';
 import { RecordingsService } from './modules/bookings/recordings.service.js';
+import { LessonNotesService } from './modules/bookings/lesson-notes.service.js';
 import { LessonPlansController } from './modules/bookings/lesson-plans.controller.js';
 import { LessonPlansService } from './modules/bookings/lesson-plans.service.js';
 import { LeadsController } from './modules/b2b/leads.controller.js';
@@ -86,12 +87,14 @@ export interface AppDeps {
  * One module for now. As the product grows, each folder in src/modules becomes
  * its own Nest module (modular monolith) with explicit exports.
  */
+import { CourseController } from './modules/course/course.controller.js';
+import { CourseService } from './modules/course/course.service.js';
 @Module({})
 export class AppModule {
   static forRoot(deps: AppDeps): DynamicModule {
     return {
       module: AppModule,
-      controllers: [HealthController, LegalController, AuthController, MeController, SessionsController, OnboardingController, PrivacyController, TariffsController, LeadsController, VideoController, BookingsController, LessonPlansController, TutorsController, MyScheduleController, LiveKitWebhookController, AdminController, ComplaintsController, ConsentsController, NotificationSettingsController, LearningController, ContentController, ContentAdminController, ClubController],
+      controllers: [HealthController, LegalController, AuthController, MeController, SessionsController, OnboardingController, PrivacyController, TariffsController, LeadsController, VideoController, BookingsController, LessonPlansController, TutorsController, MyScheduleController, LiveKitWebhookController, AdminController, ComplaintsController, ConsentsController, NotificationSettingsController, LearningController, ContentController, ContentAdminController, ClubController, CourseController],
       providers: [
         { provide: CONFIG, useValue: deps.config },
         { provide: DB, useValue: deps.db },
@@ -123,7 +126,9 @@ export class AppModule {
         VideoService,
         BookingsService,
         RecordingsService,
+        LessonNotesService,
         LessonPlansService,
+        CourseService,
         AiGatewayService,
         EntitlementsService,
         LevelTestService,

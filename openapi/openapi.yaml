@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: LSO English API
-  version: 0.20.0
+  version: 0.22.0
   summary: Public API used by the LSO English website (Next.js).
   description: |
     Design-first contract between `lso-api` (NestJS) and `lso-web` (Next.js).
@@ -21,6 +21,8 @@ servers:
   - url: http://localhost:3001
     description: Local development
 tags:
+  - name: course
+    description: The platform course (ready lessons for tutors and the AI teacher) and each student's path through it
   - name: content
     description: Games and stories from a topic, my books, game results, error reports
   - name: learning
@@ -780,6 +782,31 @@ paths:
         '401': { $ref: '#/components/responses/Unauthorized' }
         '403': { $ref: '#/components/responses/Forbidden' }
 
+  /v1/bookings/together:
+    get:
+      tags: [lessons]
+      operationId: getLessonsTogether
+      summary: All my lessons with one person, with every word and mistake marked in them
+      description: |
+        «Все уроки с …» — for a student, everything learned with one tutor; for a tutor, everything with one student.
+        Words are listed once (newest first). No lessons together → 404.
+      security:
+        - sessionCookie: []
+      parameters:
+        - name: with
+          in: query
+          required: true
+          description: The other person's user id
+          schema: { type: string, format: uuid }
+      responses:
+        '200':
+          description: The lessons, newest first, and what was marked in them
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/LessonsTogether' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
   /v1/bookings/{bookingId}:
     get:
       tags: [lessons]
@@ -992,6 +1019,87 @@ paths:
           description: Deleted
         '401': { $ref: '#/components/responses/Unauthorized' }
         '404': { $ref: '#/components/responses/NotFound' }
+  /v1/bookings/{bookingId}/notes:
+    get:
+      tags: [lessons]
+      operationId: listLessonNotes
+      summary: «Конспект урока» — what the tutor marked, each with its moment
+      description: |
+        Words, mistakes, slides shown, stage changes and game rounds, oldest first. `at` minus a recording's
+        `startedAt` gives the bookmark in that recording. Student and tutor only; someone else's lesson → 404.
+      security:
+        - sessionCookie: []
+      parameters:
+        - $ref: '#/components/parameters/BookingId'
+      responses:
+        '200':
+          description: The notes, oldest first
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items:
+                    type: array
+                    items: { $ref: '#/components/schemas/LessonNote' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+    post:
+      tags: [lessons]
+      operationId: addLessonNote
+      summary: The tutor marks a word, mistake, slide, stage or game round
+      description: |
+        Only the lesson's tutor (the student → 403). Slides, stages and games only while the room is open; words and
+        mistakes also up to `RULES.lessonNotes.editHoursAfter` (24 h) after it closes; otherwise
+        `422 lesson_not_editable`. A word is also added to the student's «Мои слова» (source `lesson`), a mistake to
+        «Мои ошибки» (marked by the tutor). The same word twice in one lesson returns the first note.
+        At most 300 notes per lesson (`422 limit_reached`).
+      security:
+        - sessionCookie: []
+      parameters:
+        - $ref: '#/components/parameters/XLsoClient'
+        - $ref: '#/components/parameters/BookingId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/LessonNoteInput' }
+      responses:
+        '201':
+          description: Saved
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/LessonNote' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '422': { $ref: '#/components/responses/Unprocessable' }
+  /v1/bookings/{bookingId}/notes/{noteId}:
+    delete:
+      tags: [lessons]
+      operationId: deleteLessonNote
+      summary: The tutor takes a note back
+      description: |
+        Also removes its copy from the student's mistakes, and from their words unless they already practised it.
+        Tutor only; up to 24 h after the room closes.
+      security:
+        - sessionCookie: []
+      parameters:
+        - $ref: '#/components/parameters/XLsoClient'
+        - $ref: '#/components/parameters/BookingId'
+        - name: noteId
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        '204':
+          description: Removed
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '422': { $ref: '#/components/responses/Unprocessable' }
   /v1/bookings/{bookingId}/plan:
     get:
       tags: [lessons]
@@ -999,7 +1107,8 @@ paths:
       summary: The plan for this lesson, as I may see it
       description: |
         The tutor gets the whole plan. The student gets only what appears on the shared screen — title, goal, slides
-        and words; `stages` keep their 5 places but are empty, and `checklist` / `homework` are empty.
+        and words; `stages` keep their 5 places but are empty, and `checklist` / `homework` are empty. Exercise answers
+        are empty while the lesson can still run and filled in once the room has closed (to practise on the lesson page).
         `plan: null` when the tutor has not picked one.
       security:
         - sessionCookie: []
@@ -1054,6 +1163,157 @@ paths:
         '404': { $ref: '#/components/responses/NotFound' }
         '422': { $ref: '#/components/responses/Unprocessable' }
 
+  /v1/course/lessons:
+    get:
+      tags: [course]
+      operationId: listCourseLessons
+      summary: Lessons of the platform course, in order
+      security:
+        - sessionCookie: []
+      responses:
+        '200':
+          description: The lessons
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required: [items]
+                properties:
+                  items: { type: array, items: { $ref: '#/components/schemas/CourseLessonSummary' } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+  /v1/course/lessons/{lessonId}:
+    parameters:
+      - name: lessonId
+        in: path
+        required: true
+        schema: { type: string, maxLength: 40 }
+    get:
+      tags: [course]
+      operationId: getCourseLesson
+      summary: One course lesson with the tutor's material (tutors only)
+      security:
+        - sessionCookie: []
+      responses:
+        '200':
+          description: The lesson
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/CourseLesson' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+  /v1/course/lessons/{lessonId}/plan:
+    parameters:
+      - name: lessonId
+        in: path
+        required: true
+        schema: { type: string, maxLength: 40 }
+    post:
+      tags: [course]
+      operationId: courseLessonToPlan
+      summary: Copy a course lesson into my lesson plans (then edit it like any own plan)
+      security:
+        - sessionCookie: []
+      parameters:
+        - $ref: '#/components/parameters/XLsoClient'
+      responses:
+        '201':
+          description: The new plan
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/LessonPlan' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '422': { $ref: '#/components/responses/Unprocessable' }
+        '429': { $ref: '#/components/responses/TooManyRequests' }
+  /v1/course/me:
+    get:
+      tags: [course]
+      operationId: getMyCoursePath
+      summary: My way through the course
+      security:
+        - sessionCookie: []
+      responses:
+        '200':
+          description: The path
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/CoursePath' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+  /v1/course/students/{studentId}:
+    parameters:
+      - name: studentId
+        in: path
+        required: true
+        schema: { type: string, format: uuid }
+    get:
+      tags: [course]
+      operationId: getStudentCoursePath
+      summary: A student's way through the course (tutors who have lessons with the student)
+      description: Includes steps written by other tutors, so a new tutor picks up where the last one stopped.
+      security:
+        - sessionCookie: []
+      responses:
+        '200':
+          description: The path
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/CoursePath' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+  /v1/course/students/{studentId}/steps:
+    parameters:
+      - name: studentId
+        in: path
+        required: true
+        schema: { type: string, format: uuid }
+    post:
+      tags: [course]
+      operationId: addCourseStep
+      summary: Record which course lesson was taught and where it stopped
+      security:
+        - sessionCookie: []
+      parameters:
+        - $ref: '#/components/parameters/XLsoClient'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/CourseStepInput' }
+      responses:
+        '201':
+          description: The updated path
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/CoursePath' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '429': { $ref: '#/components/responses/TooManyRequests' }
+  /v1/course/steps/{stepId}:
+    parameters:
+      - name: stepId
+        in: path
+        required: true
+        schema: { type: string, format: uuid }
+    delete:
+      tags: [course]
+      operationId: deleteCourseStep
+      summary: Take back a step I recorded
+      security:
+        - sessionCookie: []
+      parameters:
+        - $ref: '#/components/parameters/XLsoClient'
+      responses:
+        '200':
+          description: The updated path
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/CoursePath' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
   /v1/lesson-plans:
     get:
       tags: [lessons]
@@ -2872,7 +3132,7 @@ components:
         application/json:
           schema: { $ref: '#/components/schemas/ErrorResponse' }
     Unprocessable:
-      description: Business rule failed (`under_16`, `consent_required`, `consent_outdated`, `booking_time_invalid`, `booking_not_cancellable`, `room_not_open`, `lesson_finished`, `limit_reached`, `complaint_not_allowed`, `account_has_future_lessons`)
+      description: Business rule failed (`under_16`, `consent_required`, `consent_outdated`, `booking_time_invalid`, `booking_not_cancellable`, `room_not_open`, `lesson_not_editable`, `lesson_finished`, `limit_reached`, `complaint_not_allowed`, `account_has_future_lessons`)
       content:
         application/json:
           schema: { $ref: '#/components/schemas/ErrorResponse' }
@@ -3076,6 +3336,7 @@ components:
         - booking_time_invalid
         - booking_not_cancellable
         - room_not_open
+        - lesson_not_editable
         - limit_reached
         - lesson_finished
         - complaint_not_allowed
@@ -3843,6 +4104,245 @@ components:
         durationSec: { type: [integer, 'null'] }
         sizeBytes: { type: [integer, 'null'] }
         deleteAfter: { type: string, format: date-time }
+    LessonNoteInput:
+      description: One of five shapes, told apart by `kind`. Unknown fields → 400.
+      oneOf:
+        - type: object
+          required: [kind, en, tr]
+          properties:
+            kind: { const: word }
+            en: { type: string, minLength: 1, maxLength: 60 }
+            tr: { type: string, minLength: 1, maxLength: 80 }
+        - type: object
+          required: [kind, wrong, right, tag]
+          properties:
+            kind: { const: mistake }
+            wrong: { type: string, minLength: 1, maxLength: 300 }
+            right: { type: string, minLength: 1, maxLength: 300 }
+            tag: { type: string, pattern: '^[a-z0-9_]{2,40}$', description: 'Grammar topic code, e.g. `to_be`, `articles`' }
+        - type: object
+          required: [kind, index, title]
+          properties:
+            kind: { const: slide }
+            index: { type: integer, minimum: 0, maximum: 19 }
+            title: { type: string, minLength: 1, maxLength: 120 }
+        - type: object
+          required: [kind, index]
+          properties:
+            kind: { const: stage }
+            index: { type: integer, minimum: 0, maximum: 4 }
+        - type: object
+          required: [kind, game, prompt, correct]
+          properties:
+            kind: { const: game }
+            game: { type: string, enum: [translate, reverse, timed, spell, sentence, pairs] }
+            prompt: { type: string, minLength: 1, maxLength: 300 }
+            correct: { type: boolean }
+    LessonNote:
+      description: A marked moment of a lesson (one of the `LessonNoteInput` shapes) plus its id and time.
+      allOf:
+        - $ref: '#/components/schemas/LessonNoteInput'
+        - type: object
+          required: [id, at]
+          properties:
+            id: { type: string, format: uuid }
+            at: { type: string, format: date-time }
+    LessonsTogether:
+      type: object
+      additionalProperties: false
+      required: [person, lessons, words, mistakes]
+      properties:
+        person:
+          type: object
+          additionalProperties: false
+          required: [id, displayName, role]
+          properties:
+            id: { type: string, format: uuid }
+            displayName: { type: string }
+            role: { type: string, enum: [tutor, student], description: The other person's role in these lessons }
+        lessons:
+          type: array
+          items:
+            type: object
+            additionalProperties: false
+            required: [id, startsAt, status, topic, words, mistakes]
+            properties:
+              id: { type: string, format: uuid }
+              startsAt: { type: string, format: date-time }
+              status: { type: string }
+              topic: { type: [string, 'null'], description: The plan's title }
+              words: { type: integer }
+              mistakes: { type: integer }
+        words:
+          type: array
+          items:
+            type: object
+            required: [bookingId, id, at, kind, en, tr]
+            properties:
+              bookingId: { type: string, format: uuid }
+              id: { type: string, format: uuid }
+              at: { type: string, format: date-time }
+              kind: { const: word }
+              en: { type: string }
+              tr: { type: string }
+        mistakes:
+          type: array
+          items:
+            type: object
+            required: [bookingId, id, at, kind, wrong, right, tag]
+            properties:
+              bookingId: { type: string, format: uuid }
+              id: { type: string, format: uuid }
+              at: { type: string, format: date-time }
+              kind: { const: mistake }
+              wrong: { type: string }
+              right: { type: string }
+              tag: { type: string }
+    CourseLessonSummary:
+      type: object
+      additionalProperties: false
+      required: [id, course, level, module, moduleTitle, position, title, objective, phrases]
+      properties:
+        id: { type: string, examples: ['EL-02-04'] }
+        course: { type: string, examples: [elementary] }
+        level: { type: string, enum: [A1, A2, B1, B2, C1] }
+        module: { type: string, examples: ['EL-02'] }
+        moduleTitle: { $ref: '#/components/schemas/CourseText' }
+        position: { type: integer }
+        title: { type: string }
+        objective:
+          type: object
+          additionalProperties: false
+          required: [ru, kk]
+          properties:
+            ru: { type: string }
+            kk: { type: [string, 'null'] }
+        phrases: { type: array, items: { type: string } }
+    CourseText:
+      type: object
+      additionalProperties: false
+      required: [ru, kk]
+      properties:
+        ru: { type: string }
+        kk: { type: string }
+    CourseLesson:
+      description: A CourseLessonSummary plus the tutor's material.
+      type: object
+      additionalProperties: false
+      required: [id, course, level, module, moduleTitle, position, title, objective, phrases, checklist, story, ideas, review, situation, extraWords, teacherNotes, next]
+      properties:
+        id: { type: string }
+        course: { type: string }
+        level: { type: string, enum: [A1, A2, B1, B2, C1] }
+        module: { type: string }
+        moduleTitle: { $ref: '#/components/schemas/CourseText' }
+        position: { type: integer }
+        title: { type: string }
+        objective:
+          type: object
+          additionalProperties: false
+          required: [ru, kk]
+          properties:
+            ru: { type: string }
+            kk: { type: [string, 'null'] }
+        phrases: { type: array, items: { type: string } }
+        checklist:
+          type: array
+          items:
+            type: object
+            additionalProperties: false
+            required: [phrase, pattern, options, note, mistakes]
+            properties:
+              phrase: { type: string }
+              pattern: { type: string, description: 'The phrase with its changeable part in [brackets]' }
+              options: { type: array, items: { type: string } }
+              note: { type: string }
+              mistakes:
+                type: object
+                additionalProperties: false
+                required: [ru, kk]
+                properties:
+                  ru: { type: string }
+                  kk: { type: string }
+        story:
+          type: object
+          additionalProperties: false
+          required: [context, lines]
+          properties:
+            context: { type: string }
+            lines: { type: array, items: { type: string } }
+        ideas: { type: array, items: { type: string } }
+        review: { type: array, items: { type: string } }
+        situation: { type: string }
+        extraWords: { type: array, items: { type: string } }
+        teacherNotes: { type: string }
+        next: { type: string }
+    CourseStepInput:
+      type: object
+      additionalProperties: false
+      required: [lessonId, status]
+      properties:
+        lessonId: { type: string, maxLength: 40 }
+        bookingId: { type: [string, 'null'], format: uuid }
+        status: { type: string, enum: [done, partial] }
+        stoppedAt: { type: string, maxLength: 300 }
+        note: { type: string, maxLength: 500 }
+    CoursePath:
+      type: object
+      additionalProperties: false
+      required: [student, total, doneCount, next, steps]
+      properties:
+        student:
+          type: object
+          additionalProperties: false
+          required: [id, displayName]
+          properties:
+            id: { type: string, format: uuid }
+            displayName: { type: string }
+        total: { type: integer }
+        doneCount: { type: integer }
+        next:
+          oneOf:
+            - type: 'null'
+            - type: object
+              additionalProperties: false
+              required: [lesson, reason]
+              properties:
+                lesson: { $ref: '#/components/schemas/CourseLessonSummary' }
+                reason: { type: string, enum: [start, continue, next] }
+        steps:
+          type: array
+          items:
+            type: object
+            additionalProperties: false
+            required: [id, lesson, status, stoppedAt, note, bookingId, by, mine, createdAt]
+            properties:
+              id: { type: string, format: uuid }
+              lesson:
+                type: object
+                additionalProperties: false
+                required: [id, title, module, moduleTitle, position]
+                properties:
+                  id: { type: string }
+                  title: { type: string }
+                  module: { type: string }
+                  moduleTitle: { $ref: '#/components/schemas/CourseText' }
+                  position: { type: integer }
+              status: { type: string, enum: [done, partial] }
+              stoppedAt: { type: string }
+              note: { type: string }
+              bookingId: { type: [string, 'null'], format: uuid }
+              by:
+                oneOf:
+                  - type: 'null'
+                  - type: object
+                    additionalProperties: false
+                    required: [id, displayName]
+                    properties:
+                      id: { type: string, format: uuid }
+                      displayName: { type: string }
+              mine: { type: boolean }
+              createdAt: { type: string, format: date-time }
     LessonPlanSummary:
       type: object
       required: [id, title, level, counts, createdAt, updatedAt]

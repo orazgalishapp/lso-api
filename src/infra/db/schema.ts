@@ -625,6 +625,91 @@ export const lessonRecordings = pgTable(
 );
 
 /**
+ * What the tutor marked during a lesson, each with the moment it happened: words, mistakes, slides shown,
+ * stage changes, game rounds. Feeds the student's lesson page («Конспект урока») and its recording bookmarks.
+ * A word or mistake is also copied into the student's own lists (`user_words`, `user_mistakes`); the link
+ * lets the tutor take it back if it was added by mistake.
+ */
+export const lessonNotes = pgTable(
+  'lesson_notes',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    bookingId: uuid('booking_id')
+      .notNull()
+      .references(() => bookings.id, { onDelete: 'cascade' }),
+    /** word | mistake | slide | stage | game */
+    kind: text('kind').notNull(),
+    /** When it happened (server time): the recording bookmark is `at - recording.startedAt`. */
+    at: timestamp('at', { withTimezone: true }).notNull(),
+    data: jsonb('data').notNull(),
+    userWordId: uuid('user_word_id').references(() => userWords.id, { onDelete: 'set null' }),
+    userMistakeId: uuid('user_mistake_id').references(() => userMistakes.id, { onDelete: 'set null' }),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    index('lesson_notes_booking_ix').on(t.bookingId, t.at),
+    check('lesson_notes_kind_ck', sql`${t.kind} in ('word','mistake','slide','stage','game')`),
+  ],
+);
+
+/**
+ * The platform course: ready lessons that every tutor can use as a plan and Асель (the AI teacher) teaches from.
+ * Owned by the platform, not by a tutor: the seed loads them from `src/seed/course/` on every start
+ * (the methodology vault is the source; `scripts/import-course.ts` copies it). `content` is the full lesson
+ * (phrases, typical mistakes, story, reviews) in the AI-teacher format, schema `5.1-declarative+lso.2`.
+ */
+export const courseLessons = pgTable(
+  'course_lessons',
+  {
+    /** e.g. `EL-02-04`. */
+    id: text('id').primaryKey(),
+    /** elementary | … */
+    course: text('course').notNull(),
+    level: text('level').notNull(),
+    /** Topic of the course, e.g. `EL-02`, and its title in both languages. */
+    module: text('module').notNull(),
+    moduleTitle: jsonb('module_title').$type<{ ru: string; kk: string }>().notNull(),
+    /** Order across the whole course (1, 2, 3 …). */
+    position: integer('position').notNull(),
+    title: text('title').notNull(),
+    objective: jsonb('objective').$type<{ ru: string; kk: string | null }>().notNull(),
+    content: jsonb('content').notNull(),
+    /** Hidden lessons stay for history (course steps point to them) but are not offered. */
+    active: boolean('active').notNull().default(true),
+    ...timestamps,
+  },
+  (t) => [uniqueIndex('course_lessons_position_uq').on(t.course, t.position), check('course_lessons_level_ck', sql`${t.level} in ('A1','A2','B1','B2','C1')`)],
+);
+
+/**
+ * One student's way through the course: which platform lesson was taught, how far it got and where it stopped,
+ * so the next lesson (with this or another tutor, or with Асель) picks up from there.
+ * `tutorId` null → recorded by the AI teacher (later).
+ */
+export const courseSteps = pgTable(
+  'course_steps',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    studentId: uuid('student_id')
+      .notNull()
+      .references(() => users.id),
+    tutorId: uuid('tutor_id').references(() => users.id),
+    lessonId: text('lesson_id')
+      .notNull()
+      .references(() => courseLessons.id),
+    bookingId: uuid('booking_id').references(() => bookings.id, { onDelete: 'set null' }),
+    /** done | partial */
+    status: text('status').notNull(),
+    /** Where the lesson stopped, in the tutor's words ("stopped at question words"). */
+    stoppedAt: text('stopped_at').notNull().default(''),
+    /** A note for the next lesson ("repeat does/doesn't"). */
+    note: text('note').notNull().default(''),
+    ...timestamps,
+  },
+  (t) => [index('course_steps_student_ix').on(t.studentId, t.createdAt), check('course_steps_status_ck', sql`${t.status} in ('done','partial')`)],
+);
+
+/**
  * Every admin action (and every look at one person's details): who, what, when, from where.
  * Required because admins see other people's personal data. Vault: `10 Бэкенд/10 …`.
  */

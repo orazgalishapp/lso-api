@@ -117,7 +117,7 @@ export function planSummary(row: PlanRow): LessonPlanSummary {
  * The plan as one person in the lesson may see it. The student gets only what appears on the shared screen
  * (title, goal, slides, words); the tutor's script, model answers, checklist and homework draft stay with the tutor.
  */
-export function planView(row: PlanRow, as: 'tutor' | 'student'): LessonPlanView {
+export function planView(row: PlanRow, as: 'tutor' | 'student', opts: { answers?: boolean } = {}): LessonPlanView {
   const c = content(row);
   const shown: LessonPlanContent =
     as === 'tutor'
@@ -130,8 +130,8 @@ export function planView(row: PlanRow, as: 'tutor' | 'student'): LessonPlanView 
           stages: c.stages.map(() => ({ say: [], student: '', keys: [] })),
           checklist: [],
           homework: [],
-          // Exercises without the answers.
-          exercises: (c.exercises ?? []).map((e) => ({ instruction: e.instruction, items: e.items.map((i) => ({ prompt: i.prompt, answer: '' })) })),
+          // Exercises without the answers during the lesson; with them afterwards (to practise on the lesson page).
+          exercises: (c.exercises ?? []).map((e) => ({ instruction: e.instruction, items: e.items.map((i) => ({ prompt: i.prompt, answer: opts.answers ? i.answer : '' })) })),
           images: [],
           durationMin: c.durationMin ?? null,
         };

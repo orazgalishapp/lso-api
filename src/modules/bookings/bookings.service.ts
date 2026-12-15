@@ -305,7 +305,9 @@ export class BookingsService {
     const b = await this.own(userId, id);
     if (!b.planId) return { plan: null };
     const [row] = await this.db.select().from(lessonPlans).where(eq(lessonPlans.id, b.planId));
-    return { plan: row ? planView(row, this.roleIn(b, userId)!) : null };
+    // After the room closes the student also gets the exercise answers (the lesson page lets them practise).
+    const over = !(ACTIVE as readonly string[]).includes(b.status) || this.clock.now() >= roomWindow(b).closesAt;
+    return { plan: row ? planView(row, this.roleIn(b, userId)!, { answers: over }) : null };
   }
 
   /** A ticket into this lesson's room: only the student and the tutor, only while the room is open. */

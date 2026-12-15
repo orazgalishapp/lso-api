@@ -266,6 +266,13 @@ export const RULES = {
     /** Ended (expired or revoked) sign-in sessions. */
     endedSessionDays: 30,
   },
+  /** What the tutor marks during a lesson (words, mistakes, slides, stages, games) for the lesson page. */
+  lessonNotes: {
+    /** Per lesson, all kinds together. */
+    maxPerLesson: 300,
+    /** The tutor can still add or take back words and mistakes this long after the room closes. */
+    editHoursAfter: 24,
+  },
   /** Lesson recordings (only when both people said yes). */
   recordings: {
     /** Deleted automatically after this many days. Placeholder until the lawyer names the period. */
