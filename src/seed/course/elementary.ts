@@ -175,6 +175,10 @@ export const ELEMENTARY_LESSONS: unknown[] = [
       "audited_by_human": false,
       "authored_by": "UiLearn",
       "notes": "Highest-priority repairs: missing 'am' ('I Dana', 'I 19') and 'I have 19 years'. Spelling: drill only the letters of the student's own name, never recite the whole alphabet. Students may answer 'My name is…' — correct; accept it, but still get 'I am [name]' produced twice."
+    },
+    "lso_module_title": {
+      "ru": "Привет, я Дана",
+      "kk": "Сәлем, мен Данамын"
     }
   },
   {
@@ -326,6 +330,10 @@ export const ELEMENTARY_LESSONS: unknown[] = [
       "audited_by_human": false,
       "authored_by": "UiLearn",
       "notes": "Top repairs: dropped 'is/am', intonation-only questions ('You are from…?'), and he/she mixing for Kazakh speakers (one pronoun 'ол'). City names stay in their usual Latin spelling."
+    },
+    "lso_module_title": {
+      "ru": "Привет, я Дана",
+      "kk": "Сәлем, мен Данамын"
     }
   },
   {
@@ -503,6 +511,10 @@ export const ELEMENTARY_LESSONS: unknown[] = [
       "audited_by_human": false,
       "authored_by": "UiLearn",
       "notes": "Do not push the student to share family details: if they hesitate, switch to Dana's family photo. Main repairs: his/her and he/she (especially Kazakh speakers), missing 'my' for Kazakh speakers, missing 'is'. Sensitive: never ask about deceased relatives or divorce."
+    },
+    "lso_module_title": {
+      "ru": "Привет, я Дана",
+      "kk": "Сәлем, мен Данамын"
     }
   },
   {
@@ -685,6 +697,10 @@ export const ELEMENTARY_LESSONS: unknown[] = [
       "audited_by_human": false,
       "authored_by": "UiLearn",
       "notes": "Articles are the main battle for both RU and KZ: repair 'It is book' every single time, but keep each repair one line. The student may use real objects around them — ask them to look around the room. Plural -s after these/those is the second repair."
+    },
+    "lso_module_title": {
+      "ru": "Привет, я Дана",
+      "kk": "Сәлем, мен Данамын"
     }
   },
   {
@@ -865,6 +881,10 @@ export const ELEMENTARY_LESSONS: unknown[] = [
       "audited_by_human": false,
       "authored_by": "UiLearn",
       "notes": "'have got' is the British form used in the course; 'I have brown eyes' is also correct — accept it, then elicit 'have got'. Main repairs: she HAS got, 'hair' without -s, 'a' before brother/sister, Yes I HAVE (not 'Yes I do'). Body-safety rule: no weight, no looks judgements."
+    },
+    "lso_module_title": {
+      "ru": "Привет, я Дана",
+      "kk": "Сәлем, мен Данамын"
     }
   },
   {
@@ -1069,6 +1089,10 @@ export const ELEMENTARY_LESSONS: unknown[] = [
       "audited_by_human": false,
       "authored_by": "UiLearn",
       "notes": "Biggest trap for Russian speakers: 'половина восьмого' -> 'half past SEVEN'. Always check with a clock picture or the digits ('7:30'). Days and months take a capital letter in writing (only relevant in text mode). Close the block warmly: this is the last lesson of the introduction block."
+    },
+    "lso_module_title": {
+      "ru": "Привет, я Дана",
+      "kk": "Сәлем, мен Данамын"
     }
   },
   {
@@ -1271,6 +1295,10 @@ export const ELEMENTARY_LESSONS: unknown[] = [
       "audited_by_human": false,
       "authored_by": "UiLearn",
       "notes": "Main repairs: 's order for Russian speakers ('sister of Timur'), dropped 's, plural -s after numbers (Kazakh speakers), he/she. Kazakh kinship words have no one-to-one English match — say so and simplify, do not lecture. Sensitive: no questions about deceased or absent relatives."
+    },
+    "lso_module_title": {
+      "ru": "Мои люди",
+      "kk": "Менің адамдарым"
     }
   },
   {
@@ -1477,6 +1505,10 @@ export const ELEMENTARY_LESSONS: unknown[] = [
       "audited_by_human": false,
       "authored_by": "UiLearn",
       "notes": "Two traps pull in opposite directions: in EL-00 the student learned to ADD 'am'; now they must NOT add it before action verbs ('I am live'). Explain once with a contrast: 'I am a student' / 'I study'. Then repair every 'I am + verb'. Third most frequent: dropped -s for he/she."
+    },
+    "lso_module_title": {
+      "ru": "Мои люди",
+      "kk": "Менің адамдарым"
     }
   },
   {
@@ -1668,6 +1700,10 @@ export const ELEMENTARY_LESSONS: unknown[] = [
       "audited_by_human": false,
       "authored_by": "UiLearn",
       "notes": "Repairs in order: 'go to home / come to home', at + time, he/she -s (with the irregular 'has'), 'I am get up'. Keep the student's real times; if they work nights, follow their real routine."
+    },
+    "lso_module_title": {
+      "ru": "Мои люди",
+      "kk": "Менің адамдарым"
     }
   },
   {
@@ -1870,6 +1906,10 @@ export const ELEMENTARY_LESSONS: unknown[] = [
       "audited_by_human": false,
       "authored_by": "UiLearn",
       "notes": "Two repairs dominate: 'does not speaks' (double -s) and mixing be with do ('I do not from…', 'I am not cook'). Teach the pair 'I am not … / I do not …' explicitly once. Short forms don't/doesn't: the student may use them — accept; but model the full form."
+    },
+    "lso_module_title": {
+      "ru": "Мои люди",
+      "kk": "Менің адамдарым"
     }
   },
   {
@@ -2035,6 +2075,10 @@ export const ELEMENTARY_LESSONS: unknown[] = [
       "audited_by_human": false,
       "authored_by": "UiLearn",
       "notes": "A functional lesson: the grammar is light, the focus is the social routine. In the simulation the student introduces two people (they can use Timur, Sam and Saule). 'Normal' as an answer to 'How are you?' is the classic RU repair."
+    },
+    "lso_module_title": {
+      "ru": "Мои люди",
+      "kk": "Менің адамдарым"
     }
   },
   {
@@ -2208,6 +2252,10 @@ export const ELEMENTARY_LESSONS: unknown[] = [
       "audited_by_human": false,
       "authored_by": "UiLearn",
       "notes": "Ordinals are the core: drill only the ones the student needs (their birthday, today's date, Nauryz) — never recite 1st–31st. Contrast with the previous block: in May (month) / on the 5th of May (date). Last lesson of the block: close warmly."
+    },
+    "lso_module_title": {
+      "ru": "Мои люди",
+      "kk": "Менің адамдарым"
     }
   },
   {
@@ -2454,6 +2502,10 @@ export const ELEMENTARY_LESSONS: unknown[] = [
       "audited_by_human": false,
       "authored_by": "UiLearn",
       "notes": "Repairs in order: 'I very like', play/go/do mix-ups ('I play swimming', 'I go to swimming'), 'I am like'. Collocations: teach only the ones the student needs for their real hobbies; the three rules of thumb are enough. Note: 'Do you like shopping?' in the episode is passive input for next lesson."
+    },
+    "lso_module_title": {
+      "ru": "Свободное время",
+      "kk": "Бос уақыт"
     }
   },
   {
@@ -2623,6 +2675,10 @@ export const ELEMENTARY_LESSONS: unknown[] = [
       "audited_by_human": false,
       "authored_by": "UiLearn",
       "notes": "Three traps: intonation-only questions ('You like football?'), be + verb ('Are you like…?'), and double -s ('Does he plays'). Short answers are the second focus; 'Yes, I like it' is correct English — accept, but elicit 'Yes, I do' at least twice. 'Have you got…? — Yes, I have' (from block 0) vs 'Do you…? — Yes, I do': contrast once if the student mixes them."
+    },
+    "lso_module_title": {
+      "ru": "Свободное время",
+      "kk": "Бос уақыт"
     }
   },
   {
@@ -2815,6 +2871,10 @@ export const ELEMENTARY_LESSONS: unknown[] = [
       "audited_by_human": false,
       "authored_by": "UiLearn",
       "notes": "Word order is the whole lesson: question word + do/does + person + verb. 'Who do you live with?' — preposition at the end is new for both RU and KZ; drill it twice. The student must ask, not only answer. Sensitive: living arrangements — accept 'I live alone' without comment."
+    },
+    "lso_module_title": {
+      "ru": "Свободное время",
+      "kk": "Бос уақыт"
     }
   },
   {
@@ -3006,6 +3066,10 @@ export const ELEMENTARY_LESSONS: unknown[] = [
       "audited_by_human": false,
       "authored_by": "UiLearn",
       "notes": "Two repairs dominate: double negative with never ('I never don't…') and position (before action verbs, after am/is/are). Keep the scale simple (always > usually > often > sometimes > never); 'hardly ever' is not taught. Do not comment on the student's health habits."
+    },
+    "lso_module_title": {
+      "ru": "Свободное время",
+      "kk": "Бос уақыт"
     }
   },
   {
@@ -3209,6 +3273,10 @@ export const ELEMENTARY_LESSONS: unknown[] = [
       "audited_by_human": false,
       "authored_by": "UiLearn",
       "notes": "Core repair: the reversed-meaning trap 'He likes me' for 'мне нравится он' — always check meaning ('Who likes whom?'). Second: him/her after verbs (and the he/she 'ол' mix for Kazakh speakers). Opinions only about entertainment, sport and food; no political figures."
+    },
+    "lso_module_title": {
+      "ru": "Свободное время",
+      "kk": "Бос уақыт"
     }
   },
   {
@@ -3389,6 +3457,10 @@ export const ELEMENTARY_LESSONS: unknown[] = [
       "audited_by_human": false,
       "authored_by": "UiLearn",
       "notes": "Two repairs: 'Join to us' and 'Do not late' (missing be). Imperatives sound rude to some RU/KZ learners — explain that with 'please' and a friendly tone they are normal in English ads. Text-mode writing task: 3–4 lines max; correct only today's chunks. Never let the student post a real phone number. Last lesson of the block — close warmly."
+    },
+    "lso_module_title": {
+      "ru": "Свободное время",
+      "kk": "Бос уақыт"
     }
   }
 ];

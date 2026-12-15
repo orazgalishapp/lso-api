@@ -1,11 +1,13 @@
 /**
  * Copies the platform course (Асель's lesson files from the methodology vault) into `src/seed/course/`.
- * Usage: npx tsx scripts/import-course.ts "<vault>/06 ИИ-учитель/Elementary"
+ * Usage: npx tsx scripts/import-course.ts "<vault>/06 ИИ-учитель/Elementary" [~/lso-web]
  * The seed then loads the lessons into `course_lessons` on every start (the platform owns them; edits replace).
  * Internal fields are dropped: `lso_source` and `metadata.changes` (methodology notes), and the character sheet,
  * which is stored once instead of in every lesson.
+ * With the website folder given, the same lessons are written to its `src/content/lessons/` (the student's
+ * self-study lesson screen reads them at build time); old lesson files there are replaced.
  */
-import { readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { readdirSync, readFileSync, statSync, unlinkSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const dir = process.argv[2];
@@ -29,6 +31,7 @@ for (const sub of readdirSync(dir).sort()) {
     delete d.lso_source;
     delete d.lso_story?.characters;
     if (d.metadata) delete d.metadata.changes;
+    d.lso_module_title = MODULES[d.lso_module];
     lessons.push(d);
   }
 }
@@ -43,3 +46,11 @@ export const ELEMENTARY_LESSONS: unknown[] = ${JSON.stringify(lessons, null, 2)}
 `;
 writeFileSync(new URL('../src/seed/course/elementary.ts', import.meta.url), out);
 console.log(`${lessons.length} lessons`);
+
+const web = process.argv[3];
+if (web) {
+  const target = join(web, 'src', 'content', 'lessons');
+  for (const f of readdirSync(target)) if (f.endsWith('.json')) unlinkSync(join(target, f));
+  for (const l of lessons as Array<{ lso_lesson: string }>) writeFileSync(join(target, `${l.lso_lesson}.json`), `${JSON.stringify(l, null, 2)}\n`);
+  console.log(`website: ${lessons.length} lessons in ${target}`);
+}
