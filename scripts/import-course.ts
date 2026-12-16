@@ -46,6 +46,7 @@ const COURSES: Array<{ id: string; dir: string; prefix: string; title: Text; mod
       'PI-00': { ru: 'Год спустя', kk: 'Бір жылдан кейін' },
       'PI-01': { ru: 'Что случилось?', kk: 'Не болды?' },
       'PI-02': { ru: 'Приключения на Алтае', kk: 'Алтайдағы шытырман оқиғалар' },
+      'PI-R1': { ru: 'Повторение 1: блоки 0–2', kk: '1-қайталау: 0–2 блоктар' },
     },
   },
 ];
@@ -59,7 +60,8 @@ for (const c of COURSES) {
     const p = join(dir, sub);
     if (!statSync(p).isDirectory()) continue;
     for (const f of readdirSync(p).sort()) {
-      if (!new RegExp(`^${c.prefix}-\\d\\d-\\d\\d_.*\\.json$`).test(f)) continue;
+      // Block lessons: PI-02-03_…; review lessons between blocks: PI-R1-01_….
+      if (!new RegExp(`^${c.prefix}-(\\d\\d|R\\d)-\\d\\d_.*\\.json$`).test(f)) continue;
       const d = JSON.parse(readFileSync(join(p, f), 'utf8'));
       if (!c.modules[d.lso_module]) throw new Error(`no title for module ${d.lso_module}`);
       delete d.lso_source;

@@ -17,6 +17,10 @@ export const COURSE: CourseSource = {
   "PI-02": {
     "ru": "Приключения на Алтае",
     "kk": "Алтайдағы шытырман оқиғалар"
+  },
+  "PI-R1": {
+    "ru": "Повторение 1: блоки 0–2",
+    "kk": "1-қайталау: 0–2 блоктар"
   }
 },
   characters: [
@@ -3358,6 +3362,233 @@ export const COURSE: CourseSource = {
     "lso_module_title": {
       "ru": "Приключения на Алтае",
       "kk": "Алтайдағы шытырман оқиғалар"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_PI_R1_01",
+    "lso_module": "PI-R1",
+    "lso_lesson": "PI-R1-01",
+    "level": "A2",
+    "lesson_number": 85,
+    "title_en": "Review 1: My Year in Stories",
+    "objective_ru": "Повторение блоков 0–2: вы даёте «интервью для подкаста» о своём годе — как живёте сейчас, куда ездили, что чувствовали и что случилось в дороге — и предлагаете продолжить в другой раз.",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "I usually [work from nine to six], but these days I'm [working from home]",
+        "slot_values": [
+          "work from nine to six",
+          "study in the morning",
+          "take the bus",
+          "working from home",
+          "studying in the evening",
+          "walking to work"
+        ],
+        "semantic_note": "Review of block 0 (lesson 67).",
+        "l1_interference": {
+          "ru": "'these days I work' — temporary now: I'm -ing.",
+          "kk": "'Қазір үйден жұмыс істеймін' -> 'these days I work from home'. Model: these days I'm working from home."
+        }
+      },
+      {
+        "chunk_en": "I really want to [visit the Altai]",
+        "slot_values": [
+          "visit the Altai",
+          "learn to ride a horse",
+          "go abroad",
+          "change my job"
+        ],
+        "semantic_note": "Review of block 0 (lesson 68): want is a state verb.",
+        "l1_interference": {
+          "ru": "'I am really wanting' — want: no -ing."
+        }
+      },
+      {
+        "chunk_en": "How did you feel when [you got there]?",
+        "slot_values": [
+          "you got there",
+          "you saw the results",
+          "you met them",
+          "the trip ended"
+        ],
+        "semantic_note": "Review of block 1 (lessons 73, 75).",
+        "l1_interference": {
+          "ru": "'How you felt when…?' — did + feel."
+        }
+      },
+      {
+        "chunk_en": "It was an [amazing] trip and I was really [excited]",
+        "slot_values": [
+          "amazing",
+          "exhausting",
+          "interesting",
+          "surprising",
+          "excited",
+          "exhausted",
+          "interested",
+          "surprised"
+        ],
+        "semantic_note": "Review of block 1 (lesson 74): -ing = the thing, -ed = how I felt.",
+        "l1_interference": {
+          "ru": "'It was an excited trip and I was really exciting' — swap: exciting trip, I was excited."
+        }
+      },
+      {
+        "chunk_en": "I was [driving to work] when [I saw a fox]",
+        "slot_values": [
+          "driving to work",
+          "walking in the park",
+          "waiting for the bus",
+          "I saw a fox",
+          "it started to snow",
+          "my friend called"
+        ],
+        "semantic_note": "Review of block 2 (lesson 81).",
+        "l1_interference": {
+          "ru": "'When I drove to work, I saw a fox' — background: was -ing.",
+          "kk": "'Жұмысқа бара жатқанда' -> 'When I drove'. Model: I was driving to work when…"
+        }
+      },
+      {
+        "chunk_en": "Why don't we [meet again next week]?",
+        "slot_values": [
+          "meet again next week",
+          "record part two",
+          "go for a coffee",
+          "talk about your trip"
+        ],
+        "semantic_note": "Review of block 2 (lesson 83).",
+        "l1_interference": {
+          "ru": "'Why we don't meet?' — Why don't we…?"
+        }
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "a podcast"
+      },
+      {
+        "chunk_en": "a guest"
+      },
+      {
+        "chunk_en": "an episode"
+      },
+      {
+        "chunk_en": "part two"
+      },
+      {
+        "chunk_en": "a listener"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "work",
+        "weekend",
+        "interests"
+      ],
+      "fallback": {
+        "work": "interview Sam about his year",
+        "weekend": "talk about a trip of a character",
+        "interests": "talk about plans and wishes"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "A friendly podcast interview: Assel is the host, the student is the guest talking about their real year — life now, a trip or a day out, feelings, a small story from the road, and plans. At the end the host suggests another episode. Light topics only; serious news → rule 3a."
+    },
+    "lso_story": {
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ],
+      "episode_en": [
+        "Dana: Welcome to our travel podcast! Today's guest is Sam. Sam, what are you doing these days?",
+        "Sam: I usually work in the office, but these days I'm working from home — my parents are here!",
+        "Dana: Where did you go with them?",
+        "Sam: We went to Burabay. It was an amazing trip and my mum was really excited.",
+        "Dana: How did you feel when you first came to Kazakhstan?",
+        "Sam: A bit nervous! I didn't know any Kazakh.",
+        "Dana: Any funny story?",
+        "Sam: Once I was walking in Astana when it started to snow — in May!",
+        "Dana: Why don't we record part two next week?",
+        "Sam: Great idea!"
+      ],
+      "context_ru": "Дана записывает подкаст для своей туркомпании и берёт интервью у Сэма — британца, который второй год живёт в Астане."
+    },
+    "lso_examples_kz": [
+      "snow in Astana in May",
+      "a weekend in Burabay with visiting parents",
+      "a travel podcast from Almaty"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "I [know] what you mean",
+        "from_lesson": "UIL_PI_00_02"
+      },
+      {
+        "chunk_en": "I'm really keen on [hiking]",
+        "from_lesson": "UIL_PI_00_03"
+      },
+      {
+        "chunk_en": "There's a new [café] near the [station]",
+        "from_lesson": "UIL_PI_00_05"
+      },
+      {
+        "chunk_en": "Where did you go [last weekend]?",
+        "from_lesson": "UIL_PI_01_03"
+      },
+      {
+        "chunk_en": "What happened?",
+        "from_lesson": "UIL_PI_01_04"
+      },
+      {
+        "chunk_en": "We walked [up] [the hill]",
+        "from_lesson": "UIL_PI_02_04"
+      },
+      {
+        "chunk_en": "How about [going in June]?",
+        "from_lesson": "UIL_PI_02_05"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 5,
+      "max_items": 3,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "This is a review lesson: the student's top weak areas from blocks 0–2 (present simple/continuous and state verbs, past simple questions, -ed/-ing, past continuous vs past simple, prepositions of movement, suggestions) come first.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "Дальше — блок «Кино и сериалы»: a few, a little, much, many и разница между «mustn't» и «don't have to».",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 15,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "Review lesson for blocks 0–2: no new grammar. PRE-INTERMEDIATE: the student already knows Elementary grammar (present simple/continuous, past simple, present perfect with just/already/yet, going to, will, should). Contractions (I'm, don't, she's) are normal and correct. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3). If the student is new (no history), the episode explains who the characters are — never assume they know them. Work mostly in simulation (the podcast): the student talks freely; Assel keeps the flow (R10) and reviews 3–4 distinct errors after it (R11 T2). Prioritise the student's own repeated errors from these blocks over the checklist order. Collect 2–3 errors for closing_memory."
+    },
+    "lso_course": "pre-intermediate",
+    "lso_module_title": {
+      "ru": "Повторение 1: блоки 0–2",
+      "kk": "1-қайталау: 0–2 блоктар"
     }
   }
 ],
