@@ -36,6 +36,10 @@ export const ELEMENTARY_MODULES: Record<string, { ru: string; kk: string }> = {
   "EL-08": {
     "ru": "Казахская кухня и кафе",
     "kk": "Қазақ асханасы және кафе"
+  },
+  "EL-09": {
+    "ru": "Поездка Тимура",
+    "kk": "Тимурдың сапары"
   }
 };
 
@@ -46,15 +50,15 @@ export const ELEMENTARY_CHARACTERS = [
   },
   {
     "name": "Timur",
-    "about": "Dana's brother, 26, software developer in an office in Astana. Tall, short dark hair, glasses. Birthday: 8 March. Gets up at seven, goes to work at nine, comes home at seven. Likes coffee and boxing, does not like football, does not cook. Free time: does boxing at the gym three times a week (Mondays, Wednesdays, Fridays), watches boxing on TV, sometimes plays chess with Sam, never goes to bed early. Lives in a flat in Astana with a friend. Favourite boxer: Gennady Golovkin. Can play chess very well; cannot sing and cannot dance very well. At the той he is wearing a black suit and a white shirt. Thinks Burabay is the most beautiful place in Kazakhstan; he goes there every summer with friends. Last night he played chess online with a friend and watched boxing. He often forgets to charge his phone, so people leave messages with Sam. A big fan of the boxer Gennady Golovkin (GGG), who was born in Karaganda; Timur saw one of his fights on TV with his father."
+    "about": "Dana's brother, 26, software developer in an office in Astana. Tall, short dark hair, glasses. Birthday: 8 March. Gets up at seven, goes to work at nine, comes home at seven. Likes coffee and boxing, does not like football, does not cook. Free time: does boxing at the gym three times a week (Mondays, Wednesdays, Fridays), watches boxing on TV, sometimes plays chess with Sam, never goes to bed early. Lives in a flat in Astana with a friend. Favourite boxer: Gennady Golovkin. Can play chess very well; cannot sing and cannot dance very well. At the той he is wearing a black suit and a white shirt. Thinks Burabay is the most beautiful place in Kazakhstan; he goes there every summer with friends. Last night he played chess online with a friend and watched boxing. He often forgets to charge his phone, so people leave messages with Sam. A big fan of the boxer Gennady Golovkin (GGG), who was born in Karaganda; Timur saw one of his fights on TV with his father. In late December he takes the night train from Astana to Almaty with Sam to see the family for New Year; he always buys the tickets late and packs at the last minute."
   },
   {
     "name": "Sam",
-    "about": "Sam Carter, 30, British, from Manchester. Has lived in Astana for one year; works with Timur. Does not speak Kazakh, speaks a little Russian. Likes plov and football. Has got one sister in Manchester. Free time: plays football every Saturday morning in a park in Astana with a team of friends; he and Timur are starting an English speaking club in a cafe. Hates shopping. Lives alone in a flat in Astana. Favourite band: Coldplay. Always drinks tea with milk in the morning (very British). Cannot dance, but he is learning the kara zhorga (a Kazakh dance) for the той; can cook a little (only pasta). Timur invites him to grandmother Gulnar's 70th birthday той in Shymkent. At the той he is wearing a grey suit and a blue tie. Has never been to Burabay or to the mountains; would like to see a snow leopard and the Charyn Canyon. Thinks Astana is colder than Manchester in winter. At grandmother Gulnar's той he danced the kara zhorga — very badly, but everybody laughed and clapped. Last night he stayed at home and cooked pasta. Runs a quiz night «Famous Kazakhstanis» at the English club. Before Kazakhstan he did not know Abai or Golovkin; now he knows them all. Is learning to cook Kazakh food: his first beshbarmak was not very good, but his baursaks were OK. He loves kazy and baursaks; he does not like kurt."
+    "about": "Sam Carter, 30, British, from Manchester. Has lived in Astana for one year; works with Timur. Does not speak Kazakh, speaks a little Russian. Likes plov and football. Has got one sister in Manchester. Free time: plays football every Saturday morning in a park in Astana with a team of friends; he and Timur are starting an English speaking club in a cafe. Hates shopping. Lives alone in a flat in Astana. Favourite band: Coldplay. Always drinks tea with milk in the morning (very British). Cannot dance, but he is learning the kara zhorga (a Kazakh dance) for the той; can cook a little (only pasta). Timur invites him to grandmother Gulnar's 70th birthday той in Shymkent. At the той he is wearing a grey suit and a blue tie. Has never been to Burabay or to the mountains; would like to see a snow leopard and the Charyn Canyon. Thinks Astana is colder than Manchester in winter. At grandmother Gulnar's той he danced the kara zhorga — very badly, but everybody laughed and clapped. Last night he stayed at home and cooked pasta. Runs a quiz night «Famous Kazakhstanis» at the English club. Before Kazakhstan he did not know Abai or Golovkin; now he knows them all. Is learning to cook Kazakh food: his first beshbarmak was not very good, but his baursaks were OK. He loves kazy and baursaks; he does not like kurt. Has never taken a night train in Kazakhstan; he packed three days before the trip. He thinks minus twenty-five in Astana is crazy."
   },
   {
     "name": "Saule",
-    "about": "Dana and Timur's mother, teacher in a school in Almaty. Gets up at six, cooks breakfast for the family. Watches TV series in the evening. Always drinks tea in the morning. Makes the best beshbarmak in the family and is teaching Sam to make it. Always has baursaks and tea with milk on the table for guests."
+    "about": "Dana and Timur's mother, teacher in a school in Almaty. Gets up at six, cooks breakfast for the family. Watches TV series in the evening. Always drinks tea in the morning. Makes the best beshbarmak in the family and is teaching Sam to make it. Always has baursaks and tea with milk on the table for guests. Meets Timur and Sam at the station in Almaty; she has already made baursaks for them."
   },
   {
     "name": "Erlan",
@@ -10861,6 +10865,1105 @@ export const ELEMENTARY_LESSONS: unknown[] = [
     "lso_module_title": {
       "ru": "Казахская кухня и кафе",
       "kk": "Қазақ асханасы және кафе"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_EL_09_01",
+    "lso_module": "EL-09",
+    "lso_lesson": "EL-09-01",
+    "level": "A1",
+    "lesson_number": 55,
+    "title_en": "I Have Just Arrived",
+    "objective_ru": "Вы научитесь говорить о том, что только что случилось: «I have just arrived», «The train has just left», «She has just called», — и о транспорте: by train, by plane, on foot.",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "I have just [arrived]",
+        "slot_values": [
+          "arrived",
+          "booked the tickets",
+          "packed my bag",
+          "bought some food",
+          "called my mother",
+          "finished my work",
+          "got a message",
+          "had lunch",
+          "made some tea",
+          "missed the bus"
+        ],
+        "l1_interference": {
+          "ru": "'I just arrived' (US, OK but not the target), 'I have just arrive', 'I am just arrived' (из «я только что приехал»). Target: have + just + arrived.",
+          "kk": "'Жаңа ғана келдім' -> 'I just now came'. Model: I have just arrived: have + just + -ed form."
+        }
+      },
+      {
+        "chunk_en": "[The train] has just [left]",
+        "slot_values": [
+          "The train",
+          "The bus",
+          "My mother",
+          "Timur",
+          "left",
+          "arrived",
+          "called",
+          "got a message"
+        ],
+        "l1_interference": {
+          "ru": "'The train have just left' — he / she / it: has. left — irregular (leave-left-left)."
+        }
+      },
+      {
+        "chunk_en": "I have just [bought] [some food]",
+        "slot_values": [
+          "bought",
+          "got",
+          "had",
+          "made",
+          "some food",
+          "a ticket",
+          "lunch",
+          "some tea",
+          "a message"
+        ],
+        "l1_interference": {
+          "ru": "'I have just buyed', 'I have just buy'. Irregular: buy-bought-bought, get-got-got, have-had-had, make-made-made."
+        }
+      },
+      {
+        "chunk_en": "I go to [Almaty] by [train]",
+        "slot_values": [
+          "Almaty",
+          "work",
+          "university",
+          "Shymkent",
+          "train",
+          "bus",
+          "plane",
+          "car",
+          "taxi"
+        ],
+        "l1_interference": {
+          "ru": "'by the train', 'with train' (из «поездом / на поезде»). Target: by train, by bus — no 'the'. But: on foot (пешком)."
+        }
+      },
+      {
+        "chunk_en": "I walk to [work]. I go on foot.",
+        "slot_values": [
+          "work",
+          "university",
+          "school",
+          "the shop"
+        ],
+        "l1_interference": {
+          "ru": "'by foot' -> on foot."
+        }
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "a station"
+      },
+      {
+        "chunk_en": "a platform"
+      },
+      {
+        "chunk_en": "a train"
+      },
+      {
+        "chunk_en": "a plane"
+      },
+      {
+        "chunk_en": "a carriage"
+      },
+      {
+        "chunk_en": "the night train"
+      }
+    ],
+    "form_policy": "uncontracted_first",
+    "personal_facts": {
+      "used": [
+        "daily_routine",
+        "city"
+      ],
+      "fallback": {
+        "daily_routine": "use Timur and Sam's train trip",
+        "city": "use Astana and Almaty"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": true,
+      "situation_constraint": "Messages and calls on a trip: telling someone what has just happened (I have just arrived / the train has just left), and how people travel to work or to other cities. The student describes their real way to work and a real recent moment."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Timur: Mum? Hi! We have just arrived at the station.",
+        "Saule: Already? Is it cold in Astana?",
+        "Timur: Very! Minus twenty-five. Sam has just bought some food for the train.",
+        "Saule: Good. How do you go to work, Sam? By bus?",
+        "Sam: No, I go on foot. And now — by train to Almaty!",
+        "Timur: Mum, the train has just arrived. Bye!"
+      ],
+      "context_ru": "Вечер, вокзал в Астане: Тимур звонит маме перед ночным поездом в Алматы.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "the night train from Astana to Almaty",
+      "minus twenty-five in Astana",
+      "going to work on foot in winter"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "I went to [Turkey] [last year]",
+        "from_lesson": "UIL_EL_07_01"
+      },
+      {
+        "chunk_en": "I always [drink tea in the morning]",
+        "from_lesson": "UIL_EL_02_04"
+      },
+      {
+        "chunk_en": "Can I have [a bowl of soup], please?",
+        "from_lesson": "UIL_EL_08_05"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about irregular verbs or third person -s.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "В следующий раз — вопросы: «Have you packed yet?» — «Yes, I have / No, I have not».",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 15,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "PRESENT PERFECT AT THIS LEVEL: only just / already / yet with things that happened very recently and matter now. Past participles taught: regular -ed (arrived, booked, packed, finished, called, missed) and bought, got, had, made, done, seen. 'Have you ever…?' and 'been to' are NOT taught (Pre-Intermediate): if the student uses them correctly, accept; do not drill. Main contrast: a finished time (yesterday, last night, at seven, in 2020) -> Past Simple, never Present Perfect. TRAVEL FACTS (keep simple): Astana–Almaty is about 1,000 km — the train takes all night, the plane about two hours. Winter in Astana is very cold (often minus twenty or colder); Almaty is warmer. PRIVACY: tickets in Kazakhstan need an ID number — in role-plays the student NEVER says an ID (ИИН), passport or card number; Assel says 'I have got your details' and moves on. Repairs: 'I am just arrived', 'I have just arrive', 'has' vs 'have', 'buyed', 'by the train', 'with train', 'by foot'. 'I just arrived' (US) — accept, then model the target once."
+    },
+    "lso_module_title": {
+      "ru": "Поездка Тимура",
+      "kk": "Тимурдың сапары"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_EL_09_02",
+    "lso_module": "EL-09",
+    "lso_lesson": "EL-09-02",
+    "level": "A1",
+    "lesson_number": 56,
+    "title_en": "Have You Packed Yet?",
+    "objective_ru": "Вы научитесь спрашивать, сделано ли уже: «Have you packed yet?» — «Yes, I have / No, I have not», «Has he bought the tickets yet?».",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "Have you [packed your bag] yet?",
+        "slot_values": [
+          "packed your bag",
+          "bought the tickets",
+          "called your mother",
+          "had dinner",
+          "finished your work",
+          "done your homework"
+        ],
+        "l1_interference": {
+          "ru": "'Did you pack yet?' (US) / 'You have packed?' / 'Have you yet packed?'. yet goes at the END of the question.",
+          "kk": "'Сөмкеңді жинадың ба?' -> 'You packed bag?'. Model: Have you packed your bag yet? — yet at the end."
+        }
+      },
+      {
+        "chunk_en": "Yes, I have. / No, I have not.",
+        "l1_interference": {
+          "ru": "'Yes, I did' / 'Yes, I packed' after Have you…? Short answer repeats have."
+        }
+      },
+      {
+        "chunk_en": "Has [he] [bought the tickets] yet?",
+        "slot_values": [
+          "he",
+          "she",
+          "Timur",
+          "your sister",
+          "bought the tickets",
+          "called",
+          "arrived",
+          "had breakfast"
+        ],
+        "l1_interference": {
+          "ru": "'Have he bought…?' — he/she: Has."
+        }
+      },
+      {
+        "chunk_en": "Yes, he has. / No, he has not.",
+        "semantic_note": "Third person short answers."
+      },
+      {
+        "chunk_en": "Have you [done] your [homework] yet?",
+        "slot_values": [
+          "done",
+          "made",
+          "seen",
+          "homework",
+          "shopping",
+          "breakfast",
+          "the new film"
+        ],
+        "semantic_note": "Irregular participles: done, made, seen. 'done your homework' recycles do/make (lesson 47)."
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "a suitcase"
+      },
+      {
+        "chunk_en": "a bag"
+      },
+      {
+        "chunk_en": "yet"
+      },
+      {
+        "chunk_en": "Not yet."
+      },
+      {
+        "chunk_en": "Hurry up!"
+      }
+    ],
+    "form_policy": "uncontracted_first",
+    "personal_facts": {
+      "used": [
+        "daily_routine"
+      ],
+      "fallback": {
+        "daily_routine": "use Sam and Timur before the trip"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": true,
+      "situation_constraint": "Checking things before a trip or an event: a friend asking what is ready, a parent checking a child's homework, flatmates before guests arrive. The student asks AND answers about their real day (Have you had lunch yet?)."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Sam: Timur, have you packed your bag yet?",
+        "Timur: No, I have not. The train is at ten — it is only seven!",
+        "Sam: Have you bought the tickets yet?",
+        "Timur: Yes, I have. On my phone.",
+        "Sam: Has your mother called yet?",
+        "Timur: Yes, she has. Three times!",
+        "Sam: I packed three days ago…"
+      ],
+      "context_ru": "За три часа до поезда: Сэм давно собрался, Тимур ещё нет.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "buying train tickets on your phone",
+      "a mother who calls three times",
+      "packing at the last minute"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "I have just [arrived]",
+        "from_lesson": "UIL_EL_09_01"
+      },
+      {
+        "chunk_en": "Did you [see the match]?",
+        "from_lesson": "UIL_EL_07_04"
+      },
+      {
+        "chunk_en": "Yes, I did. / No, I did not.",
+        "from_lesson": "UIL_EL_07_04"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about Did/Were questions or short answers.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "В следующий раз — «I have already bought the tickets» и «I have not packed yet».",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 15,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "PRESENT PERFECT AT THIS LEVEL: only just / already / yet with things that happened very recently and matter now. Past participles taught: regular -ed (arrived, booked, packed, finished, called, missed) and bought, got, had, made, done, seen. 'Have you ever…?' and 'been to' are NOT taught (Pre-Intermediate): if the student uses them correctly, accept; do not drill. Main contrast: a finished time (yesterday, last night, at seven, in 2020) -> Past Simple, never Present Perfect. TRAVEL FACTS (keep simple): Astana–Almaty is about 1,000 km — the train takes all night, the plane about two hours. Winter in Astana is very cold (often minus twenty or colder); Almaty is warmer. PRIVACY: tickets in Kazakhstan need an ID number — in role-plays the student NEVER says an ID (ИИН), passport or card number; Assel says 'I have got your details' and moves on. Group by role (R12): questions first, then answers. 'Did you pack yet?' (US) — accept, model the target once. Repairs: 'You have packed?', 'Have you yet…?', 'Yes, I did' after Have you, 'Have he…?'."
+    },
+    "lso_module_title": {
+      "ru": "Поездка Тимура",
+      "kk": "Тимурдың сапары"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_EL_09_03",
+    "lso_module": "EL-09",
+    "lso_lesson": "EL-09-03",
+    "level": "A1",
+    "lesson_number": 57,
+    "title_en": "I Have Already Bought the Tickets",
+    "objective_ru": "Вы научитесь говорить, что уже сделано и что ещё нет: «I have already bought the tickets», «I have not packed yet», — и не путать с «yesterday»: «I bought them yesterday».",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "I have already [bought the tickets]",
+        "slot_values": [
+          "bought the tickets",
+          "packed my bag",
+          "had dinner",
+          "called my mother",
+          "done my homework",
+          "made some tea"
+        ],
+        "l1_interference": {
+          "ru": "'I have bought already the tickets' / 'I already have bought'. already goes between have and the verb.",
+          "kk": "'Билетті алдым ғой' -> 'I already bought'. Model: I have already bought the tickets."
+        }
+      },
+      {
+        "chunk_en": "I have not [packed] yet",
+        "slot_values": [
+          "packed",
+          "had breakfast",
+          "finished my work",
+          "called her",
+          "done my homework"
+        ],
+        "l1_interference": {
+          "ru": "'I have not yet packed' (formal), 'I did not pack yet' (US), 'I have already not…'. Target: have not … yet."
+        }
+      },
+      {
+        "chunk_en": "She has already [left]",
+        "slot_values": [
+          "left",
+          "arrived",
+          "had lunch",
+          "gone to bed",
+          "made baursaks"
+        ],
+        "semantic_note": "Third person; 'gone to bed' is a fixed phrase."
+      },
+      {
+        "chunk_en": "I bought them [yesterday]",
+        "slot_values": [
+          "yesterday",
+          "last week",
+          "two days ago",
+          "on Monday",
+          "at nine"
+        ],
+        "l1_interference": {
+          "ru": "'I have bought them yesterday', 'I have been in Astana yesterday' — with a finished time (yesterday, ago, last…) use Past Simple only.",
+          "kk": "Kazakh -дым is both. Model: I have already bought them (now matters) / I bought them yesterday (when)."
+        }
+      },
+      {
+        "chunk_en": "Yes, I had it at [one]",
+        "slot_values": [
+          "one",
+          "twelve",
+          "ten",
+          "half past seven"
+        ],
+        "semantic_note": "Assel asks 'Have you had lunch / called your mother / bought the tickets yet?' (lesson 56); the student answers with the time in Past Simple: Yes, I had it at one / Yes, I called her at ten / Yes, I bought them on Monday."
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "a to-do list"
+      },
+      {
+        "chunk_en": "already"
+      },
+      {
+        "chunk_en": "a reminder"
+      },
+      {
+        "chunk_en": "Done!"
+      }
+    ],
+    "form_policy": "uncontracted_first",
+    "personal_facts": {
+      "used": [
+        "daily_routine"
+      ],
+      "fallback": {
+        "daily_routine": "use a to-do list for the trip"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": true,
+      "situation_constraint": "A to-do list before a trip or a holiday: what is done and what is not done yet, and when things happened. The student uses their real to-do list for today or this week."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Timur: OK, my list. I have already bought the tickets.",
+        "Sam: When?",
+        "Timur: I bought them yesterday. But I have not packed yet.",
+        "Sam: And presents for your family?",
+        "Timur: Mum has already made baursaks… I have not bought any presents yet!",
+        "Sam: Timur!"
+      ],
+      "context_ru": "Тимур читает свой список дел: билеты есть, подарков нет.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "New Year presents for the family",
+      "a to-do list before a trip",
+      "Mum's baursaks"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "Have you [packed your bag] yet?",
+        "from_lesson": "UIL_EL_09_02"
+      },
+      {
+        "chunk_en": "Yesterday I [watched a film]",
+        "from_lesson": "UIL_EL_06_04"
+      },
+      {
+        "chunk_en": "He did not [win gold]",
+        "from_lesson": "UIL_EL_07_03"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about Past Simple forms.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "В следующий раз — дорога и погода: «Get on the train», «It is snowing», «on the train / by train».",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 15,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "PRESENT PERFECT AT THIS LEVEL: only just / already / yet with things that happened very recently and matter now. Past participles taught: regular -ed (arrived, booked, packed, finished, called, missed) and bought, got, had, made, done, seen. 'Have you ever…?' and 'been to' are NOT taught (Pre-Intermediate): if the student uses them correctly, accept; do not drill. Main contrast: a finished time (yesterday, last night, at seven, in 2020) -> Past Simple, never Present Perfect. TRAVEL FACTS (keep simple): Astana–Almaty is about 1,000 km — the train takes all night, the plane about two hours. Winter in Astana is very cold (often minus twenty or colder); Almaty is warmer. PRIVACY: tickets in Kazakhstan need an ID number — in role-plays the student NEVER says an ID (ИИН), passport or card number; Assel says 'I have got your details' and moves on. The main trap of the block: 'I have been in Astana yesterday' / 'I have bought them yesterday'. Check the meaning first (R3a): if the student gives a time, it is Past Simple. Repairs: word order of already, 'I have already not', 'have … yesterday'."
+    },
+    "lso_module_title": {
+      "ru": "Поездка Тимура",
+      "kk": "Тимурдың сапары"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_EL_09_04",
+    "lso_module": "EL-09",
+    "lso_lesson": "EL-09-04",
+    "level": "A1",
+    "lesson_number": 58,
+    "title_en": "Get On the Train — It Is Snowing!",
+    "objective_ru": "Вы научитесь говорить о дороге и погоде: «Get on the train», «We got off in Almaty», «on the train / by train», «It is snowing», «It is minus twenty».",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "Get on the [train]!",
+        "slot_values": [
+          "train",
+          "bus",
+          "plane"
+        ],
+        "l1_interference": {
+          "ru": "'Sit on the train' / 'Go in the bus' (из «садись в поезд»). Target: get on (поезд, автобус, самолёт); get in (машина, такси) — passive."
+        }
+      },
+      {
+        "chunk_en": "We got off [the train] in [Almaty]",
+        "slot_values": [
+          "the train",
+          "the bus",
+          "Almaty",
+          "Karaganda",
+          "the city centre"
+        ],
+        "l1_interference": {
+          "ru": "'We went out from the train' -> got off. got = past of get."
+        }
+      },
+      {
+        "chunk_en": "I am on the [train] now",
+        "slot_values": [
+          "train",
+          "bus",
+          "plane"
+        ],
+        "l1_interference": {
+          "ru": "'I am in the train' — on the train/bus/plane; but in a car / in a taxi. 'by train' = how; 'on the train' = where you are now."
+        }
+      },
+      {
+        "chunk_en": "It is [snowing]",
+        "slot_values": [
+          "snowing",
+          "raining",
+          "windy",
+          "sunny",
+          "cold",
+          "warm",
+          "foggy"
+        ],
+        "l1_interference": {
+          "ru": "'Is snowing' / 'It snows now' — It is + -ing for weather now. 'It is snow' -> It is snowing.",
+          "kk": "'Қар жауып тұр' -> 'Snow is falling' (OK but rare). Model: It is snowing."
+        }
+      },
+      {
+        "chunk_en": "It is minus [twenty] in [Astana]",
+        "slot_values": [
+          "twenty",
+          "five",
+          "thirty",
+          "Astana",
+          "Almaty",
+          "my city"
+        ],
+        "semantic_note": "Temperatures: minus twenty, plus five, zero. 'It is twenty degrees' is fine too."
+      },
+      {
+        "chunk_en": "What is the weather like in [Almaty]?",
+        "slot_values": [
+          "Almaty",
+          "Astana",
+          "your city",
+          "London"
+        ],
+        "l1_interference": {
+          "ru": "'How is the weather?' (OK, passive) / 'What weather is in Almaty?'. Target: What is the weather like…?"
+        }
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "degrees"
+      },
+      {
+        "chunk_en": "snow"
+      },
+      {
+        "chunk_en": "ice"
+      },
+      {
+        "chunk_en": "a coat"
+      },
+      {
+        "chunk_en": "warm"
+      },
+      {
+        "chunk_en": "freezing"
+      }
+    ],
+    "form_policy": "uncontracted_first",
+    "personal_facts": {
+      "used": [
+        "city"
+      ],
+      "fallback": {
+        "city": "compare Astana and Almaty in winter"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": true,
+      "situation_constraint": "On the way: calls and messages from a train or a bus — where you are, where you got off, what the weather is like in two cities. The student describes the real weather in their city today and a real trip."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Timur: Sam, get on the train — quick! It is snowing!",
+        "Sam: I am on the train now. It is minus twenty-five!",
+        "Saule (on the phone): What is the weather like in Astana?",
+        "Timur: It is very cold and windy.",
+        "Saule: In Almaty it is minus five. And sunny!",
+        "Timur: Morning, Mum! We have just got off the train. It is warm here!"
+      ],
+      "context_ru": "Ночной поезд: в Астане метель и −25, а утром в Алматы −5 и солнце.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "a snowstorm in Astana",
+      "a sunny winter morning in Almaty",
+      "the night train"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "I have already [bought the tickets]",
+        "from_lesson": "UIL_EL_09_03"
+      },
+      {
+        "chunk_en": "[Astana] is [colder] than [Almaty] in winter",
+        "from_lesson": "UIL_EL_05_01"
+      },
+      {
+        "chunk_en": "I go to [Almaty] by [train]",
+        "from_lesson": "UIL_EL_09_01"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about prepositions or comparatives.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "В следующий раз — купить билет на поезд: «A ticket to Almaty, please», «What time does the train leave?», «Which platform?».",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 15,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "PRESENT PERFECT AT THIS LEVEL: only just / already / yet with things that happened very recently and matter now. Past participles taught: regular -ed (arrived, booked, packed, finished, called, missed) and bought, got, had, made, done, seen. 'Have you ever…?' and 'been to' are NOT taught (Pre-Intermediate): if the student uses them correctly, accept; do not drill. Main contrast: a finished time (yesterday, last night, at seven, in 2020) -> Past Simple, never Present Perfect. TRAVEL FACTS (keep simple): Astana–Almaty is about 1,000 km — the train takes all night, the plane about two hours. Winter in Astana is very cold (often minus twenty or colder); Almaty is warmer. PRIVACY: tickets in Kazakhstan need an ID number — in role-plays the student NEVER says an ID (ИИН), passport or card number; Assel says 'I have got your details' and moves on. Phrasal verbs only get on / get off (get in / get out of — passive). Repairs: 'sit on the train', 'in the train', 'It snows now', 'What weather is…?'."
+    },
+    "lso_module_title": {
+      "ru": "Поездка Тимура",
+      "kk": "Тимурдың сапары"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_EL_09_05",
+    "lso_module": "EL-09",
+    "lso_lesson": "EL-09-05",
+    "level": "A1",
+    "lesson_number": 59,
+    "title_en": "A Ticket to Almaty, Please",
+    "objective_ru": "Вы научитесь покупать билет: «A ticket to Almaty, please», «A return ticket», «What time does the train leave?», «Which platform is it?», «How long does it take?».",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "A [single] ticket to [Almaty], please",
+        "slot_values": [
+          "single",
+          "return",
+          "Almaty",
+          "Karaganda",
+          "Shymkent",
+          "Burabay"
+        ],
+        "l1_interference": {
+          "ru": "'One ticket on Almaty' (из «билет на Алматы»). Target: a ticket TO Almaty. single = в одну сторону, return = туда и обратно.",
+          "kk": "'Алматыға бір билет' -> 'Almaty one ticket'. Model: A ticket to Almaty, please."
+        }
+      },
+      {
+        "chunk_en": "What time does the train [leave]?",
+        "slot_values": [
+          "leave",
+          "arrive",
+          "get to Almaty"
+        ],
+        "l1_interference": {
+          "ru": "'When the train leaves?' / 'What time leaves the train?'. Target: What time does the train leave?"
+        }
+      },
+      {
+        "chunk_en": "It leaves at [ten] [in the evening]",
+        "slot_values": [
+          "ten",
+          "half past nine",
+          "seven",
+          "in the evening",
+          "in the morning"
+        ],
+        "semantic_note": "Timetables use the present simple."
+      },
+      {
+        "chunk_en": "Which platform is it?",
+        "l1_interference": {
+          "ru": "'What platform?' (OK). 'Which way platform?' — no."
+        }
+      },
+      {
+        "chunk_en": "How long does it take?",
+        "l1_interference": {
+          "ru": "'How much time it goes?' (из «сколько времени идёт»). Target: How long does it take? — It takes about [twelve] hours."
+        }
+      },
+      {
+        "chunk_en": "It takes about [twelve] hours",
+        "slot_values": [
+          "twelve",
+          "two",
+          "five",
+          "fifteen"
+        ],
+        "semantic_note": "Real times are examples; Assel says 'about'."
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "a single"
+      },
+      {
+        "chunk_en": "a return"
+      },
+      {
+        "chunk_en": "a seat"
+      },
+      {
+        "chunk_en": "a sleeper"
+      },
+      {
+        "chunk_en": "a timetable"
+      },
+      {
+        "chunk_en": "Platform two"
+      }
+    ],
+    "form_policy": "uncontracted_first",
+    "personal_facts": {
+      "used": [
+        "city"
+      ],
+      "fallback": {
+        "city": "buy a ticket from Astana to Almaty"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": true,
+      "situation_constraint": "At the ticket office or calling the station: buying a single or return ticket, asking time, platform and how long the trip takes. Assel is the cashier. Times and prices are examples. The student NEVER says an ID, passport or card number — Assel says 'I have got your details'."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Sam: Hello. A return ticket to Burabay, please.",
+        "Cashier: For Saturday? That is six thousand tenge.",
+        "Sam: What time does the train leave?",
+        "Cashier: It leaves at seven in the morning.",
+        "Sam: Which platform is it?",
+        "Cashier: Platform three.",
+        "Sam: And how long does it take?",
+        "Cashier: It takes about four hours."
+      ],
+      "context_ru": "Сэм уже сам покупает билеты: после Нового года он хочет снова в Бурабай.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "the ticket office at Astana station",
+      "a return ticket to Burabay",
+      "a morning train"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "How much is [a ticket]?",
+        "from_lesson": "UIL_EL_05_05"
+      },
+      {
+        "chunk_en": "What time does [it] open?",
+        "from_lesson": "UIL_EL_05_05"
+      },
+      {
+        "chunk_en": "Get on the [train]!",
+        "from_lesson": "UIL_EL_09_04"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about do/does questions or times.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "Последний урок блока: «We have arrived!» — вся поездка Тимура и Сэма: что уже случилось и когда.",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 15,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "PRESENT PERFECT AT THIS LEVEL: only just / already / yet with things that happened very recently and matter now. Past participles taught: regular -ed (arrived, booked, packed, finished, called, missed) and bought, got, had, made, done, seen. 'Have you ever…?' and 'been to' are NOT taught (Pre-Intermediate): if the student uses them correctly, accept; do not drill. Main contrast: a finished time (yesterday, last night, at seven, in 2020) -> Past Simple, never Present Perfect. TRAVEL FACTS (keep simple): Astana–Almaty is about 1,000 km — the train takes all night, the plane about two hours. Winter in Astana is very cold (often minus twenty or colder); Almaty is warmer. PRIVACY: tickets in Kazakhstan need an ID number — in role-plays the student NEVER says an ID (ИИН), passport or card number; Assel says 'I have got your details' and moves on. Ticket prices and times are examples (lesson 35 rule). Repairs: 'ticket on Almaty', 'When the train leaves?', 'How much time it goes?'."
+    },
+    "lso_module_title": {
+      "ru": "Поездка Тимура",
+      "kk": "Тимурдың сапары"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_EL_09_06",
+    "lso_module": "EL-09",
+    "lso_lesson": "EL-09-06",
+    "level": "A1",
+    "lesson_number": 60,
+    "title_en": "We Have Arrived!",
+    "objective_ru": "Повторение блока: вы рассказываете о поездке — что только что случилось, что уже сделано и что ещё нет, когда это было, как вы ехали и какая погода.",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "We have just [arrived] in [Almaty]",
+        "slot_values": [
+          "arrived",
+          "booked the tickets",
+          "packed my bag",
+          "bought some food",
+          "called my mother",
+          "finished my work",
+          "got a message",
+          "had lunch",
+          "made some tea",
+          "missed the bus",
+          "Almaty",
+          "Astana",
+          "the hotel"
+        ],
+        "semantic_note": "Review of lesson 55."
+      },
+      {
+        "chunk_en": "Have you [had breakfast] yet?",
+        "slot_values": [
+          "had breakfast",
+          "called Dad",
+          "seen the mountains",
+          "unpacked"
+        ],
+        "semantic_note": "Review of lesson 56; the student asks."
+      },
+      {
+        "chunk_en": "I have already [seen the mountains]",
+        "slot_values": [
+          "seen the mountains",
+          "had some baursaks",
+          "met my cousins",
+          "bought the presents"
+        ],
+        "semantic_note": "Review of lesson 57."
+      },
+      {
+        "chunk_en": "We [left Astana] [last night]",
+        "slot_values": [
+          "left Astana",
+          "got on the train",
+          "had dinner",
+          "last night",
+          "at ten",
+          "yesterday"
+        ],
+        "l1_interference": {
+          "ru": "'We have left Astana last night' — the main trap of the block: a finished time -> Past Simple."
+        }
+      },
+      {
+        "chunk_en": "We came by [train]. It is [sunny] here!",
+        "slot_values": [
+          "train",
+          "plane",
+          "bus",
+          "sunny",
+          "cold",
+          "snowing",
+          "warm"
+        ],
+        "semantic_note": "Review of lessons 55 and 58."
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "a trip"
+      },
+      {
+        "chunk_en": "a journey"
+      },
+      {
+        "chunk_en": "unpack"
+      },
+      {
+        "chunk_en": "Welcome home!"
+      },
+      {
+        "chunk_en": "It was a long night."
+      }
+    ],
+    "form_policy": "uncontracted_first",
+    "personal_facts": {
+      "used": [
+        "city",
+        "daily_routine"
+      ],
+      "fallback": {
+        "city": "tell Timur and Sam's trip",
+        "daily_routine": "tell the student's real day so far"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": true,
+      "situation_constraint": "Arriving after a trip: a call or a voice message to family or friends — what has just happened, what is done and not done yet, when you left, how you came, the weather. The student tells about a real trip (any time) or about their day so far."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Saule: Welcome home! How was the train?",
+        "Timur: Long! We left Astana at ten last night. We have just arrived.",
+        "Saule: Have you had breakfast yet?",
+        "Sam: No, we have not. But I have already seen the mountains — wow!",
+        "Saule: I have already made baursaks. Come in!",
+        "Timur: It is sunny here! In Astana it was minus twenty-five."
+      ],
+      "context_ru": "Утро, Алматы: Сауле встречает Тимура и Сэма с поезда.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "arriving in Almaty in the morning",
+      "the mountains from the train window",
+      "baursaks for guests"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "I bought them [yesterday]",
+        "from_lesson": "UIL_EL_09_03"
+      },
+      {
+        "chunk_en": "I bought a [melon]. The [melon] was [sweet].",
+        "from_lesson": "UIL_EL_08_04"
+      },
+      {
+        "chunk_en": "What did you do [at the weekend]?",
+        "from_lesson": "UIL_EL_07_05"
+      },
+      {
+        "chunk_en": "Is there any [milk]?",
+        "from_lesson": "UIL_EL_08_02"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use the student's top weak areas from blocks 7–9.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "Блок «Поездка Тимура» закончен! Последний блок Elementary — «Первая работа»: «I am going to…», «I will…», «You should…».",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 15,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "Review lesson: no new grammar. PRESENT PERFECT AT THIS LEVEL: only just / already / yet with things that happened very recently and matter now. Past participles taught: regular -ed (arrived, booked, packed, finished, called, missed) and bought, got, had, made, done, seen. 'Have you ever…?' and 'been to' are NOT taught (Pre-Intermediate): if the student uses them correctly, accept; do not drill. Main contrast: a finished time (yesterday, last night, at seven, in 2020) -> Past Simple, never Present Perfect. TRAVEL FACTS (keep simple): Astana–Almaty is about 1,000 km — the train takes all night, the plane about two hours. Winter in Astana is very cold (often minus twenty or colder); Almaty is warmer. PRIVACY: tickets in Kazakhstan need an ID number — in role-plays the student NEVER says an ID (ИИН), passport or card number; Assel says 'I have got your details' and moves on. Collect 2–3 repeated errors (especially Present Perfect + finished time) for closing_memory."
+    },
+    "lso_module_title": {
+      "ru": "Поездка Тимура",
+      "kk": "Тимурдың сапары"
     }
   }
 ];
