@@ -19,6 +19,8 @@ export async function createApp(deps: AppDeps, opts: { logger?: false } = {}) {
   app.use(requestId);
   // LiveKit sends webhooks as application/webhook+json.
   app.useBodyParser('json', { limit: '1mb', type: ['application/json', 'application/webhook+json'] });
+  // Study-set pictures are sent as the raw request body (checked again by their first bytes).
+  app.useBodyParser('raw', { limit: '1mb', type: ['image/jpeg', 'image/png', 'image/webp'] });
   app.use(cookieParser());
   app.enableShutdownHooks();
   await app.init();

@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: LSO English API
-  version: 0.25.0
+  version: 0.26.0
   summary: Public API used by the LSO English website (Next.js).
   description: |
     Design-first contract between `lso-api` (NestJS) and `lso-web` (Next.js).
@@ -21,6 +21,8 @@ servers:
   - url: http://localhost:3001
     description: Local development
 tags:
+  - name: study-sets
+    description: Tutors' own study sets (words, labelled pictures), shared between tutors and given to students
   - name: course
     description: The platform course (ready lessons for tutors and the AI teacher) and each student's path through it
   - name: content
@@ -1417,6 +1419,274 @@ paths:
           content:
             application/json:
               schema: { $ref: '#/components/schemas/CoursePath' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+  /v1/study-sets:
+    get:
+      tags: [study-sets]
+      operationId: listStudySets
+      summary: Tutor — my study sets, or (scope=shared) the sets other tutors shared
+      security:
+        - sessionCookie: []
+      parameters:
+        - { name: scope, in: query, schema: { type: string, enum: [mine, shared], default: mine } }
+      responses:
+        '200':
+          description: The sets
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: false, required: [items], properties: { items: { type: array, items: { $ref: '#/components/schemas/StudySet' } } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+    post:
+      tags: [study-sets]
+      operationId: createStudySet
+      summary: Tutor — a new study set (words, or a labelled picture)
+      security:
+        - sessionCookie: []
+      parameters:
+        - $ref: '#/components/parameters/XLsoClient'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/StudySetInput' }
+      responses:
+        '201':
+          description: Made
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/StudySet' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '422': { $ref: '#/components/responses/Unprocessable' }
+        '429': { $ref: '#/components/responses/TooManyRequests' }
+  /v1/study-sets/assigned:
+    get:
+      tags: [study-sets]
+      operationId: getAssignedStudySets
+      summary: Student — the sets my tutors gave me, with my best quiz result
+      security:
+        - sessionCookie: []
+      responses:
+        '200':
+          description: The sets
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required: [items]
+                properties:
+                  items:
+                    type: array
+                    items:
+                      allOf:
+                        - $ref: '#/components/schemas/StudySet'
+                        - type: object
+                          required: [bestScore, total, assignedAt]
+                          properties:
+                            bestScore: { type: [integer, 'null'] }
+                            total: { type: [integer, 'null'] }
+                            assignedAt: { type: string, format: date-time }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+  /v1/study-sets/{id}:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+    get:
+      tags: [study-sets]
+      operationId: getStudySet
+      summary: One set — its owner, any tutor if shared, or a student it was given to (others 404)
+      security:
+        - sessionCookie: []
+      responses:
+        '200':
+          description: The set
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/StudySet' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+    put:
+      tags: [study-sets]
+      operationId: updateStudySet
+      summary: Tutor — change my set
+      security:
+        - sessionCookie: []
+      parameters:
+        - $ref: '#/components/parameters/XLsoClient'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/StudySetInput' }
+      responses:
+        '200':
+          description: Saved
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/StudySet' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '422': { $ref: '#/components/responses/Unprocessable' }
+    delete:
+      tags: [study-sets]
+      operationId: deleteStudySet
+      summary: Tutor — delete my set (students it was given to lose it too)
+      security:
+        - sessionCookie: []
+      parameters:
+        - $ref: '#/components/parameters/XLsoClient'
+      responses:
+        '204': { description: Deleted }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+  /v1/study-sets/{id}/copy:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+    post:
+      tags: [study-sets]
+      operationId: copyStudySet
+      summary: Tutor — copy a shared set (or my own) into my sets
+      security:
+        - sessionCookie: []
+      parameters:
+        - $ref: '#/components/parameters/XLsoClient'
+      responses:
+        '201':
+          description: The copy
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/StudySet' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+  /v1/study-sets/{id}/assign:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+    post:
+      tags: [study-sets]
+      operationId: assignStudySet
+      summary: Tutor — give my set to a student I have (or had) lessons with; the student gets an email
+      security:
+        - sessionCookie: []
+      parameters:
+        - $ref: '#/components/parameters/XLsoClient'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, additionalProperties: false, required: [studentId], properties: { studentId: { type: string, format: uuid } } }
+      responses:
+        '200':
+          description: Given (again → nothing changes)
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: false, required: [assigned], properties: { assigned: { const: true } } }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+  /v1/study-sets/{id}/assignees:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+    get:
+      tags: [study-sets]
+      operationId: getStudySetAssignees
+      summary: Tutor — who has my set and their best results
+      security:
+        - sessionCookie: []
+      responses:
+        '200':
+          description: The students
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required: [items]
+                properties:
+                  items:
+                    type: array
+                    items:
+                      type: object
+                      additionalProperties: false
+                      required: [studentId, firstName, bestScore, total, assignedAt]
+                      properties:
+                        studentId: { type: string, format: uuid }
+                        firstName: { type: string }
+                        bestScore: { type: [integer, 'null'] }
+                        total: { type: [integer, 'null'] }
+                        assignedAt: { type: string, format: date-time }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+  /v1/study-sets/{id}/result:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+    put:
+      tags: [study-sets]
+      operationId: saveStudySetResult
+      summary: Student — my quiz result on a set given to me (the best one is kept)
+      security:
+        - sessionCookie: []
+      parameters:
+        - $ref: '#/components/parameters/XLsoClient'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, additionalProperties: false, required: [score, total], properties: { score: { type: integer, minimum: 0 }, total: { type: integer, minimum: 1, maximum: 60 } } }
+      responses:
+        '200':
+          description: Saved
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: false, required: [bestScore, total], properties: { bestScore: { type: [integer, 'null'] }, total: { type: [integer, 'null'] } } }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+  /v1/study-pictures:
+    post:
+      tags: [study-sets]
+      operationId: uploadStudyPicture
+      summary: Tutor — upload a picture for a labelled-picture set (≤ 1 MB; JPEG, PNG or WebP, checked by its first bytes)
+      security:
+        - sessionCookie: []
+      parameters:
+        - $ref: '#/components/parameters/XLsoClient'
+      requestBody:
+        required: true
+        content:
+          image/jpeg: { schema: { type: string, format: binary } }
+          image/png: { schema: { type: string, format: binary } }
+          image/webp: { schema: { type: string, format: binary } }
+      responses:
+        '201':
+          description: Kept
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: false, required: [id, mime, size], properties: { id: { type: string, format: uuid }, mime: { type: string }, size: { type: integer } } }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '429': { $ref: '#/components/responses/TooManyRequests' }
+  /v1/study-pictures/{id}:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+    get:
+      tags: [study-sets]
+      operationId: getStudyPicture
+      summary: The picture — for its owner and anyone who may see a set that uses it
+      security:
+        - sessionCookie: []
+      responses:
+        '200':
+          description: The picture
+          content:
+            image/jpeg: { schema: { type: string, format: binary } }
+            image/png: { schema: { type: string, format: binary } }
+            image/webp: { schema: { type: string, format: binary } }
         '401': { $ref: '#/components/responses/Unauthorized' }
         '404': { $ref: '#/components/responses/NotFound' }
   /v1/course/students/{studentId}/profile:
@@ -3313,7 +3583,7 @@ components:
         application/json:
           schema: { $ref: '#/components/schemas/ErrorResponse' }
     Unprocessable:
-      description: Business rule failed (`under_16`, `consent_required`, `consent_outdated`, `booking_time_invalid`, `booking_not_cancellable`, `room_not_open`, `lesson_not_editable`, `lesson_finished`, `limit_reached`, `complaint_not_allowed`, `account_has_future_lessons`, `too_early_to_finish`, `too_late_to_reschedule`, `rating_closed`, `lesson_not_completed`)
+      description: Business rule failed (`under_16`, `consent_required`, `consent_outdated`, `booking_time_invalid`, `booking_not_cancellable`, `room_not_open`, `lesson_not_editable`, `lesson_finished`, `limit_reached`, `complaint_not_allowed`, `account_has_future_lessons`, `too_early_to_finish`, `too_late_to_reschedule`, `rating_closed`, `lesson_not_completed`, `picture_not_found`)
       content:
         application/json:
           schema: { $ref: '#/components/schemas/ErrorResponse' }
@@ -3530,6 +3800,7 @@ components:
         - too_late_to_reschedule
         - rating_closed
         - lesson_not_completed
+        - picture_not_found
 
     FieldError:
       type: object
@@ -4504,6 +4775,48 @@ components:
         status: { type: string, enum: [done, partial] }
         stoppedAt: { type: string, maxLength: 300 }
         note: { type: string, maxLength: 500 }
+    StudySetWord:
+      type: object
+      additionalProperties: false
+      required: [en, tr]
+      properties: { en: { type: string, minLength: 1, maxLength: 60 }, tr: { type: string, minLength: 1, maxLength: 80 } }
+    StudySetLabel:
+      type: object
+      additionalProperties: false
+      required: [x, y, en]
+      properties:
+        x: { type: number, minimum: 0, maximum: 100, description: Percent of the picture's width }
+        y: { type: number, minimum: 0, maximum: 100, description: Percent of the picture's height }
+        en: { type: string, minLength: 1, maxLength: 60 }
+        tr: { type: string, maxLength: 80 }
+    StudySetInput:
+      type: object
+      additionalProperties: false
+      required: [kind, title]
+      description: '`words` needs at least 2 words; `picture` needs an uploaded picture (`422 picture_not_found` if it is not mine) and at least 2 labels.'
+      properties:
+        kind: { type: string, enum: [words, picture] }
+        title: { type: string, minLength: 1, maxLength: 120 }
+        level: { type: [string, 'null'], enum: [A1, A2, B1, B2, C1, null] }
+        words: { type: array, maxItems: 60, items: { $ref: '#/components/schemas/StudySetWord' } }
+        pictureId: { type: [string, 'null'], format: uuid }
+        labels: { type: array, maxItems: 20, items: { $ref: '#/components/schemas/StudySetLabel' } }
+        shared: { type: boolean, description: Other tutors see it in «Общие наборы» and can copy it }
+    StudySet:
+      type: object
+      required: [id, kind, title, level, words, pictureId, labels, shared, mine, by, updatedAt]
+      properties:
+        id: { type: string, format: uuid }
+        kind: { type: string, enum: [words, picture] }
+        title: { type: string }
+        level: { type: [string, 'null'] }
+        words: { type: array, items: { $ref: '#/components/schemas/StudySetWord' } }
+        pictureId: { type: [string, 'null'], format: uuid }
+        labels: { type: array, items: { $ref: '#/components/schemas/StudySetLabel' } }
+        shared: { type: boolean }
+        mine: { type: boolean }
+        by: { type: [string, 'null'], description: The author's first name }
+        updatedAt: { type: string, format: date-time }
     StudentProfile:
       type: object
       additionalProperties: false

@@ -30,6 +30,8 @@ import {
   userMistakes,
   userWords,
   lessonQuizResults,
+  studySetAssignments,
+  studySets,
   lessonRatings,
 } from '../../infra/db/schema.js';
 import { ChallengeService } from '../auth/challenge.service.js';
@@ -210,6 +212,25 @@ export class DataExportService {
           at: r.updatedAt,
         })),
       ),
+      'study_sets.json': json({
+        made: (await this.db.select().from(studySets).where(eq(studySets.ownerId, userId))).map((s) => ({
+          title: s.title,
+          kind: s.kind,
+          level: s.level,
+          words: s.words,
+          labels: s.labels,
+          shared: s.shared,
+          picture: s.pictureId ? 'kept on UiLearn servers; open the set to see it' : null,
+          updated: s.updatedAt,
+        })),
+        given: (await this.db.select().from(studySetAssignments).where(or(eq(studySetAssignments.studentId, userId), eq(studySetAssignments.tutorId, userId)))).map((a) => ({
+          set: a.setId,
+          role: a.studentId === userId ? 'student' : 'tutor',
+          bestScore: a.bestScore,
+          total: a.total,
+          at: a.createdAt,
+        })),
+      }),
       'lesson_quizzes.json': json(
         (await this.db.select().from(lessonQuizResults).where(eq(lessonQuizResults.studentId, userId))).map((q) => ({
           lesson: q.bookingId,
@@ -281,6 +302,7 @@ lesson_notes.json — конспекты уроков: слова, ошибки,
 course_steps.json — путь по курсу: какие уроки платформы пройдены, где остановились и заметки преподавателя.
 lesson_ratings.json — оценки уроков: которые вы поставили (ученик) или получили (преподаватель).
 lesson_quizzes.json — квизы после уроков: результат, лучший результат, число попыток и что не получилось.
+study_sets.json — наборы для практики: которые вы сделали (преподаватель) и которые вам дали или вы дали ученикам.
                          Само видео смотрите и скачивайте в «Мои уроки».
 my_words.json / my_mistakes.json / level_tests.json / practice_days.json — слова, ошибки, тесты уровня, минуты по дням.
 my_books.json          — ваши книги: истории и главы.
@@ -309,6 +331,7 @@ lesson_notes.json — сабақ конспектілері: мұғалім бе
 course_steps.json — курс бойынша жол: платформаның қай сабақтары өтілді, қай жерде тоқтады және мұғалімнің жазбалары.
 lesson_ratings.json — сабақ бағалары: сіз қойған (оқушы) немесе алған (мұғалім).
 lesson_quizzes.json — сабақтан кейінгі квиздер: нәтиже, ең жақсы нәтиже, әрекет саны және не шықпады.
+study_sets.json — жаттығу жиындары: сіз жасағандар (мұғалім) және сізге берілген не сіз оқушыларға бергендер.
                          Бейненің өзін «Менің сабақтарым» бөлімінде көріп, жүктеп алыңыз.
 my_words.json / my_mistakes.json / level_tests.json / practice_days.json — сөздер, қателер, деңгей тесттері, күндік минуттар.
 my_books.json          — кітаптарыңыз: әңгімелер мен тараулар.

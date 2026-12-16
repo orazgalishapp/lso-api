@@ -8,7 +8,7 @@ import { ApiError } from '../../common/errors.js';
 import { localDate } from '../../common/text.js';
 import { CLOCK, CONFIG, DB, EMAIL_SENDER } from '../../common/tokens.js';
 import type { Db } from '../../infra/db/db.js';
-import { authSessions, bookings, courseSteps, lessonQuizResults, lessonRatings, dailyActivity, dataRequests, notificationSettings, testAttempts, userMistakes, userWords, lessonPlans, tutorAvailabilityRules, tutorTimeOff, otpRequests, studentProfiles, tutorProfiles, userConsents, userRoles, users } from '../../infra/db/schema.js';
+import { authSessions, bookings, courseSteps, lessonQuizResults, studyPictures, studySetAssignments, studySets, lessonRatings, dailyActivity, dataRequests, notificationSettings, testAttempts, userMistakes, userWords, lessonPlans, tutorAvailabilityRules, tutorTimeOff, otpRequests, studentProfiles, tutorProfiles, userConsents, userRoles, users } from '../../infra/db/schema.js';
 import { type EmailSender, type Lang, texts } from '../../infra/messaging/senders.js';
 import { SessionService } from '../auth/session.service.js';
 import { RecordingsService } from '../bookings/recordings.service.js';
@@ -167,6 +167,10 @@ export class AccountDeletionService {
       }
       // A tutor's own lesson plans are their work: removed (lessons that used them keep going without a plan).
       await tx.delete(lessonPlans).where(eq(lessonPlans.tutorId, userId));
+      // Study sets: own sets (with who they were given to) and pictures; sets given to me.
+      await tx.delete(studySetAssignments).where(or(eq(studySetAssignments.studentId, userId), eq(studySetAssignments.tutorId, userId)));
+      await tx.delete(studySets).where(eq(studySets.ownerId, userId));
+      await tx.delete(studyPictures).where(eq(studyPictures.ownerId, userId));
       await tx.delete(tutorAvailabilityRules).where(eq(tutorAvailabilityRules.tutorId, userId));
       await tx.delete(tutorTimeOff).where(eq(tutorTimeOff.tutorId, userId));
       await tx

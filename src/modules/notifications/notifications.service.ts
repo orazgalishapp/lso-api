@@ -29,6 +29,7 @@ const SETTING_OF: Record<string, keyof Settings | null> = {
   booking_rescheduled: 'lessonUpdates',
   booking_paid_marked: 'lessonUpdates',
   lesson_homework: 'lessonUpdates',
+  set_assigned: 'lessonUpdates',
   booking_cancelled_admin: null,
   lesson_reminder_24h: 'lessonReminders',
   lesson_reminder_1h: 'lessonReminders',
@@ -269,7 +270,7 @@ export class NotificationsService implements OnModuleInit {
     if (setting && !(await this.getSettings(u.id))[setting]) return null;
     const lang = u.uiLang as Lang;
     const site = this.config.SITE_URL.replace(/\/$/, '');
-    const p = row.payload as { bookingId?: string; fromId?: string; until?: string; tutorId?: string; strikes?: number };
+    const p = row.payload as { bookingId?: string; fromId?: string; until?: string; tutorId?: string; strikes?: number; setId?: string };
     let vars: Parameters<(typeof notice)[string]>[1] = { link: `${site}/${lang}/app/lessons` };
     if (p.bookingId) {
       const [b] = await this.db.select().from(bookings).where(eq(bookings.id, p.bookingId));
@@ -298,6 +299,10 @@ export class NotificationsService implements OnModuleInit {
     if (row.kind === 'admin_tutor_strikes' && p.tutorId) {
       const [o] = await this.db.select({ displayName: users.displayName }).from(users).where(eq(users.id, p.tutorId));
       vars = { ...vars, name: o?.displayName ?? '', strikes: p.strikes, link: `${site}/ru/admin` };
+    }
+    if (row.kind === 'set_assigned' && p.setId && p.tutorId) {
+      const [o] = await this.db.select({ displayName: users.displayName }).from(users).where(eq(users.id, p.tutorId));
+      vars = { ...vars, name: firstName(o?.displayName ?? ''), link: `${site}/${lang}/app/lessons/practice?set=${p.setId}` };
     }
     if (row.kind === 'admin_complaint') vars = { ...vars, link: `${site}/ru/admin` };
     const make = notice[row.kind];

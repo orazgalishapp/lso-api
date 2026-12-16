@@ -134,6 +134,13 @@
       "when": 1797433581955,
       "tag": "0018_lesson_quiz",
       "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "7",
+      "when": 1797434113561,
+      "tag": "0019_study_sets",
+      "breakpoints": true
     }
   ]
 }

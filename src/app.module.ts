@@ -90,12 +90,14 @@ export interface AppDeps {
 import { CourseController } from './modules/course/course.controller.js';
 import { CourseService } from './modules/course/course.service.js';
 import { StudentProfileService } from './modules/course/student-profile.service.js';
+import { StudySetsController } from './modules/study-sets/study-sets.controller.js';
+import { StudySetsService } from './modules/study-sets/study-sets.service.js';
 @Module({})
 export class AppModule {
   static forRoot(deps: AppDeps): DynamicModule {
     return {
       module: AppModule,
-      controllers: [HealthController, LegalController, AuthController, MeController, SessionsController, OnboardingController, PrivacyController, TariffsController, LeadsController, VideoController, BookingsController, LessonPlansController, TutorsController, MyScheduleController, LiveKitWebhookController, AdminController, ComplaintsController, ConsentsController, NotificationSettingsController, LearningController, ContentController, ContentAdminController, ClubController, CourseController],
+      controllers: [HealthController, LegalController, AuthController, MeController, SessionsController, OnboardingController, PrivacyController, TariffsController, LeadsController, VideoController, BookingsController, LessonPlansController, TutorsController, MyScheduleController, LiveKitWebhookController, AdminController, ComplaintsController, ConsentsController, NotificationSettingsController, LearningController, ContentController, ContentAdminController, ClubController, CourseController, StudySetsController],
       providers: [
         { provide: CONFIG, useValue: deps.config },
         { provide: DB, useValue: deps.db },
@@ -131,6 +133,7 @@ export class AppModule {
         LessonPlansService,
         CourseService,
         StudentProfileService,
+        StudySetsService,
         AiGatewayService,
         EntitlementsService,
         LevelTestService,

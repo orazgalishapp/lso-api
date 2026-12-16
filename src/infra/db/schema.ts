@@ -11,6 +11,7 @@ import {
   bigint,
   boolean,
   check,
+  customType,
   date,
   index,
   integer,
@@ -26,6 +27,9 @@ import {
 } from 'drizzle-orm/pg-core';
 
 export type Localized = { kk: string; ru: string };
+
+/** Raw bytes (small pictures of study sets). */
+const bytea = customType<{ data: Buffer; driverData: Buffer }>({ dataType: () => 'bytea' });
 
 const timestamps = {
   createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
@@ -762,6 +766,68 @@ export const lessonQuizResults = pgTable(
     ...timestamps,
   },
   (t) => [index('lesson_quiz_results_student_ix').on(t.studentId), check('lesson_quiz_results_score_ck', sql`${t.score} between 0 and ${t.total}`)],
+);
+
+/**
+ * A picture a tutor uploaded for a «labelled picture» set. Kept in the database (≤ 1 MB, JPEG/PNG/WebP, checked by
+ * its first bytes), so it stays on our servers in Kazakhstan; served only to its owner and to people who may see a
+ * set that uses it.
+ */
+export const studyPictures = pgTable('study_pictures', {
+  id: uuid('id').primaryKey().defaultRandom(),
+  ownerId: uuid('owner_id')
+    .notNull()
+    .references(() => users.id, { onDelete: 'cascade' }),
+  mime: text('mime').notNull(),
+  bytes: bytea('bytes').notNull(),
+  size: integer('size').notNull(),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+});
+
+/**
+ * A tutor's own study set: words (`words`: en + translation) or a labelled picture (`picture`: a picture with points,
+ * each with an English word). `shared` → other tutors see it in «Общие наборы» and can copy it.
+ */
+export const studySets = pgTable(
+  'study_sets',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    ownerId: uuid('owner_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    kind: text('kind').notNull(),
+    title: text('title').notNull(),
+    level: text('level'),
+    words: jsonb('words').notNull().default([]),
+    pictureId: uuid('picture_id').references(() => studyPictures.id, { onDelete: 'set null' }),
+    /** Points on the picture: x, y in percent of its size (0–100), the English word and its translation. */
+    labels: jsonb('labels').notNull().default([]),
+    shared: boolean('shared').notNull().default(false),
+    ...timestamps,
+  },
+  (t) => [index('study_sets_owner_ix').on(t.ownerId), index('study_sets_shared_ix').on(t.shared), check('study_sets_kind_ck', sql`${t.kind} in ('words','picture')`)],
+);
+
+/** A tutor gave a set to a student (shows in the student's «Задания»). */
+export const studySetAssignments = pgTable(
+  'study_set_assignments',
+  {
+    setId: uuid('set_id')
+      .notNull()
+      .references(() => studySets.id, { onDelete: 'cascade' }),
+    studentId: uuid('student_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    tutorId: uuid('tutor_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    /** The student's best quiz result on this set (null = not tried yet). */
+    bestScore: integer('best_score'),
+    total: integer('total'),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [primaryKey({ columns: [t.setId, t.studentId] }), index('study_set_assignments_student_ix').on(t.studentId)],
 );
 
 /**

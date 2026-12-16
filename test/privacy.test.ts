@@ -194,7 +194,7 @@ describe('download my data', () => {
     const files = unzipSync(new Uint8Array(res.body as Buffer));
     expect(Object.keys(files).sort()).toEqual(
       ['README_kk.txt', 'README_ru.txt', 'account.json', 'codes_sent.csv', 'consents.csv', 'consents.json', 'learning_profile.json', 'lesson_plans.json', 'lesson_recordings.json', 'lesson_notes.json', 'course_steps.json', 'lesson_ratings.json',
-      'lesson_quizzes.json', 'lessons.csv', 'sessions.csv', 'tutor_schedule.json', 'my_words.json', 'my_mistakes.json', 'level_tests.json', 'practice_days.json', 'ai_usage.json', 'my_books.json', 'games_played.json', 'reported_mistakes.json'].sort(),
+      'lesson_quizzes.json', 'study_sets.json', 'lessons.csv', 'sessions.csv', 'tutor_schedule.json', 'my_words.json', 'my_mistakes.json', 'level_tests.json', 'practice_days.json', 'ai_usage.json', 'my_books.json', 'games_played.json', 'reported_mistakes.json'].sort(),
     );
     const account = JSON.parse(strFromU8(files['account.json']!));
     expect(account.phone).toBe(u.phone);

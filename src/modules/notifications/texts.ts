@@ -52,6 +52,10 @@ export const notice: Record<string, (lang: Lang, v: NoticeVars) => Text> = {
           subject: 'UiLearn: домашнее задание по уроку',
           text: `Слова урока с ${v.name} (${v.when}) и короткий квиз готовы. 5 минут — и слова запомнятся.${footer(lang, v.link)}`,
         },
+  set_assigned: (lang, v) =>
+    lang === 'kk'
+      ? { subject: 'UiLearn: мұғалімнен жаңа тапсырма', text: `Мұғалім ${v.name} сізге жаттығу жиынын жіберді: карточкалар, үйрену режимі және квиз.${footer(lang, v.link)}` }
+      : { subject: 'UiLearn: новое задание от преподавателя', text: `${v.name} отправил(а) вам набор для практики: карточки, режим «Учить» и квиз.${footer(lang, v.link)}` },
   booking_paid_marked: (lang, v) =>
     lang === 'kk'
       ? { subject: 'UiLearn: оқушы төлегенін белгіледі', text: `${v.name} ${v.when} сабағы үшін «Төледім» деп белгіледі. Kaspi-ді тексеріп, «Төлем алдым» басыңыз.${footer(lang, v.link)}` }
