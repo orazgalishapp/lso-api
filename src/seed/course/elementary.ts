@@ -32,13 +32,17 @@ export const ELEMENTARY_MODULES: Record<string, { ru: string; kk: string }> = {
   "EL-07": {
     "ru": "Известные люди Казахстана",
     "kk": "Қазақстанның танымал адамдары"
+  },
+  "EL-08": {
+    "ru": "Казахская кухня и кафе",
+    "kk": "Қазақ асханасы және кафе"
   }
 };
 
 export const ELEMENTARY_CHARACTERS = [
   {
     "name": "Dana",
-    "about": "Dana Seitkali, 19, university student in Almaty (lives in a dormitory), learning English, wants to study abroad. Birthday: 15 September. Long dark hair, brown eyes. Gets up at eight, goes to university, does her homework in the evening. Does not cook (she buys food). Likes music and coffee. Free time: goes swimming every Sunday, often listens to music (loves Dimash), never plays computer games, does not like running. Favourite singer: Dimash. Lives in room 412 on the fourth floor of the university dormitory with her roommate Madina. In the room there are two beds, two desks, a big window and a small fridge; there is not a TV. The dormitory has a kitchen on every floor and a laundry in the basement, but there is not a gym. Rules: she has to be home by eleven and has to clean the room on Saturdays. Can swim very well and can sing a little; cannot play the dombra. For her grandmother's 70th birthday той she is wearing a long blue dress. Loves the mountains near Almaty; her favourite place is Big Almaty Lake. She thinks the mountains are more beautiful than the steppe. Last Sunday she and Madina were at the Dimash concert in Almaty: it was amazing. After the concert they could not find a taxi, so they walked home; they arrived at the dormitory at midnight."
+    "about": "Dana Seitkali, 19, university student in Almaty (lives in a dormitory), learning English, wants to study abroad. Birthday: 15 September. Long dark hair, brown eyes. Gets up at eight, goes to university, does her homework in the evening. Does not cook (she buys food). Likes music and coffee. Free time: goes swimming every Sunday, often listens to music (loves Dimash), never plays computer games, does not like running. Favourite singer: Dimash. Lives in room 412 on the fourth floor of the university dormitory with her roommate Madina. In the room there are two beds, two desks, a big window and a small fridge; there is not a TV. The dormitory has a kitchen on every floor and a laundry in the basement, but there is not a gym. Rules: she has to be home by eleven and has to clean the room on Saturdays. Can swim very well and can sing a little; cannot play the dombra. For her grandmother's 70th birthday той she is wearing a long blue dress. Loves the mountains near Almaty; her favourite place is Big Almaty Lake. She thinks the mountains are more beautiful than the steppe. Last Sunday she and Madina were at the Dimash concert in Almaty: it was amazing. After the concert they could not find a taxi, so they walked home; they arrived at the dormitory at midnight. Buys fruit at the Green Bazaar in Almaty; her favourite drink is tea with milk."
   },
   {
     "name": "Timur",
@@ -46,11 +50,11 @@ export const ELEMENTARY_CHARACTERS = [
   },
   {
     "name": "Sam",
-    "about": "Sam Carter, 30, British, from Manchester. Has lived in Astana for one year; works with Timur. Does not speak Kazakh, speaks a little Russian. Likes plov and football. Has got one sister in Manchester. Free time: plays football every Saturday morning in a park in Astana with a team of friends; he and Timur are starting an English speaking club in a cafe. Hates shopping. Lives alone in a flat in Astana. Favourite band: Coldplay. Always drinks tea with milk in the morning (very British). Cannot dance, but he is learning the kara zhorga (a Kazakh dance) for the той; can cook a little (only pasta). Timur invites him to grandmother Gulnar's 70th birthday той in Shymkent. At the той he is wearing a grey suit and a blue tie. Has never been to Burabay or to the mountains; would like to see a snow leopard and the Charyn Canyon. Thinks Astana is colder than Manchester in winter. At grandmother Gulnar's той he danced the kara zhorga — very badly, but everybody laughed and clapped. Last night he stayed at home and cooked pasta. Runs a quiz night «Famous Kazakhstanis» at the English club. Before Kazakhstan he did not know Abai or Golovkin; now he knows them all."
+    "about": "Sam Carter, 30, British, from Manchester. Has lived in Astana for one year; works with Timur. Does not speak Kazakh, speaks a little Russian. Likes plov and football. Has got one sister in Manchester. Free time: plays football every Saturday morning in a park in Astana with a team of friends; he and Timur are starting an English speaking club in a cafe. Hates shopping. Lives alone in a flat in Astana. Favourite band: Coldplay. Always drinks tea with milk in the morning (very British). Cannot dance, but he is learning the kara zhorga (a Kazakh dance) for the той; can cook a little (only pasta). Timur invites him to grandmother Gulnar's 70th birthday той in Shymkent. At the той he is wearing a grey suit and a blue tie. Has never been to Burabay or to the mountains; would like to see a snow leopard and the Charyn Canyon. Thinks Astana is colder than Manchester in winter. At grandmother Gulnar's той he danced the kara zhorga — very badly, but everybody laughed and clapped. Last night he stayed at home and cooked pasta. Runs a quiz night «Famous Kazakhstanis» at the English club. Before Kazakhstan he did not know Abai or Golovkin; now he knows them all. Is learning to cook Kazakh food: his first beshbarmak was not very good, but his baursaks were OK. He loves kazy and baursaks; he does not like kurt."
   },
   {
     "name": "Saule",
-    "about": "Dana and Timur's mother, teacher in a school in Almaty. Gets up at six, cooks breakfast for the family. Watches TV series in the evening. Always drinks tea in the morning."
+    "about": "Dana and Timur's mother, teacher in a school in Almaty. Gets up at six, cooks breakfast for the family. Watches TV series in the evening. Always drinks tea in the morning. Makes the best beshbarmak in the family and is teaching Sam to make it. Always has baursaks and tea with milk on the table for guests."
   },
   {
     "name": "Erlan",
@@ -66,7 +70,7 @@ export const ELEMENTARY_CHARACTERS = [
   },
   {
     "name": "Madina",
-    "about": "Madina Nurlanovna Abenova, 19, Dana's roommate in the dormitory. From Taraz. Studies medicine, so she has to study a lot. Very tidy: her desk is always clean, Dana's desk is not. Gets up at six and goes running. Plays the dombra. Speaks Kazakh, Russian and a little English. Often cannot find her phone (it is usually under her pillow). Can play the dombra very well and can sing; plays at the той. Likes Dimash too; she and Dana are going to his concert in Almaty. At the concert she could not find her phone — it was in her bag. She recorded a video of the concert for her mother in Taraz."
+    "about": "Madina Nurlanovna Abenova, 19, Dana's roommate in the dormitory. From Taraz. Studies medicine, so she has to study a lot. Very tidy: her desk is always clean, Dana's desk is not. Gets up at six and goes running. Plays the dombra. Speaks Kazakh, Russian and a little English. Often cannot find her phone (it is usually under her pillow). Can play the dombra very well and can sing; plays at the той. Likes Dimash too; she and Dana are going to his concert in Almaty. At the concert she could not find her phone — it was in her bag. She recorded a video of the concert for her mother in Taraz. Does not eat meat very often; she usually orders salad and soup in a cafe."
   }
 ] as const;
 
@@ -9692,6 +9696,1171 @@ export const ELEMENTARY_LESSONS: unknown[] = [
     "lso_module_title": {
       "ru": "Известные люди Казахстана",
       "kk": "Қазақстанның танымал адамдары"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_EL_08_01",
+    "lso_module": "EL-08",
+    "lso_lesson": "EL-08-01",
+    "level": "A1",
+    "lesson_number": 49,
+    "title_en": "There Is Some Kumys",
+    "objective_ru": "Вы научитесь говорить о еде на столе: «There are some baursaks», «There is some kumys», «a baursak — some bread», — и различать, что можно посчитать, а что нет.",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "There are some [baursaks] on the table",
+        "slot_values": [
+          "baursaks",
+          "apples",
+          "eggs",
+          "potatoes",
+          "onions",
+          "carrots",
+          "tomatoes",
+          "manty",
+          "biscuits"
+        ],
+        "semantic_note": "Countable nouns: one baursak, two baursaks."
+      },
+      {
+        "chunk_en": "There is some [kumys]",
+        "slot_values": [
+          "bread",
+          "meat",
+          "rice",
+          "milk",
+          "tea",
+          "kumys",
+          "water",
+          "cheese",
+          "sugar",
+          "butter",
+          "kazy",
+          "soup"
+        ],
+        "l1_interference": {
+          "ru": "'There are some breads / milks / meats' — these words have no plural. 'some bread', 'some milk'.",
+          "kk": "Kazakh can say 'нандар' -> 'breads'. Model: There is some bread: bread has no -s."
+        }
+      },
+      {
+        "chunk_en": "a [baursak] / some [bread]",
+        "slot_values": [
+          "baursak",
+          "apple",
+          "egg",
+          "bread",
+          "rice",
+          "meat",
+          "cheese"
+        ],
+        "l1_interference": {
+          "ru": "'a bread', 'a meat', 'a rice' — no a/an with uncountable nouns. 'a apple' -> an apple (before a vowel sound)."
+        }
+      },
+      {
+        "chunk_en": "There is [a lot of] [meat] in beshbarmak",
+        "slot_values": [
+          "a lot of",
+          "some",
+          "meat",
+          "onion",
+          "salt",
+          "noodles"
+        ],
+        "semantic_note": "'a lot of' works for both kinds: a lot of meat, a lot of baursaks."
+      },
+      {
+        "chunk_en": "I like [kazy], but I do not like [kurt]",
+        "slot_values": [
+          "kazy",
+          "kurt",
+          "baursaks",
+          "kumys",
+          "shubat",
+          "manty",
+          "plov",
+          "lagman",
+          "fish"
+        ],
+        "semantic_note": "Recycles like / do not like (block 2) with food words; uncountable food takes no a."
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "a dastarkhan"
+      },
+      {
+        "chunk_en": "a guest"
+      },
+      {
+        "chunk_en": "delicious"
+      },
+      {
+        "chunk_en": "salty"
+      },
+      {
+        "chunk_en": "sweet"
+      },
+      {
+        "chunk_en": "Help yourself!"
+      }
+    ],
+    "form_policy": "uncontracted_first",
+    "personal_facts": {
+      "used": [
+        "interests"
+      ],
+      "fallback": {
+        "interests": "talk about the food on Saule's table"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": true,
+      "situation_constraint": "A dastarkhan for guests, a family lunch, a photo of a table of food: what there is on the table, what people like and do not like. The student describes a real family meal or a festive table. "
+    },
+    "lso_story": {
+      "episode_en": [
+        "Saule: Come in, Sam! Sit down, please.",
+        "Sam: Wow! There are some baursaks… and what is this?",
+        "Saule: This is kazy. And there is some kumys — try it!",
+        "Sam: Mm, I like kazy. And this?",
+        "Timur: That is kurt. It is very salty!",
+        "Sam: Oh… I like kazy, but I do not like kurt."
+      ],
+      "context_ru": "Сэм впервые в гостях у Сауле в Алматы — на столе баурсаки, казы, курт и кумыс.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "a dastarkhan with baursaks and kazy",
+      "kumys and shubat",
+      "kurt — very salty"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "There are some [cafes]",
+        "from_lesson": "UIL_EL_03_02"
+      },
+      {
+        "chunk_en": "I really like [boxing]",
+        "from_lesson": "UIL_EL_02_01"
+      },
+      {
+        "chunk_en": "Would you like [some tea]?",
+        "from_lesson": "UIL_EL_05_04"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about plural -s or there is / there are.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "В следующий раз — «Is there any milk?» — «No, there is not any milk»: что есть и чего нет в холодильнике.",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 15,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "FOOD (Kazakh dishes, keep descriptions simple): beshbarmak — meat (usually horse or lamb) with flat noodles and onion; baursaks — fried dough; kazy — horse-meat sausage; kurt — dry salty cheese balls; kumys — mare's milk; shubat — camel's milk; plov, manty, lagman are popular too; tea with milk is served at every dastarkhan. Never mention pork or alcohol; if the student asks about them, answer neutrally in one sentence. If the student says they do not eat meat, accept it and use vegetables. Prices are examples, not real. Repairs: 'a bread', 'breads', 'some milks', 'There are some meat', 'a apple'. 'manty' is used as plural (some manty) — accept 'mantys' without correcting."
+    },
+    "lso_module_title": {
+      "ru": "Казахская кухня и кафе",
+      "kk": "Қазақ асханасы және кафе"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_EL_08_02",
+    "lso_module": "EL-08",
+    "lso_lesson": "EL-08-02",
+    "level": "A1",
+    "lesson_number": 50,
+    "title_en": "Is There Any Milk?",
+    "objective_ru": "Вы научитесь говорить, что есть и чего нет дома: «Is there any milk?», «There is not any bread», «Are there any eggs?», — и составлять список покупок.",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "Is there any [milk]?",
+        "slot_values": [
+          "bread",
+          "meat",
+          "rice",
+          "milk",
+          "tea",
+          "kumys",
+          "water",
+          "cheese",
+          "sugar",
+          "butter",
+          "kazy",
+          "soup"
+        ],
+        "l1_interference": {
+          "ru": "'Is there some milk?' (OK when offering, but here — any) / 'There is milk?' (intonation only).",
+          "kk": "'Сүт бар ма?' -> 'Milk is?'. Model: Is there any milk?"
+        }
+      },
+      {
+        "chunk_en": "Are there any [eggs]?",
+        "slot_values": [
+          "baursaks",
+          "apples",
+          "eggs",
+          "potatoes",
+          "onions",
+          "carrots",
+          "tomatoes",
+          "manty",
+          "biscuits"
+        ],
+        "semantic_note": "Recycles 'Are there any shops?' from block 3 with food."
+      },
+      {
+        "chunk_en": "There is not any [bread]",
+        "slot_values": [
+          "bread",
+          "meat",
+          "rice",
+          "milk",
+          "tea",
+          "kumys",
+          "water",
+          "cheese",
+          "sugar",
+          "butter",
+          "kazy",
+          "soup"
+        ],
+        "l1_interference": {
+          "ru": "'There is no any bread' (из «нет никакого») — double negative. Target: There is not any bread (or: There is no bread — passive)."
+        }
+      },
+      {
+        "chunk_en": "There are not any [potatoes]",
+        "slot_values": [
+          "baursaks",
+          "apples",
+          "eggs",
+          "potatoes",
+          "onions",
+          "carrots",
+          "tomatoes",
+          "manty",
+          "biscuits"
+        ]
+      },
+      {
+        "chunk_en": "We need some [rice] and some [onions]",
+        "slot_values": [
+          "bread",
+          "meat",
+          "rice",
+          "milk",
+          "tea",
+          "kumys",
+          "water",
+          "cheese",
+          "sugar",
+          "butter",
+          "kazy",
+          "soup",
+          "baursaks",
+          "apples",
+          "eggs",
+          "potatoes",
+          "onions",
+          "carrots",
+          "tomatoes",
+          "manty",
+          "biscuits"
+        ],
+        "l1_interference": {
+          "ru": "'We need any rice' — positive sentence: some. 'We are need' -> We need."
+        },
+        "semantic_note": "Shopping list: some in positive sentences, any in questions and negatives."
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "a fridge"
+      },
+      {
+        "chunk_en": "a shopping list"
+      },
+      {
+        "chunk_en": "a shop"
+      },
+      {
+        "chunk_en": "empty"
+      },
+      {
+        "chunk_en": "Let's go shopping!"
+      }
+    ],
+    "form_policy": "uncontracted_first",
+    "personal_facts": {
+      "used": [
+        "daily_routine"
+      ],
+      "fallback": {
+        "daily_routine": "use Sam's empty fridge"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": true,
+      "situation_constraint": "Checking the fridge and writing a shopping list: flatmates before going to the shop, a family before guests come, a phone call from the shop. The student asks and answers about what there is at home (any/some) and makes a real list."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Timur: Sam, is there any milk?",
+        "Sam: No, there is not any milk. And there is not any bread.",
+        "Timur: Are there any eggs?",
+        "Sam: Yes, there are some eggs. Three.",
+        "Timur: OK. We need some milk, some bread and some meat. Let's go shopping!"
+      ],
+      "context_ru": "Сэм и Тимур проверяют холодильник: в субботу Сауле учит Сэма готовить бешбармак, а дома пусто.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "a small shop near home",
+      "a shopping list for the weekend",
+      "meat for beshbarmak"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "There is some [kumys]",
+        "from_lesson": "UIL_EL_08_01"
+      },
+      {
+        "chunk_en": "Are there any [shops]?",
+        "from_lesson": "UIL_EL_03_02"
+      },
+      {
+        "chunk_en": "There are not any [parks]",
+        "from_lesson": "UIL_EL_03_02"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about there is/are or questions.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "В следующий раз — «How much meat?», «How many onions?»: рецепт бешбармака от Сауле.",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 15,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "FOOD (Kazakh dishes, keep descriptions simple): beshbarmak — meat (usually horse or lamb) with flat noodles and onion; baursaks — fried dough; kazy — horse-meat sausage; kurt — dry salty cheese balls; kumys — mare's milk; shubat — camel's milk; plov, manty, lagman are popular too; tea with milk is served at every dastarkhan. Never mention pork or alcohol; if the student asks about them, answer neutrally in one sentence. If the student says they do not eat meat, accept it and use vegetables. Prices are examples, not real. Rule of thumb only: some = +, any = ? and −. 'Would you like some…?' (block 5) is fine and not an error. Repairs: 'no any', 'Is there some…?' in a neutral question, 'We need any…', 'We are need'."
+    },
+    "lso_module_title": {
+      "ru": "Казахская кухня и кафе",
+      "kk": "Қазақ асханасы және кафе"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_EL_08_03",
+    "lso_module": "EL-08",
+    "lso_lesson": "EL-08-03",
+    "level": "A1",
+    "lesson_number": 51,
+    "title_en": "How Much Meat Do We Need?",
+    "objective_ru": "Вы научитесь спрашивать о количестве: «How much meat do we need?» — «Two kilos», «How many onions?» — «Three», — и понимать рецепт.",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "How much [meat] do we need?",
+        "slot_values": [
+          "bread",
+          "meat",
+          "rice",
+          "milk",
+          "tea",
+          "kumys",
+          "water",
+          "cheese",
+          "sugar",
+          "butter",
+          "kazy",
+          "soup"
+        ],
+        "l1_interference": {
+          "ru": "'How many meat?' — сколько + неисчисляемое = how much.",
+          "kk": "'Қанша' = both how much and how many. Model: How much meat (no -s) / How many onions (-s)."
+        }
+      },
+      {
+        "chunk_en": "How many [onions] do we need?",
+        "slot_values": [
+          "baursaks",
+          "apples",
+          "eggs",
+          "potatoes",
+          "onions",
+          "carrots",
+          "tomatoes",
+          "manty",
+          "biscuits"
+        ],
+        "l1_interference": {
+          "ru": "'How much apples?' — исчисляемые во множественном: how many + -s. 'How many onion?' -> onions."
+        }
+      },
+      {
+        "chunk_en": "We need [two kilos] of [meat]",
+        "slot_values": [
+          "two kilos",
+          "one kilo",
+          "half a kilo",
+          "a litre",
+          "a packet",
+          "meat",
+          "flour",
+          "rice",
+          "milk"
+        ],
+        "l1_interference": {
+          "ru": "'two kilo meat' / 'two kilos meat' — of is needed: two kilos of meat."
+        }
+      },
+      {
+        "chunk_en": "Not much. / Not many.",
+        "semantic_note": "Short answers: not much salt, not many onions."
+      },
+      {
+        "chunk_en": "First, [cook the meat] for [two hours]",
+        "slot_values": [
+          "cook the meat",
+          "cut the onions",
+          "make the noodles",
+          "add some salt",
+          "two hours",
+          "ten minutes",
+          "an hour"
+        ],
+        "semantic_note": "Recipe steps; recycles First / Then / After that (lesson 41) as instructions."
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "a recipe"
+      },
+      {
+        "chunk_en": "flour"
+      },
+      {
+        "chunk_en": "salt"
+      },
+      {
+        "chunk_en": "a kilo"
+      },
+      {
+        "chunk_en": "a pot"
+      },
+      {
+        "chunk_en": "noodles"
+      },
+      {
+        "chunk_en": "Cut…"
+      },
+      {
+        "chunk_en": "Add…"
+      }
+    ],
+    "form_policy": "uncontracted_first",
+    "personal_facts": {
+      "used": [
+        "interests"
+      ],
+      "fallback": {
+        "interests": "use Saule's beshbarmak recipe"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": true,
+      "situation_constraint": "Cooking together and following a recipe: a mother teaching a guest a family dish, buying ingredients, a cooking video. The student asks how much / how many and tells a simple recipe of a dish they know."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Sam: How much meat do we need?",
+        "Saule: Two kilos of meat. Horse meat or lamb.",
+        "Sam: And how many onions?",
+        "Saule: Not many — three.",
+        "Sam: How much salt?",
+        "Saule: Not much! First, cook the meat for two hours. Then make the noodles.",
+        "Sam: Two hours?! OK…"
+      ],
+      "context_ru": "Суббота: Сауле учит Сэма готовить бешбармак, Сэм записывает рецепт.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "beshbarmak — two kilos of meat for a family",
+      "making noodles by hand",
+      "a Saturday cooking lesson with mum"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "Is there any [milk]?",
+        "from_lesson": "UIL_EL_08_02"
+      },
+      {
+        "chunk_en": "First, we [walked in the park]",
+        "from_lesson": "UIL_EL_06_05"
+      },
+      {
+        "chunk_en": "How often do you [go to the gym]?",
+        "from_lesson": "UIL_EL_02_04"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about plurals or question word order.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "В следующий раз — «a» или «the»: «I bought a melon. The melon was sweet» — на Зелёном базаре.",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 15,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "FOOD (Kazakh dishes, keep descriptions simple): beshbarmak — meat (usually horse or lamb) with flat noodles and onion; baursaks — fried dough; kazy — horse-meat sausage; kurt — dry salty cheese balls; kumys — mare's milk; shubat — camel's milk; plov, manty, lagman are popular too; tea with milk is served at every dastarkhan. Never mention pork or alcohol; if the student asks about them, answer neutrally in one sentence. If the student says they do not eat meat, accept it and use vegetables. Prices are examples, not real. Repairs: 'How many meat', 'How much apples', 'two kilos meat', 'How many onion'. Do not teach 'a few / a little' (passive at most)."
+    },
+    "lso_module_title": {
+      "ru": "Казахская кухня и кафе",
+      "kk": "Қазақ асханасы және кафе"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_EL_08_04",
+    "lso_module": "EL-08",
+    "lso_lesson": "EL-08-04",
+    "level": "A1",
+    "lesson_number": 52,
+    "title_en": "I Bought a Melon. The Melon Was Sweet!",
+    "objective_ru": "Вы научитесь выбирать a/an или the: «I bought a melon. The melon was very sweet», «an apple», «the Green Bazaar», — и рассказывать о покупках.",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "I bought a [melon]. The [melon] was [sweet].",
+        "slot_values": [
+          "melon",
+          "watermelon",
+          "cake",
+          "chicken",
+          "sweet",
+          "very good",
+          "too big",
+          "expensive"
+        ],
+        "l1_interference": {
+          "ru": "Russian has no articles: 'I bought melon. Melon was sweet.' First time: a; the second time — the same thing: the.",
+          "kk": "Kazakh 'бір' only sometimes. Model: I bought a melon (new). The melon was sweet (the same one)."
+        }
+      },
+      {
+        "chunk_en": "an [apple] / an [egg] / a [banana]",
+        "slot_values": [
+          "apple",
+          "egg",
+          "onion",
+          "orange",
+          "banana",
+          "melon",
+          "lemon"
+        ],
+        "l1_interference": {
+          "ru": "'a apple', 'a egg', 'a orange' -> an before a vowel sound."
+        }
+      },
+      {
+        "chunk_en": "I went to the [Green Bazaar]",
+        "slot_values": [
+          "Green Bazaar",
+          "shop near my house",
+          "supermarket",
+          "market"
+        ],
+        "semantic_note": "the = the one we both know (the Green Bazaar, the shop near my house)."
+      },
+      {
+        "chunk_en": "I like [apples]",
+        "slot_values": [
+          "apples",
+          "melons",
+          "tomatoes",
+          "bread",
+          "honey",
+          "cheese",
+          "baursaks"
+        ],
+        "l1_interference": {
+          "ru": "'I like the apples' for apples in general — no the for things in general: I like apples."
+        },
+        "semantic_note": "Things in general take no article. 'The apples here are good' (this market's apples) is passive input in the episode only."
+      },
+      {
+        "chunk_en": "How much is the [melon]? It is [two thousand] tenge.",
+        "slot_values": [
+          "melon",
+          "cheese",
+          "honey",
+          "two thousand",
+          "one thousand five hundred",
+          "three thousand"
+        ],
+        "semantic_note": "Recycles How much is…? (lesson 35); the = this one here."
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "a stall"
+      },
+      {
+        "chunk_en": "fresh"
+      },
+      {
+        "chunk_en": "cheap"
+      },
+      {
+        "chunk_en": "a bag"
+      },
+      {
+        "chunk_en": "honey"
+      },
+      {
+        "chunk_en": "dried fruit"
+      }
+    ],
+    "form_policy": "uncontracted_first",
+    "personal_facts": {
+      "used": [
+        "daily_routine"
+      ],
+      "fallback": {
+        "daily_routine": "use Dana's trip to the Green Bazaar"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": true,
+      "situation_constraint": "Shopping at a market and telling about it afterwards: buying fruit at a bazaar, telling a friend what you bought and how it was, a seller and a buyer. The student tells about real shopping; Assel listens for a/an/the."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Dana: Yesterday I went to the Green Bazaar with Madina.",
+        "Madina: Dana bought a melon and an apple cake.",
+        "Dana: The melon was very sweet!",
+        "Madina: And the cake? It was… OK.",
+        "Dana: I like melons. The melons are very good at the bazaar."
+      ],
+      "context_ru": "Дана и Мадина рассказывают Сэму про Зелёный базар в Алматы.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "the Green Bazaar (Зелёный базар / Көк базар) in Almaty",
+      "melons in autumn",
+      "dried fruit and honey at the bazaar"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "How much [meat] do we need?",
+        "from_lesson": "UIL_EL_08_03"
+      },
+      {
+        "chunk_en": "How much is [a ticket]?",
+        "from_lesson": "UIL_EL_05_05"
+      },
+      {
+        "chunk_en": "I went to [Turkey] [last year]",
+        "from_lesson": "UIL_EL_07_01"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about articles or past forms.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "В следующий раз — кафе: «Can I have a bowl of soup, please?», «Can we have the bill?».",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 15,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "FOOD (Kazakh dishes, keep descriptions simple): beshbarmak — meat (usually horse or lamb) with flat noodles and onion; baursaks — fried dough; kazy — horse-meat sausage; kurt — dry salty cheese balls; kumys — mare's milk; shubat — camel's milk; plov, manty, lagman are popular too; tea with milk is served at every dastarkhan. Never mention pork or alcohol; if the student asks about them, answer neutrally in one sentence. If the student says they do not eat meat, accept it and use vegetables. Prices are examples, not real. Articles are the hardest point for RU/KZ speakers: correct only a/an vs zero and the clear second-mention the; do not correct every article — max 2 article repairs per turn (R3). Repairs: 'a apple', 'I bought melon', 'I like the apples' (general)."
+    },
+    "lso_module_title": {
+      "ru": "Казахская кухня и кафе",
+      "kk": "Қазақ асханасы және кафе"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_EL_08_05",
+    "lso_module": "EL-08",
+    "lso_lesson": "EL-08-05",
+    "level": "A1",
+    "lesson_number": 53,
+    "title_en": "A Bowl of Soup, Please",
+    "objective_ru": "Вы научитесь заказывать в кафе: «Can I have a bowl of soup, please?», «I would like a cup of tea», «Is there any meat in it?», «Can we have the bill, please?».",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "Can I have [a bowl of soup], please?",
+        "slot_values": [
+          "a bowl of soup",
+          "a cup of tea",
+          "a glass of water",
+          "a piece of cake",
+          "a plate of manty",
+          "a bottle of water"
+        ],
+        "l1_interference": {
+          "ru": "'Give me soup' (из «дайте суп») — too direct in English. Target: Can I have…, please?",
+          "kk": "'Маған сорпа беріңізші' -> 'Give me soup'. Model: Can I have a bowl of soup, please?"
+        }
+      },
+      {
+        "chunk_en": "I would like [a cup of tea] with [milk]",
+        "slot_values": [
+          "a cup of tea",
+          "a cup of coffee",
+          "a glass of juice",
+          "milk",
+          "lemon",
+          "sugar"
+        ],
+        "semantic_note": "Recycles I would like (lesson 34) with containers."
+      },
+      {
+        "chunk_en": "Is there any [meat] in it?",
+        "slot_values": [
+          "meat",
+          "sugar",
+          "milk",
+          "cheese",
+          "onion"
+        ],
+        "semantic_note": "For food preferences or allergies; recycles any from lesson 50."
+      },
+      {
+        "chunk_en": "Anything else? / No, thank you. That is all.",
+        "l1_interference": {
+          "ru": "'No, that is everything' / 'It is all'. Target: That is all."
+        }
+      },
+      {
+        "chunk_en": "Can we have the bill, please?",
+        "l1_interference": {
+          "ru": "'Give us the check' / 'Can we have a bill?' — the bill (our bill)."
+        }
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "the menu"
+      },
+      {
+        "chunk_en": "a waiter"
+      },
+      {
+        "chunk_en": "a table for two"
+      },
+      {
+        "chunk_en": "Are you ready to order?"
+      },
+      {
+        "chunk_en": "Enjoy your meal!"
+      },
+      {
+        "chunk_en": "the bill"
+      }
+    ],
+    "form_policy": "uncontracted_first",
+    "personal_facts": {
+      "used": [
+        "interests"
+      ],
+      "fallback": {
+        "interests": "order Kazakh dishes from a simple cafe menu"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": true,
+      "situation_constraint": "Ordering in a cafe or a canteen: Assel is the waiter, the student orders for one or two people, asks what is in a dish, and asks for the bill. Use a short invented menu with prices in tenge (examples only). The student never gives card details."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Waiter: Are you ready to order?",
+        "Madina: Can I have a bowl of soup and a salad, please? Is there any meat in the soup?",
+        "Waiter: No, there is not.",
+        "Sam: I would like a plate of manty and a cup of tea with milk.",
+        "Waiter: Anything else?",
+        "Sam: No, thank you. That is all.",
+        "Madina: …Can we have the bill, please?"
+      ],
+      "context_ru": "Сэм и Мадина обедают в кафе возле университета; Мадина спрашивает, есть ли в супе мясо.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "a cafe near the university",
+      "manty and tea with milk",
+      "prices in tenge"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "I would like [a cup of tea]",
+        "from_lesson": "UIL_EL_05_04"
+      },
+      {
+        "chunk_en": "There is not any [bread]",
+        "from_lesson": "UIL_EL_08_02"
+      },
+      {
+        "chunk_en": "Thank you for your help!",
+        "from_lesson": "UIL_EL_05_05"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about polite requests or some/any.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "Последний урок блока: Сэм зовёт друзей на свой первый дастархан — покупки, рецепт, «Would you like some…?».",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 15,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "FOOD (Kazakh dishes, keep descriptions simple): beshbarmak — meat (usually horse or lamb) with flat noodles and onion; baursaks — fried dough; kazy — horse-meat sausage; kurt — dry salty cheese balls; kumys — mare's milk; shubat — camel's milk; plov, manty, lagman are popular too; tea with milk is served at every dastarkhan. Never mention pork or alcohol; if the student asks about them, answer neutrally in one sentence. If the student says they do not eat meat, accept it and use vegetables. Prices are examples, not real. Polite requests: 'Can I have…?' and 'I would like…' are both correct — do not 'correct' one into the other. Repairs: 'Give me…', 'It is all', 'a bill'. PRIVACY: no card numbers; 'Cash or card?' is passive."
+    },
+    "lso_module_title": {
+      "ru": "Казахская кухня и кафе",
+      "kk": "Қазақ асханасы және кафе"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_EL_08_06",
+    "lso_module": "EL-08",
+    "lso_lesson": "EL-08-06",
+    "level": "A1",
+    "lesson_number": 54,
+    "title_en": "Sam's First Dastarkhan",
+    "objective_ru": "Повторение блока: вы готовите угощение для гостей — что есть и чего нет, сколько нужно купить, что вы купили, и угощаете гостей.",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "Are there any [baursaks]? There is not any [tea]!",
+        "slot_values": [
+          "baursaks",
+          "apples",
+          "eggs",
+          "potatoes",
+          "onions",
+          "carrots",
+          "tomatoes",
+          "manty",
+          "biscuits",
+          "bread",
+          "meat",
+          "rice",
+          "milk",
+          "tea",
+          "kumys",
+          "water",
+          "cheese",
+          "sugar",
+          "butter",
+          "kazy",
+          "soup"
+        ],
+        "semantic_note": "Review of lesson 50."
+      },
+      {
+        "chunk_en": "How many [guests] are there? How much [tea] do we need?",
+        "slot_values": [
+          "guests",
+          "cups",
+          "plates",
+          "tea",
+          "milk",
+          "meat"
+        ],
+        "semantic_note": "Review of lesson 51."
+      },
+      {
+        "chunk_en": "I bought a [cake]. The [cake] is [very sweet].",
+        "slot_values": [
+          "cake",
+          "melon",
+          "chicken",
+          "very sweet",
+          "too big",
+          "great"
+        ],
+        "semantic_note": "Review of lesson 52."
+      },
+      {
+        "chunk_en": "Would you like some [tea]? Yes, please. / No, thank you.",
+        "slot_values": [
+          "bread",
+          "meat",
+          "rice",
+          "milk",
+          "tea",
+          "kumys",
+          "water",
+          "cheese",
+          "sugar",
+          "butter",
+          "kazy",
+          "soup",
+          "baursaks",
+          "manty"
+        ],
+        "semantic_note": "Review of lesson 34 with food."
+      },
+      {
+        "chunk_en": "Can I have [a cup of tea], please?",
+        "slot_values": [
+          "a cup of tea",
+          "some bread",
+          "a piece of cake",
+          "some salt"
+        ],
+        "semantic_note": "Review of lesson 53 at home."
+      },
+      {
+        "chunk_en": "It is delicious! Thank you!",
+        "semantic_note": "Compliment to the cook; 'delicious' was passive in lesson 49 and is now active."
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "a host"
+      },
+      {
+        "chunk_en": "a guest"
+      },
+      {
+        "chunk_en": "Help yourself!"
+      },
+      {
+        "chunk_en": "Enjoy!"
+      },
+      {
+        "chunk_en": "the recipe"
+      }
+    ],
+    "form_policy": "uncontracted_first",
+    "personal_facts": {
+      "used": [
+        "interests",
+        "daily_routine"
+      ],
+      "fallback": {
+        "interests": "plan Sam's dinner",
+        "daily_routine": "plan a family dinner"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": true,
+      "situation_constraint": "Hosting guests: planning a dinner, checking what there is, deciding how much to buy, then the dinner itself — offering food and asking for things at the table. The student plans a real dinner for their family or friends, or helps Sam."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Sam: Dana, Madina, Timur — dinner at my flat on Saturday!",
+        "Timur: Are there any baursaks?",
+        "Sam: Yes! I made them. But there is not any kumys.",
+        "Dana: How many guests are there?",
+        "Sam: Four. I bought a big chicken and a cake. The cake is very sweet!",
+        "Madina: Can I have a cup of tea, please?",
+        "Sam: Of course! Would you like some baursaks?",
+        "Madina: Yes, please. Mm — it is delicious!"
+      ],
+      "context_ru": "Сэм первый раз сам принимает гостей: баурсаки по рецепту Сауле, курица и торт.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "baursaks made by a British guest",
+      "tea with milk for guests",
+      "a dinner at a flat in Astana"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "What did you do [at the weekend]?",
+        "from_lesson": "UIL_EL_07_05"
+      },
+      {
+        "chunk_en": "Did you [see the match]?",
+        "from_lesson": "UIL_EL_07_04"
+      },
+      {
+        "chunk_en": "Would you like [some tea]?",
+        "from_lesson": "UIL_EL_05_04"
+      },
+      {
+        "chunk_en": "We need [two kilos] of [meat]",
+        "from_lesson": "UIL_EL_08_03"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use the student's top weak areas from blocks 6–8.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "Блок «Казахская кухня и кафе» закончен! Дальше — «Поездка Тимура»: «I have just arrived», «Have you ever been to…?».",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 15,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "Review lesson: no new grammar. FOOD (Kazakh dishes, keep descriptions simple): beshbarmak — meat (usually horse or lamb) with flat noodles and onion; baursaks — fried dough; kazy — horse-meat sausage; kurt — dry salty cheese balls; kumys — mare's milk; shubat — camel's milk; plov, manty, lagman are popular too; tea with milk is served at every dastarkhan. Never mention pork or alcohol; if the student asks about them, answer neutrally in one sentence. If the student says they do not eat meat, accept it and use vegetables. Prices are examples, not real. Collect 2–3 repeated errors for closing_memory."
+    },
+    "lso_module_title": {
+      "ru": "Казахская кухня и кафе",
+      "kk": "Қазақ асханасы және кафе"
     }
   }
 ];
