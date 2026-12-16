@@ -1,7 +1,7 @@
 import { and, eq } from 'drizzle-orm';
 import type { Db } from '../infra/db/db.js';
 import { consentDocuments, courseLessons, tariffLimits, tariffPrices, tariffs, testQuestions } from '../infra/db/schema.js';
-import { ELEMENTARY_LESSONS, ELEMENTARY_MODULES } from './course/elementary.js';
+import { COURSES } from './course/index.js';
 import { testQuestionsSeed } from './test-questions.js';
 import { consentDocumentsSeed, tariffsSeed } from './data.js';
 
@@ -35,24 +35,25 @@ export async function seedReferenceData(db: Db) {
       }
     }
     // Platform course: the code is the source (copied from the methodology vault), so edits replace what is stored.
-    for (const raw of ELEMENTARY_LESSONS) {
-      const l = raw as { lso_lesson: string; lso_module: string; level: string; lesson_number: number; title_en: string; objective_ru: string; objective_kk: string | null };
-      const row = {
-        course: 'elementary',
-        level: l.level,
-        module: l.lso_module,
-        moduleTitle: ELEMENTARY_MODULES[l.lso_module]!,
-        position: l.lesson_number,
-        title: l.title_en,
-        objective: { ru: l.objective_ru, kk: l.objective_kk },
-        content: raw,
-        active: true,
-      };
-      await tx
-        .insert(courseLessons)
-        .values({ id: l.lso_lesson, ...row })
-        .onConflictDoUpdate({ target: courseLessons.id, set: { ...row, updatedAt: new Date() } });
-    }
+    for (const c of COURSES)
+      for (const raw of c.lessons) {
+        const l = raw as { lso_lesson: string; lso_module: string; level: string; lesson_number: number; title_en: string; objective_ru: string; objective_kk: string | null };
+        const row = {
+          course: c.id,
+          level: l.level,
+          module: l.lso_module,
+          moduleTitle: c.modules[l.lso_module]!,
+          position: l.lesson_number,
+          title: l.title_en,
+          objective: { ru: l.objective_ru, kk: l.objective_kk },
+          content: raw,
+          active: true,
+        };
+        await tx
+          .insert(courseLessons)
+          .values({ id: l.lso_lesson, ...row })
+          .onConflictDoUpdate({ target: courseLessons.id, set: { ...row, updatedAt: new Date() } });
+      }
     // Level test bank: missing questions are added by code; edited ones are kept (the methodist owns them).
     for (const q of testQuestionsSeed) {
       await tx

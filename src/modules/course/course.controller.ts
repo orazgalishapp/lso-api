@@ -1,9 +1,9 @@
 import { z } from 'zod';
-import { Body, Controller, Delete, Get, HttpCode, Inject, Param, Post, Req, UseGuards } from '@nestjs/common';
+import { Body, Controller, Delete, Get, HttpCode, Inject, Param, Post, Put, Req, UseGuards } from '@nestjs/common';
 import type { AppRequest } from '../../common/http.js';
 import { parseBody } from '../../common/validation.js';
 import { SessionGuard } from '../auth/session.guard.js';
-import { CourseService, courseStepInputSchema } from './course.service.js';
+import { CourseService, courseChoiceSchema, courseStepInputSchema } from './course.service.js';
 import { StudentProfileService } from './student-profile.service.js';
 
 
@@ -35,6 +35,12 @@ export class CourseController {
   @Get('me')
   me(@Req() req: AppRequest) {
     return this.course.me(req.auth!.userId);
+  }
+
+  /** The student picks the level to study (null: by level test and progress). */
+  @Put('me/course')
+  choose(@Body() body: unknown, @Req() req: AppRequest) {
+    return this.course.choose(req.auth!.userId, parseBody(courseChoiceSchema, body).course);
   }
 
   /** The student finished course lessons alone (self-study lesson board). */

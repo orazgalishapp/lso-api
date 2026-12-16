@@ -4,7 +4,8 @@ import { courseLessons, studentProfiles, tutorAvailabilityRules, tutorProfiles, 
 import { LESSONS_FOR_TOPIC } from '../src/modules/course/student-profile.service.js';
 import { lessonPlanContentSchema } from '../src/modules/bookings/lesson-plans.service.js';
 import { lessonToPlan } from '../src/modules/course/to-plan.js';
-import { ELEMENTARY_LESSONS } from '../src/seed/course/elementary.js';
+import { COURSE as ELEMENTARY } from '../src/seed/course/elementary.js';
+const ELEMENTARY_LESSONS = ELEMENTARY.lessons;
 import { api, createTestApp, expectContract, freshPhone, lastCode, profile, sessionCookie, type TestApp } from './helpers.js';
 
 let t: TestApp;
@@ -31,6 +32,7 @@ async function person(displayName = 'Айгерим Нурланқызы') {
     userId: v.body.user.id as string,
     post: (p: string, body?: unknown) => c.post(p, body, { cookie }),
     get: (p: string) => c.get(p, cookie),
+    put: (p: string, body: unknown) => c.put(p, body, { cookie }),
     del: (p: string) => c.del(p, cookie),
   };
 }
@@ -145,6 +147,45 @@ describe('platform course', () => {
     await Promise.all([s.post('/v1/course/me/steps', { lessonIds: ['EL-00-05'] }), s.post('/v1/course/me/steps', { lessonIds: ['EL-00-05'] })]);
     const me = await s.get('/v1/course/me');
     expect(me.body.steps.filter((x: { lesson: { id: string } }) => x.lesson.id === 'EL-00-05')).toHaveLength(1);
+  });
+
+  it('levels: picked by the student\'s level, by progress (next level once all done), or by the student\'s choice', async () => {
+    const levels = new Set((await t.db.select({ c: courseLessons.course }).from(courseLessons)).map((r) => r.c));
+    expect([...levels].sort()).toEqual(['elementary', 'pre-intermediate']);
+    const pi = (await t.db.select().from(courseLessons).where(eq(courseLessons.course, 'pre-intermediate'))).map((l) => l.position);
+    expect(Math.min(...pi)).toBe(67); // lesson numbers run on after Elementary (Асель's language milestones)
+
+    const a = await person();
+    const me = await a.get('/v1/course/me');
+    expectContract(me, 'get', '/v1/course/me');
+    expect(me.body.course).toEqual({ id: 'elementary', chosen: false });
+    expect(me.body.courses.map((c: { id: string }) => c.id)).toEqual(['elementary', 'pre-intermediate']);
+    expect(me.body.next.lesson.id).toBe('EL-00-01');
+
+    // A2 by the level test → Pre-Intermediate from its first lesson.
+    const b = await person();
+    await t.db.update(studentProfiles).set({ level: 'A2', levelSource: 'test' }).where(eq(studentProfiles.userId, b.userId));
+    const mb = await b.get('/v1/course/me');
+    expect(mb.body.course.id).toBe('pre-intermediate');
+    expect(mb.body.next).toMatchObject({ lesson: { id: 'PI-00-01', position: 67 }, reason: 'start' });
+    expect(mb.body.total).toBe(mb.body.courses[1].total);
+
+    // All of Elementary done → moves on to Pre-Intermediate by itself.
+    const c = await person();
+    const el = (await t.db.select({ id: courseLessons.id }).from(courseLessons).where(eq(courseLessons.course, 'elementary'))).map((r) => r.id);
+    const r = await c.post('/v1/course/me/steps', { lessonIds: el });
+    expect(r.body.course.id).toBe('pre-intermediate');
+    expect(r.body.courses[0]).toMatchObject({ id: 'elementary', doneCount: el.length, total: el.length });
+    expect(r.body.next.lesson.id).toBe('PI-00-01');
+
+    // The student's choice wins; null goes back to automatic.
+    const back = await c.put('/v1/course/me/course', { course: 'elementary' });
+    expectContract(back, 'put', '/v1/course/me/course');
+    expect(back.body.course).toEqual({ id: 'elementary', chosen: true });
+    expect(back.body.next).toBeNull();
+    expect((await c.put('/v1/course/me/course', { course: null })).body.course).toEqual({ id: 'pre-intermediate', chosen: false });
+    expect((await c.put('/v1/course/me/course', { course: 'advanced' })).status).toBe(400);
+    expect((await c.put('/v1/course/me/course', {})).status).toBe(400);
   });
 
   it('rejects unknown lessons and bad input', async () => {

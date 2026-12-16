@@ -1,64 +1,99 @@
 /**
  * Copies the platform course (Асель's lesson files from the methodology vault) into `src/seed/course/`.
- * Usage: npx tsx scripts/import-course.ts "<vault>/06 ИИ-учитель/Elementary" [~/lso-web]
- * The seed then loads the lessons into `course_lessons` on every start (the platform owns them; edits replace).
+ * Usage: npx tsx scripts/import-course.ts "<vault>/06 ИИ-учитель" [~/lso-web]
+ * Every level in COURSES with a folder in the vault is imported (one generated file per level); the seed then loads
+ * them into `course_lessons` on every start (the platform owns them; edits replace).
  * Internal fields are dropped: `lso_source` and `metadata.changes` (methodology notes), and the character sheet,
- * which is stored once instead of in every lesson.
+ * which is stored once per level instead of in every lesson. Each lesson gets `lso_course` (the level it belongs to).
  * With the website folder given, the same lessons are written to its `src/content/lessons/` (the student's
  * self-study lesson screen reads them at build time); old lesson files there are replaced.
  */
-import { readdirSync, readFileSync, statSync, unlinkSync, writeFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, statSync, unlinkSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-const dir = process.argv[2];
-if (!dir) throw new Error('usage: import-course.ts <Elementary dir>');
+const root = process.argv[2];
+if (!root) throw new Error('usage: import-course.ts <vault>/06 ИИ-учитель [lso-web]');
 
-/** Topic titles (ru from the vault map; kk to be checked by a native speaker). */
-const MODULES: Record<string, { ru: string; kk: string }> = {
-  'EL-00': { ru: 'Привет, я Дана', kk: 'Сәлем, мен Данамын' },
-  'EL-01': { ru: 'Мои люди', kk: 'Менің адамдарым' },
-  'EL-02': { ru: 'Свободное время', kk: 'Бос уақыт' },
-  'EL-03': { ru: 'Учёба и общага', kk: 'Оқу және жатақхана' },
-  'EL-04': { ru: 'Той и выходные', kk: 'Той және демалыс' },
-  'EL-05': { ru: 'Казахстан: природа', kk: 'Қазақстан: табиғат' },
-  'EL-06': { ru: 'Город вечером', kk: 'Кешкі қала' },
-  'EL-07': { ru: 'Известные люди Казахстана', kk: 'Қазақстанның танымал адамдары' },
-  'EL-08': { ru: 'Казахская кухня и кафе', kk: 'Қазақ асханасы және кафе' },
-  'EL-09': { ru: 'Поездка Тимура', kk: 'Тимурдың сапары' },
-  'EL-10': { ru: 'Первая работа', kk: 'Алғашқы жұмыс' },
-};
+type Text = { ru: string; kk: string };
+/** Levels in the order a student goes through them. `lesson_number` runs on across levels (Elementary 1–66, then 67…). */
+const COURSES: Array<{ id: string; dir: string; prefix: string; title: Text; modules: Record<string, Text> }> = [
+  {
+    id: 'elementary',
+    dir: 'Elementary',
+    prefix: 'EL',
+    title: { ru: 'Elementary (A1 → A2)', kk: 'Elementary (A1 → A2)' },
+    // Topic titles (ru from the vault map; kk to be checked by a native speaker).
+    modules: {
+      'EL-00': { ru: 'Привет, я Дана', kk: 'Сәлем, мен Данамын' },
+      'EL-01': { ru: 'Мои люди', kk: 'Менің адамдарым' },
+      'EL-02': { ru: 'Свободное время', kk: 'Бос уақыт' },
+      'EL-03': { ru: 'Учёба и общага', kk: 'Оқу және жатақхана' },
+      'EL-04': { ru: 'Той и выходные', kk: 'Той және демалыс' },
+      'EL-05': { ru: 'Казахстан: природа', kk: 'Қазақстан: табиғат' },
+      'EL-06': { ru: 'Город вечером', kk: 'Кешкі қала' },
+      'EL-07': { ru: 'Известные люди Казахстана', kk: 'Қазақстанның танымал адамдары' },
+      'EL-08': { ru: 'Казахская кухня и кафе', kk: 'Қазақ асханасы және кафе' },
+      'EL-09': { ru: 'Поездка Тимура', kk: 'Тимурдың сапары' },
+      'EL-10': { ru: 'Первая работа', kk: 'Алғашқы жұмыс' },
+    },
+  },
+  {
+    id: 'pre-intermediate',
+    dir: 'Pre-Intermediate',
+    prefix: 'PI',
+    title: { ru: 'Pre-Intermediate (A2 → B1)', kk: 'Pre-Intermediate (A2 → B1)' },
+    modules: {
+      'PI-00': { ru: 'Год спустя', kk: 'Бір жылдан кейін' },
+    },
+  },
+];
 
-const lessons: unknown[] = [];
-for (const sub of readdirSync(dir).sort()) {
-  const p = join(dir, sub);
-  if (!statSync(p).isDirectory()) continue;
-  for (const f of readdirSync(p).sort()) {
-    if (!/^EL-\d\d-\d\d_.*\.json$/.test(f)) continue;
-    const d = JSON.parse(readFileSync(join(p, f), 'utf8'));
-    if (!MODULES[d.lso_module]) throw new Error(`no title for module ${d.lso_module}`);
-    delete d.lso_source;
-    delete d.lso_story?.characters;
-    if (d.metadata) delete d.metadata.changes;
-    d.lso_module_title = MODULES[d.lso_module];
-    lessons.push(d);
+const all: Array<{ lso_lesson: string; lesson_number: number }> = [];
+for (const c of COURSES) {
+  const dir = join(root, c.dir);
+  if (!existsSync(dir)) continue;
+  const lessons: Array<{ lso_lesson: string; lesson_number: number }> = [];
+  for (const sub of readdirSync(dir).sort()) {
+    const p = join(dir, sub);
+    if (!statSync(p).isDirectory()) continue;
+    for (const f of readdirSync(p).sort()) {
+      if (!new RegExp(`^${c.prefix}-\\d\\d-\\d\\d_.*\\.json$`).test(f)) continue;
+      const d = JSON.parse(readFileSync(join(p, f), 'utf8'));
+      if (!c.modules[d.lso_module]) throw new Error(`no title for module ${d.lso_module}`);
+      delete d.lso_source;
+      delete d.lso_story?.characters;
+      if (d.metadata) delete d.metadata.changes;
+      d.lso_course = c.id;
+      d.lso_module_title = c.modules[d.lso_module];
+      lessons.push(d);
+    }
   }
-}
-const characters = JSON.parse(readFileSync(join(dir, 'characters.json'), 'utf8'));
-const out = `// Generated by scripts/import-course.ts from the methodology vault. Do not edit by hand.
+  lessons.sort((a, b) => a.lesson_number - b.lesson_number);
+  const characters = JSON.parse(readFileSync(join(dir, 'characters.json'), 'utf8'));
+  const out = `// Generated by scripts/import-course.ts from the methodology vault. Do not edit by hand.
 /* eslint-disable */
-export const ELEMENTARY_MODULES: Record<string, { ru: string; kk: string }> = ${JSON.stringify(MODULES, null, 2)};
+import type { CourseSource } from './index.js';
 
-export const ELEMENTARY_CHARACTERS = ${JSON.stringify(characters, null, 2)} as const;
-
-export const ELEMENTARY_LESSONS: unknown[] = ${JSON.stringify(lessons, null, 2)};
+export const COURSE: CourseSource = {
+  id: ${JSON.stringify(c.id)},
+  title: ${JSON.stringify(c.title)},
+  modules: ${JSON.stringify(c.modules, null, 2)},
+  characters: ${JSON.stringify(characters, null, 2)},
+  lessons: ${JSON.stringify(lessons, null, 2)},
+};
 `;
-writeFileSync(new URL('../src/seed/course/elementary.ts', import.meta.url), out);
-console.log(`${lessons.length} lessons`);
+  writeFileSync(new URL(`../src/seed/course/${c.id}.ts`, import.meta.url), out);
+  console.log(`${c.id}: ${lessons.length} lessons`);
+  all.push(...lessons);
+}
+
+const positions = all.map((l) => l.lesson_number);
+if (new Set(positions).size !== positions.length) throw new Error('lesson_number repeats across levels');
 
 const web = process.argv[3];
 if (web) {
   const target = join(web, 'src', 'content', 'lessons');
   for (const f of readdirSync(target)) if (f.endsWith('.json')) unlinkSync(join(target, f));
-  for (const l of lessons as Array<{ lso_lesson: string }>) writeFileSync(join(target, `${l.lso_lesson}.json`), `${JSON.stringify(l, null, 2)}\n`);
-  console.log(`website: ${lessons.length} lessons in ${target}`);
+  for (const l of all) writeFileSync(join(target, `${l.lso_lesson}.json`), `${JSON.stringify(l, null, 2)}\n`);
+  console.log(`website: ${all.length} lessons in ${target}`);
 }

@@ -7,8 +7,9 @@ import { RateLimitService } from '../../common/rate-limit.service.js';
 import { CLOCK, DB } from '../../common/tokens.js';
 import { RULES } from '../../config/config.js';
 import type { Db } from '../../infra/db/db.js';
-import { bookings, courseLessons, courseSteps, lessonPlans, userRoles, users } from '../../infra/db/schema.js';
+import { bookings, courseLessons, courseSteps, lessonPlans, studentProfiles, userRoles, users } from '../../infra/db/schema.js';
 import { type LessonPlanView, planView } from '../bookings/lesson-plans.service.js';
+import { COURSE_IDS, COURSE_LEVELS, type CourseId, START_BY_LEVEL } from './levels.js';
 import { type CourseLessonBody, lessonToPlan, phrase } from './to-plan.js';
 
 const firstName = (displayName: string) => displayName.trim().split(/\s+/)[0] ?? '';
@@ -21,6 +22,9 @@ export const courseStepInputSchema = z.strictObject({
   note: z.string().trim().max(500).default(''),
 });
 export type CourseStepInput = z.output<typeof courseStepInputSchema>;
+
+/** The student picks a level of the course; null goes back to «by my level and progress». */
+export const courseChoiceSchema = z.strictObject({ course: z.enum(COURSE_IDS).nullable() });
 
 type LessonRow = typeof courseLessons.$inferSelect;
 type StepRow = typeof courseSteps.$inferSelect;
@@ -81,7 +85,7 @@ export class CourseService {
   ) {}
 
   async lessons(): Promise<CourseLessonSummary[]> {
-    const rows = await this.db.select().from(courseLessons).where(eq(courseLessons.active, true)).orderBy(asc(courseLessons.course), asc(courseLessons.position));
+    const rows = await this.db.select().from(courseLessons).where(eq(courseLessons.active, true)).orderBy(asc(courseLessons.position));
     return rows.map(summary);
   }
 
@@ -116,6 +120,15 @@ export class CourseService {
 
   /** The student's own way through the course. */
   me(userId: string) {
+    return this.path(userId, userId);
+  }
+
+  /** The student chooses which level to study (or null: the platform picks by level test and progress). */
+  async choose(userId: string, course: CourseId | null) {
+    await this.limits.hit([{ key: `course:choose:${userId}`, max: 60, windowSec: 3600 }]);
+    const [p] = await this.db.select({ userId: studentProfiles.userId }).from(studentProfiles).where(eq(studentProfiles.userId, userId));
+    if (!p) throw new ApiError(404, 'not_found', 'Student profile not found');
+    await this.db.update(studentProfiles).set({ course, updatedAt: this.clock.now() }).where(eq(studentProfiles.userId, userId));
     return this.path(userId, userId);
   }
 
@@ -189,23 +202,43 @@ export class CourseService {
     return rows.map((s) => ({ role: s.studentId === userId ? 'student' : 'tutor', lessonId: s.lessonId, bookingId: s.bookingId, status: s.status, stoppedAt: s.stoppedAt, note: s.note, createdAt: s.createdAt.toISOString() }));
   }
 
-  /** Names are first names only, as everywhere else between tutors and students. */
+  /**
+   * Names are first names only, as everywhere else between tutors and students.
+   * Which level is shown: the one the student chose; otherwise the level of their latest course lesson (and the next
+   * level once that one is all done); otherwise by their level (test or onboarding): A1 → Elementary, A2+ → Pre-Intermediate.
+   */
   private async path(studentId: string, viewerId: string) {
     const [person] = await this.db.select({ id: users.id, displayName: users.displayName }).from(users).where(eq(users.id, studentId));
-    const all = await this.db.select().from(courseLessons).where(eq(courseLessons.course, 'elementary')).orderBy(asc(courseLessons.position));
-    const byId = new Map(all.map((l) => [l.id, l]));
+    const [profile] = await this.db.select({ level: studentProfiles.level, course: studentProfiles.course }).from(studentProfiles).where(eq(studentProfiles.userId, studentId));
+    const every = await this.db.select().from(courseLessons).orderBy(asc(courseLessons.position));
+    const byId = new Map(every.map((l) => [l.id, l]));
     const steps: StepRow[] = await this.db.select().from(courseSteps).where(eq(courseSteps.studentId, studentId)).orderBy(desc(courseSteps.createdAt));
     const tutorIds = [...new Set(steps.map((s) => s.tutorId).filter((x): x is string => !!x))];
     const names = new Map(
       tutorIds.length ? (await this.db.select({ id: users.id, n: users.displayName }).from(users).where(inArray(users.id, tutorIds))).map((u) => [u.id, firstName(u.n)]) : [],
     );
     const done = new Set(steps.filter((s) => s.status === 'done').map((s) => s.lessonId));
-    const active = all.filter((l) => l.active);
+    const activeOf = (c: string) => every.filter((l) => l.course === c && l.active);
+    const levels = COURSE_LEVELS.filter((c) => activeOf(c.id).length > 0);
+    const chosen = profile?.course && levels.some((c) => c.id === profile.course) ? (profile.course as CourseId) : null;
 
+    let course: CourseId;
+    const latestCourse = steps.map((s) => byId.get(s.lessonId)?.course).find((c) => levels.some((x) => x.id === c)) as CourseId | undefined;
+    if (chosen) course = chosen;
+    else if (latestCourse) {
+      course = latestCourse;
+      // All done here → the next level, when there is one.
+      const i = levels.findIndex((c) => c.id === latestCourse);
+      if (activeOf(latestCourse).every((l) => done.has(l.id)) && levels[i + 1]) course = levels[i + 1]!.id;
+    } else course = (profile?.level && START_BY_LEVEL[profile.level]) || levels[0]?.id || 'elementary';
+    if (!levels.some((c) => c.id === course)) course = levels[0]?.id ?? 'elementary';
+
+    const active = activeOf(course);
     let next: { lesson: CourseLessonSummary; reason: 'start' | 'continue' | 'next' } | null = null;
-    const latest = steps[0];
+    const latest = steps.find((s) => byId.get(s.lessonId)?.course === course);
     if (!latest) {
-      if (active[0]) next = { lesson: summary(active[0]), reason: 'start' };
+      const pick = active.find((l) => !done.has(l.id));
+      if (pick) next = { lesson: summary(pick), reason: 'start' };
     } else if (latest.status === 'partial' && !done.has(latest.lessonId) && byId.get(latest.lessonId)?.active) {
       next = { lesson: summary(byId.get(latest.lessonId)!), reason: 'continue' };
     } else {
@@ -216,6 +249,8 @@ export class CourseService {
 
     return {
       student: { id: studentId, displayName: firstName(person?.displayName ?? '') },
+      course: { id: course, chosen: chosen !== null },
+      courses: levels.map((c) => ({ id: c.id, title: c.title, total: activeOf(c.id).length, doneCount: activeOf(c.id).filter((l) => done.has(l.id)).length })),
       total: active.length,
       doneCount: active.filter((l) => done.has(l.id)).length,
       next,
