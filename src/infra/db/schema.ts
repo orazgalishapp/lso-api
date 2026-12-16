@@ -742,6 +742,29 @@ export const lessonRatings = pgTable(
 );
 
 /**
+ * The student's practice quiz after a lesson (words and the mistakes marked in it). One row per lesson: the last and
+ * the best score; `missed` = what went wrong last time (to practise again).
+ */
+export const lessonQuizResults = pgTable(
+  'lesson_quiz_results',
+  {
+    bookingId: uuid('booking_id')
+      .primaryKey()
+      .references(() => bookings.id, { onDelete: 'cascade' }),
+    studentId: uuid('student_id')
+      .notNull()
+      .references(() => users.id),
+    score: integer('score').notNull(),
+    total: integer('total').notNull(),
+    bestScore: integer('best_score').notNull(),
+    attempts: integer('attempts').notNull().default(1),
+    missed: jsonb('missed').notNull().default([]),
+    ...timestamps,
+  },
+  (t) => [index('lesson_quiz_results_student_ix').on(t.studentId), check('lesson_quiz_results_score_ck', sql`${t.score} between 0 and ${t.total}`)],
+);
+
+/**
  * Every admin action (and every look at one person's details): who, what, when, from where.
  * Required because admins see other people's personal data. Vault: `10 Бэкенд/10 …`.
  */

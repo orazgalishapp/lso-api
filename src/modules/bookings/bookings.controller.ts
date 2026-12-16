@@ -7,7 +7,8 @@ import { SessionGuard } from '../auth/session.guard.js';
 import { RecordingsService } from './recordings.service.js';
 import { addNoteSchema, LessonNotesService } from './lesson-notes.service.js';
 import { z } from 'zod';
-import { BookingsService, cancelSchema, consentSchema, createBookingSchema, listSchema, rateSchema, rescheduleSchema, setPlanSchema } from './bookings.service.js';
+import { BookingsService, cancelSchema, consentSchema, createBookingSchema, listSchema, rateSchema,
+  quizSchema, rescheduleSchema, setPlanSchema } from './bookings.service.js';
 
 @Controller('v1/bookings')
 @UseGuards(SessionGuard)
@@ -71,6 +72,12 @@ export class BookingsController {
   @Put(':id/rating')
   rate(@Param('id') id: string, @Body() body: unknown, @Req() req: AppRequest) {
     return this.bookings.rate(req.auth!.userId, id, parseBody(rateSchema, body));
+  }
+
+  /** The student finished the lesson's practice quiz (words and marked mistakes). */
+  @Put(':id/quiz')
+  quiz(@Param('id') id: string, @Body() body: unknown, @Req() req: AppRequest) {
+    return this.bookings.saveQuiz(req.auth!.userId, id, parseBody(quizSchema, body));
   }
 
   /** The student: "I paid the tutor". */

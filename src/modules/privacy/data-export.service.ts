@@ -29,6 +29,7 @@ import {
   testAttempts,
   userMistakes,
   userWords,
+  lessonQuizResults,
   lessonRatings,
 } from '../../infra/db/schema.js';
 import { ChallengeService } from '../auth/challenge.service.js';
@@ -209,6 +210,17 @@ export class DataExportService {
           at: r.updatedAt,
         })),
       ),
+      'lesson_quizzes.json': json(
+        (await this.db.select().from(lessonQuizResults).where(eq(lessonQuizResults.studentId, userId))).map((q) => ({
+          lesson: q.bookingId,
+          score: q.score,
+          total: q.total,
+          bestScore: q.bestScore,
+          attempts: q.attempts,
+          missed: q.missed,
+          at: q.updatedAt,
+        })),
+      ),
     };
     // Learning: words, mistakes, level tests, practice days, AI usage (no texts are stored).
     const [words, mistakes, tests, days, ai, books, games, reports] = await Promise.all([
@@ -268,6 +280,7 @@ lesson_recordings.json — записи уроков (если оба согла
 lesson_notes.json — конспекты уроков: слова, ошибки, слайды и игры, которые отметил преподаватель, и когда.
 course_steps.json — путь по курсу: какие уроки платформы пройдены, где остановились и заметки преподавателя.
 lesson_ratings.json — оценки уроков: которые вы поставили (ученик) или получили (преподаватель).
+lesson_quizzes.json — квизы после уроков: результат, лучший результат, число попыток и что не получилось.
                          Само видео смотрите и скачивайте в «Мои уроки».
 my_words.json / my_mistakes.json / level_tests.json / practice_days.json — слова, ошибки, тесты уровня, минуты по дням.
 my_books.json          — ваши книги: истории и главы.
@@ -295,6 +308,7 @@ lesson_recordings.json — сабақ жазбалары (екеуі келіс�
 lesson_notes.json — сабақ конспектілері: мұғалім белгілеген сөздер, қателер, слайдтар мен ойындар және уақыты.
 course_steps.json — курс бойынша жол: платформаның қай сабақтары өтілді, қай жерде тоқтады және мұғалімнің жазбалары.
 lesson_ratings.json — сабақ бағалары: сіз қойған (оқушы) немесе алған (мұғалім).
+lesson_quizzes.json — сабақтан кейінгі квиздер: нәтиже, ең жақсы нәтиже, әрекет саны және не шықпады.
                          Бейненің өзін «Менің сабақтарым» бөлімінде көріп, жүктеп алыңыз.
 my_words.json / my_mistakes.json / level_tests.json / practice_days.json — сөздер, қателер, деңгей тесттері, күндік минуттар.
 my_books.json          — кітаптарыңыз: әңгімелер мен тараулар.

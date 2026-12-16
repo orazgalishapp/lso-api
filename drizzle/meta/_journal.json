@@ -127,6 +127,13 @@
       "when": 1797432522398,
       "tag": "0017_lesson_end_rating_reschedule",
       "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "7",
+      "when": 1797433581955,
+      "tag": "0018_lesson_quiz",
+      "breakpoints": true
     }
   ]
 }

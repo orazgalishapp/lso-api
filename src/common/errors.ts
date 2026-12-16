@@ -43,6 +43,7 @@ export const ERROR_CODES = [
   'too_early_to_finish',
   'too_late_to_reschedule',
   'rating_closed',
+  'lesson_not_completed',
 ] as const;
 export type ErrorCode = (typeof ERROR_CODES)[number];
 

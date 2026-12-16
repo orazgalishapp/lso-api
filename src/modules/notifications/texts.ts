@@ -42,6 +42,16 @@ export const notice: Record<string, (lang: Lang, v: NoticeVars) => Text> = {
     lang === 'kk'
       ? { subject: `UiLearn: сабақ болмайды — ${v.when}`, text: `UiLearn ${v.when} сабағын (${v.name}) болдырмады.${v.reason ? ` Себебі: ${v.reason}` : ''}\nСұрақтар болса, осы хатқа жауап беріңіз.${footer(lang, v.link)}` }
       : { subject: `UiLearn: урок отменён — ${v.when}`, text: `UiLearn отменил урок ${v.when} (${v.name}).${v.reason ? ` Причина: ${v.reason}` : ''}\nЕсли есть вопросы, ответьте на это письмо.${footer(lang, v.link)}` },
+  lesson_homework: (lang, v) =>
+    lang === 'kk'
+      ? {
+          subject: 'UiLearn: сабақ бойынша үй тапсырмасы',
+          text: `${v.when} сабағының сөздері мен қысқа квиз дайын (мұғалім: ${v.name}). 5 минут — және сөздер есте қалады.${footer(lang, v.link)}`,
+        }
+      : {
+          subject: 'UiLearn: домашнее задание по уроку',
+          text: `Слова урока с ${v.name} (${v.when}) и короткий квиз готовы. 5 минут — и слова запомнятся.${footer(lang, v.link)}`,
+        },
   booking_paid_marked: (lang, v) =>
     lang === 'kk'
       ? { subject: 'UiLearn: оқушы төлегенін белгіледі', text: `${v.name} ${v.when} сабағы үшін «Төледім» деп белгіледі. Kaspi-ді тексеріп, «Төлем алдым» басыңыз.${footer(lang, v.link)}` }

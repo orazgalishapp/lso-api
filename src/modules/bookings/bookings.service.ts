@@ -9,7 +9,7 @@ import { RateLimitService } from '../../common/rate-limit.service.js';
 import { CLOCK, DB } from '../../common/tokens.js';
 import { RULES } from '../../config/config.js';
 import { type Db, isExclusionViolation } from '../../infra/db/db.js';
-import { bookings, lessonPlans, lessonRatings, recordingConsents, tutorProfiles, userRoles, users } from '../../infra/db/schema.js';
+import { bookings, lessonPlans, lessonQuizResults, lessonRatings, recordingConsents, tutorProfiles, userMistakes, userRoles, users } from '../../infra/db/schema.js';
 import { type JoinTicket, LiveKitService } from '../video/livekit.service.js';
 import { LessonPlansService, type LessonPlanView, planView } from './lesson-plans.service.js';
 import { RecordingsService } from './recordings.service.js';
@@ -38,6 +38,27 @@ export const rateSchema = z.strictObject({
   tags: z.array(z.enum(RULES.ratings.tags)).max(RULES.ratings.tags.length).default([]),
   comment: z.string().trim().max(RULES.ratings.commentMax).default(''),
 });
+/** A finished practice quiz: the score, and what went wrong (mistakes with their topic feed the weak spots). */
+export const quizSchema = z
+  .strictObject({
+    score: z.number().int().min(0),
+    total: z.number().int().min(1).max(30),
+    missed: z
+      .array(
+        z.discriminatedUnion('kind', [
+          z.strictObject({ kind: z.literal('word'), en: z.string().trim().min(1).max(60), tr: z.string().trim().min(1).max(80) }),
+          z.strictObject({
+            kind: z.literal('mistake'),
+            tag: z.string().regex(/^[a-z0-9_]{2,40}$/),
+            wrong: z.string().trim().min(1).max(300),
+            right: z.string().trim().min(1).max(300),
+          }),
+        ]),
+      )
+      .max(30)
+      .default([]),
+  })
+  .refine((q) => q.score <= q.total, { message: 'score cannot be more than total', path: ['score'] });
 export const listSchema = z.strictObject({ when: z.enum(['upcoming', 'past']).default('upcoming') });
 
 type BookingRow = typeof bookings.$inferSelect;
@@ -64,6 +85,8 @@ export interface BookingView {
   /** The student's rating (both people see it). `canRate`: this student may rate or change it now. */
   rating: { stars: number; tags: string[]; comment: string; updatedAt: string } | null;
   canRate: boolean;
+  /** The student's practice quiz of this lesson (both see it). */
+  quiz: { score: number; total: number; bestScore: number; attempts: number; updatedAt: string } | null;
   cancelledAt: string | null;
   lateCancel: boolean;
   /**
@@ -87,6 +110,7 @@ const CANCELLED = ['cancelled_by_student', 'cancelled_by_tutor', 'cancelled_by_a
 export type BookingEvent =
   | { type: 'booking.created' | 'booking.cancelled' | 'booking.paid_marked' | 'booking.rated'; bookingId: string; actorId: string | null }
   | { type: 'booking.rescheduled'; bookingId: string; fromId: string; actorId: string }
+  | { type: 'booking.completed'; bookingId: string; actorId: string | null }
   | { type: 'tutor.strikes_alert'; tutorId: string; strikes: number };
 
 export interface LessonJoinTicket extends JoinTicket {
@@ -99,6 +123,10 @@ const firstName = (displayName: string) => displayName.trim().split(/\s+/)[0] ??
 
 function ratingView(r: typeof lessonRatings.$inferSelect | undefined): BookingView['rating'] {
   return r ? { stars: r.stars, tags: r.tags as string[], comment: r.comment, updatedAt: r.updatedAt.toISOString() } : null;
+}
+
+function quizView(q: typeof lessonQuizResults.$inferSelect | undefined): BookingView['quiz'] {
+  return q ? { score: q.score, total: q.total, bestScore: q.bestScore, attempts: q.attempts, updatedAt: q.updatedAt.toISOString() } : null;
 }
 
 export function roomWindow(b: { startsAt: Date; endsAt: Date }) {
@@ -252,6 +280,7 @@ export class BookingsService {
     if (done.length) {
       await this.recordings.sync(id);
       await this.livekit.endRoom(b.roomName);
+      if (status === 'completed') await this.onEvent({ type: 'booking.completed', bookingId: id, actorId: userId });
     }
     return this.get(userId, id);
   }
@@ -325,6 +354,39 @@ export class BookingsService {
       .values({ bookingId: id, studentId: b.studentId, tutorId: b.tutorId, stars: input.stars, tags, comment: input.comment, createdAt: now, updatedAt: now })
       .onConflictDoUpdate({ target: lessonRatings.bookingId, set: { stars: input.stars, tags, comment: input.comment, updatedAt: now } });
     if (!prev) await this.onEvent({ type: 'booking.rated', bookingId: id, actorId: userId });
+    return this.get(userId, id);
+  }
+
+  /**
+   * The student finished the lesson's practice quiz. Keeps the last and the best score. On the first try, the
+   * sentences the student got wrong go to their mistakes (topic → weak spots); later tries do not add them again.
+   */
+  async saveQuiz(userId: string, id: string, input: z.output<typeof quizSchema>): Promise<BookingView> {
+    const b = await this.own(userId, id);
+    if (this.roleIn(b, userId) !== 'student') throw new ApiError(403, 'forbidden', 'Only the student takes the quiz');
+    if (b.status !== 'completed') throw new ApiError(422, 'lesson_not_completed', 'The quiz opens after the lesson took place', { status: b.status });
+    const now = this.clock.now();
+    const [prev] = await this.db.select().from(lessonQuizResults).where(eq(lessonQuizResults.bookingId, id));
+    await this.db
+      .insert(lessonQuizResults)
+      .values({ bookingId: id, studentId: b.studentId, score: input.score, total: input.total, bestScore: input.score, missed: input.missed, createdAt: now, updatedAt: now })
+      .onConflictDoUpdate({
+        target: lessonQuizResults.bookingId,
+        set: {
+          score: input.score,
+          total: input.total,
+          bestScore: Math.max(prev?.bestScore ?? 0, input.score),
+          attempts: (prev?.attempts ?? 0) + 1,
+          missed: input.missed,
+          updatedAt: now,
+        },
+      });
+    const wrong = input.missed.flatMap((m) => (m.kind === 'mistake' ? [m] : []));
+    if (!prev && wrong.length) {
+      await this.db
+        .insert(userMistakes)
+        .values(wrong.map((m) => ({ userId: b.studentId, tag: m.tag, source: 'exercise', sourceId: id, wrong: m.wrong, right: m.right, markedBy: 'system', createdAt: now })));
+    }
     return this.get(userId, id);
   }
 
@@ -543,6 +605,7 @@ export class BookingsService {
       if (!done.length) continue;
       n += 1;
       if (status === 'no_show_tutor') await this.strikeCheck(b.tutorId);
+      if (status === 'completed') await this.onEvent({ type: 'booking.completed', bookingId: b.id, actorId: null });
     }
     return n;
   }
@@ -622,7 +685,7 @@ export class BookingsService {
     const otherIds = [...new Set(rows.map((b) => (b.studentId === userId ? b.tutorId : b.studentId)))];
     const planIds = [...new Set(rows.map((b) => b.planId).filter((p): p is string => !!p))];
     const tutorIds = [...new Set(rows.map((b) => b.tutorId))];
-    const [people, consents, plans, tutorRows, kaspiOk, ratings] = await Promise.all([
+    const [people, consents, plans, tutorRows, kaspiOk, ratings, quizzes] = await Promise.all([
       this.db.select({ id: users.id, displayName: users.displayName }).from(users).where(inArray(users.id, otherIds)),
       this.db.select().from(recordingConsents).where(inArray(recordingConsents.bookingId, ids)),
       planIds.length
@@ -642,6 +705,7 @@ export class BookingsService {
         .where(inArray(tutorProfiles.userId, tutorIds)),
       this.tutors.kaspiVisible(tutorIds),
       this.db.select().from(lessonRatings).where(inArray(lessonRatings.bookingId, ids)),
+      this.db.select().from(lessonQuizResults).where(inArray(lessonQuizResults.bookingId, ids)),
     ]);
     for (const t of tutorRows) if (!kaspiOk.has(t.userId)) t.kaspiPhone = null;
     const nameOf = new Map(people.map((p) => [p.id, firstName(p.displayName)]));
@@ -668,6 +732,7 @@ export class BookingsService {
         rescheduledFromId: b.rescheduledFromId,
         rating: ratingView(ratings.find((r) => r.bookingId === b.id)),
         canRate: myRole === 'student' && this.canRate(b),
+        quiz: quizView(quizzes.find((q) => q.bookingId === b.id)),
         cancelledAt: b.cancelledAt?.toISOString() ?? null,
         lateCancel: b.lateCancel,
         payment: this.paymentView(b, myRole, tutorRows.find((t) => t.userId === b.tutorId)),

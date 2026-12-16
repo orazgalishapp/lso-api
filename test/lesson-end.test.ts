@@ -1,6 +1,6 @@
-import { eq } from 'drizzle-orm';
+import { and, eq } from 'drizzle-orm';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
-import { bookings, notifications, tutorAvailabilityRules, tutorProfiles, userRoles } from '../src/infra/db/schema.js';
+import { bookings, notifications, userMistakes, tutorAvailabilityRules, tutorProfiles, userRoles } from '../src/infra/db/schema.js';
 import { BookingsService } from '../src/modules/bookings/bookings.service.js';
 import { LiveKitService } from '../src/modules/video/livekit.service.js';
 import { api, createTestApp, expectContract, freshPhone, lastCode, profile, sessionCookie, type TestApp } from './helpers.js';
@@ -177,5 +177,41 @@ describe('moving a lesson («Перенести»)', () => {
     goTo(b.startsAt, -11 * 3600);
     const late = await s.post(`/v1/bookings/${b.id}/reschedule`, { startsAt: new Date(new Date(b.startsAt).getTime() + 86400_000).toISOString() });
     expect(late.body.error.code).toBe('too_late_to_reschedule');
+  });
+});
+
+describe('lesson quiz (homework after the lesson)', () => {
+  it('a completed lesson queues the homework email; the student saves quiz results; first-try mistakes feed weak spots', async () => {
+    const s = await person();
+    const tu = await tutor();
+    const b = await book(s, tu.userId);
+    goTo(b.startsAt, 60);
+    await joined(b.id, tu.userId);
+    await joined(b.id, s.userId);
+    const early = await s.put(`/v1/bookings/${b.id}/quiz`, { score: 1, total: 2 });
+    expect(early.body.error.code).toBe('lesson_not_completed');
+    await tu.post(`/v1/bookings/${b.id}/notes`, { kind: 'mistake', wrong: 'He work', right: 'He works', tag: 'tenses' });
+    await tu.post(`/v1/bookings/${b.id}/finish`);
+
+    const [mail] = await t.db.select().from(notifications).where(eq(notifications.dedupeKey, `lesson_homework:${b.id}`));
+    expect(mail).toMatchObject({ userId: s.userId, kind: 'lesson_homework' });
+
+    expect((await tu.put(`/v1/bookings/${b.id}/quiz`, { score: 1, total: 2 })).status).toBe(403);
+    expect((await s.put(`/v1/bookings/${b.id}/quiz`, { score: 3, total: 2 })).status).toBe(400);
+
+    const missed = [
+      { kind: 'mistake', tag: 'tenses', wrong: 'He work', right: 'He works' },
+      { kind: 'word', en: 'always', tr: 'всегда' },
+    ];
+    const first = await s.put(`/v1/bookings/${b.id}/quiz`, { score: 6, total: 8, missed });
+    expectContract(first, 'put', '/v1/bookings/{bookingId}/quiz');
+    expect(first.body.quiz).toMatchObject({ score: 6, total: 8, bestScore: 6, attempts: 1 });
+    const again = await s.put(`/v1/bookings/${b.id}/quiz`, { score: 5, total: 8, missed });
+    expect(again.body.quiz).toMatchObject({ score: 5, bestScore: 6, attempts: 2 });
+    expect((await tu.get(`/v1/bookings/${b.id}`)).body.quiz).toMatchObject({ bestScore: 6 });
+
+    const added = await t.db.select().from(userMistakes).where(and(eq(userMistakes.userId, s.userId), eq(userMistakes.source, 'exercise')));
+    expect(added).toHaveLength(1);
+    expect(added[0]).toMatchObject({ tag: 'tenses', sourceId: b.id });
   });
 });

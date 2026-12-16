@@ -5,7 +5,7 @@ import type { Clock } from '../../common/clock.js';
 import { CLOCK, CONFIG, DB, EMAIL_SENDER } from '../../common/tokens.js';
 import { type AppConfig, RULES } from '../../config/config.js';
 import type { Db } from '../../infra/db/db.js';
-import { bookings, notifications, notificationSettings, tutorProfiles, userRoles, users } from '../../infra/db/schema.js';
+import { bookings, lessonNotes, notifications, notificationSettings, tutorProfiles, userRoles, users } from '../../infra/db/schema.js';
 import type { EmailSender, Lang } from '../../infra/messaging/senders.js';
 import { type BookingEvent, BookingsService } from '../bookings/bookings.service.js';
 import { type ComplaintEvent, ComplaintsService } from '../complaints/complaints.service.js';
@@ -28,6 +28,7 @@ const SETTING_OF: Record<string, keyof Settings | null> = {
   booking_cancelled: 'lessonUpdates',
   booking_rescheduled: 'lessonUpdates',
   booking_paid_marked: 'lessonUpdates',
+  lesson_homework: 'lessonUpdates',
   booking_cancelled_admin: null,
   lesson_reminder_24h: 'lessonReminders',
   lesson_reminder_1h: 'lessonReminders',
@@ -141,6 +142,11 @@ export class NotificationsService implements OnModuleInit {
       for (const u of [b.studentId, b.tutorId]) await this.enqueue(u, 'booking_cancelled_admin', `booking_cancelled_admin:${b.id}:${u}`, { bookingId: b.id });
     } else if (e.type === 'booking.cancelled') await this.enqueue(other, 'booking_cancelled', `booking_cancelled:${b.id}`, { bookingId: b.id });
     if (e.type === 'booking.rescheduled') await this.enqueue(b.tutorId, 'booking_rescheduled', `booking_rescheduled:${b.id}`, { bookingId: b.id, fromId: e.fromId });
+    // After a lesson: the student's homework (the lesson's words and a short quiz), a little later.
+    if (e.type === 'booking.completed') {
+      const later = new Date(this.clock.now().getTime() + 15 * 60_000);
+      await this.enqueue(b.studentId, 'lesson_homework', `lesson_homework:${b.id}`, { bookingId: b.id }, later);
+    }
     if (e.type === 'booking.paid_marked') await this.enqueue(b.tutorId, 'booking_paid_marked', `booking_paid_marked:${b.id}`, { bookingId: b.id });
   }
 
@@ -273,6 +279,16 @@ export class NotificationsService implements OnModuleInit {
       const otherId = b.studentId === u.id ? b.tutorId : b.studentId;
       const [o] = await this.db.select({ displayName: users.displayName }).from(users).where(eq(users.id, otherId));
       vars = { ...vars, name: firstName(o?.displayName ?? ''), when: localWhen(b.startsAt), reason: b.cancelReason ?? '' };
+    }
+    if (row.kind === 'lesson_homework' && p.bookingId) {
+      // Nothing to practise (no words or mistakes marked, no plan): no email.
+      const [b] = await this.db.select({ planId: bookings.planId }).from(bookings).where(eq(bookings.id, p.bookingId));
+      const [n] = await this.db
+        .select({ n: sql<number>`count(*)` })
+        .from(lessonNotes)
+        .where(and(eq(lessonNotes.bookingId, p.bookingId), inArray(lessonNotes.kind, ['word', 'mistake'])));
+      if (!b?.planId && !Number(n?.n ?? 0)) return null;
+      vars = { ...vars, link: `${site}/${lang}/app/lessons/practice?id=${p.bookingId}` };
     }
     if (p.fromId) {
       const [from] = await this.db.select({ startsAt: bookings.startsAt }).from(bookings).where(eq(bookings.id, p.fromId));
