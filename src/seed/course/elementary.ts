@@ -12,13 +12,17 @@ export const ELEMENTARY_MODULES: Record<string, { ru: string; kk: string }> = {
   "EL-02": {
     "ru": "Свободное время",
     "kk": "Бос уақыт"
+  },
+  "EL-03": {
+    "ru": "Учёба и общага",
+    "kk": "Оқу және жатақхана"
   }
 };
 
 export const ELEMENTARY_CHARACTERS = [
   {
     "name": "Dana",
-    "about": "Dana Seitkali, 19, university student in Almaty (lives in a dormitory), learning English, wants to study abroad. Birthday: 15 September. Long dark hair, brown eyes. Gets up at eight, goes to university, does her homework in the evening. Does not cook (she buys food). Likes music and coffee. Free time: goes swimming every Sunday, often listens to music (loves Dimash), never plays computer games, does not like running. Favourite singer: Dimash."
+    "about": "Dana Seitkali, 19, university student in Almaty (lives in a dormitory), learning English, wants to study abroad. Birthday: 15 September. Long dark hair, brown eyes. Gets up at eight, goes to university, does her homework in the evening. Does not cook (she buys food). Likes music and coffee. Free time: goes swimming every Sunday, often listens to music (loves Dimash), never plays computer games, does not like running. Favourite singer: Dimash. Lives in room 412 on the fourth floor of the university dormitory with her roommate Madina. In the room there are two beds, two desks, a big window and a small fridge; there is not a TV. The dormitory has a kitchen on every floor and a laundry in the basement, but there is not a gym. Rules: she has to be home by eleven and has to clean the room on Saturdays."
   },
   {
     "name": "Timur",
@@ -43,6 +47,10 @@ export const ELEMENTARY_CHARACTERS = [
   {
     "name": "Aliya",
     "about": "Dana's aunt, her mother's sister. Lives in Almaty, works in a bank. Has got two children, Dana's cousins: a son Arman (10) and a daughter Aruzhan (7)."
+  },
+  {
+    "name": "Madina",
+    "about": "Madina Nurlanovna Abenova, 19, Dana's roommate in the dormitory. From Taraz. Studies medicine, so she has to study a lot. Very tidy: her desk is always clean, Dana's desk is not. Gets up at six and goes running. Plays the dombra. Speaks Kazakh, Russian and a little English. Often cannot find her phone (it is usually under her pillow)."
   }
 ] as const;
 
@@ -3461,6 +3469,1210 @@ export const ELEMENTARY_LESSONS: unknown[] = [
     "lso_module_title": {
       "ru": "Свободное время",
       "kk": "Бос уақыт"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_EL_03_01",
+    "lso_module": "EL-03",
+    "lso_lesson": "EL-03-01",
+    "level": "A1",
+    "lesson_number": 19,
+    "title_en": "There Is a Desk in My Room",
+    "objective_ru": "Вы научитесь описывать свою комнату или квартиру: что в ней есть — «There is a desk», «There are two beds» — и где вы живёте.",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "There is [a desk] in my room",
+        "slot_values": [
+          "a bed",
+          "a desk",
+          "a chair",
+          "a window",
+          "a lamp",
+          "a wardrobe",
+          "a shelf",
+          "a fridge",
+          "a TV",
+          "a mirror",
+          "a carpet",
+          "a sofa"
+        ],
+        "l1_interference": {
+          "ru": "'In my room is a desk' / 'In my room there is…' word order calqued from 'В моей комнате есть…'. Also 'In my room have a desk' (from 'у меня есть'). Target: There is + a + noun + in my room.",
+          "kk": "'Менің бөлмемде үстел бар' -> 'In my room table bar' / 'My room has table'. Model: There is a desk in my room — 'бар' = 'there is'."
+        }
+      },
+      {
+        "chunk_en": "There are [two beds]",
+        "slot_values": [
+          "two beds",
+          "two desks",
+          "three chairs",
+          "some books",
+          "some pictures",
+          "some plants",
+          "a lot of clothes",
+          "some shelves"
+        ],
+        "l1_interference": {
+          "ru": "'There is two beds' — singular verb with plural noun. Count: one -> is, two or more -> are.",
+          "kk": "Kazakh has no plural agreement after numbers ('екі кереует') -> 'There is two bed'. Check both: are + plural -s."
+        }
+      },
+      {
+        "chunk_en": "I live in [a flat]",
+        "slot_values": [
+          "a flat",
+          "a house",
+          "a dormitory",
+          "a room",
+          "a big city",
+          "a small town",
+          "a village"
+        ],
+        "l1_interference": {
+          "ru": "'I live in flat' — missing article. Also 'I live at dormitory'. Target: in + a/the."
+        }
+      },
+      {
+        "chunk_en": "My room is [small]",
+        "slot_values": [
+          "small",
+          "big",
+          "light",
+          "dark",
+          "clean",
+          "untidy",
+          "nice",
+          "cold",
+          "warm"
+        ],
+        "semantic_note": "Recycles 'to be' + adjective; 'untidy' = not clean, things everywhere."
+      },
+      {
+        "chunk_en": "It has got [a big window]",
+        "slot_values": [
+          "a big window",
+          "a balcony",
+          "two rooms",
+          "a small kitchen",
+          "a nice view"
+        ],
+        "semantic_note": "Recycles 'has got' from block 0; both 'There is a balcony' and 'It has got a balcony' are correct — accept either."
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "a room"
+      },
+      {
+        "chunk_en": "a kitchen"
+      },
+      {
+        "chunk_en": "a bathroom"
+      },
+      {
+        "chunk_en": "a floor"
+      },
+      {
+        "chunk_en": "a dormitory"
+      },
+      {
+        "chunk_en": "a roommate"
+      },
+      {
+        "chunk_en": "furniture"
+      }
+    ],
+    "form_policy": "uncontracted_first",
+    "personal_facts": {
+      "used": [
+        "home"
+      ],
+      "fallback": {
+        "home": "if the student does not want to talk about their home, describe a dream room or Dana's room — every answer is fine"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": true,
+      "situation_constraint": "Describing a home or a room: a video call showing your room to a friend, looking for a roommate, an ad for a room to rent. The student describes their real room; if they prefer not to, a dream room or Dana's room."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Sam: Hi, Dana! Is this your room?",
+        "Dana: Yes, it is. It is small. There are two beds — one is Madina's.",
+        "Sam: There is a big window!",
+        "Dana: Yes, and there is a small fridge. But there is not a TV.",
+        "Sam: Where is your desk?",
+        "Dana: My desk is here. It is not very tidy!"
+      ],
+      "context_ru": "Дана по видеосвязи показывает Сэму свою комнату в общежитии в Алматы.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "a dormitory in Almaty",
+      "a flat in Astana",
+      "a carpet on the wall — a typical Kazakh home"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "Have you got a [brother / sister]?",
+        "from_lesson": "UIL_EL_00_05"
+      },
+      {
+        "chunk_en": "I really like [boxing]",
+        "from_lesson": "UIL_EL_02_01"
+      },
+      {
+        "chunk_en": "This is my [family member]",
+        "from_lesson": "UIL_EL_00_03"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about a/an, plural -s or 'to be'.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "В следующий раз — вопросы и отрицания: «Is there a gym?» — «No, there is not», «Are there any shops?».",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 15,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "Repairs in order: 'In my room is…', 'There is two beds', 'In my room have…', missing article. Do not teach 'some/any' yet beyond 'some books' as a fixed chunk — that is the next lesson."
+    },
+    "lso_module_title": {
+      "ru": "Учёба и общага",
+      "kk": "Оқу және жатақхана"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_EL_03_02",
+    "lso_module": "EL-03",
+    "lso_lesson": "EL-03-02",
+    "level": "A1",
+    "lesson_number": 20,
+    "title_en": "Is There a Gym?",
+    "objective_ru": "Вы научитесь спрашивать, что есть в здании или районе, и отвечать: «Is there a gym?» — «No, there is not», «Are there any shops?» — «Yes, there are some».",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "Is there [a gym]?",
+        "slot_values": [
+          "a library",
+          "a canteen",
+          "a gym",
+          "a kitchen",
+          "a laundry",
+          "a cafe",
+          "a shop",
+          "a lift",
+          "a car park",
+          "a computer room",
+          "a swimming pool"
+        ],
+        "l1_interference": {
+          "ru": "Question by intonation only: 'There is a gym?'. Target: Is there…? (swap).",
+          "kk": "'Спортзал бар ма?' -> 'Gym is there?' / 'There is gym?'. Model: Is there + a + place?"
+        }
+      },
+      {
+        "chunk_en": "Yes, there is. / No, there is not.",
+        "l1_interference": {
+          "ru": "'Yes, is' / 'No, there not' / 'Yes, there is a.' Short answer keeps 'there'. No contraction yet ('there isn't' later)."
+        }
+      },
+      {
+        "chunk_en": "Are there any [shops]?",
+        "slot_values": [
+          "shops",
+          "cafes",
+          "parks",
+          "computers",
+          "lifts",
+          "students from abroad",
+          "buses"
+        ],
+        "l1_interference": {
+          "ru": "'Is there any shops?' and 'Are there some shops?' in questions. Rule for now: questions and 'not' -> any; 'yes' sentences -> some.",
+          "kk": "Kazakh question particle 'ма/ме' sits at the end — learners keep 'there are' order: 'There are shops?'. Model: Are there any…?"
+        }
+      },
+      {
+        "chunk_en": "There are some [cafes]",
+        "slot_values": [
+          "cafes",
+          "shops",
+          "parks",
+          "trees",
+          "students"
+        ],
+        "semantic_note": "'some' = несколько, not translated as 'какие-то'."
+      },
+      {
+        "chunk_en": "There are not any [parks]",
+        "slot_values": [
+          "parks",
+          "shops",
+          "cafes",
+          "lifts",
+          "buses"
+        ],
+        "l1_interference": {
+          "ru": "'There are no any parks' (double negative from 'нет никаких'). Target: There are not any parks (or There are no parks — accept, but practise 'not any')."
+        }
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "near"
+      },
+      {
+        "chunk_en": "here"
+      },
+      {
+        "chunk_en": "in the building"
+      },
+      {
+        "chunk_en": "in the area"
+      },
+      {
+        "chunk_en": "the basement"
+      },
+      {
+        "chunk_en": "a lot of"
+      }
+    ],
+    "form_policy": "uncontracted_first",
+    "personal_facts": {
+      "used": [
+        "city"
+      ],
+      "fallback": {
+        "city": "if the student does not want to name their area, ask about a place they know well or about Dana's university"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": true,
+      "situation_constraint": "Asking about a building or an area: a new student asks about the dormitory, someone looks at a flat to rent, a tourist asks about a district. The student asks AND answers about their real area or building."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Timur: Is there a gym in your dormitory?",
+        "Dana: No, there is not. But there is a swimming pool near the university.",
+        "Timur: Are there any cafes?",
+        "Dana: Yes, there are some cafes. There is a canteen too.",
+        "Timur: Is there a kitchen?",
+        "Dana: Yes, there is a kitchen on every floor."
+      ],
+      "context_ru": "Тимур звонит Дане и расспрашивает, что есть в её общежитии и рядом с университетом.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "a dormitory near the university in Almaty",
+      "a new district in Astana",
+      "a basement laundry"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "There is [a desk] in my room",
+        "from_lesson": "UIL_EL_03_01"
+      },
+      {
+        "chunk_en": "Do you [like football]?",
+        "from_lesson": "UIL_EL_02_02"
+      },
+      {
+        "chunk_en": "I go [swimming]",
+        "from_lesson": "UIL_EL_02_01"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about question word order (Do you…?, Is he…?).",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "В следующий раз — где что лежит: «My phone is on the bed», «The keys are under the pillow».",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 15,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "Repairs: 'There is a gym?' (intonation only), 'Is there any shops?', 'There are no any…', short answers 'Yes, is'. Keep some/any to this simple rule; do not go into countable/uncountable (block 8)."
+    },
+    "lso_module_title": {
+      "ru": "Учёба и общага",
+      "kk": "Оқу және жатақхана"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_EL_03_03",
+    "lso_module": "EL-03",
+    "lso_lesson": "EL-03-03",
+    "level": "A1",
+    "lesson_number": 21,
+    "title_en": "My Phone Is on the Bed",
+    "objective_ru": "Вы научитесь говорить, где что находится: in, on, under, next to, behind, in front of, between — и спрашивать «Where is my…?».",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "Where is [my phone]?",
+        "slot_values": [
+          "my phone",
+          "my keys",
+          "my bag",
+          "my laptop",
+          "my book",
+          "my glasses",
+          "the remote",
+          "my headphones",
+          "my passport",
+          "my student card"
+        ],
+        "l1_interference": {
+          "ru": "'Where my phone?' — missing 'is'. Plural: 'Where is my keys?' -> Where are my keys?",
+          "kk": "'Телефоным қайда?' has no verb -> 'Where my phone?'. Model: Where + is + my + thing."
+        }
+      },
+      {
+        "chunk_en": "It is [on the bed]",
+        "slot_values": [
+          "on the bed",
+          "on the desk",
+          "in the bag",
+          "in the wardrobe",
+          "under the bed",
+          "under the pillow",
+          "next to the lamp",
+          "behind the door",
+          "in front of the window",
+          "between the books"
+        ],
+        "l1_interference": {
+          "ru": "'It is on bed' — missing 'the'. 'на столе' / 'в сумке': на -> on, в -> in. 'It is lying on the bed' is fine but not needed.",
+          "kk": "Kazakh endings (-да/-де, -тың астында) come after the noun -> 'bed on' / 'bed under'. Model: preposition first: on the bed, under the bed."
+        }
+      },
+      {
+        "chunk_en": "They are [under the pillow]",
+        "slot_values": [
+          "on the bed",
+          "on the desk",
+          "in the bag",
+          "in the wardrobe",
+          "under the bed",
+          "under the pillow",
+          "next to the lamp",
+          "behind the door",
+          "in front of the window",
+          "between the books"
+        ],
+        "semantic_note": "For plural things (keys, glasses, headphones): They are… 'glasses' and 'headphones' are always plural."
+      },
+      {
+        "chunk_en": "next to [the lamp]",
+        "slot_values": [
+          "the lamp",
+          "the window",
+          "the door",
+          "the bed",
+          "the fridge"
+        ],
+        "l1_interference": {
+          "ru": "'near with', 'next the lamp', 'next of'. Target: next to (рядом с)."
+        }
+      },
+      {
+        "chunk_en": "between [the books]",
+        "slot_values": [
+          "the books",
+          "the beds",
+          "the desk and the window",
+          "the fridge and the door"
+        ],
+        "semantic_note": "between = между двумя вещами; 'between the desk and the window'."
+      },
+      {
+        "chunk_en": "behind / in front of [the door]",
+        "slot_values": [
+          "the door",
+          "the sofa",
+          "the TV",
+          "the window",
+          "the wardrobe"
+        ],
+        "l1_interference": {
+          "ru": "'in front the door', 'before the door' (from 'перед'). Target: in front of. 'behind' = за, сзади."
+        }
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "Here it is!"
+      },
+      {
+        "chunk_en": "I cannot find…"
+      },
+      {
+        "chunk_en": "Look!"
+      },
+      {
+        "chunk_en": "a pillow"
+      },
+      {
+        "chunk_en": "a drawer"
+      },
+      {
+        "chunk_en": "everywhere"
+      }
+    ],
+    "form_policy": "uncontracted_first",
+    "personal_facts": {
+      "used": [
+        "home"
+      ],
+      "fallback": {
+        "home": "if the student does not want to talk about their room, play 'find the thing' in Dana and Madina's room"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": true,
+      "situation_constraint": "Looking for lost things: someone cannot find their keys before leaving, a friend helps on the phone, describing where things are in a picture or in your room. The student says where things really are in their room or on their desk."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Madina: Dana, where is my phone?",
+        "Dana: I do not know. Is it on your desk?",
+        "Madina: No, it is not. My desk is clean!",
+        "Dana: Is it under your pillow? It is always under your pillow.",
+        "Madina: Yes! Here it is! Where are my keys?",
+        "Dana: They are on the fridge, next to my coffee."
+      ],
+      "context_ru": "Утро в общежитии: Мадина опаздывает и не может найти телефон и ключи, Дана помогает.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "a dormitory room in Almaty",
+      "a dombra on the wall",
+      "a student card"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "There are [two beds]",
+        "from_lesson": "UIL_EL_03_01"
+      },
+      {
+        "chunk_en": "These are my [things]",
+        "from_lesson": "UIL_EL_00_04"
+      },
+      {
+        "chunk_en": "I always [drink tea in the morning]",
+        "from_lesson": "UIL_EL_02_04"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about 'the', 'is/are' or this/these.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "В следующий раз — университет и дорога: «The library is next to the canteen», «Go straight on and turn left».",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 15,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "Repairs: missing 'is' in 'Where my phone?', missing 'the', preposition after the noun (KZ), 'in front the door', 'next the'. Use the student's real desk/room or a quick 'find it' game; 6 prepositions are enough."
+    },
+    "lso_module_title": {
+      "ru": "Учёба и общага",
+      "kk": "Оқу және жатақхана"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_EL_03_04",
+    "lso_module": "EL-03",
+    "lso_lesson": "EL-03-04",
+    "level": "A1",
+    "lesson_number": 22,
+    "title_en": "The Library Is Next to the Canteen",
+    "objective_ru": "Вы научитесь спрашивать дорогу и объяснять, как пройти: «Excuse me, where is the library?» — «Go straight on and turn left. It is on the right».",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "Excuse me, where is [the library]?",
+        "slot_values": [
+          "the library",
+          "the canteen",
+          "the gym",
+          "the main building",
+          "the bus stop",
+          "the dormitory",
+          "the cafe",
+          "room 205",
+          "the toilets",
+          "the lift"
+        ],
+        "l1_interference": {
+          "ru": "'Sorry, where library?' — missing 'is' and 'the'. 'Excuse me' to start, 'Sorry' after a mistake.",
+          "kk": "'Кешіріңіз, кітапхана қайда?' -> 'Excuse me, library where?'. Model: where is the + place."
+        }
+      },
+      {
+        "chunk_en": "Go straight on",
+        "l1_interference": {
+          "ru": "'Go straight' is fine; 'Go forward' / 'Go direct' — understandable but not natural. Model: Go straight on."
+        }
+      },
+      {
+        "chunk_en": "Turn [left]",
+        "slot_values": [
+          "left",
+          "right",
+          "left at the cafe",
+          "right at the bus stop"
+        ],
+        "l1_interference": {
+          "ru": "'Turn to left', 'Turn on the left' (from 'поверните налево'). Target: Turn left — no 'to', no 'the'."
+        }
+      },
+      {
+        "chunk_en": "It is on the [left]",
+        "slot_values": [
+          "left",
+          "right",
+          "first floor",
+          "second floor",
+          "third floor"
+        ],
+        "semantic_note": "'on the left' (справа/слева от вас) vs 'turn left' (повернуть). British: ground floor = first floor in Kazakhstan — mention only if the student is confused."
+      },
+      {
+        "chunk_en": "It is opposite [the canteen]",
+        "slot_values": [
+          "the canteen",
+          "the main building",
+          "the bus stop",
+          "the park",
+          "the gym"
+        ],
+        "l1_interference": {
+          "ru": "'opposite to the canteen', 'opposite of'. Target: opposite + place (напротив)."
+        }
+      },
+      {
+        "chunk_en": "It is next to [the gym]",
+        "semantic_note": "Recycles 'next to' from the previous lesson, now for buildings.",
+        "slot_values": [
+          "the library",
+          "the canteen",
+          "the gym",
+          "the main building",
+          "the bus stop",
+          "the dormitory",
+          "the cafe",
+          "room 205",
+          "the toilets",
+          "the lift"
+        ]
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "the corridor"
+      },
+      {
+        "chunk_en": "the stairs"
+      },
+      {
+        "chunk_en": "the entrance"
+      },
+      {
+        "chunk_en": "Thank you very much!"
+      },
+      {
+        "chunk_en": "You are welcome."
+      },
+      {
+        "chunk_en": "It is not far."
+      }
+    ],
+    "form_policy": "uncontracted_first",
+    "personal_facts": {
+      "used": [
+        "city"
+      ],
+      "fallback": {
+        "city": "if the student does not want to describe their real streets, use a simple map of Dana's university"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": true,
+      "situation_constraint": "Asking for and giving directions: a guest on a university campus, a new colleague in an office building, a tourist near a famous place. Use a simple map (Assel describes it in words) or the student's real building or street."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Sam: Excuse me, where is the library?",
+        "A student: Go straight on and turn left. It is on the right, next to the canteen.",
+        "Sam: Thank you! And where is room 205?",
+        "Dana: Sam! Hi! Room 205 is on the second floor, opposite the lift.",
+        "Sam: Is there a cafe?",
+        "Dana: Yes, there is. It is in the main building. Come on, I am hungry!"
+      ],
+      "context_ru": "Сэм в командировке в Алматы и приходит в университет Даны на встречу английского клуба. Он ищет нужную аудиторию.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "a university in Almaty",
+      "the main building",
+      "a bus stop near the campus"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "Is there [a gym]?",
+        "from_lesson": "UIL_EL_03_02"
+      },
+      {
+        "chunk_en": "It is [on the bed]",
+        "from_lesson": "UIL_EL_03_03"
+      },
+      {
+        "chunk_en": "Come to [our club]!",
+        "from_lesson": "UIL_EL_02_06"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about prepositions (in/on/at) or imperatives.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "В следующий раз — обязанности и правила: «I have to study», «She does not have to work».",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 15,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "Repairs: 'Turn to left', 'Go forward', missing 'is/the', 'opposite to'. Map is described by Assel in short words (voice) or shown as a simple list in chat; never ask the student to look at a real map app."
+    },
+    "lso_module_title": {
+      "ru": "Учёба и общага",
+      "kk": "Оқу және жатақхана"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_EL_03_05",
+    "lso_module": "EL-03",
+    "lso_lesson": "EL-03-05",
+    "level": "A1",
+    "lesson_number": 23,
+    "title_en": "I Have to Study",
+    "objective_ru": "Вы научитесь говорить о правилах и обязанностях: «I have to get up early», «I do not have to work», «Do you have to…?», «She has to…».",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "I have to [study a lot]",
+        "slot_values": [
+          "study a lot",
+          "get up early",
+          "clean the room",
+          "be home by eleven",
+          "wear a uniform",
+          "work on Saturdays",
+          "cook for my family",
+          "take the bus",
+          "pay for the room",
+          "speak English at work"
+        ],
+        "l1_interference": {
+          "ru": "'I must to study' / 'I have study' / 'I should study' for 'я должен'. Target: have to + verb (no -s, no -ing).",
+          "kk": "'Оқуым керек' -> 'I need study' / 'Study is need'. Model: I have to + verb."
+        }
+      },
+      {
+        "chunk_en": "She has to [be home by eleven]",
+        "slot_values": [
+          "study a lot",
+          "get up early",
+          "clean the room",
+          "be home by eleven",
+          "wear a uniform",
+          "work on Saturdays",
+          "cook for my family",
+          "take the bus",
+          "pay for the room",
+          "speak English at work"
+        ],
+        "l1_interference": {
+          "ru": "'She have to' — the -s again (block 1). 'She has to studies' — -s only once, on 'has'."
+        }
+      },
+      {
+        "chunk_en": "I do not have to [work on Saturdays]",
+        "slot_values": [
+          "study a lot",
+          "get up early",
+          "clean the room",
+          "be home by eleven",
+          "wear a uniform",
+          "work on Saturdays",
+          "cook for my family",
+          "take the bus",
+          "pay for the room",
+          "speak English at work"
+        ],
+        "l1_interference": {
+          "ru": "'I have not to work' / 'I must not work' (= запрещено!). 'do not have to' = не нужно, можно не делать. Check the meaning: не обязан vs нельзя.",
+          "kk": "'Жұмыс істеуім керек емес' -> 'I have to not work'. Model: I do not have to + verb."
+        }
+      },
+      {
+        "chunk_en": "Do you have to [wear a uniform]?",
+        "slot_values": [
+          "study a lot",
+          "get up early",
+          "clean the room",
+          "be home by eleven",
+          "wear a uniform",
+          "work on Saturdays",
+          "cook for my family",
+          "take the bus",
+          "pay for the room",
+          "speak English at work"
+        ],
+        "l1_interference": {
+          "ru": "'Have you to wear…?' / 'You have to wear?'. Target: Do you have to…? — Yes, I do / No, I do not (like block 2)."
+        }
+      },
+      {
+        "chunk_en": "Does she have to [cook]?",
+        "slot_values": [
+          "cook",
+          "study a lot",
+          "get up early",
+          "pay for the room",
+          "work"
+        ],
+        "semantic_note": "Recycles Does she…? from block 2; 'Does she has to' is the typical error."
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "a rule"
+      },
+      {
+        "chunk_en": "the dormitory rules"
+      },
+      {
+        "chunk_en": "every day"
+      },
+      {
+        "chunk_en": "on weekdays"
+      },
+      {
+        "chunk_en": "by eleven o'clock"
+      },
+      {
+        "chunk_en": "It is OK."
+      }
+    ],
+    "form_policy": "uncontracted_first",
+    "personal_facts": {
+      "used": [
+        "daily_routine",
+        "profession"
+      ],
+      "fallback": {
+        "daily_routine": "if the student does not want to talk about their duties, talk about Dana's or Madina's dormitory rules",
+        "profession": "if the student does not work or study, talk about duties at home"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": true,
+      "situation_constraint": "Rules and duties: dormitory or office rules, a new job or school, comparing life now and before. The student talks about their real duties at work, at university or at home; a little humour about annoying rules is welcome."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Sam: Do you have to be home early, Dana?",
+        "Dana: Yes, I do. I have to be home by eleven. It is a dormitory rule!",
+        "Sam: And Madina?",
+        "Dana: She has to study a lot — she studies medicine. And she has to get up at six.",
+        "Sam: Do you have to clean the room?",
+        "Dana: Yes, on Saturdays. But I do not have to cook — there is a canteen!"
+      ],
+      "context_ru": "После встречи клуба Сэм и Дана говорят о правилах общежития и жизни студентов.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "dormitory rules: home by eleven",
+      "medicine students study a lot",
+      "a canteen at the university"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "She works in [a school]",
+        "from_lesson": "UIL_EL_01_02"
+      },
+      {
+        "chunk_en": "Does he [play chess]?",
+        "from_lesson": "UIL_EL_02_02"
+      },
+      {
+        "chunk_en": "I do not [cook]",
+        "from_lesson": "UIL_EL_01_04"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about -s (she has), do/does or 'must to'.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "Последний урок блока: экскурсия по общежитию для новых студентов — всё вместе: there is, где что, как пройти и правила.",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 15,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "Repairs: 'I must to', 'She have to', 'I have not to', confusion do-not-have-to vs must-not (meaning check first, rule R3a). 'must' is passive only; do not teach 'mustn't' — that comes later."
+    },
+    "lso_module_title": {
+      "ru": "Учёба и общага",
+      "kk": "Оқу және жатақхана"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_EL_03_06",
+    "lso_module": "EL-03",
+    "lso_lesson": "EL-03-06",
+    "level": "A1",
+    "lesson_number": 24,
+    "title_en": "Welcome to Our Dorm!",
+    "objective_ru": "Повторение блока: вы проведёте «экскурсию» по своему дому, общежитию или офису — что там есть, где что находится, как пройти и какие правила.",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "Welcome to [our dormitory]!",
+        "slot_values": [
+          "our dormitory",
+          "my flat",
+          "our office",
+          "my house",
+          "our school"
+        ],
+        "l1_interference": {
+          "ru": "'Welcome in our…' (from 'добро пожаловать в'). Target: Welcome to…"
+        }
+      },
+      {
+        "chunk_en": "On the [first] floor there is [a kitchen]",
+        "slot_values": [
+          "first",
+          "second",
+          "third",
+          "fourth",
+          "a kitchen",
+          "a laundry",
+          "a computer room",
+          "a cafe"
+        ],
+        "l1_interference": {
+          "ru": "'On the first floor is a kitchen' — 'there' dropped again. Target: On the … floor there is…",
+          "kk": "'Бірінші қабатта ас үй бар' -> 'First floor kitchen there is'. Model: On the + first + floor + there is."
+        }
+      },
+      {
+        "chunk_en": "There is [a kitchen] / There are [two lifts]",
+        "semantic_note": "Review of lesson 1–2; check is/are agreement.",
+        "slot_values": [
+          "a library",
+          "a canteen",
+          "a gym",
+          "a kitchen",
+          "a laundry",
+          "a cafe",
+          "a shop",
+          "a lift",
+          "a car park",
+          "a computer room",
+          "a swimming pool"
+        ]
+      },
+      {
+        "chunk_en": "The [laundry] is [in the basement]",
+        "slot_values": [
+          "laundry",
+          "kitchen",
+          "gym",
+          "library",
+          "in the basement",
+          "next to the lift",
+          "opposite the stairs",
+          "on the left"
+        ],
+        "semantic_note": "Review of prepositions and directions (lessons 3–4)."
+      },
+      {
+        "chunk_en": "You have to [be home by eleven]",
+        "slot_values": [
+          "study a lot",
+          "get up early",
+          "clean the room",
+          "be home by eleven",
+          "wear a uniform",
+          "work on Saturdays",
+          "cook for my family",
+          "take the bus",
+          "pay for the room",
+          "speak English at work"
+        ],
+        "semantic_note": "Review of have to; 'You do not have to…' for things that are free/optional."
+      },
+      {
+        "chunk_en": "Is there [a gym]? / Where is [the kitchen]?",
+        "semantic_note": "The student also ASKS — Assel plays a new student or a guest.",
+        "slot_values": [
+          "a library",
+          "a canteen",
+          "a gym",
+          "a kitchen",
+          "a laundry",
+          "a cafe",
+          "a shop",
+          "a lift",
+          "a car park",
+          "a computer room",
+          "a swimming pool"
+        ]
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "a tour"
+      },
+      {
+        "chunk_en": "a new student"
+      },
+      {
+        "chunk_en": "a guest"
+      },
+      {
+        "chunk_en": "the basement"
+      },
+      {
+        "chunk_en": "Any questions?"
+      },
+      {
+        "chunk_en": "Have a nice day!"
+      }
+    ],
+    "form_policy": "uncontracted_first",
+    "personal_facts": {
+      "used": [
+        "home",
+        "workplace"
+      ],
+      "fallback": {
+        "home": "if the student does not want to describe their home, give a tour of Dana's dormitory",
+        "workplace": "if the student does not work, give a tour of their home or school"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": true,
+      "situation_constraint": "A short tour for a newcomer: a new student in a dormitory, a new colleague in an office, a guest in a flat. The student is the guide first (describes places, where things are, rules), then the newcomer who asks questions. Real places preferred."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Dana: Hi! Welcome to our dormitory! I am Dana and this is Madina.",
+        "Madina: On the first floor there is a cafe. The laundry is in the basement.",
+        "Dana: There is a kitchen on every floor. Our room is on the fourth floor.",
+        "Madina: You have to be home by eleven. And you have to clean your room on Saturdays.",
+        "Dana: You do not have to cook — the canteen is next to the main building.",
+        "Madina: Any questions?"
+      ],
+      "context_ru": "Дана и Мадина снимают короткое видео-экскурсию по общежитию для новых студентов из-за границы — на английском.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "a dormitory in Almaty",
+      "students from abroad in Kazakhstan",
+      "a kitchen on every floor"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "There are not any [parks]",
+        "from_lesson": "UIL_EL_03_02"
+      },
+      {
+        "chunk_en": "Turn [left]",
+        "from_lesson": "UIL_EL_03_04"
+      },
+      {
+        "chunk_en": "I have to [study a lot]",
+        "from_lesson": "UIL_EL_03_05"
+      },
+      {
+        "chunk_en": "We meet every [Saturday] at [ten]",
+        "from_lesson": "UIL_EL_02_06"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use the student's top weak areas from blocks 1–3.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "Блок «Учёба и общага» закончен! Дальше — «Той и выходные»: «I am wearing a dress», «We are meeting on Saturday», «Can you dance?».",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 15,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "Review lesson: no new grammar. Two roles: student as guide, then as newcomer. Collect 2–3 repeated errors for closing_memory. Keep the tour to 3–4 places; quality over quantity."
+    },
+    "lso_module_title": {
+      "ru": "Учёба и общага",
+      "kk": "Оқу және жатақхана"
     }
   }
 ];
