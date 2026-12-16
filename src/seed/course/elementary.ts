@@ -24,21 +24,25 @@ export const ELEMENTARY_MODULES: Record<string, { ru: string; kk: string }> = {
   "EL-05": {
     "ru": "Казахстан: природа",
     "kk": "Қазақстан: табиғат"
+  },
+  "EL-06": {
+    "ru": "Город вечером",
+    "kk": "Кешкі қала"
   }
 };
 
 export const ELEMENTARY_CHARACTERS = [
   {
     "name": "Dana",
-    "about": "Dana Seitkali, 19, university student in Almaty (lives in a dormitory), learning English, wants to study abroad. Birthday: 15 September. Long dark hair, brown eyes. Gets up at eight, goes to university, does her homework in the evening. Does not cook (she buys food). Likes music and coffee. Free time: goes swimming every Sunday, often listens to music (loves Dimash), never plays computer games, does not like running. Favourite singer: Dimash. Lives in room 412 on the fourth floor of the university dormitory with her roommate Madina. In the room there are two beds, two desks, a big window and a small fridge; there is not a TV. The dormitory has a kitchen on every floor and a laundry in the basement, but there is not a gym. Rules: she has to be home by eleven and has to clean the room on Saturdays. Can swim very well and can sing a little; cannot play the dombra. For her grandmother's 70th birthday той she is wearing a long blue dress. Loves the mountains near Almaty; her favourite place is Big Almaty Lake. She thinks the mountains are more beautiful than the steppe."
+    "about": "Dana Seitkali, 19, university student in Almaty (lives in a dormitory), learning English, wants to study abroad. Birthday: 15 September. Long dark hair, brown eyes. Gets up at eight, goes to university, does her homework in the evening. Does not cook (she buys food). Likes music and coffee. Free time: goes swimming every Sunday, often listens to music (loves Dimash), never plays computer games, does not like running. Favourite singer: Dimash. Lives in room 412 on the fourth floor of the university dormitory with her roommate Madina. In the room there are two beds, two desks, a big window and a small fridge; there is not a TV. The dormitory has a kitchen on every floor and a laundry in the basement, but there is not a gym. Rules: she has to be home by eleven and has to clean the room on Saturdays. Can swim very well and can sing a little; cannot play the dombra. For her grandmother's 70th birthday той she is wearing a long blue dress. Loves the mountains near Almaty; her favourite place is Big Almaty Lake. She thinks the mountains are more beautiful than the steppe. Last Sunday she and Madina were at the Dimash concert in Almaty: it was amazing. After the concert they could not find a taxi, so they walked home; they arrived at the dormitory at midnight."
   },
   {
     "name": "Timur",
-    "about": "Dana's brother, 26, software developer in an office in Astana. Tall, short dark hair, glasses. Birthday: 8 March. Gets up at seven, goes to work at nine, comes home at seven. Likes coffee and boxing, does not like football, does not cook. Free time: does boxing at the gym three times a week (Mondays, Wednesdays, Fridays), watches boxing on TV, sometimes plays chess with Sam, never goes to bed early. Lives in a flat in Astana with a friend. Favourite boxer: Gennady Golovkin. Can play chess very well; cannot sing and cannot dance very well. At the той he is wearing a black suit and a white shirt. Thinks Burabay is the most beautiful place in Kazakhstan; he goes there every summer with friends."
+    "about": "Dana's brother, 26, software developer in an office in Astana. Tall, short dark hair, glasses. Birthday: 8 March. Gets up at seven, goes to work at nine, comes home at seven. Likes coffee and boxing, does not like football, does not cook. Free time: does boxing at the gym three times a week (Mondays, Wednesdays, Fridays), watches boxing on TV, sometimes plays chess with Sam, never goes to bed early. Lives in a flat in Astana with a friend. Favourite boxer: Gennady Golovkin. Can play chess very well; cannot sing and cannot dance very well. At the той he is wearing a black suit and a white shirt. Thinks Burabay is the most beautiful place in Kazakhstan; he goes there every summer with friends. Last night he played chess online with a friend and watched boxing. He often forgets to charge his phone, so people leave messages with Sam."
   },
   {
     "name": "Sam",
-    "about": "Sam Carter, 30, British, from Manchester. Has lived in Astana for one year; works with Timur. Does not speak Kazakh, speaks a little Russian. Likes plov and football. Has got one sister in Manchester. Free time: plays football every Saturday morning in a park in Astana with a team of friends; he and Timur are starting an English speaking club in a cafe. Hates shopping. Lives alone in a flat in Astana. Favourite band: Coldplay. Always drinks tea with milk in the morning (very British). Cannot dance, but he is learning the kara zhorga (a Kazakh dance) for the той; can cook a little (only pasta). Timur invites him to grandmother Gulnar's 70th birthday той in Shymkent. At the той he is wearing a grey suit and a blue tie. Has never been to Burabay or to the mountains; would like to see a snow leopard and the Charyn Canyon. Thinks Astana is colder than Manchester in winter."
+    "about": "Sam Carter, 30, British, from Manchester. Has lived in Astana for one year; works with Timur. Does not speak Kazakh, speaks a little Russian. Likes plov and football. Has got one sister in Manchester. Free time: plays football every Saturday morning in a park in Astana with a team of friends; he and Timur are starting an English speaking club in a cafe. Hates shopping. Lives alone in a flat in Astana. Favourite band: Coldplay. Always drinks tea with milk in the morning (very British). Cannot dance, but he is learning the kara zhorga (a Kazakh dance) for the той; can cook a little (only pasta). Timur invites him to grandmother Gulnar's 70th birthday той in Shymkent. At the той he is wearing a grey suit and a blue tie. Has never been to Burabay or to the mountains; would like to see a snow leopard and the Charyn Canyon. Thinks Astana is colder than Manchester in winter. At grandmother Gulnar's той he danced the kara zhorga — very badly, but everybody laughed and clapped. Last night he stayed at home and cooked pasta."
   },
   {
     "name": "Saule",
@@ -58,7 +62,7 @@ export const ELEMENTARY_CHARACTERS = [
   },
   {
     "name": "Madina",
-    "about": "Madina Nurlanovna Abenova, 19, Dana's roommate in the dormitory. From Taraz. Studies medicine, so she has to study a lot. Very tidy: her desk is always clean, Dana's desk is not. Gets up at six and goes running. Plays the dombra. Speaks Kazakh, Russian and a little English. Often cannot find her phone (it is usually under her pillow). Can play the dombra very well and can sing; plays at the той. Likes Dimash too; she and Dana are going to his concert in Almaty."
+    "about": "Madina Nurlanovna Abenova, 19, Dana's roommate in the dormitory. From Taraz. Studies medicine, so she has to study a lot. Very tidy: her desk is always clean, Dana's desk is not. Gets up at six and goes running. Plays the dombra. Speaks Kazakh, Russian and a little English. Often cannot find her phone (it is usually under her pillow). Can play the dombra very well and can sing; plays at the той. Likes Dimash too; she and Dana are going to his concert in Almaty. At the concert she could not find her phone — it was in her bag. She recorded a video of the concert for her mother in Taraz."
   }
 ] as const;
 
@@ -7263,6 +7267,1274 @@ export const ELEMENTARY_LESSONS: unknown[] = [
     "lso_module_title": {
       "ru": "Казахстан: природа",
       "kk": "Қазақстан: табиғат"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_EL_06_01",
+    "lso_module": "EL-06",
+    "lso_lesson": "EL-06-01",
+    "level": "A1",
+    "lesson_number": 37,
+    "title_en": "I Was at Home Last Night",
+    "objective_ru": "Вы научитесь говорить, где вы были: «I was at home last night», «We were at a cafe yesterday», «It was great».",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "I was [at home] [last night]",
+        "slot_values": [
+          "at home",
+          "at work",
+          "at the cinema",
+          "at a cafe",
+          "at a concert",
+          "at the theatre",
+          "at the gym",
+          "at a restaurant",
+          "in the park",
+          "at university",
+          "at a той",
+          "at my friend's flat",
+          "yesterday",
+          "last night",
+          "last weekend",
+          "last Sunday",
+          "on Saturday",
+          "yesterday evening",
+          "two days ago"
+        ],
+        "l1_interference": {
+          "ru": "'I was go to the cinema' / 'I was in cinema yesterday' — 'был' + verb is a calque. 'Where I was' = place only: I was at the cinema. 'Yesterday I am at home' — present by mistake.",
+          "kk": "'Кеше үйде болдым' -> 'Yesterday home I was' / 'I was home in'. Model: I was + at home + last night (place, then time)."
+        }
+      },
+      {
+        "chunk_en": "He was [at work] [yesterday]",
+        "slot_values": [
+          "at home",
+          "at work",
+          "at the cinema",
+          "at a cafe",
+          "at a concert",
+          "at the theatre",
+          "at the gym",
+          "at a restaurant",
+          "in the park",
+          "at university",
+          "at a той",
+          "at my friend's flat",
+          "yesterday",
+          "last night",
+          "last weekend",
+          "last Sunday",
+          "on Saturday",
+          "yesterday evening",
+          "two days ago"
+        ],
+        "semantic_note": "I / he / she / it -> was."
+      },
+      {
+        "chunk_en": "We were [at a cafe] [on Saturday]",
+        "slot_values": [
+          "at home",
+          "at work",
+          "at the cinema",
+          "at a cafe",
+          "at a concert",
+          "at the theatre",
+          "at the gym",
+          "at a restaurant",
+          "in the park",
+          "at university",
+          "at a той",
+          "at my friend's flat",
+          "yesterday",
+          "last night",
+          "last weekend",
+          "last Sunday",
+          "on Saturday",
+          "yesterday evening",
+          "two days ago"
+        ],
+        "l1_interference": {
+          "ru": "'We was' — you / we / they -> were. Count the people: one -> was, more -> were."
+        }
+      },
+      {
+        "chunk_en": "It was [great]",
+        "slot_values": [
+          "great",
+          "amazing",
+          "boring",
+          "fun",
+          "very loud",
+          "too long",
+          "expensive",
+          "cold"
+        ],
+        "l1_interference": {
+          "ru": "'It was very interesting' fine; 'Was great' — the subject 'it' is needed in English.",
+          "kk": "'Керемет болды' has no subject -> 'Was great'. Model: It was great."
+        }
+      },
+      {
+        "chunk_en": "[last night] / [yesterday] / [last weekend]",
+        "slot_values": [
+          "yesterday",
+          "last night",
+          "last weekend",
+          "last Sunday",
+          "on Saturday",
+          "yesterday evening",
+          "two days ago"
+        ],
+        "l1_interference": {
+          "ru": "'in last weekend', 'at yesterday', 'the last night'. last / yesterday take no preposition and no 'the'."
+        }
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "the past"
+      },
+      {
+        "chunk_en": "last"
+      },
+      {
+        "chunk_en": "ago"
+      },
+      {
+        "chunk_en": "a concert hall"
+      },
+      {
+        "chunk_en": "a club"
+      },
+      {
+        "chunk_en": "busy"
+      },
+      {
+        "chunk_en": "tired"
+      }
+    ],
+    "form_policy": "uncontracted_first",
+    "personal_facts": {
+      "used": [
+        "weekend"
+      ],
+      "fallback": {
+        "weekend": "if the student does not want to talk about their weekend, talk about Dana and Madina's concert evening"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": true,
+      "situation_constraint": "Talking about where people were: Monday-morning chat at work or university, a friend who called when you were busy, a family member asking where you were. The student says where they really were yesterday and last weekend."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Timur: Hi, Dana! Where were you on Sunday? I called you!",
+        "Dana: I was at the Dimash concert with Madina!",
+        "Timur: Was it good?",
+        "Dana: It was amazing! We were at the concert hall from seven to eleven.",
+        "Timur: And I was at home. It was boring!"
+      ],
+      "context_ru": "В понедельник Тимур звонит Дане: в воскресенье она не отвечала на звонки — была на концерте Димаша.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "a Dimash concert in Almaty",
+      "a Sunday evening in Almaty",
+      "a cafe on Abay Avenue"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "What do you do at the weekend?",
+        "from_lesson": "UIL_EL_02_03"
+      },
+      {
+        "chunk_en": "I am [cooking]",
+        "from_lesson": "UIL_EL_04_02"
+      },
+      {
+        "chunk_en": "What do you think of [Dimash]?",
+        "from_lesson": "UIL_EL_02_05"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about am/is/are vs was/were or prepositions.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "В следующий раз — вопросы о прошлом: «Were you at the concert?» — «Yes, I was», «Where were you?».",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 15,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "Only was/were + place + time; no other past verbs yet. IRREGULAR VERBS ARE NOT TAUGHT YET (block 7): if the student needs one (went, saw, had…), give it once as a word, accept it, do not drill it, and do not mark '-ed' mistakes on it ('goed') as errors beyond modelling the right form. Repairs: 'I was go', 'We was', 'Was great', 'in last weekend'."
+    },
+    "lso_module_title": {
+      "ru": "Город вечером",
+      "kk": "Кешкі қала"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_EL_06_02",
+    "lso_module": "EL-06",
+    "lso_lesson": "EL-06-02",
+    "level": "A1",
+    "lesson_number": 38,
+    "title_en": "Were You at the Concert?",
+    "objective_ru": "Вы научитесь спрашивать о прошлом и отвечать: «Were you at the concert?» — «Yes, I was / No, I was not», «Where were you?», «How was it?».",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "Where were you [last night]?",
+        "slot_values": [
+          "yesterday",
+          "last night",
+          "last weekend",
+          "last Sunday",
+          "on Saturday",
+          "yesterday evening",
+          "two days ago"
+        ],
+        "l1_interference": {
+          "ru": "'Where you were?' / 'Where was you?'. Target: Where + were + you?",
+          "kk": "'Кеше қайда болдыңыз?' -> 'Yesterday where you were?'. Model: Where were you yesterday? (time at the end)."
+        }
+      },
+      {
+        "chunk_en": "Were you [at the concert]?",
+        "slot_values": [
+          "at home",
+          "at work",
+          "at the cinema",
+          "at a cafe",
+          "at a concert",
+          "at the theatre",
+          "at the gym",
+          "at a restaurant",
+          "in the park",
+          "at university",
+          "at a той",
+          "at my friend's flat",
+          "at the concert",
+          "at the той"
+        ],
+        "l1_interference": {
+          "ru": "'You were at the concert?' (intonation only) / 'Did you was…?'. Target: Were you…?"
+        }
+      },
+      {
+        "chunk_en": "Yes, I was. / No, I was not.",
+        "l1_interference": {
+          "ru": "'Yes, I were' / 'No, I wasn't' (contraction later). After 'Were you…?' the answer is 'I was'."
+        }
+      },
+      {
+        "chunk_en": "How was [the concert]?",
+        "slot_values": [
+          "the concert",
+          "the film",
+          "your weekend",
+          "the той",
+          "the party",
+          "your day"
+        ],
+        "semantic_note": "Answer with 'It was [great]' from the last lesson."
+      },
+      {
+        "chunk_en": "I was not [at work] [on Monday]",
+        "slot_values": [
+          "at home",
+          "at work",
+          "at the cinema",
+          "at a cafe",
+          "at a concert",
+          "at the theatre",
+          "at the gym",
+          "at a restaurant",
+          "in the park",
+          "at university",
+          "at a той",
+          "at my friend's flat",
+          "yesterday",
+          "last night",
+          "last weekend",
+          "last Sunday",
+          "on Saturday",
+          "yesterday evening",
+          "two days ago"
+        ],
+        "l1_interference": {
+          "ru": "'I didn't was at work' / 'I not was'. Target: was not."
+        }
+      },
+      {
+        "chunk_en": "Was [the film] [good]?",
+        "slot_values": [
+          "the film",
+          "the food",
+          "the music",
+          "the party",
+          "good",
+          "long",
+          "expensive",
+          "fun"
+        ],
+        "semantic_note": "Third person question; answer Yes, it was / No, it was not."
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "Really?"
+      },
+      {
+        "chunk_en": "Lucky you!"
+      },
+      {
+        "chunk_en": "the weekend"
+      },
+      {
+        "chunk_en": "a party"
+      },
+      {
+        "chunk_en": "the food"
+      }
+    ],
+    "form_policy": "uncontracted_first",
+    "personal_facts": {
+      "used": [
+        "weekend"
+      ],
+      "fallback": {
+        "weekend": "use Dana's concert or Sam's той"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": true,
+      "situation_constraint": "Asking about someone's past weekend or evening: colleagues on Monday, a parent asking a teenager, friends comparing weekends. The student asks AND answers with real information."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Sam: Timur, were you at the той on Saturday? Of course you were!",
+        "Timur: Yes, I was. And you were there too!",
+        "Sam: How was my kara zhorga?",
+        "Timur: It was… very funny!",
+        "Sam: Was your grandmother happy?",
+        "Timur: Yes, she was. It was a great той."
+      ],
+      "context_ru": "Сэм и Тимур в офисе вспоминают той бабушки Гульнар.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "a той in Shymkent",
+      "Monday morning at the office",
+      "the kara zhorga"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "I was [at home] [last night]",
+        "from_lesson": "UIL_EL_06_01"
+      },
+      {
+        "chunk_en": "Are you [free] [on Friday evening]?",
+        "from_lesson": "UIL_EL_04_03"
+      },
+      {
+        "chunk_en": "Yes, I am",
+        "from_lesson": "UIL_EL_00_02"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about question word order or short answers.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "В следующий раз — что вы могли и не могли: «I could swim when I was five», «I could not find a taxi».",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 15,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "Group by role (R12): questions first, then answers. IRREGULAR VERBS ARE NOT TAUGHT YET (block 7): if the student needs one (went, saw, had…), give it once as a word, accept it, do not drill it, and do not mark '-ed' mistakes on it ('goed') as errors beyond modelling the right form. Repairs: 'Where you were?', 'Did you was…?', 'Yes, I were', 'I not was'."
+    },
+    "lso_module_title": {
+      "ru": "Город вечером",
+      "kk": "Кешкі қала"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_EL_06_03",
+    "lso_module": "EL-06",
+    "lso_lesson": "EL-06-03",
+    "level": "A1",
+    "lesson_number": 39,
+    "title_en": "I Could Not Sleep",
+    "objective_ru": "Вы научитесь говорить, что могли и не могли в прошлом: «When I was five, I could swim», «I could not find a taxi», «Could you…?».",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "When I was [five], I could [swim]",
+        "slot_values": [
+          "five",
+          "six",
+          "ten",
+          "a child",
+          "at school",
+          "swim",
+          "read",
+          "ride a bike",
+          "speak Kazakh",
+          "play the dombra",
+          "dance",
+          "cook"
+        ],
+        "l1_interference": {
+          "ru": "'When I was five, I can swim' — tense mix. Past: could. 'When I was child' — missing a.",
+          "kk": "'Бес жасымда жүзе алатынмын' -> 'In five years I can swim'. Model: When I was five, I could swim."
+        }
+      },
+      {
+        "chunk_en": "I could not [find a taxi]",
+        "slot_values": [
+          "find a taxi",
+          "sleep",
+          "find my phone",
+          "hear the music",
+          "call you",
+          "open the door",
+          "finish my work"
+        ],
+        "l1_interference": {
+          "ru": "'I couldn't to find', 'I could not found' — after could: the base verb, no 'to', no past form. Contraction couldn't is passive."
+        }
+      },
+      {
+        "chunk_en": "She could [speak Kazakh] very well",
+        "slot_values": [
+          "swim",
+          "read",
+          "ride a bike",
+          "speak Kazakh",
+          "play the dombra",
+          "dance",
+          "cook",
+          "speak English",
+          "play the dombra"
+        ],
+        "semantic_note": "Recycles 'very well' from lesson 28; could never takes -s."
+      },
+      {
+        "chunk_en": "Could you [swim] when you were [a child]?",
+        "slot_values": [
+          "swim",
+          "read",
+          "ride a bike",
+          "speak Kazakh",
+          "play the dombra",
+          "dance",
+          "cook",
+          "a child",
+          "ten",
+          "at school"
+        ],
+        "l1_interference": {
+          "ru": "'Did you could…?' / 'You could swim?'. Target: Could you…? Answers: Yes, I could / No, I could not."
+        }
+      },
+      {
+        "chunk_en": "Yes, I could. / No, I could not."
+      },
+      {
+        "chunk_en": "It was [too loud], so I could not [hear the music]",
+        "slot_values": [
+          "great",
+          "amazing",
+          "boring",
+          "fun",
+          "very loud",
+          "too long",
+          "expensive",
+          "cold",
+          "find a taxi",
+          "sleep",
+          "find my phone",
+          "hear the music",
+          "call you",
+          "open the door",
+          "finish my work"
+        ],
+        "semantic_note": "'so' = поэтому; joins a reason and a result."
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "when I was young"
+      },
+      {
+        "chunk_en": "a child"
+      },
+      {
+        "chunk_en": "so"
+      },
+      {
+        "chunk_en": "because"
+      },
+      {
+        "chunk_en": "all night"
+      }
+    ],
+    "form_policy": "uncontracted_first",
+    "personal_facts": {
+      "used": [
+        "interests"
+      ],
+      "fallback": {
+        "interests": "talk about the characters as children or about Sam at the той"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": true,
+      "situation_constraint": "Talking about abilities in the past and small problems: what you could do as a child, a bad evening (could not find a taxi, could not sleep, could not hear). The student uses real memories; light humour is welcome."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Madina: The concert was amazing, but after it we could not find a taxi!",
+        "Dana: So we walked home. I could not sleep — my feet!",
+        "Madina: And I could not find my phone. It was in my bag!",
+        "Dana: When I was ten, I could walk all day. Not now!"
+      ],
+      "context_ru": "Утром после концерта Дана и Мадина рассказывают друг другу, как добирались домой.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "no taxi after a big concert in Almaty",
+      "a long walk home at night",
+      "a dormitory at midnight"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "I can [swim]",
+        "from_lesson": "UIL_EL_04_04"
+      },
+      {
+        "chunk_en": "I cannot [sing]",
+        "from_lesson": "UIL_EL_04_04"
+      },
+      {
+        "chunk_en": "Where is [my phone]?",
+        "from_lesson": "UIL_EL_03_03"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about can/cannot or 'to' after verbs.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "В следующий раз — прошедшее время обычных глаголов: «We watched a film», «I cooked dinner».",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 15,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "could = past of can (ability) only; 'Could you…?' as a polite request is passive. IRREGULAR VERBS ARE NOT TAUGHT YET (block 7): if the student needs one (went, saw, had…), give it once as a word, accept it, do not drill it, and do not mark '-ed' mistakes on it ('goed') as errors beyond modelling the right form. 'walked' and 'was' are the only other past forms used. Repairs: 'I can' in the past, 'could not found', 'Did you could…?'."
+    },
+    "lso_module_title": {
+      "ru": "Город вечером",
+      "kk": "Кешкі қала"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_EL_06_04",
+    "lso_module": "EL-06",
+    "lso_lesson": "EL-06-04",
+    "level": "A1",
+    "lesson_number": 40,
+    "title_en": "We Watched a Film",
+    "objective_ru": "Вы научитесь рассказывать, что делали вчера: «I watched a film», «We cooked dinner», «I stayed at home», — правильные глаголы с -ed.",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "Yesterday I [watched a film]",
+        "slot_values": [
+          "watched a film",
+          "walked in the park",
+          "played chess",
+          "cooked dinner",
+          "visited my parents",
+          "stayed at home",
+          "talked to my friend",
+          "listened to music",
+          "danced",
+          "called my mother",
+          "worked late",
+          "studied"
+        ],
+        "l1_interference": {
+          "ru": "'Yesterday I watch a film' — no past ending. Also 'I was watched' (из «я был… смотрел»): was + verb is wrong here. Target: verb + -ed, no was.",
+          "kk": "'Кеше фильм көрдім' -> 'Yesterday I film watch'. Model: Yesterday I watched a film: verb + ed, then the thing."
+        }
+      },
+      {
+        "chunk_en": "We [cooked dinner] [last night]",
+        "slot_values": [
+          "watched a film",
+          "walked in the park",
+          "played chess",
+          "cooked dinner",
+          "visited my parents",
+          "stayed at home",
+          "talked to my friend",
+          "listened to music",
+          "danced",
+          "called my mother",
+          "worked late",
+          "studied",
+          "yesterday",
+          "last night",
+          "last weekend",
+          "last Sunday",
+          "on Saturday",
+          "yesterday evening",
+          "two days ago"
+        ],
+        "semantic_note": "-ed is the same for all people: I / he / we / they watched."
+      },
+      {
+        "chunk_en": "She [visited her parents]",
+        "slot_values": [
+          "visited her parents",
+          "called her mother",
+          "worked late",
+          "studied",
+          "stayed at home",
+          "danced"
+        ],
+        "l1_interference": {
+          "ru": "'She visiteds' / 'She was visited'. Past: no -s. study -> studied (y -> ied); stay -> stayed."
+        }
+      },
+      {
+        "chunk_en": "I [stayed at home] and [listened to music]",
+        "slot_values": [
+          "watched a film",
+          "walked in the park",
+          "played chess",
+          "cooked dinner",
+          "visited my parents",
+          "stayed at home",
+          "talked to my friend",
+          "listened to music",
+          "danced",
+          "called my mother",
+          "worked late",
+          "studied"
+        ],
+        "semantic_note": "Two verbs joined by 'and': both in the past."
+      },
+      {
+        "chunk_en": "[Two days] ago I [called my mother]",
+        "slot_values": [
+          "Two days",
+          "Three days",
+          "A week",
+          "An hour",
+          "watched a film",
+          "walked in the park",
+          "played chess",
+          "cooked dinner",
+          "visited my parents",
+          "stayed at home",
+          "talked to my friend",
+          "listened to music",
+          "danced",
+          "called my mother",
+          "worked late",
+          "studied"
+        ],
+        "l1_interference": {
+          "ru": "'Before two days' / 'two days before' (из «два дня назад»). Target: two days ago (ago at the end of the time)."
+        }
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "ago"
+      },
+      {
+        "chunk_en": "all day"
+      },
+      {
+        "chunk_en": "late"
+      },
+      {
+        "chunk_en": "early"
+      },
+      {
+        "chunk_en": "and then"
+      },
+      {
+        "chunk_en": "What did you do?"
+      }
+    ],
+    "form_policy": "uncontracted_first",
+    "personal_facts": {
+      "used": [
+        "daily_routine"
+      ],
+      "fallback": {
+        "daily_routine": "if the student does not want to talk about yesterday, talk about Sam's and Timur's evening"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": true,
+      "situation_constraint": "Telling what you did yesterday or last weekend: small talk on Monday, a diary, a parent asking a student. The student uses real activities; Assel offers regular verbs for them."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Dana: What about you, Timur? Last night?",
+        "Timur: I stayed at home. I played chess online and watched boxing.",
+        "Dana: And Sam?",
+        "Timur: Sam cooked pasta. Again! He called me at ten and talked about the той.",
+        "Dana: Ha! He danced very well!",
+        "Timur: Very badly! But everybody laughed and clapped."
+      ],
+      "context_ru": "Дана звонит Тимуру: она была на концерте, а что делали вечером Тимур и Сэм?",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "playing chess online",
+      "watching boxing (Gennady Golovkin)",
+      "calling your mother in the evening"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "In the evening I [cook dinner]",
+        "from_lesson": "UIL_EL_01_03"
+      },
+      {
+        "chunk_en": "She watches [TV]",
+        "from_lesson": "UIL_EL_01_02"
+      },
+      {
+        "chunk_en": "I was [at home] [last night]",
+        "from_lesson": "UIL_EL_06_01"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about -s endings or present vs past.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "В следующий раз — рассказ по порядку: «First we walked in the park, then we danced, after that…».",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 15,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "Regular verbs only. IRREGULAR VERBS ARE NOT TAUGHT YET (block 7): if the student needs one (went, saw, had…), give it once as a word, accept it, do not drill it, and do not mark '-ed' mistakes on it ('goed') as errors beyond modelling the right form. Pronunciation (voice): model the three endings watched /t/, played /d/, visited /ɪd/ — do not explain rules. Repairs: 'Yesterday I watch', 'I was watched', 'She visiteds', 'before two days'."
+    },
+    "lso_module_title": {
+      "ru": "Город вечером",
+      "kk": "Кешкі қала"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_EL_06_05",
+    "lso_module": "EL-06",
+    "lso_lesson": "EL-06-05",
+    "level": "A1",
+    "lesson_number": 41,
+    "title_en": "First We Walked, Then We Danced",
+    "objective_ru": "Вы научитесь рассказывать о вечере по порядку: «First we walked in the park, then we danced, after that we talked in a cafe. Finally we arrived home at midnight».",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "First, we [walked in the park]",
+        "slot_values": [
+          "watched a film",
+          "walked in the park",
+          "played chess",
+          "cooked dinner",
+          "visited my parents",
+          "stayed at home",
+          "talked to my friend",
+          "listened to music",
+          "danced",
+          "called my mother",
+          "worked late",
+          "studied",
+          "walked in the park",
+          "arrived at the cafe",
+          "waited for the bus"
+        ],
+        "l1_interference": {
+          "ru": "'At first we walked' — 'at first' means 'вначале (а потом всё изменилось)'. For a sequence: First, …",
+          "kk": "'Алдымен саябақта серуендедік' -> 'First park we walked'. Model: First, we walked in the park."
+        }
+      },
+      {
+        "chunk_en": "Then we [danced]",
+        "slot_values": [
+          "watched a film",
+          "walked in the park",
+          "played chess",
+          "cooked dinner",
+          "visited my parents",
+          "stayed at home",
+          "talked to my friend",
+          "listened to music",
+          "danced",
+          "called my mother",
+          "worked late",
+          "studied"
+        ]
+      },
+      {
+        "chunk_en": "After that, we [talked in a cafe]",
+        "slot_values": [
+          "watched a film",
+          "walked in the park",
+          "played chess",
+          "cooked dinner",
+          "visited my parents",
+          "stayed at home",
+          "talked to my friend",
+          "listened to music",
+          "danced",
+          "called my mother",
+          "worked late",
+          "studied",
+          "talked in a cafe",
+          "listened to music"
+        ],
+        "l1_interference": {
+          "ru": "'After we talked' (without 'that') changes the meaning. Target: After that, …"
+        }
+      },
+      {
+        "chunk_en": "Finally, we [arrived home] at [midnight]",
+        "slot_values": [
+          "arrived home",
+          "arrived at the dormitory",
+          "walked home",
+          "midnight",
+          "eleven",
+          "half past ten"
+        ],
+        "l1_interference": {
+          "ru": "'arrived to home' / 'arrived in home'. Target: arrived home (no preposition) / arrived at the dormitory."
+        }
+      },
+      {
+        "chunk_en": "It was a [great] evening!",
+        "slot_values": [
+          "great",
+          "amazing",
+          "boring",
+          "fun",
+          "very loud",
+          "too long",
+          "expensive",
+          "cold"
+        ],
+        "semantic_note": "Closing comment; recycles It was…"
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "an evening"
+      },
+      {
+        "chunk_en": "a story"
+      },
+      {
+        "chunk_en": "midnight"
+      },
+      {
+        "chunk_en": "the end"
+      },
+      {
+        "chunk_en": "What happened then?"
+      },
+      {
+        "chunk_en": "What did you do?"
+      }
+    ],
+    "form_policy": "uncontracted_first",
+    "personal_facts": {
+      "used": [
+        "weekend"
+      ],
+      "fallback": {
+        "weekend": "tell Dana and Madina's concert evening together"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": true,
+      "situation_constraint": "Telling the story of an evening or a day in order: a message to a friend, a short story for the English club, telling a parent about a celebration. The student tells a real evening (or a planned one as if it happened) using First, Then, After that, Finally."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Dana: First, we waited for Madina's mother's call. Then we walked to the concert hall.",
+        "Madina: After that, we listened to Dimash for three hours!",
+        "Dana: Then we could not find a taxi, so we walked home.",
+        "Madina: Finally, we arrived at the dormitory at midnight.",
+        "Dana: It was a great evening!"
+      ],
+      "context_ru": "Дана и Мадина записывают для английского клуба короткий рассказ «Наш вечер на концерте».",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "an evening in Almaty",
+      "walking home after a concert",
+      "the English speaking club"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "Yesterday I [watched a film]",
+        "from_lesson": "UIL_EL_06_04"
+      },
+      {
+        "chunk_en": "I could not [find a taxi]",
+        "from_lesson": "UIL_EL_06_03"
+      },
+      {
+        "chunk_en": "It is half past [seven]",
+        "from_lesson": "UIL_EL_00_06"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about -ed or word order.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "Последний урок блока: телефонное сообщение — «Can I leave a message?», «I will tell him» — и рассказ о прошлом вечере.",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 15,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "Sequencers only with past regular verbs, was/were and could. IRREGULAR VERBS ARE NOT TAUGHT YET (block 7): if the student needs one (went, saw, had…), give it once as a word, accept it, do not drill it, and do not mark '-ed' mistakes on it ('goed') as errors beyond modelling the right form. Repairs: 'At first' for a sequence, 'After we…', 'arrived to home'."
+    },
+    "lso_module_title": {
+      "ru": "Город вечером",
+      "kk": "Кешкі қала"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_EL_06_06",
+    "lso_module": "EL-06",
+    "lso_lesson": "EL-06-06",
+    "level": "A1",
+    "lesson_number": 42,
+    "title_en": "Can I Leave a Message?",
+    "objective_ru": "Вы научитесь оставлять и принимать сообщение по телефону и предлагать помощь: «Can I leave a message?», «He is not here», «I will tell him», «I will call you back», — и коротко рассказать, что было вчера.",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "Can I speak to [Timur], please?",
+        "slot_values": [
+          "Timur",
+          "Dana",
+          "Sam",
+          "the manager",
+          "your mother"
+        ],
+        "l1_interference": {
+          "ru": "'Can I speak with Timur?' (fine, passive) / 'Give me Timur' (from «дайте Тимура») — too direct. Target: Can I speak to …, please?"
+        }
+      },
+      {
+        "chunk_en": "Sorry, he is not here. He was [at work] [yesterday] too.",
+        "slot_values": [
+          "at home",
+          "at work",
+          "at the cinema",
+          "at a cafe",
+          "at a concert",
+          "at the theatre",
+          "at the gym",
+          "at a restaurant",
+          "in the park",
+          "at university",
+          "at a той",
+          "at my friend's flat",
+          "yesterday",
+          "last night",
+          "last weekend",
+          "last Sunday",
+          "on Saturday",
+          "yesterday evening",
+          "two days ago"
+        ],
+        "semantic_note": "Review of was/were in a real situation."
+      },
+      {
+        "chunk_en": "Can I leave a message?",
+        "l1_interference": {
+          "ru": "'Can I give a message?' / 'Can I leave message?'. Target: leave a message."
+        }
+      },
+      {
+        "chunk_en": "I will [tell him]",
+        "slot_values": [
+          "tell him",
+          "tell her",
+          "call you back",
+          "give him the message",
+          "help you",
+          "send you the address"
+        ],
+        "l1_interference": {
+          "ru": "'I will to tell him' / 'I tell him' for an offer. will + verb, no 'to'. Contraction I'll is passive.",
+          "kk": "'Айтамын' -> 'I tell him' for a promise. Model: I will tell him — a promise or an offer."
+        },
+        "semantic_note": "will ONLY for offers and promises made now; future plans stay with -ing (block 4); predictions are block 10."
+      },
+      {
+        "chunk_en": "Please tell him [I called]",
+        "slot_values": [
+          "I called",
+          "Sam called",
+          "the concert was amazing",
+          "I could not come"
+        ],
+        "semantic_note": "Recycles past forms inside the message."
+      },
+      {
+        "chunk_en": "Thank you! Bye!"
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "a message"
+      },
+      {
+        "chunk_en": "back"
+      },
+      {
+        "chunk_en": "Just a moment."
+      },
+      {
+        "chunk_en": "Who is calling?"
+      },
+      {
+        "chunk_en": "the phone is off"
+      },
+      {
+        "chunk_en": "What did you do?"
+      }
+    ],
+    "form_policy": "uncontracted_first",
+    "personal_facts": {
+      "used": [
+        "name"
+      ],
+      "fallback": {
+        "name": "use only the student's first name in the role-play; never a phone number"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": true,
+      "situation_constraint": "Phone calls where the person is not there: calling a friend's flat, an office, a family member. The student leaves a message about something that happened (past), and also takes a message and offers help with 'I will…'. Never use real phone numbers or addresses."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Dana: Hello, can I speak to Timur, please?",
+        "Sam: Sorry, Dana, he is not here. His phone is off — again!",
+        "Dana: Can I leave a message?",
+        "Sam: Of course. I will tell him.",
+        "Dana: Please tell him I called. The concert was amazing, and I recorded a video for Mum.",
+        "Sam: OK! I will tell him tonight.",
+        "Dana: Thank you! Bye!"
+      ],
+      "context_ru": "Дана звонит Тимуру, у Тимура опять сел телефон, и трубку берёт Сэм.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "a phone that is always off",
+      "a video from a concert for Mum",
+      "calling a brother in Astana from Almaty"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "First, we [walked in the park]",
+        "from_lesson": "UIL_EL_06_05"
+      },
+      {
+        "chunk_en": "Where were you [last night]?",
+        "from_lesson": "UIL_EL_06_02"
+      },
+      {
+        "chunk_en": "Would you like [some tea]?",
+        "from_lesson": "UIL_EL_05_04"
+      },
+      {
+        "chunk_en": "Thank you for your help!",
+        "from_lesson": "UIL_EL_05_05"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use the student's top weak areas from blocks 4–6.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "Блок «Город вечером» закончен! Дальше — «Известные люди Казахстана»: неправильные глаголы — «went», «saw», «had» — и вопросы «Did you…?».",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 15,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "Last lesson of the block: phone language + 'I will' for offers + review of was/were, could, -ed in the message. IRREGULAR VERBS ARE NOT TAUGHT YET (block 7): if the student needs one (went, saw, had…), give it once as a word, accept it, do not drill it, and do not mark '-ed' mistakes on it ('goed') as errors beyond modelling the right form. PRIVACY: no phone numbers, addresses or surnames in the role-play. Repairs: 'Give me Timur', 'leave message', 'I will to tell'."
+    },
+    "lso_module_title": {
+      "ru": "Город вечером",
+      "kk": "Кешкі қала"
     }
   }
 ];
