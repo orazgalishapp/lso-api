@@ -53,7 +53,7 @@ export interface ChallengeView {
   codeLength: number;
   expiresInSec: number;
   resendAfterSec: number;
-  /** Only when DEV_SHOW_CODES is on (local testing, never in production). */
+  /** Only when DEV_SHOW_CODES is on, and the address is in DEV_CODE_EMAILS when that list is set. */
   devCode?: string;
 }
 
@@ -131,7 +131,7 @@ export class ChallengeService {
     };
     await this.save(record);
     await this.deliver(record, code, input.ip, input.userId ?? null, input.substituteEmail);
-    return this.withDevCode(this.view(record), code);
+    return this.withDevCode(record, code);
   }
 
   async resend(challengeId: string, ip: string, captchaToken?: string): Promise<ChallengeView> {
@@ -148,7 +148,7 @@ export class ChallengeService {
     record.resendAt = now + RULES.otp.resendAfterSec * 1000;
     await this.save(record);
     await this.deliver(record, code, ip, null);
-    return this.withDevCode(this.view(record), code);
+    return this.withDevCode(record, code);
   }
 
   /** `purposes`: which kinds this endpoint accepts; others look like an unknown challenge (and stay unused). */
@@ -269,8 +269,16 @@ export class ChallengeService {
     return JSON.parse(raw) as ChallengeRecord;
   }
 
-  private withDevCode(view: ChallengeView, code: string | null): ChallengeView {
-    return this.config.DEV_SHOW_CODES && code ? { ...view, devCode: code } : view;
+  private withDevCode(record: ChallengeRecord, code: string | null): ChallengeView {
+    const view = this.view(record);
+    if (!this.config.DEV_SHOW_CODES || !code) return view;
+    const list = this.config.DEV_CODE_EMAILS;
+    if (list.length > 0) {
+      if (record.channel !== 'email') return view;
+      const to = record.destination.toLowerCase();
+      if (!list.some((e) => (e.startsWith('@') ? to.endsWith(e) : to === e))) return view;
+    }
+    return { ...view, devCode: code };
   }
 
   private view(r: ChallengeRecord): ChallengeView {

@@ -152,7 +152,7 @@ describe('AI lesson builder (fake provider)', () => {
 });
 
 describe('AI settings', () => {
-  const base = { DATABASE_URL: 'postgres://x', REDIS_URL: 'redis://x', OTP_PEPPER: 'p'.repeat(40) };
+  const base = { NODE_ENV: 'development', DATABASE_URL: 'postgres://x', REDIS_URL: 'redis://x', OTP_PEPPER: 'p'.repeat(40) };
   it('the real provider needs a key and decision №4 (AI_EXTERNAL_APPROVED)', () => {
     expect(() => loadConfig({ ...base, AI_PROVIDER: 'anthropic' })).toThrow(/ANTHROPIC_API_KEY/);
     expect(() => loadConfig({ ...base, AI_PROVIDER: 'anthropic', ANTHROPIC_API_KEY: 'sk-ant-test-0000' })).toThrow(/AI_EXTERNAL_APPROVED/);

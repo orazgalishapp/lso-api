@@ -6,6 +6,7 @@ import { recordingStorageFor, S3RecordingStorage } from '../src/infra/storage/re
 import { PasswordPolicy } from '../src/modules/auth/password.policy.js';
 
 const base = {
+  NODE_ENV: 'development',
   DATABASE_URL: 'postgres://x',
   REDIS_URL: 'redis://x',
   OTP_PEPPER: 'p'.repeat(40),

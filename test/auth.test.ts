@@ -497,3 +497,58 @@ describe('DEV_SHOW_CODES (local testing without SMS)', () => {
     ).toThrow(/DEV_SHOW_CODES/);
   });
 });
+
+describe('DEV_CODE_EMAILS (closed beta: on-screen codes only for test addresses)', () => {
+  it('shows the code for a listed .test address and never for a real one, including password reset', async () => {
+    const { createTestApp: make } = await import('./helpers.js');
+    const beta = await make({ DEV_SHOW_CODES: 'true', DEV_CODE_EMAILS: '@uilearn.test' });
+    try {
+      const c = api(beta);
+      const testEmail = `tester${Date.now()}@uilearn.test`;
+      const listed = await c.post('/v1/auth/email/signup', { email: testEmail, password: 'Tau-Samal-2026', profile: profile() });
+      expect(listed.status).toBe(201);
+      expect(listed.body.devCode).toBe(lastCode(beta.email, testEmail));
+
+      const real = freshEmail();
+      const unlisted = await c.post('/v1/auth/email/signup', { email: real, password: 'Tau-Samal-2026', profile: profile() });
+      expect(unlisted.status).toBe(201);
+      expect(unlisted.body).not.toHaveProperty('devCode');
+      await c.post(verifyPath(unlisted.body.challengeId), { code: lastCode(beta.email, real) });
+
+      // The takeover path from the security review: reset someone else's password and read the code from the answer.
+      const reset = await api(beta).post('/v1/auth/password-reset/start', { contact: real });
+      expect(reset.status).toBe(200);
+      expect(JSON.stringify(reset.body)).not.toContain('devCode');
+
+      const phone = await api(beta).post('/v1/auth/phone/start', { purpose: 'signup', phone: freshPhone(), profile: profile() });
+      expect(JSON.stringify(phone.body)).not.toContain('devCode');
+    } finally {
+      await beta.close();
+    }
+  });
+
+  it('production allows on-screen codes only in closed beta with .test addresses, and needs NODE_ENV', async () => {
+    const { loadConfig } = await import('../src/config/config.js');
+    const prod = {
+      NODE_ENV: 'production',
+      DATABASE_URL: 'postgres://x',
+      REDIS_URL: 'redis://x',
+      OTP_PEPPER: 'p'.repeat(40),
+      CONSENT_EMAIL_PEPPER: 'c'.repeat(40),
+      LIVEKIT_URL: 'http://livekit:7880',
+      LIVEKIT_PUBLIC_URL: 'wss://rtc.uilearn.kz',
+      LIVEKIT_API_KEY: 'k',
+      LIVEKIT_API_SECRET: 's'.repeat(40),
+      EMAIL_PROVIDER: 'log',
+    };
+    const beta = { ...prod, CLOSED_BETA: 'true', DEV_SHOW_CODES: 'true' };
+    expect(() => loadConfig(prod)).toThrow(/real email provider/);
+    expect(loadConfig({ ...beta, DEV_CODE_EMAILS: '@uilearn.test' }).DEV_CODE_EMAILS).toEqual(['@uilearn.test']);
+    expect(() => loadConfig(beta)).toThrow(/DEV_SHOW_CODES/);
+    expect(() => loadConfig({ ...beta, DEV_CODE_EMAILS: '@uilearn.test,boss@gmail.com' })).toThrow(/DEV_SHOW_CODES/);
+    expect(() => loadConfig({ ...prod, DEV_SHOW_CODES: 'true', DEV_CODE_EMAILS: '@uilearn.test' })).toThrow(/DEV_SHOW_CODES/);
+    expect(() => loadConfig({ ...beta, DEV_CODE_EMAILS: '@uilearn.test', PHONE_AUTH: 'everyone' })).toThrow(/SMS provider/);
+    const { NODE_ENV: _drop, ...noEnv } = prod;
+    expect(() => loadConfig(noEnv)).toThrow(/NODE_ENV/);
+  });
+});

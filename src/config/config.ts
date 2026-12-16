@@ -6,7 +6,8 @@ const bool = z
 
 const schema = z
   .object({
-    NODE_ENV: z.enum(['development', 'test', 'production']).default('development'),
+    /** Required, no default: a lost setting must not silently switch off the production checks below. */
+    NODE_ENV: z.enum(['development', 'test', 'production'], { message: 'NODE_ENV must be set to development, test or production' }),
     PORT: z.coerce.number().int().positive().default(3001),
     DATABASE_URL: z.string().min(1),
     REDIS_URL: z.string().min(1),
@@ -60,8 +61,29 @@ const schema = z
     SMTP_PASS: z.string().min(1).optional(),
     EMAIL_FROM: z.string().min(3).default('UiLearn <no-reply@lso.local>'),
     DEV_LOG_CODES: bool.default(false),
-    /** Local testing without SMS: the code is returned in the API answer (`devCode`). Refused in production. */
+    /**
+     * Local testing without SMS/email: the code is returned in the API answer (`devCode`).
+     * In production only with CLOSED_BETA=true and DEV_CODE_EMAILS limited to `.test` addresses.
+     */
     DEV_SHOW_CODES: bool.default(false),
+    /**
+     * Who may see on-screen codes: exact emails and/or `@domain` endings, comma separated (e.g. `@uilearn.test`).
+     * Empty = everyone (local development only). When set, phone codes are never shown.
+     */
+    DEV_CODE_EMAILS: z
+      .string()
+      .default('')
+      .transform((v) =>
+        v
+          .split(',')
+          .map((s) => s.trim().toLowerCase())
+          .filter(Boolean),
+      ),
+    /**
+     * Closed beta on the live server (site behind a password, no email provider yet): allows EMAIL_PROVIDER=log and
+     * allowlisted on-screen codes in production. Remove once real email is connected.
+     */
+    CLOSED_BETA: bool.default(false),
     SMS_DAILY_BUDGET: z.coerce.number().int().nonnegative().default(2000),
     PASSWORD_DENYLIST_PATH: z.string().optional(),
     /**
@@ -99,10 +121,21 @@ const schema = z
       ctx.addIssue({ code: 'custom', message: 'DEV_LOG_CODES is not allowed in production', path: ['DEV_LOG_CODES'] });
     }
     if (c.NODE_ENV === 'production' && c.DEV_SHOW_CODES) {
-      ctx.addIssue({ code: 'custom', message: 'DEV_SHOW_CODES is not allowed in production', path: ['DEV_SHOW_CODES'] });
+      // Only reserved `.test` addresses (they can never be a real inbox), so no real account can be taken over.
+      const safe = c.DEV_CODE_EMAILS.length > 0 && c.DEV_CODE_EMAILS.every((e) => e.endsWith('.test'));
+      if (!c.CLOSED_BETA || !safe) {
+        ctx.addIssue({
+          code: 'custom',
+          message: 'DEV_SHOW_CODES in production needs CLOSED_BETA=true and DEV_CODE_EMAILS with only .test addresses',
+          path: ['DEV_SHOW_CODES'],
+        });
+      }
     }
-    if (c.NODE_ENV === 'production' && (c.SMS_PROVIDER === 'log' || c.EMAIL_PROVIDER === 'log')) {
-      ctx.addIssue({ code: 'custom', message: 'Real SMS and email providers are required in production' });
+    if (c.NODE_ENV === 'production' && c.PHONE_AUTH !== 'off' && c.SMS_PROVIDER === 'log') {
+      ctx.addIssue({ code: 'custom', message: 'A real SMS provider is required in production when PHONE_AUTH is on', path: ['SMS_PROVIDER'] });
+    }
+    if (c.NODE_ENV === 'production' && c.EMAIL_PROVIDER === 'log' && !c.CLOSED_BETA) {
+      ctx.addIssue({ code: 'custom', message: 'A real email provider is required in production', path: ['EMAIL_PROVIDER'] });
     }
     if (c.NODE_ENV === 'production' && !c.CONSENT_EMAIL_PEPPER) {
       ctx.addIssue({ code: 'custom', message: 'CONSENT_EMAIL_PEPPER is required in production', path: ['CONSENT_EMAIL_PEPPER'] });
