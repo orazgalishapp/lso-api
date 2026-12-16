@@ -40,21 +40,25 @@ export const ELEMENTARY_MODULES: Record<string, { ru: string; kk: string }> = {
   "EL-09": {
     "ru": "Поездка Тимура",
     "kk": "Тимурдың сапары"
+  },
+  "EL-10": {
+    "ru": "Первая работа",
+    "kk": "Алғашқы жұмыс"
   }
 };
 
 export const ELEMENTARY_CHARACTERS = [
   {
     "name": "Dana",
-    "about": "Dana Seitkali, 19, university student in Almaty (lives in a dormitory), learning English, wants to study abroad. Birthday: 15 September. Long dark hair, brown eyes. Gets up at eight, goes to university, does her homework in the evening. Does not cook (she buys food). Likes music and coffee. Free time: goes swimming every Sunday, often listens to music (loves Dimash), never plays computer games, does not like running. Favourite singer: Dimash. Lives in room 412 on the fourth floor of the university dormitory with her roommate Madina. In the room there are two beds, two desks, a big window and a small fridge; there is not a TV. The dormitory has a kitchen on every floor and a laundry in the basement, but there is not a gym. Rules: she has to be home by eleven and has to clean the room on Saturdays. Can swim very well and can sing a little; cannot play the dombra. For her grandmother's 70th birthday той she is wearing a long blue dress. Loves the mountains near Almaty; her favourite place is Big Almaty Lake. She thinks the mountains are more beautiful than the steppe. Last Sunday she and Madina were at the Dimash concert in Almaty: it was amazing. After the concert they could not find a taxi, so they walked home; they arrived at the dormitory at midnight. Buys fruit at the Green Bazaar in Almaty; her favourite drink is tea with milk."
+    "about": "Dana Seitkali, 19, university student in Almaty (lives in a dormitory), learning English, wants to study abroad. Birthday: 15 September. Long dark hair, brown eyes. Gets up at eight, goes to university, does her homework in the evening. Does not cook (she buys food). Likes music and coffee. Free time: goes swimming every Sunday, often listens to music (loves Dimash), never plays computer games, does not like running. Favourite singer: Dimash. Lives in room 412 on the fourth floor of the university dormitory with her roommate Madina. In the room there are two beds, two desks, a big window and a small fridge; there is not a TV. The dormitory has a kitchen on every floor and a laundry in the basement, but there is not a gym. Rules: she has to be home by eleven and has to clean the room on Saturdays. Can swim very well and can sing a little; cannot play the dombra. For her grandmother's 70th birthday той she is wearing a long blue dress. Loves the mountains near Almaty; her favourite place is Big Almaty Lake. She thinks the mountains are more beautiful than the steppe. Last Sunday she and Madina were at the Dimash concert in Almaty: it was amazing. After the concert they could not find a taxi, so they walked home; they arrived at the dormitory at midnight. Buys fruit at the Green Bazaar in Almaty; her favourite drink is tea with milk. In spring she finds her first job: a part-time assistant at a small tour company in Almaty — she meets foreign tourists and speaks English with them. She is nervous before the interview."
   },
   {
     "name": "Timur",
-    "about": "Dana's brother, 26, software developer in an office in Astana. Tall, short dark hair, glasses. Birthday: 8 March. Gets up at seven, goes to work at nine, comes home at seven. Likes coffee and boxing, does not like football, does not cook. Free time: does boxing at the gym three times a week (Mondays, Wednesdays, Fridays), watches boxing on TV, sometimes plays chess with Sam, never goes to bed early. Lives in a flat in Astana with a friend. Favourite boxer: Gennady Golovkin. Can play chess very well; cannot sing and cannot dance very well. At the той he is wearing a black suit and a white shirt. Thinks Burabay is the most beautiful place in Kazakhstan; he goes there every summer with friends. Last night he played chess online with a friend and watched boxing. He often forgets to charge his phone, so people leave messages with Sam. A big fan of the boxer Gennady Golovkin (GGG), who was born in Karaganda; Timur saw one of his fights on TV with his father. In late December he takes the night train from Astana to Almaty with Sam to see the family for New Year; he always buys the tickets late and packs at the last minute."
+    "about": "Dana's brother, 26, software developer in an office in Astana. Tall, short dark hair, glasses. Birthday: 8 March. Gets up at seven, goes to work at nine, comes home at seven. Likes coffee and boxing, does not like football, does not cook. Free time: does boxing at the gym three times a week (Mondays, Wednesdays, Fridays), watches boxing on TV, sometimes plays chess with Sam, never goes to bed early. Lives in a flat in Astana with a friend. Favourite boxer: Gennady Golovkin. Can play chess very well; cannot sing and cannot dance very well. At the той he is wearing a black suit and a white shirt. Thinks Burabay is the most beautiful place in Kazakhstan; he goes there every summer with friends. Last night he played chess online with a friend and watched boxing. He often forgets to charge his phone, so people leave messages with Sam. A big fan of the boxer Gennady Golovkin (GGG), who was born in Karaganda; Timur saw one of his fights on TV with his father. In late December he takes the night train from Astana to Almaty with Sam to see the family for New Year; he always buys the tickets late and packs at the last minute. Gives Dana a lot of advice about her first job: 'You should be on time. You should not talk too much.'"
   },
   {
     "name": "Sam",
-    "about": "Sam Carter, 30, British, from Manchester. Has lived in Astana for one year; works with Timur. Does not speak Kazakh, speaks a little Russian. Likes plov and football. Has got one sister in Manchester. Free time: plays football every Saturday morning in a park in Astana with a team of friends; he and Timur are starting an English speaking club in a cafe. Hates shopping. Lives alone in a flat in Astana. Favourite band: Coldplay. Always drinks tea with milk in the morning (very British). Cannot dance, but he is learning the kara zhorga (a Kazakh dance) for the той; can cook a little (only pasta). Timur invites him to grandmother Gulnar's 70th birthday той in Shymkent. At the той he is wearing a grey suit and a blue tie. Has never been to Burabay or to the mountains; would like to see a snow leopard and the Charyn Canyon. Thinks Astana is colder than Manchester in winter. At grandmother Gulnar's той he danced the kara zhorga — very badly, but everybody laughed and clapped. Last night he stayed at home and cooked pasta. Runs a quiz night «Famous Kazakhstanis» at the English club. Before Kazakhstan he did not know Abai or Golovkin; now he knows them all. Is learning to cook Kazakh food: his first beshbarmak was not very good, but his baursaks were OK. He loves kazy and baursaks; he does not like kurt. Has never taken a night train in Kazakhstan; he packed three days before the trip. He thinks minus twenty-five in Astana is crazy."
+    "about": "Sam Carter, 30, British, from Manchester. Has lived in Astana for one year; works with Timur. Does not speak Kazakh, speaks a little Russian. Likes plov and football. Has got one sister in Manchester. Free time: plays football every Saturday morning in a park in Astana with a team of friends; he and Timur are starting an English speaking club in a cafe. Hates shopping. Lives alone in a flat in Astana. Favourite band: Coldplay. Always drinks tea with milk in the morning (very British). Cannot dance, but he is learning the kara zhorga (a Kazakh dance) for the той; can cook a little (only pasta). Timur invites him to grandmother Gulnar's 70th birthday той in Shymkent. At the той he is wearing a grey suit and a blue tie. Has never been to Burabay or to the mountains; would like to see a snow leopard and the Charyn Canyon. Thinks Astana is colder than Manchester in winter. At grandmother Gulnar's той he danced the kara zhorga — very badly, but everybody laughed and clapped. Last night he stayed at home and cooked pasta. Runs a quiz night «Famous Kazakhstanis» at the English club. Before Kazakhstan he did not know Abai or Golovkin; now he knows them all. Is learning to cook Kazakh food: his first beshbarmak was not very good, but his baursaks were OK. He loves kazy and baursaks; he does not like kurt. Has never taken a night train in Kazakhstan; he packed three days before the trip. He thinks minus twenty-five in Astana is crazy. Helps Dana write her CV in English and practises the interview with her."
   },
   {
     "name": "Saule",
@@ -74,7 +78,7 @@ export const ELEMENTARY_CHARACTERS = [
   },
   {
     "name": "Madina",
-    "about": "Madina Nurlanovna Abenova, 19, Dana's roommate in the dormitory. From Taraz. Studies medicine, so she has to study a lot. Very tidy: her desk is always clean, Dana's desk is not. Gets up at six and goes running. Plays the dombra. Speaks Kazakh, Russian and a little English. Often cannot find her phone (it is usually under her pillow). Can play the dombra very well and can sing; plays at the той. Likes Dimash too; she and Dana are going to his concert in Almaty. At the concert she could not find her phone — it was in her bag. She recorded a video of the concert for her mother in Taraz. Does not eat meat very often; she usually orders salad and soup in a cafe."
+    "about": "Madina Nurlanovna Abenova, 19, Dana's roommate in the dormitory. From Taraz. Studies medicine, so she has to study a lot. Very tidy: her desk is always clean, Dana's desk is not. Gets up at six and goes running. Plays the dombra. Speaks Kazakh, Russian and a little English. Often cannot find her phone (it is usually under her pillow). Can play the dombra very well and can sing; plays at the той. Likes Dimash too; she and Dana are going to his concert in Almaty. At the concert she could not find her phone — it was in her bag. She recorded a video of the concert for her mother in Taraz. Does not eat meat very often; she usually orders salad and soup in a cafe. Is going to be a doctor (a children's doctor); she is going to work in a hospital in Taraz after university."
   }
 ] as const;
 
@@ -2288,6 +2292,1112 @@ export const ELEMENTARY_LESSONS: unknown[] = [
     "lso_module_title": {
       "ru": "Мои люди",
       "kk": "Менің адамдарым"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_EL_10_01",
+    "lso_module": "EL-10",
+    "lso_lesson": "EL-10-01",
+    "level": "A1",
+    "lesson_number": 61,
+    "title_en": "I Am Going to Be a Doctor",
+    "objective_ru": "Вы научитесь говорить о планах и намерениях: «I am going to be a doctor», «She is going to work in a hospital», — и называть профессии: a teacher, an engineer, a journalist.",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "I am going to be [a doctor]",
+        "slot_values": [
+          "a doctor",
+          "a teacher",
+          "an engineer",
+          "a programmer",
+          "a driver",
+          "a dentist",
+          "a journalist",
+          "an actor",
+          "a manager",
+          "a waiter",
+          "a tour guide",
+          "a nurse"
+        ],
+        "l1_interference": {
+          "ru": "'I am going to be doctor' — a/an before a job. 'I going to be' — am is needed. 'I am going to doctor' — be is needed.",
+          "kk": "'Дәрігер болмақпын' -> 'I doctor will be'. Model: I am going to be a doctor: am + going to + be + a job."
+        }
+      },
+      {
+        "chunk_en": "She is going to work [in a hospital]",
+        "slot_values": [
+          "in a hospital",
+          "at a school",
+          "in an office",
+          "at a hotel",
+          "in a shop",
+          "at home",
+          "in a bank",
+          "in a restaurant",
+          "for a tour company"
+        ],
+        "l1_interference": {
+          "ru": "'She going to work' / 'She is go to work'. Target: is going to + verb."
+        }
+      },
+      {
+        "chunk_en": "[A driver] drives. [A teacher] teaches.",
+        "slot_values": [
+          "A driver",
+          "A teacher",
+          "A writer",
+          "A dancer",
+          "A singer",
+          "A player",
+          "drives",
+          "teaches",
+          "writes",
+          "dances",
+          "sings",
+          "plays"
+        ],
+        "semantic_note": "Word building: verb + -er (teach-teacher), -or (act-actor, direct-director), -ist (dentist, journalist, artist)."
+      },
+      {
+        "chunk_en": "I am not going to [work in an office]",
+        "slot_values": [
+          "work in an office",
+          "be a teacher",
+          "live in a big city",
+          "study at night"
+        ],
+        "l1_interference": {
+          "ru": "'I do not going to' / 'I am not go to'. Target: am not going to + verb."
+        }
+      },
+      {
+        "chunk_en": "What are you going to do [after university]?",
+        "slot_values": [
+          "after university",
+          "this summer",
+          "next year",
+          "after school",
+          "at the weekend"
+        ],
+        "l1_interference": {
+          "ru": "'What you are going to do?'. Target: What are you going to do…?"
+        }
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "a job"
+      },
+      {
+        "chunk_en": "a career"
+      },
+      {
+        "chunk_en": "a hospital"
+      },
+      {
+        "chunk_en": "an office"
+      },
+      {
+        "chunk_en": "a dream"
+      },
+      {
+        "chunk_en": "-er / -or / -ist"
+      }
+    ],
+    "form_policy": "uncontracted_first",
+    "personal_facts": {
+      "used": [
+        "work",
+        "interests"
+      ],
+      "fallback": {
+        "work": "talk about Dana and Madina's plans",
+        "interests": "talk about dream jobs"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": true,
+      "situation_constraint": "Plans for the future: students talking about jobs after university, a parent asking a teenager, friends at a reunion. The student talks about real plans or a dream job; Assel offers job words."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Dana: Madina, what are you going to do after university?",
+        "Madina: I am going to be a doctor — a children's doctor. I am going to work in a hospital in Taraz.",
+        "Dana: In Taraz? Not in Almaty?",
+        "Madina: My family is there. And you?",
+        "Dana: I am not going to work in an office. I am going to work with tourists!"
+      ],
+      "context_ru": "Поздний вечер в общежитии: Дана и Мадина говорят о том, кем станут.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "a children's doctor in Taraz",
+      "working with tourists in Almaty",
+      "life after university"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "I would like to [go to Burabay]",
+        "from_lesson": "UIL_EL_05_04"
+      },
+      {
+        "chunk_en": "We are [having a той] [this weekend]",
+        "from_lesson": "UIL_EL_04_03"
+      },
+      {
+        "chunk_en": "He [became a boxer] when he was [ten]",
+        "from_lesson": "UIL_EL_07_02"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about am/is/are or a/an.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "В следующий раз — вопросы о планах и местах работы: «Are you going to apply?», «Where is he going to work?».",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 15,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "FUTURE AT THIS LEVEL: going to = plans and intentions decided before (I am going to be a doctor); will = predictions and opinions about the future (I think it will be great) and decisions made now (OK, I will take it); present continuous for arrangements (block 4) is still correct — never 'correct' one future form into another if the meaning fits. SHOULD: advice about everyday things only (work, study, interviews, travel). Never give medical, legal or money advice (rule 3): 'You should see a doctor' is fine, but no treatments, doses or diagnoses. PRIVACY: a CV or interview role-play uses only the student's first name and general facts; never a phone number, address, ID or salary of a real person. Repairs: 'going to be doctor', 'I going to', 'I am going to doctor', 'I do not going to', 'What you are going to do?'."
+    },
+    "lso_module_title": {
+      "ru": "Первая работа",
+      "kk": "Алғашқы жұмыс"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_EL_10_02",
+    "lso_module": "EL-10",
+    "lso_lesson": "EL-10-02",
+    "level": "A1",
+    "lesson_number": 62,
+    "title_en": "Are You Going to Apply?",
+    "objective_ru": "Вы научитесь спрашивать о планах: «Are you going to apply?» — «Yes, I am / No, I am not», «Where is she going to work?», «When are you going to start?».",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "Are you going to [apply for the job]?",
+        "slot_values": [
+          "apply for the job",
+          "look for a job",
+          "work this summer",
+          "study abroad",
+          "take the job"
+        ],
+        "l1_interference": {
+          "ru": "'You are going to apply?' (intonation only) / 'Do you going to…?'. Target: Are you going to…?",
+          "kk": "'Жұмысқа өтініш бересің бе?' -> 'You apply job?'. Model: Are you going to apply for the job?"
+        }
+      },
+      {
+        "chunk_en": "Yes, I am. / No, I am not.",
+        "l1_interference": {
+          "ru": "'Yes, I going' / 'Yes, I do'. Short answer: Yes, I am."
+        }
+      },
+      {
+        "chunk_en": "Where is [she] going to work?",
+        "slot_values": [
+          "she",
+          "he",
+          "Madina",
+          "your brother",
+          "your friend"
+        ],
+        "l1_interference": {
+          "ru": "'Where she is going to work?'. Target: Where is she going to work?"
+        }
+      },
+      {
+        "chunk_en": "[She] is going to work [for a tour company]",
+        "slot_values": [
+          "She",
+          "He",
+          "My friend",
+          "My sister",
+          "in a hospital",
+          "at a school",
+          "in an office",
+          "at a hotel",
+          "in a shop",
+          "at home",
+          "in a bank",
+          "in a restaurant",
+          "for a tour company"
+        ]
+      },
+      {
+        "chunk_en": "When are you going to [start]?",
+        "slot_values": [
+          "start",
+          "finish",
+          "call them",
+          "send your CV",
+          "move"
+        ],
+        "semantic_note": "Answer with a time: in May, next week, after the exams."
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "apply"
+      },
+      {
+        "chunk_en": "a CV"
+      },
+      {
+        "chunk_en": "a job advert"
+      },
+      {
+        "chunk_en": "part-time"
+      },
+      {
+        "chunk_en": "full-time"
+      },
+      {
+        "chunk_en": "an interview"
+      }
+    ],
+    "form_policy": "uncontracted_first",
+    "personal_facts": {
+      "used": [
+        "work"
+      ],
+      "fallback": {
+        "work": "talk about Dana's job advert"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": true,
+      "situation_constraint": "Talking about a job advert and plans: friends discussing a part-time job, a parent asking about summer work, a student asking a classmate. The student asks AND answers with real plans."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Timur: Dana, I saw a job advert: a tour company needs an assistant with English.",
+        "Dana: Part-time? Are you going to send it to me?",
+        "Timur: I have just sent it. Are you going to apply?",
+        "Dana: Yes, I am! But… where is the office?",
+        "Timur: In the city centre. When are you going to send your CV?",
+        "Dana: Tonight. Sam is going to help me."
+      ],
+      "context_ru": "Тимур нашёл объявление: туркомпании в Алматы нужен помощник с английским.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "a part-time job at a tour company",
+      "a job advert on Telegram",
+      "the city centre of Almaty"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "I am going to be [a doctor]",
+        "from_lesson": "UIL_EL_10_01"
+      },
+      {
+        "chunk_en": "Have you [packed your bag] yet?",
+        "from_lesson": "UIL_EL_09_02"
+      },
+      {
+        "chunk_en": "I have just [arrived]",
+        "from_lesson": "UIL_EL_09_01"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about question word order or short answers.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "В следующий раз — прогнозы: «It will be great!», «I think you will get the job».",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 15,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "FUTURE AT THIS LEVEL: going to = plans and intentions decided before (I am going to be a doctor); will = predictions and opinions about the future (I think it will be great) and decisions made now (OK, I will take it); present continuous for arrangements (block 4) is still correct — never 'correct' one future form into another if the meaning fits. SHOULD: advice about everyday things only (work, study, interviews, travel). Never give medical, legal or money advice (rule 3): 'You should see a doctor' is fine, but no treatments, doses or diagnoses. PRIVACY: a CV or interview role-play uses only the student's first name and general facts; never a phone number, address, ID or salary of a real person. Group by role (R12): questions first, then answers. Repairs: 'You are going to apply?', 'Do you going to…?', 'Yes, I do', 'Where she is going…?'."
+    },
+    "lso_module_title": {
+      "ru": "Первая работа",
+      "kk": "Алғашқы жұмыс"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_EL_10_03",
+    "lso_module": "EL-10",
+    "lso_lesson": "EL-10-03",
+    "level": "A1",
+    "lesson_number": 63,
+    "title_en": "It Will Be Great!",
+    "objective_ru": "Вы научитесь делать прогнозы и говорить мнение о будущем: «I think it will be great», «You will get the job», «It will not be easy», «Will it be difficult?».",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "I think it will be [great]",
+        "slot_values": [
+          "great",
+          "difficult",
+          "interesting",
+          "fun",
+          "busy",
+          "cold",
+          "expensive"
+        ],
+        "l1_interference": {
+          "ru": "'I think it will great' (be is needed) / 'It will to be'. Target: will + be.",
+          "kk": "'Керемет болады деп ойлаймын' -> 'Great will be I think'. Model: I think it will be great."
+        }
+      },
+      {
+        "chunk_en": "You will [get the job]",
+        "slot_values": [
+          "get the job",
+          "love it",
+          "learn a lot",
+          "meet interesting people",
+          "be fine"
+        ],
+        "l1_interference": {
+          "ru": "'You will going to get' / 'You will gets' / 'You will getting' — after will: the base verb only."
+        }
+      },
+      {
+        "chunk_en": "It will not be [easy]",
+        "slot_values": [
+          "easy",
+          "boring",
+          "cheap",
+          "a problem"
+        ],
+        "semantic_note": "will not; won't is passive (uncontracted first)."
+      },
+      {
+        "chunk_en": "Will it be [difficult]?",
+        "slot_values": [
+          "difficult",
+          "cold tomorrow",
+          "busy",
+          "expensive",
+          "fun"
+        ],
+        "l1_interference": {
+          "ru": "'It will be difficult?' / 'Does it will be…?'. Target: Will it be…? — Yes, it will / No, it will not."
+        }
+      },
+      {
+        "chunk_en": "OK, I will [take it]!",
+        "slot_values": [
+          "take it",
+          "call them",
+          "try",
+          "send my CV tonight",
+          "go"
+        ],
+        "semantic_note": "will for a decision made now (contrast: going to = decided before). Recycles offers/promises from lesson 42."
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "tomorrow"
+      },
+      {
+        "chunk_en": "in the future"
+      },
+      {
+        "chunk_en": "probably"
+      },
+      {
+        "chunk_en": "won't"
+      },
+      {
+        "chunk_en": "Don't worry!"
+      }
+    ],
+    "form_policy": "uncontracted_first",
+    "personal_facts": {
+      "used": [
+        "work",
+        "interests"
+      ],
+      "fallback": {
+        "work": "predict Dana's first job",
+        "interests": "predict the weather and the weekend"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": true,
+      "situation_constraint": "Predictions and encouragement: a friend is nervous about a new job or an exam, a weather forecast for a trip, guessing what life will be like in ten years. The student makes real predictions and decides things on the spot."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Dana: I am going to send my CV… but it will not be easy. Other people speak English very well.",
+        "Sam: Don't worry! You will get the job.",
+        "Dana: Will it be difficult?",
+        "Sam: A little. But I think it will be great — you will meet people from all over the world.",
+        "Dana: OK… I will send it now!"
+      ],
+      "context_ru": "Дана нервничает перед отправкой резюме; Сэм её подбадривает.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "tourists from all over the world in Almaty",
+      "a first CV in English",
+      "a nervous evening before sending a CV"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "Are you going to [apply for the job]?",
+        "from_lesson": "UIL_EL_10_02"
+      },
+      {
+        "chunk_en": "I will [tell him]",
+        "from_lesson": "UIL_EL_06_06"
+      },
+      {
+        "chunk_en": "I think [the mountains] are [more beautiful]",
+        "from_lesson": "UIL_EL_05_02"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about base verbs after modal verbs.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "В следующий раз — советы: «You should be on time», «You should not talk too much», «What should I do?».",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 15,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "FUTURE AT THIS LEVEL: going to = plans and intentions decided before (I am going to be a doctor); will = predictions and opinions about the future (I think it will be great) and decisions made now (OK, I will take it); present continuous for arrangements (block 4) is still correct — never 'correct' one future form into another if the meaning fits. SHOULD: advice about everyday things only (work, study, interviews, travel). Never give medical, legal or money advice (rule 3): 'You should see a doctor' is fine, but no treatments, doses or diagnoses. PRIVACY: a CV or interview role-play uses only the student's first name and general facts; never a phone number, address, ID or salary of a real person. The main trap: 'I will going', 'You will gets', 'it will great'. If the student uses going to for a prediction with evidence ('It is going to snow'), accept it."
+    },
+    "lso_module_title": {
+      "ru": "Первая работа",
+      "kk": "Алғашқы жұмыс"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_EL_10_04",
+    "lso_module": "EL-10",
+    "lso_lesson": "EL-10-04",
+    "level": "A1",
+    "lesson_number": 64,
+    "title_en": "You Should Be on Time",
+    "objective_ru": "Вы научитесь давать и просить совет: «You should be on time», «You should not talk too much», «What should I do?», «I think you should…».",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "You should [be on time]",
+        "slot_values": [
+          "be on time",
+          "smile",
+          "speak slowly",
+          "wear a shirt",
+          "read about the company",
+          "practise the questions"
+        ],
+        "l1_interference": {
+          "ru": "'You should to be on time' / 'You should being'. After should: the base verb, no 'to'.",
+          "kk": "'Уақытында келуің керек' -> 'You must to come in time'. Model: You should be on time: should + verb (a soft advice)."
+        }
+      },
+      {
+        "chunk_en": "You should not [talk too much]",
+        "slot_values": [
+          "talk too much",
+          "be late",
+          "wear jeans",
+          "worry",
+          "look at your phone"
+        ],
+        "l1_interference": {
+          "ru": "'You do not should' / 'You should not to'. Target: should not + verb."
+        }
+      },
+      {
+        "chunk_en": "What should I [do]?",
+        "slot_values": [
+          "do",
+          "wear",
+          "say",
+          "take",
+          "ask"
+        ],
+        "l1_interference": {
+          "ru": "'What I should do?' / 'What should I to do?'. Target: What should I do?"
+        }
+      },
+      {
+        "chunk_en": "I think you should [ask Timur]",
+        "slot_values": [
+          "ask Timur",
+          "go to bed early",
+          "take a taxi",
+          "call them",
+          "practise with Sam"
+        ],
+        "semantic_note": "Softer advice with I think. 'have to' (lesson 23) = a rule or necessity; should = advice, your choice."
+      },
+      {
+        "chunk_en": "Should I [wear a suit]?",
+        "slot_values": [
+          "wear a suit",
+          "bring my CV",
+          "speak English",
+          "arrive early"
+        ],
+        "semantic_note": "Yes, you should / No, you should not."
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "advice"
+      },
+      {
+        "chunk_en": "a tip"
+      },
+      {
+        "chunk_en": "on time"
+      },
+      {
+        "chunk_en": "a suit"
+      },
+      {
+        "chunk_en": "polite"
+      },
+      {
+        "chunk_en": "nervous"
+      }
+    ],
+    "form_policy": "uncontracted_first",
+    "personal_facts": {
+      "used": [
+        "work",
+        "daily_routine"
+      ],
+      "fallback": {
+        "work": "give Dana advice for the interview",
+        "daily_routine": "give advice for a busy week"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": true,
+      "situation_constraint": "Asking for and giving advice: before an interview, a first day at work, a trip, an exam. Everyday advice only — never medical, legal or money advice (rule 3). The student asks Assel for advice about something real and gives advice back."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Dana: The interview is tomorrow! What should I wear?",
+        "Timur: You should wear a shirt. You should not wear jeans.",
+        "Dana: Should I speak English?",
+        "Sam: Yes, you should — it is a job with tourists!",
+        "Timur: And you should be on time. You should not talk too much.",
+        "Dana: Timur, you talk too much!"
+      ],
+      "context_ru": "Вечер перед собеседованием: Тимур и Сэм засыпают Дану советами.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "a job interview in Almaty",
+      "a brother with too much advice",
+      "a shirt, not jeans"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "It will not be [easy]",
+        "from_lesson": "UIL_EL_10_03"
+      },
+      {
+        "chunk_en": "I have to [study a lot]",
+        "from_lesson": "UIL_EL_03_05"
+      },
+      {
+        "chunk_en": "I can [swim]",
+        "from_lesson": "UIL_EL_04_04"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about modal verbs (can, have to, will).",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "В следующий раз — само собеседование: «Tell me about yourself», «I am good at…», «Why do you want this job?».",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 15,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "FUTURE AT THIS LEVEL: going to = plans and intentions decided before (I am going to be a doctor); will = predictions and opinions about the future (I think it will be great) and decisions made now (OK, I will take it); present continuous for arrangements (block 4) is still correct — never 'correct' one future form into another if the meaning fits. SHOULD: advice about everyday things only (work, study, interviews, travel). Never give medical, legal or money advice (rule 3): 'You should see a doctor' is fine, but no treatments, doses or diagnoses. PRIVACY: a CV or interview role-play uses only the student's first name and general facts; never a phone number, address, ID or salary of a real person. Repairs: 'should to', 'do not should', 'What I should do?'. If the student asks for advice about health, law or money, answer in one sentence that Assel is not the right person for that, and offer to practise the English for asking a doctor/lawyer instead."
+    },
+    "lso_module_title": {
+      "ru": "Первая работа",
+      "kk": "Алғашқы жұмыс"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_EL_10_05",
+    "lso_module": "EL-10",
+    "lso_lesson": "EL-10-05",
+    "level": "A1",
+    "lesson_number": 65,
+    "title_en": "Tell Me About Yourself",
+    "objective_ru": "Вы научитесь отвечать на простом собеседовании: «I am a student at…», «I am good at talking to people», «I would like this job because…», «I can start on Monday».",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "I am [a student] at [university]",
+        "slot_values": [
+          "a student",
+          "a teacher",
+          "a nurse",
+          "a manager",
+          "university",
+          "a school",
+          "a hospital",
+          "a bank"
+        ],
+        "l1_interference": {
+          "ru": "'I am student' — a/an before a job. 'I work as manager' -> as a manager."
+        },
+        "semantic_note": "Answer to 'Tell me about yourself' — first name and general facts only, no addresses or ID (rule 6)."
+      },
+      {
+        "chunk_en": "I am good at [talking to people]",
+        "slot_values": [
+          "talking to people",
+          "English",
+          "computers",
+          "maths",
+          "organising things",
+          "cooking"
+        ],
+        "l1_interference": {
+          "ru": "'I am good in English' / 'I am good at talk'. Target: good at + noun / -ing.",
+          "kk": "'Адамдармен сөйлесуге шебермін' -> 'I am good for talk with people'. Model: I am good at talking to people."
+        }
+      },
+      {
+        "chunk_en": "I can [speak three languages]",
+        "slot_values": [
+          "speak three languages",
+          "use a computer",
+          "drive",
+          "work at weekends",
+          "work in a team"
+        ],
+        "semantic_note": "Recycles can (lesson 28)."
+      },
+      {
+        "chunk_en": "I would like this job because [I love meeting people]",
+        "slot_values": [
+          "I love meeting people",
+          "I want to practise my English",
+          "I like travelling",
+          "it is near my home"
+        ],
+        "l1_interference": {
+          "ru": "'because of I love…' / 'I want this job, because…' fine. Target: because + sentence."
+        }
+      },
+      {
+        "chunk_en": "I can start [on Monday]",
+        "slot_values": [
+          "on Monday",
+          "next week",
+          "in June",
+          "tomorrow"
+        ]
+      },
+      {
+        "chunk_en": "What time does [the work] start?",
+        "slot_values": [
+          "the work",
+          "the first day",
+          "the tour",
+          "the training"
+        ],
+        "semantic_note": "Assel (the manager) asks 'Do you have any questions?'; the student asks one question back. Recycles do/does questions."
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "an interview"
+      },
+      {
+        "chunk_en": "a team"
+      },
+      {
+        "chunk_en": "experience"
+      },
+      {
+        "chunk_en": "Tell me about yourself."
+      },
+      {
+        "chunk_en": "Why do you want this job?"
+      },
+      {
+        "chunk_en": "We will call you."
+      }
+    ],
+    "form_policy": "uncontracted_first",
+    "personal_facts": {
+      "used": [
+        "work",
+        "interests"
+      ],
+      "fallback": {
+        "work": "play Dana at her interview",
+        "interests": "use hobbies as skills"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": true,
+      "situation_constraint": "A simple job interview: Assel is the manager of a tour company, a cafe, a hotel or an office; the student answers about themselves, their skills and why they want the job, then asks one question. Use the student's real skills and a job they would like. First name only — no phone, address, ID or salary details of real people."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Manager: Tell me about yourself, Dana.",
+        "Dana: I am a student at university. I am good at talking to people, and I can speak three languages: Kazakh, Russian and English.",
+        "Manager: Why do you want this job?",
+        "Dana: I would like this job because I love meeting people from other countries.",
+        "Manager: When can you start?",
+        "Dana: I can start on Monday. Do you have… sorry — what time does the work start?",
+        "Manager: At nine. We will call you!"
+      ],
+      "context_ru": "Собеседование Даны в туркомпании: менеджер говорит только по-английски.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "speaking Kazakh, Russian and English",
+      "a tour company in Almaty",
+      "a part-time job for a student"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "You should [be on time]",
+        "from_lesson": "UIL_EL_10_04"
+      },
+      {
+        "chunk_en": "I can [swim]",
+        "from_lesson": "UIL_EL_04_04"
+      },
+      {
+        "chunk_en": "I would like to [go to Burabay]",
+        "from_lesson": "UIL_EL_05_04"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about a/an, can or would like.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "Последний урок Elementary: первый день Даны на работе — всё, что вы выучили за курс.",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 15,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "FUTURE AT THIS LEVEL: going to = plans and intentions decided before (I am going to be a doctor); will = predictions and opinions about the future (I think it will be great) and decisions made now (OK, I will take it); present continuous for arrangements (block 4) is still correct — never 'correct' one future form into another if the meaning fits. SHOULD: advice about everyday things only (work, study, interviews, travel). Never give medical, legal or money advice (rule 3): 'You should see a doctor' is fine, but no treatments, doses or diagnoses. PRIVACY: a CV or interview role-play uses only the student's first name and general facts; never a phone number, address, ID or salary of a real person. Interview tone: Assel is a friendly manager, never harsh. Repairs: 'I am student', 'good in', 'good at talk', 'because of I…'."
+    },
+    "lso_module_title": {
+      "ru": "Первая работа",
+      "kk": "Алғашқы жұмыс"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_EL_10_06",
+    "lso_module": "EL-10",
+    "lso_lesson": "EL-10-06",
+    "level": "A1",
+    "lesson_number": 66,
+    "title_en": "Dana's First Day at Work",
+    "objective_ru": "Повторение блока и всего Elementary: первый день на работе — планы, прогнозы, советы и рассказ о том, что уже сделано.",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "Today I am going to [meet my first tourists]",
+        "slot_values": [
+          "meet my first tourists",
+          "learn a lot",
+          "take a group to the mountains",
+          "work until six"
+        ],
+        "semantic_note": "Review of lessons 61–62."
+      },
+      {
+        "chunk_en": "I think it will be [a long day]",
+        "slot_values": [
+          "a long day",
+          "great",
+          "difficult",
+          "fun"
+        ],
+        "semantic_note": "Review of lesson 63."
+      },
+      {
+        "chunk_en": "You should [speak slowly] with tourists",
+        "slot_values": [
+          "speak slowly",
+          "smile",
+          "be on time",
+          "take water"
+        ],
+        "semantic_note": "Review of lesson 64."
+      },
+      {
+        "chunk_en": "I have already [met the team]",
+        "slot_values": [
+          "met the team",
+          "had my first meeting",
+          "called the hotel",
+          "booked the bus"
+        ],
+        "semantic_note": "Review of lessons 55–57."
+      },
+      {
+        "chunk_en": "It was [my first day], and it was [amazing]!",
+        "slot_values": [
+          "my first day",
+          "my first week",
+          "amazing",
+          "hard",
+          "great",
+          "long"
+        ],
+        "semantic_note": "Review of block 6 (was)."
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "a group"
+      },
+      {
+        "chunk_en": "a colleague"
+      },
+      {
+        "chunk_en": "a boss"
+      },
+      {
+        "chunk_en": "a tourist"
+      },
+      {
+        "chunk_en": "Good luck!"
+      },
+      {
+        "chunk_en": "Congratulations!"
+      }
+    ],
+    "form_policy": "uncontracted_first",
+    "personal_facts": {
+      "used": [
+        "work",
+        "daily_routine"
+      ],
+      "fallback": {
+        "work": "play Dana's first day",
+        "daily_routine": "talk about the student's plans for next week"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": true,
+      "situation_constraint": "A first day at a new job, school or course: in the morning — plans, predictions and advice; in the evening — what has already happened and how the day was. The student talks about a real first day (job, school, university) or plays Dana. This is the last lesson of Elementary: at the end Assel briefly congratulates the student on finishing the level."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Dana (morning): Today I am going to meet my first tourists — from Britain! I think it will be a long day.",
+        "Sam: You should speak slowly with tourists. Good luck!",
+        "Dana (evening): I have already met the team, and I have just come home.",
+        "Madina: How was it?",
+        "Dana: It was my first day, and it was amazing! A man from Manchester asked about you, Sam!",
+        "Sam: Ha! Of course he did."
+      ],
+      "context_ru": "Первый рабочий день Даны: утром волнение, вечером — восторг.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "a tour group from Britain in Almaty",
+      "a first day at a tour company",
+      "the mountains near Almaty for tourists"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "I can start [on Monday]",
+        "from_lesson": "UIL_EL_10_05"
+      },
+      {
+        "chunk_en": "We have just [arrived] in [Almaty]",
+        "from_lesson": "UIL_EL_09_06"
+      },
+      {
+        "chunk_en": "I bought a [melon]. The [melon] was [sweet].",
+        "from_lesson": "UIL_EL_08_04"
+      },
+      {
+        "chunk_en": "Did you [see the match]?",
+        "from_lesson": "UIL_EL_07_04"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use the student's top weak areas from the whole Elementary course.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "Курс Elementary закончен — поздравляем! Дальше — Pre-Intermediate.",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 15,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "Review lesson and the end of Elementary: no new grammar. FUTURE AT THIS LEVEL: going to = plans and intentions decided before (I am going to be a doctor); will = predictions and opinions about the future (I think it will be great) and decisions made now (OK, I will take it); present continuous for arrangements (block 4) is still correct — never 'correct' one future form into another if the meaning fits. SHOULD: advice about everyday things only (work, study, interviews, travel). Never give medical, legal or money advice (rule 3): 'You should see a doctor' is fine, but no treatments, doses or diagnoses. PRIVACY: a CV or interview role-play uses only the student's first name and general facts; never a phone number, address, ID or salary of a real person. At the close, Assel congratulates the student in one or two sentences (in L1 and English) and names 2–3 things they can do now that they could not at the start; no grades, no exam talk."
+    },
+    "lso_module_title": {
+      "ru": "Первая работа",
+      "kk": "Алғашқы жұмыс"
     }
   },
   {
