@@ -14,6 +14,18 @@ read -rsp "Same password again:  " p2; echo
 [ -n "$p1" ] || { echo "Empty password, nothing changed."; exit 1; }
 [ "$p1" = "$p2" ] || { echo "The two passwords differ, nothing changed."; exit 1; }
 case "$p1" in *"'"*) echo "Password contains a single quote ('), which this file can't store. Change it in Plesk and run again."; exit 1;; esac
+echo "Checking the login with the mail server…"
+if ! SMTP_TRY_PASS="$p1" docker compose exec -T -e SMTP_TRY_PASS api node -e '
+const nm = require("nodemailer");
+const e = process.env;
+nm.createTransport({ host: e.SMTP_HOST, port: +e.SMTP_PORT, secure: e.SMTP_SECURE === "true", auth: { user: e.SMTP_USER, pass: e.SMTP_TRY_PASS } })
+  .verify().then(() => process.exit(0)).catch((err) => { console.error("Mail server said: " + err.message); process.exit(1); });
+'; then
+  unset p1 p2
+  echo "Login failed — nothing changed. Check the password of this mailbox in Plesk (Почта) and run again."
+  exit 1
+fi
+echo "Login OK."
 tmp=$(mktemp)
 grep -vE '^(SMTP_PASS|EMAIL_PROVIDER)=' "$ENV_FILE" > "$tmp"
 printf "EMAIL_PROVIDER=smtp\nSMTP_PASS='%s'\n" "$p1" >> "$tmp"
