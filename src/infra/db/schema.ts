@@ -7,6 +7,7 @@
  */
 import { sql } from 'drizzle-orm';
 import {
+  type AnyPgColumn,
   bigint,
   boolean,
   check,
@@ -512,6 +513,8 @@ export const lessonPlans = pgTable(
     /** CEFR level the plan is for: A1 … C1, or null. */
     level: text('level'),
     content: jsonb('content').notNull(),
+    /** Made from this platform library lesson («Сделать мой план»). After the lesson the tutor marks it in the student's course path. */
+    courseLessonId: text('course_lesson_id').references((): AnyPgColumn => courseLessons.id, { onDelete: 'set null' }),
     ...timestamps,
   },
   (t) => [
@@ -562,6 +565,10 @@ export const bookings = pgTable(
     studentPaidAt: timestamp('student_paid_at', { withTimezone: true }),
     /** The tutor pressed "I received the payment". */
     tutorReceivedAt: timestamp('tutor_received_at', { withTimezone: true }),
+    /** The tutor pressed «Завершить урок»: the room is closed for both and the outcome is decided at once. */
+    endedAt: timestamp('ended_at', { withTimezone: true }),
+    /** This lesson replaced an earlier one that the student moved («Перенести»). */
+    rescheduledFromId: uuid('rescheduled_from_id').references((): AnyPgColumn => bookings.id, { onDelete: 'set null' }),
     ...timestamps,
   },
   (t) => [
@@ -707,6 +714,31 @@ export const courseSteps = pgTable(
     ...timestamps,
   },
   (t) => [index('course_steps_student_ix').on(t.studentId, t.createdAt), check('course_steps_status_ck', sql`${t.status} in ('done','partial')`)],
+);
+
+/**
+ * The student's rating of a finished lesson (1–5 stars, optional tags and comment). One per lesson; the student
+ * may change it for RULES.ratings.editDays after the lesson. The tutor sees it on the lesson card; the catalog shows the average.
+ */
+export const lessonRatings = pgTable(
+  'lesson_ratings',
+  {
+    bookingId: uuid('booking_id')
+      .primaryKey()
+      .references(() => bookings.id, { onDelete: 'cascade' }),
+    studentId: uuid('student_id')
+      .notNull()
+      .references(() => users.id),
+    tutorId: uuid('tutor_id')
+      .notNull()
+      .references(() => users.id),
+    stars: integer('stars').notNull(),
+    /** Short tags from a fixed list (clear, useful, friendly, too_fast, tech_problems …). */
+    tags: jsonb('tags').notNull().default([]),
+    comment: text('comment').notNull().default(''),
+    ...timestamps,
+  },
+  (t) => [index('lesson_ratings_tutor_ix').on(t.tutorId, t.createdAt), check('lesson_ratings_stars_ck', sql`${t.stars} between 1 and 5`)],
 );
 
 /**

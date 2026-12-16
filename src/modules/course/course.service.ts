@@ -101,7 +101,15 @@ export class CourseService {
     const now = this.clock.now();
     const [row] = await this.db
       .insert(lessonPlans)
-      .values({ tutorId, title: `${l.id} · ${l.title}`.slice(0, 120), level: l.level, content: lessonToPlan(l.content as CourseLessonBody), createdAt: now, updatedAt: now })
+      .values({
+        tutorId,
+        title: `${l.id} · ${l.title}`.slice(0, 120),
+        level: l.level,
+        content: lessonToPlan(l.content as CourseLessonBody),
+        courseLessonId: l.id,
+        createdAt: now,
+        updatedAt: now,
+      })
       .returning();
     return planView(row!, 'tutor');
   }

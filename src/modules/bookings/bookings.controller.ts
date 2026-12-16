@@ -7,7 +7,7 @@ import { SessionGuard } from '../auth/session.guard.js';
 import { RecordingsService } from './recordings.service.js';
 import { addNoteSchema, LessonNotesService } from './lesson-notes.service.js';
 import { z } from 'zod';
-import { BookingsService, cancelSchema, consentSchema, createBookingSchema, listSchema, setPlanSchema } from './bookings.service.js';
+import { BookingsService, cancelSchema, consentSchema, createBookingSchema, listSchema, rateSchema, rescheduleSchema, setPlanSchema } from './bookings.service.js';
 
 @Controller('v1/bookings')
 @UseGuards(SessionGuard)
@@ -50,6 +50,27 @@ export class BookingsController {
   cancel(@Param('id') id: string, @Body() body: unknown, @Req() req: AppRequest) {
     const { reason } = parseBody(cancelSchema, body);
     return this.bookings.cancel(req.auth!.userId, id, reason);
+  }
+
+  /** The tutor: «Завершить урок». Decides the outcome now and closes the room for both. */
+  @Post(':id/finish')
+  @HttpCode(200)
+  finish(@Param('id') id: string, @Req() req: AppRequest) {
+    return this.bookings.finish(req.auth!.userId, id);
+  }
+
+  /** The student moves the lesson to another free time of the same tutor. Returns the new lesson. */
+  @Post(':id/reschedule')
+  @HttpCode(200)
+  reschedule(@Param('id') id: string, @Body() body: unknown, @Req() req: AppRequest) {
+    const { startsAt } = parseBody(rescheduleSchema, body);
+    return this.bookings.reschedule(req.auth!.userId, id, startsAt);
+  }
+
+  /** The student rates a completed lesson (1–5 stars, tags, comment); can change it for a few days. */
+  @Put(':id/rating')
+  rate(@Param('id') id: string, @Body() body: unknown, @Req() req: AppRequest) {
+    return this.bookings.rate(req.auth!.userId, id, parseBody(rateSchema, body));
   }
 
   /** The student: "I paid the tutor". */

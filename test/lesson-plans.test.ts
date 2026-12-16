@@ -154,8 +154,8 @@ describe('plan of a lesson', () => {
     const set = await tu.put(`/v1/bookings/${id}/plan`, { planId: plan.id });
     expect(set.status, JSON.stringify(set.body)).toBe(200);
     expectContract(set, 'put', '/v1/bookings/{bookingId}/plan');
-    expect(set.body.plan).toEqual({ id: plan.id, title: 'Small talk at work' });
-    expect((await s.get(`/v1/bookings/${id}`)).body.plan).toEqual({ id: plan.id, title: 'Small talk at work' });
+    expect(set.body.plan).toEqual({ id: plan.id, title: 'Small talk at work', courseLessonId: null });
+    expect((await s.get(`/v1/bookings/${id}`)).body.plan).toEqual({ id: plan.id, title: 'Small talk at work', courseLessonId: null });
 
     const forStudent = await s.get(`/v1/bookings/${id}/plan`);
     expectContract(forStudent, 'get', '/v1/bookings/{bookingId}/plan');

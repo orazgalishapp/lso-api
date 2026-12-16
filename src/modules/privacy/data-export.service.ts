@@ -29,6 +29,7 @@ import {
   testAttempts,
   userMistakes,
   userWords,
+  lessonRatings,
 } from '../../infra/db/schema.js';
 import { ChallengeService } from '../auth/challenge.service.js';
 import { RecordingsService } from '../bookings/recordings.service.js';
@@ -198,6 +199,16 @@ export class DataExportService {
       ),
       'lesson_notes.json': json(await this.lessonNotes.forUser(userId)),
       'course_steps.json': json(await this.course.forUser(userId)),
+      'lesson_ratings.json': json(
+        (await this.db.select().from(lessonRatings).where(or(eq(lessonRatings.studentId, userId), eq(lessonRatings.tutorId, userId)))).map((r) => ({
+          lesson: r.bookingId,
+          role: r.studentId === userId ? 'student' : 'tutor',
+          stars: r.stars,
+          tags: r.tags,
+          comment: r.comment,
+          at: r.updatedAt,
+        })),
+      ),
     };
     // Learning: words, mistakes, level tests, practice days, AI usage (no texts are stored).
     const [words, mistakes, tests, days, ai, books, games, reports] = await Promise.all([
@@ -256,6 +267,7 @@ tutor_schedule.json    — «о себе», расписание недели и
 lesson_recordings.json — записи уроков (если оба согласились): когда, сколько длились, когда удалятся.
 lesson_notes.json — конспекты уроков: слова, ошибки, слайды и игры, которые отметил преподаватель, и когда.
 course_steps.json — путь по курсу: какие уроки платформы пройдены, где остановились и заметки преподавателя.
+lesson_ratings.json — оценки уроков: которые вы поставили (ученик) или получили (преподаватель).
                          Само видео смотрите и скачивайте в «Мои уроки».
 my_words.json / my_mistakes.json / level_tests.json / practice_days.json — слова, ошибки, тесты уровня, минуты по дням.
 my_books.json          — ваши книги: истории и главы.
@@ -282,6 +294,7 @@ tutor_schedule.json    — «өзім туралы», апта кестесі ж
 lesson_recordings.json — сабақ жазбалары (екеуі келіскен болса): қашан, қанша уақыт, қашан өшіріледі.
 lesson_notes.json — сабақ конспектілері: мұғалім белгілеген сөздер, қателер, слайдтар мен ойындар және уақыты.
 course_steps.json — курс бойынша жол: платформаның қай сабақтары өтілді, қай жерде тоқтады және мұғалімнің жазбалары.
+lesson_ratings.json — сабақ бағалары: сіз қойған (оқушы) немесе алған (мұғалім).
                          Бейненің өзін «Менің сабақтарым» бөлімінде көріп, жүктеп алыңыз.
 my_words.json / my_mistakes.json / level_tests.json / practice_days.json — сөздер, қателер, деңгей тесттері, күндік минуттар.
 my_books.json          — кітаптарыңыз: әңгімелер мен тараулар.

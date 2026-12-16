@@ -5,6 +5,7 @@ import {
   EncodedFileOutput,
   EncodedFileType,
   RoomConfiguration,
+  RoomServiceClient,
   type TrackSource,
   type WebhookEvent,
   WebhookReceiver,
@@ -45,6 +46,7 @@ export interface JoinTicket {
 export class LiveKitService {
   private readonly receiver?: WebhookReceiver;
   private readonly egress?: EgressClient;
+  private readonly rooms?: RoomServiceClient;
 
   constructor(
     @Inject(CONFIG) private readonly config: AppConfig,
@@ -53,6 +55,7 @@ export class LiveKitService {
     if (this.enabled) {
       this.receiver = new WebhookReceiver(config.LIVEKIT_API_KEY!, config.LIVEKIT_API_SECRET!);
       this.egress = new EgressClient(config.LIVEKIT_URL!, config.LIVEKIT_API_KEY!, config.LIVEKIT_API_SECRET!);
+      this.rooms = new RoomServiceClient(config.LIVEKIT_URL!, config.LIVEKIT_API_KEY!, config.LIVEKIT_API_SECRET!);
     }
   }
 
@@ -126,6 +129,16 @@ export class LiveKitService {
       await this.egress!.stopEgress(egressId);
     } catch {
       // "egress already ended / not found": nothing to stop.
+    }
+  }
+
+  /** Closes a room: everyone in it is disconnected (their app shows "the lesson has ended"). Missing room → fine. */
+  async endRoom(room: string): Promise<void> {
+    if (!this.enabled) return;
+    try {
+      await this.rooms!.deleteRoom(room);
+    } catch {
+      // Nobody joined yet or it already closed.
     }
   }
 }

@@ -12,8 +12,10 @@ export interface NoticeVars {
   /** Subscription end date, e.g. "15.12.2026". */
   until?: string;
   strikes?: number;
-  /** Why UiLearn cancelled a lesson (written by the admin). */
+  /** Why the lesson was cancelled (the admin's or the person's words). */
   reason?: string;
+  /** A moved lesson: the old start time. */
+  fromWhen?: string;
   link: string;
 }
 
@@ -32,6 +34,10 @@ export const notice: Record<string, (lang: Lang, v: NoticeVars) => Text> = {
     lang === 'kk'
       ? { subject: `UiLearn: сабақ болмайды — ${v.when}`, text: `${v.name} ${v.when} сабақты болдырмады.${v.reason ? ` Себебі: ${v.reason}` : ''}${footer(lang, v.link)}` }
       : { subject: `UiLearn: урок отменён — ${v.when}`, text: `${v.name} отменил(а) урок ${v.when}.${v.reason ? ` Причина: ${v.reason}` : ''}${footer(lang, v.link)}` },
+  booking_rescheduled: (lang, v) =>
+    lang === 'kk'
+      ? { subject: `UiLearn: сабақ ауыстырылды — ${v.when}`, text: `${v.name} ${v.fromWhen} сабағын ${v.when} уақытына ауыстырды.${footer(lang, v.link)}` }
+      : { subject: `UiLearn: урок перенесён — ${v.when}`, text: `${v.name} перенес(ла) урок с ${v.fromWhen} на ${v.when}.${footer(lang, v.link)}` },
   booking_cancelled_admin: (lang, v) =>
     lang === 'kk'
       ? { subject: `UiLearn: сабақ болмайды — ${v.when}`, text: `UiLearn ${v.when} сабағын (${v.name}) болдырмады.${v.reason ? ` Себебі: ${v.reason}` : ''}\nСұрақтар болса, осы хатқа жауап беріңіз.${footer(lang, v.link)}` }

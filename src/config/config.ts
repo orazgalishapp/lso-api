@@ -236,6 +236,17 @@ export const RULES = {
     /** Lesson plans one tutor can keep. */
     maxPlansPerTutor: 200,
     joinsPerUserPerHour: 60,
+    /** «Завершить урок» while the student never came: allowed only this long after the start (the tutor waited). */
+    finishNoStudentWaitMin: 15,
+  },
+  /** Students rate finished lessons. */
+  ratings: {
+    /** The student can rate (and change the rating) this many days after the lesson. */
+    editDays: 7,
+    /** The catalog shows a tutor's average only from this many ratings. */
+    minForAverage: 3,
+    tags: ['clear', 'useful', 'friendly', 'good_pace', 'too_fast', 'too_slow', 'tech_problems', 'late_start'] as const,
+    commentMax: 500,
   },
   /** Notification emails. */
   notifications: {

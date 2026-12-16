@@ -26,6 +26,7 @@ export const settingsSchema = z.strictObject({
 const SETTING_OF: Record<string, keyof Settings | null> = {
   booking_created: 'lessonUpdates',
   booking_cancelled: 'lessonUpdates',
+  booking_rescheduled: 'lessonUpdates',
   booking_paid_marked: 'lessonUpdates',
   booking_cancelled_admin: null,
   lesson_reminder_24h: 'lessonReminders',
@@ -139,6 +140,7 @@ export class NotificationsService implements OnModuleInit {
       // Cancelled by UiLearn: both people hear, with the reason.
       for (const u of [b.studentId, b.tutorId]) await this.enqueue(u, 'booking_cancelled_admin', `booking_cancelled_admin:${b.id}:${u}`, { bookingId: b.id });
     } else if (e.type === 'booking.cancelled') await this.enqueue(other, 'booking_cancelled', `booking_cancelled:${b.id}`, { bookingId: b.id });
+    if (e.type === 'booking.rescheduled') await this.enqueue(b.tutorId, 'booking_rescheduled', `booking_rescheduled:${b.id}`, { bookingId: b.id, fromId: e.fromId });
     if (e.type === 'booking.paid_marked') await this.enqueue(b.tutorId, 'booking_paid_marked', `booking_paid_marked:${b.id}`, { bookingId: b.id });
   }
 
@@ -261,7 +263,7 @@ export class NotificationsService implements OnModuleInit {
     if (setting && !(await this.getSettings(u.id))[setting]) return null;
     const lang = u.uiLang as Lang;
     const site = this.config.SITE_URL.replace(/\/$/, '');
-    const p = row.payload as { bookingId?: string; until?: string; tutorId?: string; strikes?: number };
+    const p = row.payload as { bookingId?: string; fromId?: string; until?: string; tutorId?: string; strikes?: number };
     let vars: Parameters<(typeof notice)[string]>[1] = { link: `${site}/${lang}/app/lessons` };
     if (p.bookingId) {
       const [b] = await this.db.select().from(bookings).where(eq(bookings.id, p.bookingId));
@@ -271,6 +273,10 @@ export class NotificationsService implements OnModuleInit {
       const otherId = b.studentId === u.id ? b.tutorId : b.studentId;
       const [o] = await this.db.select({ displayName: users.displayName }).from(users).where(eq(users.id, otherId));
       vars = { ...vars, name: firstName(o?.displayName ?? ''), when: localWhen(b.startsAt), reason: b.cancelReason ?? '' };
+    }
+    if (p.fromId) {
+      const [from] = await this.db.select({ startsAt: bookings.startsAt }).from(bookings).where(eq(bookings.id, p.fromId));
+      if (from) vars = { ...vars, fromWhen: localWhen(from.startsAt) };
     }
     if (p.until) vars = { ...vars, until: localDay(new Date(p.until)), link: `${site}/${lang}/app/lessons/schedule` };
     if (row.kind === 'admin_tutor_strikes' && p.tutorId) {

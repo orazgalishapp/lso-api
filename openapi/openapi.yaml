@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: LSO English API
-  version: 0.22.0
+  version: 0.23.0
   summary: Public API used by the LSO English website (Next.js).
   description: |
     Design-first contract between `lso-api` (NestJS) and `lso-web` (Next.js).
@@ -898,6 +898,107 @@ paths:
       responses:
         '200':
           description: Cancelled
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Booking' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '422': { $ref: '#/components/responses/Unprocessable' }
+
+  /v1/bookings/{bookingId}/finish:
+    post:
+      tags: [lessons]
+      operationId: finishBooking
+      summary: Tutor — «Завершить урок»
+      description: |
+        Decides the outcome now (the student came → `completed`, otherwise `no_show_student`), stops a recording and
+        closes the video room, so the student's app shows the end screen. Only the tutor, only while the room is open
+        (`422 lesson_finished`). Without the student it is allowed only 15 minutes after the start (`422 too_early_to_finish`
+        with `params.waitUntil`).
+      security:
+        - sessionCookie: []
+      parameters:
+        - $ref: '#/components/parameters/XLsoClient'
+        - $ref: '#/components/parameters/BookingId'
+      responses:
+        '200':
+          description: Ended
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Booking' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '422': { $ref: '#/components/responses/Unprocessable' }
+
+  /v1/bookings/{bookingId}/reschedule:
+    post:
+      tags: [lessons]
+      operationId: rescheduleBooking
+      summary: Student — move the lesson to another time of the same tutor
+      description: |
+        Allowed until the free-cancel time (12 hours before the start; later → `422 too_late_to_reschedule`). The new
+        time follows the booking rules (`422 booking_time_invalid`, `409 slot_taken`). The old lesson becomes
+        `cancelled_by_student` with reason `rescheduled` (not a late cancel); the new one keeps the plan, source and
+        payment marks and has `rescheduledFromId`. The tutor gets an email. Returns the new lesson.
+      security:
+        - sessionCookie: []
+      parameters:
+        - $ref: '#/components/parameters/XLsoClient'
+        - $ref: '#/components/parameters/BookingId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [startsAt]
+              properties:
+                startsAt: { type: string, format: date-time }
+      responses:
+        '200':
+          description: Moved; the new lesson
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Booking' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '422': { $ref: '#/components/responses/Unprocessable' }
+
+  /v1/bookings/{bookingId}/rating:
+    put:
+      tags: [lessons]
+      operationId: rateBooking
+      summary: Student — rate a completed lesson
+      description: |
+        1–5 stars, tags from a fixed list and an optional comment. Only the student, only a `completed` lesson, until
+        7 days after it (`422 rating_closed`); sending again changes it. The tutor sees it on the lesson card.
+      security:
+        - sessionCookie: []
+      parameters:
+        - $ref: '#/components/parameters/XLsoClient'
+        - $ref: '#/components/parameters/BookingId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [stars]
+              properties:
+                stars: { type: integer, minimum: 1, maximum: 5 }
+                tags: { type: array, items: { $ref: '#/components/schemas/RatingTag' }, maxItems: 8 }
+                comment: { type: string, maxLength: 500 }
+      responses:
+        '200':
+          description: Saved
           content:
             application/json:
               schema: { $ref: '#/components/schemas/Booking' }
@@ -3132,7 +3233,7 @@ components:
         application/json:
           schema: { $ref: '#/components/schemas/ErrorResponse' }
     Unprocessable:
-      description: Business rule failed (`under_16`, `consent_required`, `consent_outdated`, `booking_time_invalid`, `booking_not_cancellable`, `room_not_open`, `lesson_not_editable`, `lesson_finished`, `limit_reached`, `complaint_not_allowed`, `account_has_future_lessons`)
+      description: Business rule failed (`under_16`, `consent_required`, `consent_outdated`, `booking_time_invalid`, `booking_not_cancellable`, `room_not_open`, `lesson_not_editable`, `lesson_finished`, `limit_reached`, `complaint_not_allowed`, `account_has_future_lessons`, `too_early_to_finish`, `too_late_to_reschedule`, `rating_closed`)
       content:
         application/json:
           schema: { $ref: '#/components/schemas/ErrorResponse' }
@@ -3345,6 +3446,9 @@ components:
         - ai_failed
         - off_topic
         - continue_needs_ai
+        - too_early_to_finish
+        - too_late_to_reschedule
+        - rating_closed
 
     FieldError:
       type: object
@@ -3925,7 +4029,7 @@ components:
 
     Booking:
       type: object
-      required: [id, kind, status, source, startsAt, endsAt, myRole, counterpart, room, recording, plan, cancelledAt, lateCancel, payment, createdAt]
+      required: [id, kind, status, source, startsAt, endsAt, myRole, counterpart, room, recording, plan, endedAt, rescheduledFromId, rating, canRate, cancelledAt, lateCancel, payment, createdAt]
       properties:
         id: { type: string, format: uuid }
         kind: { type: string, enum: [regular, trial, admission_trial, b2b] }
@@ -3960,11 +4064,26 @@ components:
           description: The tutor's plan for this lesson; `null` until picked.
           oneOf:
             - type: object
-              required: [id, title]
+              required: [id, title, courseLessonId]
               properties:
                 id: { type: string, format: uuid }
                 title: { type: string }
+                courseLessonId: { type: [string, 'null'], description: The plan was made from this library lesson }
             - type: 'null'
+        endedAt: { type: [string, 'null'], format: date-time, description: The tutor pressed «Завершить урок» }
+        rescheduledFromId: { type: [string, 'null'], format: uuid, description: This lesson replaced one the student moved }
+        rating:
+          description: The student's rating; both people see it.
+          oneOf:
+            - type: object
+              required: [stars, tags, comment, updatedAt]
+              properties:
+                stars: { type: integer, minimum: 1, maximum: 5 }
+                tags: { type: array, items: { $ref: '#/components/schemas/RatingTag' } }
+                comment: { type: string }
+                updatedAt: { type: string, format: date-time }
+            - type: 'null'
+        canRate: { type: boolean, description: This student may rate (or change the rating) now }
         cancelledAt: { type: [string, 'null'], format: date-time }
         lateCancel: { type: boolean }
         payment:
@@ -3981,6 +4100,10 @@ components:
             studentPaidAt: { type: [string, 'null'], format: date-time }
             tutorReceivedAt: { type: [string, 'null'], format: date-time }
         createdAt: { type: string, format: date-time }
+
+    RatingTag:
+      type: string
+      enum: [clear, useful, friendly, good_pace, too_fast, too_slow, tech_problems, late_start]
 
     TutorPaymentMethod:
       type: string

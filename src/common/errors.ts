@@ -40,6 +40,9 @@ export const ERROR_CODES = [
   'ai_failed',
   'off_topic',
   'continue_needs_ai',
+  'too_early_to_finish',
+  'too_late_to_reschedule',
+  'rating_closed',
 ] as const;
 export type ErrorCode = (typeof ERROR_CODES)[number];
 

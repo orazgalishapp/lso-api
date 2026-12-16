@@ -120,6 +120,13 @@
       "when": 1797344939142,
       "tag": "0016_course",
       "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "7",
+      "when": 1797432522398,
+      "tag": "0017_lesson_end_rating_reschedule",
+      "breakpoints": true
     }
   ]
 }
