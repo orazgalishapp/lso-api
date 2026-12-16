@@ -836,6 +836,25 @@ export const studySetAssignments = pgTable(
 );
 
 /**
+ * The launch plan in the admin «Статус платформы»: when each step was done. Manual steps are ticked by an admin;
+ * automatic ones (email on, first lesson…) are recorded the first time the live check passes.
+ */
+export const launchItems = pgTable('launch_items', {
+  key: text('key').primaryKey(),
+  doneAt: timestamp('done_at', { withTimezone: true }),
+  doneBy: uuid('done_by').references(() => users.id, { onDelete: 'set null' }),
+  note: text('note').notNull().default(''),
+  updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+});
+
+/** One row per week (Monday, Almaty): the platform status as it was, for «Прогресс по неделям». */
+export const platformStatusWeeks = pgTable('platform_status_weeks', {
+  weekStart: date('week_start').primaryKey(),
+  data: jsonb('data').notNull(),
+  createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+});
+
+/**
  * Every admin action (and every look at one person's details): who, what, when, from where.
  * Required because admins see other people's personal data. Vault: `10 Бэкенд/10 …`.
  */

@@ -50,6 +50,8 @@ services:
     environment:
       # Speaking club partner voices (from deploy/.env; empty = the site uses the browser voice).
       ELEVENLABS_API_KEY: ${ELEVENLABS_API_KEY:-}
+      # For the admin «Статус платформы»: is the site behind the beta password or open.
+      SITE_ACCESS: ${ACCESS:-password}
     expose: ["3001"]
     depends_on: { db: { condition: service_healthy }, kv: { condition: service_started } }
 

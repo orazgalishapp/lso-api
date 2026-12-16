@@ -53,6 +53,7 @@ import { NotificationSettingsController } from './modules/notifications/notifica
 import { NotificationsService } from './modules/notifications/notifications.service.js';
 import { AdminGuard } from './modules/admin/admin.guard.js';
 import { AdminService } from './modules/admin/admin.service.js';
+import { PlatformStatusService } from './modules/admin/platform-status.service.js';
 import { AiGatewayService } from './modules/ai/ai-gateway.service.js';
 import { EntitlementsService } from './modules/learning/entitlements.service.js';
 import { LearningController } from './modules/learning/learning.controller.js';
@@ -147,6 +148,7 @@ export class AppModule {
         TutorsService,
         TutorAdminService,
         AdminService,
+        PlatformStatusService,
         AdminGuard,
         TutorStrikesService,
         ComplaintsService,

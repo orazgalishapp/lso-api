@@ -4,6 +4,8 @@ import { type AppRequest, clientIp } from '../../common/http.js';
 import { parseBody } from '../../common/validation.js';
 import { SessionGuard } from '../auth/session.guard.js';
 import { AdminGuard } from './admin.guard.js';
+import { PlatformStatusService } from './platform-status.service.js';
+import { z } from 'zod';
 import {
   adminCancelSchema,
   adminDeleteSchema,
@@ -21,15 +23,38 @@ import {
   tutorStatusSchema,
 } from './admin.service.js';
 
+const statusItemSchema = z.strictObject({ done: z.boolean(), note: z.string().trim().max(300).optional() });
+
 /** Admin area. Special access: admin role + 12-hour admin session (AdminGuard); every action is logged. */
 @Controller('v1/admin')
 @UseGuards(SessionGuard, AdminGuard)
 export class AdminController {
-  constructor(@Inject(AdminService) private readonly admin: AdminService) {}
+  constructor(
+    @Inject(AdminService) private readonly admin: AdminService,
+    @Inject(PlatformStatusService) private readonly platform: PlatformStatusService,
+  ) {}
 
   private ctx(req: AppRequest, res: Response) {
     res.setHeader('Cache-Control', 'private, no-store');
     return { adminId: req.auth!.userId, ip: clientIp(req) };
+  }
+
+  /** «Статус платформы»: health, launch plan, feature map, weekly history. */
+  @Get('status')
+  status(@Req() req: AppRequest, @Res({ passthrough: true }) res: Response) {
+    this.ctx(req, res);
+    return this.platform.status();
+  }
+
+  /** Tick or untick a manual launch step (logged). */
+  @Post('status/items/:key')
+  @HttpCode(200)
+  async setStatusItem(@Param('key') key: string, @Body() body: unknown, @Req() req: AppRequest, @Res({ passthrough: true }) res: Response) {
+    const ctx = this.ctx(req, res);
+    const input = parseBody(statusItemSchema, body);
+    await this.platform.setItem(key, input.done, input.note, ctx.adminId);
+    await this.admin.log(ctx, 'launch.item', null, { key, done: input.done });
+    return this.platform.status();
   }
 
   @Get('overview')

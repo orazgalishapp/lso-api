@@ -6,6 +6,7 @@ import { AccountDeletionService } from '../modules/privacy/account-deletion.serv
 import { RetentionService } from '../modules/privacy/retention.service.js';
 import { NotificationsService } from '../modules/notifications/notifications.service.js';
 import { WebhookEventsService } from '../modules/webhooks/webhook-events.service.js';
+import { PlatformStatusService } from '../modules/admin/platform-status.service.js';
 
 /** Extra steps other modules add (notifications). Kept as a list so tests and the script run the same thing. */
 export const extraJobs: Array<{ name: string; run: (app: INestApplicationContext) => Promise<unknown> }> = [];
@@ -30,6 +31,7 @@ export async function runJobs(app: INestApplicationContext): Promise<Record<stri
     ['webhookEventsDeleted', () => app.get(WebhookEventsService).purgeOld()],
     ['journalsTrimmed', () => app.get(RetentionService).purge()],
     ['notifications', () => app.get(NotificationsService).tick()],
+    ['platformStatusWeek', () => app.get(PlatformStatusService).snapshotWeek()],
     ...extraJobs.map((j) => [j.name, () => j.run(app)] as [string, () => Promise<unknown>]),
   ];
   const report: Record<string, unknown> = {};

@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: LSO English API
-  version: 0.27.0
+  version: 0.28.0
   summary: Public API used by the LSO English website (Next.js).
   description: |
     Design-first contract between `lso-api` (NestJS) and `lso-web` (Next.js).
@@ -2250,6 +2250,53 @@ paths:
         '401': { $ref: '#/components/responses/Unauthorized' }
         '503': { $ref: '#/components/responses/ServiceUnavailable' }
 
+  /v1/admin/status:
+    get:
+      tags: [admin]
+      operationId: adminPlatformStatus
+      summary: «Статус платформы» — health, launch plan (automatic steps ticked when their live check first passes), feature map, weekly history
+      security:
+        - sessionCookie: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/PlatformStatus' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+  /v1/admin/status/items/{key}:
+    parameters:
+      - { name: key, in: path, required: true, schema: { type: string, maxLength: 60 } }
+    post:
+      tags: [admin]
+      operationId: adminSetLaunchItem
+      summary: Tick or untick a manual launch step (automatic steps → 404); logged
+      security:
+        - sessionCookie: []
+      parameters:
+        - $ref: '#/components/parameters/XLsoClient'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [done]
+              properties:
+                done: { type: boolean }
+                note: { type: string, maxLength: 300 }
+      responses:
+        '200':
+          description: The status page after the change
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/PlatformStatus' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
   /v1/admin/overview:
     get:
       tags: [admin]
@@ -4835,6 +4882,96 @@ components:
         status: { type: string, enum: [done, partial] }
         stoppedAt: { type: string, maxLength: 300 }
         note: { type: string, maxLength: 500 }
+    PlatformNumbers:
+      type: object
+      additionalProperties: false
+      required: [usersAll, newUsers7d, realStudents, teachersListed, teachersWithHours, teachersWithPrice, teachersWithKaspi, lessonsDone, lessons7d, upcoming, sets, quizzes, games7d, minutes7d, paidSubs]
+      properties: { usersAll: { type: integer }, newUsers7d: { type: integer }, realStudents: { type: integer }, teachersListed: { type: integer }, teachersWithHours: { type: integer }, teachersWithPrice: { type: integer }, teachersWithKaspi: { type: integer }, lessonsDone: { type: integer }, lessons7d: { type: integer }, upcoming: { type: integer }, sets: { type: integer }, quizzes: { type: integer }, games7d: { type: integer }, minutes7d: { type: integer }, paidSubs: { type: integer } }
+    PlatformStatus:
+      type: object
+      additionalProperties: false
+      required: [generatedAt, health, numbers, pct, done, total, current, stages, recent, weeks, features]
+      properties:
+        generatedAt: { type: string, format: date-time }
+        health:
+          type: object
+          additionalProperties: false
+          required: [api, database, email, codesOnScreen, access, video, ai]
+          properties:
+            api: { type: boolean }
+            database: { type: boolean }
+            email: { type: string, enum: [log, smtp] }
+            codesOnScreen: { type: boolean }
+            access: { type: string, enum: [password, open] }
+            video: { type: boolean }
+            ai: { type: boolean }
+        numbers: { $ref: '#/components/schemas/PlatformNumbers' }
+        pct: { type: integer, minimum: 0, maximum: 100 }
+        done: { type: integer }
+        total: { type: integer }
+        current: { type: [string, 'null'], description: The first stage not finished yet }
+        stages:
+          type: array
+          items:
+            type: object
+            additionalProperties: false
+            required: [key, title, goal, items, done, total]
+            properties:
+              key: { type: string }
+              title: { type: object, additionalProperties: false, required: [ru, kk], properties: { ru: { type: string }, kk: { type: string } } }
+              goal: { type: object, additionalProperties: false, required: [ru, kk], properties: { ru: { type: string }, kk: { type: string } } }
+              done: { type: integer }
+              total: { type: integer }
+              items:
+                type: array
+                items:
+                  type: object
+                  additionalProperties: false
+                  required: [key, title, hint, auto, done, doneAt, note]
+                  properties:
+                    key: { type: string }
+                    title: { type: object, additionalProperties: false, required: [ru, kk], properties: { ru: { type: string }, kk: { type: string } } }
+                    hint: { type: object, additionalProperties: false, required: [ru, kk], properties: { ru: { type: string }, kk: { type: string } } }
+                    auto: { type: boolean }
+                    done: { type: boolean }
+                    doneAt: { type: [string, 'null'], format: date-time }
+                    note: { type: string }
+        recent:
+          type: array
+          items:
+            type: object
+            additionalProperties: false
+            required: [key, title, stage, doneAt]
+            properties:
+              key: { type: string }
+              title: { type: object, additionalProperties: false, required: [ru, kk], properties: { ru: { type: string }, kk: { type: string } } }
+              stage: { type: object, additionalProperties: false, required: [ru, kk], properties: { ru: { type: string }, kk: { type: string } } }
+              doneAt: { type: string, format: date-time }
+        weeks:
+          type: array
+          items:
+            type: object
+            additionalProperties: false
+            required: [weekStart, pct, done, total, stages, numbers, live]
+            properties:
+              weekStart: { type: string, format: date }
+              pct: { type: integer }
+              done: { type: integer }
+              total: { type: integer }
+              stages: { type: object, additionalProperties: { type: object, required: [done, total], properties: { done: { type: integer }, total: { type: integer } } } }
+              numbers: { $ref: '#/components/schemas/PlatformNumbers' }
+              live: { type: boolean }
+        features:
+          type: array
+          items:
+            type: object
+            additionalProperties: false
+            required: [area, title, status]
+            properties:
+              area: { type: string, enum: [student, teacher, admin, site] }
+              title: { type: object, additionalProperties: false, required: [ru, kk], properties: { ru: { type: string }, kk: { type: string } } }
+              status: { type: string, enum: [live, partial, later] }
+              note: { type: object, additionalProperties: false, required: [ru, kk], properties: { ru: { type: string }, kk: { type: string } } }
     StudySetWord:
       type: object
       additionalProperties: false

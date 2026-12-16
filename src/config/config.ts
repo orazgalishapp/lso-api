@@ -84,6 +84,8 @@ const schema = z
      * allowlisted on-screen codes in production. Remove once real email is connected.
      */
     CLOSED_BETA: bool.default(false),
+    /** What the web proxy does (deploy/.env ACCESS): `password` = closed beta behind the site password, `open` = public. For the admin status page only. */
+    SITE_ACCESS: z.enum(['password', 'open']).default('password'),
     SMS_DAILY_BUDGET: z.coerce.number().int().nonnegative().default(2000),
     PASSWORD_DENYLIST_PATH: z.string().optional(),
     /**

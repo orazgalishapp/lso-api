@@ -148,6 +148,13 @@
       "when": 1797434951405,
       "tag": "0020_self_study_once",
       "breakpoints": true
+    },
+    {
+      "idx": 21,
+      "version": "7",
+      "when": 1797450458167,
+      "tag": "0021_platform_status",
+      "breakpoints": true
     }
   ]
 }
