@@ -44,6 +44,7 @@ const COURSES: Array<{ id: string; dir: string; prefix: string; title: Text; mod
     title: { ru: 'Pre-Intermediate (A2 → B1)', kk: 'Pre-Intermediate (A2 → B1)' },
     modules: {
       'PI-00': { ru: 'Год спустя', kk: 'Бір жылдан кейін' },
+      'PI-01': { ru: 'Что случилось?', kk: 'Не болды?' },
     },
   },
 ];

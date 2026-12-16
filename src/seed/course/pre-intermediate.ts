@@ -9,6 +9,10 @@ export const COURSE: CourseSource = {
   "PI-00": {
     "ru": "Год спустя",
     "kk": "Бір жылдан кейін"
+  },
+  "PI-01": {
+    "ru": "Что случилось?",
+    "kk": "Не болды?"
   }
 },
   characters: [
@@ -1163,6 +1167,1102 @@ export const COURSE: CourseSource = {
     "lso_module_title": {
       "ru": "Год спустя",
       "kk": "Бір жылдан кейін"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_PI_01_01",
+    "lso_module": "PI-01",
+    "lso_lesson": "PI-01-01",
+    "level": "A2",
+    "lesson_number": 73,
+    "title_en": "I Was So Nervous!",
+    "objective_ru": "Вы научитесь рассказывать, что вы чувствовали: «I was a bit nervous», «I was delighted when I got the place», «I felt relieved».",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "I was [a bit] [nervous]",
+        "slot_values": [
+          "a bit",
+          "quite",
+          "really",
+          "extremely",
+          "nervous",
+          "anxious",
+          "upset",
+          "embarrassed",
+          "worried",
+          "tired",
+          "proud",
+          "excited"
+        ],
+        "l1_interference": {
+          "ru": "'I was nervous a bit' — a bit / quite / really / extremely go before the adjective.",
+          "kk": "'Сәл қобалжыдым' -> 'I was nervous a little'. Model: I was a bit nervous."
+        },
+        "semantic_note": "Scale: a bit < quite < really < extremely."
+      },
+      {
+        "chunk_en": "I was [delighted] when [I got the place]",
+        "slot_values": [
+          "delighted",
+          "surprised",
+          "upset",
+          "scared",
+          "I got the place",
+          "I saw the results",
+          "the plane took off",
+          "I lost my bag"
+        ],
+        "l1_interference": {
+          "ru": "'I was delighted when I get the place' — both parts in the past."
+        }
+      },
+      {
+        "chunk_en": "How did you feel?",
+        "l1_interference": {
+          "ru": "'How you felt?' / 'How did you felt?' — did + base form: How did you feel?"
+        }
+      },
+      {
+        "chunk_en": "I felt [relieved]",
+        "slot_values": [
+          "relieved",
+          "better",
+          "lonely",
+          "homesick",
+          "proud",
+          "much calmer"
+        ],
+        "l1_interference": {
+          "ru": "'I felt myself relieved' (из «чувствовал себя») — no 'myself': I felt relieved.",
+          "kk": "'Өзімді жақсы сезіндім' -> 'I felt myself good'. Model: I felt better."
+        }
+      },
+      {
+        "chunk_en": "Why were you [upset]?",
+        "slot_values": [
+          "upset",
+          "nervous",
+          "so happy",
+          "late",
+          "worried"
+        ],
+        "l1_interference": {
+          "ru": "'Why you were upset?' — question order: Why were you upset?"
+        }
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "anxious"
+      },
+      {
+        "chunk_en": "delighted"
+      },
+      {
+        "chunk_en": "relieved"
+      },
+      {
+        "chunk_en": "homesick"
+      },
+      {
+        "chunk_en": "an interview"
+      },
+      {
+        "chunk_en": "a scholarship"
+      },
+      {
+        "chunk_en": "my hands were shaking"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "profession",
+        "work"
+      ],
+      "fallback": {
+        "profession": "talk about Dana's interview for Manchester",
+        "work": "talk about a first day at a new job"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "Talking about feelings at real moments: before and after an exam, an interview, a first day at work, a first flight, a performance. The student tells how they felt before, during and after. If the student shares something seriously painful (illness, loss, danger), follow rule 3a — never practise on it."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Sam: So how was the interview for Manchester?",
+        "Dana: I was extremely nervous before it. My hands were cold!",
+        "Sam: And during the interview?",
+        "Dana: I was a bit anxious at first, but the teachers were kind.",
+        "Sam: How did you feel when they called you?",
+        "Dana: I was delighted when I got the place! And Mum felt relieved."
+      ],
+      "context_ru": "Дана рассказывает Сэму (британцу из Манчестера, коллеге её брата Тимура), как прошло собеседование на обмен в Манчестер.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "stress before the UNT (the national university exam)",
+      "a job interview in Almaty",
+      "flying for the first time"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "How was [the concert]?",
+        "from_lesson": "UIL_EL_06_02"
+      },
+      {
+        "chunk_en": "It was [great]",
+        "from_lesson": "UIL_EL_06_01"
+      },
+      {
+        "chunk_en": "I [know] what you mean",
+        "from_lesson": "UIL_PI_00_02"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about past simple and adjectives.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "В следующий раз — «I'm bored» или «I'm boring»? Как не назвать себя скучным человеком.",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 15,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "PRE-INTERMEDIATE: the student already knows Elementary grammar (present simple/continuous, past simple, present perfect with just/already/yet, going to, will, should). Contractions (I'm, don't, she's) are normal and correct. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3). If the student is new (no history), the episode explains who the characters are — never assume they know them. Feelings are personal: let the student choose small, everyday moments. If the student shares something seriously painful (illness, loss, danger), follow rule 3a — never practise on it. Repairs: 'I was nervous a bit', 'I felt myself…', 'How did you felt?', 'Why you were…?'."
+    },
+    "lso_course": "pre-intermediate",
+    "lso_module_title": {
+      "ru": "Что случилось?",
+      "kk": "Не болды?"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_PI_01_02",
+    "lso_module": "PI-01",
+    "lso_lesson": "PI-01-02",
+    "level": "A2",
+    "lesson_number": 74,
+    "title_en": "I'm Bored — Not Boring!",
+    "objective_ru": "Вы научитесь различать «I'm bored» (мне скучно) и «It's boring» (это скучное), «interested» и «interesting».",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "I'm [bored]",
+        "slot_values": [
+          "bored",
+          "tired",
+          "interested",
+          "excited",
+          "confused",
+          "surprised"
+        ],
+        "l1_interference": {
+          "ru": "'I am boring' = «я скучный человек»! How I feel: -ed (I'm bored).",
+          "kk": "'Іш пысты' -> 'I am boring'. Model: I'm bored (-ed = what I feel)."
+        }
+      },
+      {
+        "chunk_en": "The [film] was [boring]",
+        "slot_values": [
+          "film",
+          "lecture",
+          "museum",
+          "trip",
+          "game",
+          "boring",
+          "tiring",
+          "interesting",
+          "exciting",
+          "confusing"
+        ],
+        "l1_interference": {
+          "ru": "'The film was bored' — the thing that makes you feel it: -ing (boring, tiring)."
+        }
+      },
+      {
+        "chunk_en": "I'm interested in [history]",
+        "slot_values": [
+          "history",
+          "art",
+          "football",
+          "cooking",
+          "IT",
+          "old cars"
+        ],
+        "l1_interference": {
+          "ru": "'I'm interesting in history' / 'interested about'. interested IN + noun / -ing.",
+          "kk": "'Тарихқа қызығамын' -> 'I am interesting to history'. Model: I'm interested in history."
+        }
+      },
+      {
+        "chunk_en": "Are you interested in [art]?",
+        "slot_values": [
+          "art",
+          "sport",
+          "politics",
+          "music",
+          "science"
+        ],
+        "semantic_note": "If the student picks politics, keep it to 'Yes/No, I'm (not) interested' — no political discussion (rule 3)."
+      },
+      {
+        "chunk_en": "It was a really [exciting] [match]",
+        "slot_values": [
+          "exciting",
+          "interesting",
+          "tiring",
+          "surprising",
+          "match",
+          "day",
+          "trip",
+          "story"
+        ],
+        "semantic_note": "-ing adjective before a noun."
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "fascinating"
+      },
+      {
+        "chunk_en": "amazing"
+      },
+      {
+        "chunk_en": "annoying"
+      },
+      {
+        "chunk_en": "a guided tour"
+      },
+      {
+        "chunk_en": "an exhibition"
+      },
+      {
+        "chunk_en": "gold"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "interests"
+      ],
+      "fallback": {
+        "interests": "talk about Sam's parents at the museum"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "A day out with different tastes: a museum, a lecture, a match, a long queue, a film. The student says how they felt (-ed) and what things were like (-ing), and what they are interested in."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Helen: David, I'm bored. This room is boring.",
+        "David: Boring? It's fascinating! I'm really interested in old gold.",
+        "Helen: You're interested in everything.",
+        "Sam: Mum, are you tired?",
+        "Helen: A bit. The flight was very tiring.",
+        "David: But it was a really exciting day!"
+      ],
+      "context_ru": "Родители Сэма, Хелен и Дэвид, впервые в Казахстане; Сэм ведёт их в Национальный музей в Астане.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "the National Museum in Astana",
+      "a long lecture at university",
+      "waiting in a long queue at the bank"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "I'm really keen on [hiking]",
+        "from_lesson": "UIL_PI_00_03"
+      },
+      {
+        "chunk_en": "I can't stand [horror films]",
+        "from_lesson": "UIL_PI_00_03"
+      },
+      {
+        "chunk_en": "I was [a bit] [nervous]",
+        "from_lesson": "UIL_PI_01_01"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about adjectives.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "В следующий раз — вопросы о прошлом: «Where did you go?», «How was it?» — без «Where you went?».",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 15,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "PRE-INTERMEDIATE: the student already knows Elementary grammar (present simple/continuous, past simple, present perfect with just/already/yet, going to, will, should). Contractions (I'm, don't, she's) are normal and correct. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3). If the student is new (no history), the episode explains who the characters are — never assume they know them. Repairs: 'I am boring' (meaning 'I feel bored' — check the meaning first, with a smile), 'The film was bored', 'interesting in', 'interested about'."
+    },
+    "lso_course": "pre-intermediate",
+    "lso_module_title": {
+      "ru": "Что случилось?",
+      "kk": "Не болды?"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_PI_01_03",
+    "lso_module": "PI-01",
+    "lso_lesson": "PI-01-03",
+    "level": "A2",
+    "lesson_number": 75,
+    "title_en": "Where Did You Go?",
+    "objective_ru": "Вы научитесь расспрашивать о прошлом: «Where did you go?», «Who did you go with?», «How was the trip?» — и отвечать «I didn't sleep much».",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "Where did you go [last weekend]?",
+        "slot_values": [
+          "last weekend",
+          "on holiday",
+          "yesterday evening",
+          "in the summer"
+        ],
+        "l1_interference": {
+          "ru": "'Where you went?' / 'Where did you went?' — did + base verb: Where did you go?",
+          "kk": "'Қайда бардың?' -> 'Where you went?'. Model: Where did you go?"
+        }
+      },
+      {
+        "chunk_en": "Who did you go with?",
+        "l1_interference": {
+          "ru": "'With who you went?' — the preposition goes to the end: Who did you go with?"
+        }
+      },
+      {
+        "chunk_en": "How long did you stay [there]?",
+        "slot_values": [
+          "there",
+          "in Burabay",
+          "at the camp",
+          "with your grandmother"
+        ],
+        "l1_interference": {
+          "ru": "'How long you stayed?' — did + stay."
+        }
+      },
+      {
+        "chunk_en": "How was [the trip]?",
+        "slot_values": [
+          "the trip",
+          "the weather",
+          "the food",
+          "the hotel",
+          "the journey"
+        ],
+        "l1_interference": {
+          "ru": "'How it was?' — with was there is no did, and was goes first: How was the trip?",
+          "kk": "'Сапар қалай болды?' -> 'How the trip was?'. Model: How was the trip?"
+        }
+      },
+      {
+        "chunk_en": "Did you [enjoy it]?",
+        "slot_values": [
+          "enjoy it",
+          "take any photos",
+          "see any animals",
+          "sleep in a tent"
+        ],
+        "l1_interference": {
+          "ru": "'Did you enjoyed it?' — after did: base form."
+        }
+      },
+      {
+        "chunk_en": "I didn't [sleep much]",
+        "slot_values": [
+          "sleep much",
+          "take a warm jacket",
+          "see any animals",
+          "want to go home"
+        ],
+        "l1_interference": {
+          "ru": "'I didn't slept' — didn't + base form."
+        }
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "a tent"
+      },
+      {
+        "chunk_en": "a campfire"
+      },
+      {
+        "chunk_en": "freezing"
+      },
+      {
+        "chunk_en": "the view"
+      },
+      {
+        "chunk_en": "a lake"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "weekend",
+        "interests"
+      ],
+      "fallback": {
+        "weekend": "ask about Timur's weekend in Burabay",
+        "interests": "ask about a past weekend of a character"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "Asking about someone's trip or weekend: a call with a family member, colleagues on Monday, a friend back from holiday. The student asks the questions (where, who with, how long, how was it, did you…) and then answers about their own real trip."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Dana: Where did you go last weekend?",
+        "Timur: We went to Burabay.",
+        "Dana: Who did you go with?",
+        "Timur: With three friends from work.",
+        "Dana: How long did you stay there?",
+        "Timur: Two days. We slept in a tent.",
+        "Dana: How was the weather?",
+        "Timur: Cold! I didn't sleep much.",
+        "Dana: Did you enjoy it?",
+        "Timur: Yes, I did. It was amazing."
+      ],
+      "context_ru": "Дана звонит брату Тимуру (программист в Астане, недавно увлёкся походами) и расспрашивает о выходных в Бурабае.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "a weekend in Burabay",
+      "camping near a lake",
+      "a trip to Turkistan"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "Did you [see the match]?",
+        "from_lesson": "UIL_EL_07_04"
+      },
+      {
+        "chunk_en": "Where did you [go]?",
+        "from_lesson": "UIL_EL_07_05"
+      },
+      {
+        "chunk_en": "How did you feel?",
+        "from_lesson": "UIL_PI_01_01"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about past simple questions.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "В следующий раз — «What happened?»: мелкие неприятности и травмы — I fell off my bike, I cut my finger.",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 15,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "PRE-INTERMEDIATE: the student already knows Elementary grammar (present simple/continuous, past simple, present perfect with just/already/yet, going to, will, should). Contractions (I'm, don't, she's) are normal and correct. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3). If the student is new (no history), the episode explains who the characters are — never assume they know them. Main target: questions. Repairs: 'Where you went?', 'Where did you went?', 'How it was?', 'With who you went?' ('With whom did you go?' is correct but formal — accept). Short answers: Yes, I did / No, I didn't."
+    },
+    "lso_course": "pre-intermediate",
+    "lso_module_title": {
+      "ru": "Что случилось?",
+      "kk": "Не болды?"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_PI_01_04",
+    "lso_module": "PI-01",
+    "lso_lesson": "PI-01-04",
+    "level": "A2",
+    "lesson_number": 76,
+    "title_en": "What Happened?",
+    "objective_ru": "Вы научитесь спрашивать и рассказывать о мелких неприятностях: «What happened?», «I fell off my bike», «I cut my finger», «It still hurts a bit».",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "What happened?",
+        "l1_interference": {
+          "ru": "'What was happened?' / 'What happens?' — What happened? (no did, no was).",
+          "kk": "'Не болды?' -> 'What was?'. Model: What happened?"
+        }
+      },
+      {
+        "chunk_en": "I fell off [my bike]",
+        "slot_values": [
+          "my bike",
+          "a horse",
+          "my skateboard",
+          "a chair"
+        ],
+        "l1_interference": {
+          "ru": "'I falled from bike' — fall / fell; fell off my bike."
+        }
+      },
+      {
+        "chunk_en": "I [cut] my [finger]",
+        "slot_values": [
+          "cut",
+          "burnt",
+          "hurt",
+          "finger",
+          "hand",
+          "knee",
+          "ankle",
+          "back"
+        ],
+        "l1_interference": {
+          "ru": "'I cut the finger' / 'I cut myself finger' — with body parts: my. cut / burnt / hurt.",
+          "kk": "'Саусағымды кесіп алдым' -> 'I cut finger'. Model: I cut my finger."
+        }
+      },
+      {
+        "chunk_en": "Does it hurt?",
+        "l1_interference": {
+          "ru": "'Is it hurt?' / 'It hurts?' — Does it hurt?"
+        }
+      },
+      {
+        "chunk_en": "It still hurts a bit",
+        "semantic_note": "Answer to 'Does it hurt?'; still = it continues."
+      },
+      {
+        "chunk_en": "Did you go to [the doctor]?",
+        "slot_values": [
+          "the doctor",
+          "the hospital",
+          "the pharmacy"
+        ],
+        "l1_interference": {
+          "ru": "'Did you go to doctor?' — the doctor."
+        }
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "a plaster"
+      },
+      {
+        "chunk_en": "a bandage"
+      },
+      {
+        "chunk_en": "a bruise"
+      },
+      {
+        "chunk_en": "a wrist"
+      },
+      {
+        "chunk_en": "it isn't broken"
+      },
+      {
+        "chunk_en": "ice"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "interests",
+        "daily_routine"
+      ],
+      "fallback": {
+        "interests": "talk about Erik's horse tour",
+        "daily_routine": "talk about a small accident at home or in the kitchen"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "Small accidents only: in the kitchen, on a bike, in sport, on a trip. A friend notices a plaster or a bandage and asks. The student tells about a real small accident (or invents one). Assel is not a doctor: no medical advice except 'see a doctor'. If the student shares something seriously painful (illness, loss, danger), follow rule 3a — never practise on it."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Dana: Erik! What happened to your hand?",
+        "Erik: I fell off a horse in the Altai.",
+        "Dana: Oh no! Does it hurt?",
+        "Erik: It still hurts a bit. I hurt my wrist.",
+        "Dana: Did you go to the doctor?",
+        "Erik: Yes. It isn't broken. The horse is fine too!"
+      ],
+      "context_ru": "Ерік, коллега Даны и горный гид из Усть-Каменогорска, вернулся из конного тура на Алтае с забинтованной рукой.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "horse riding in the Altai",
+      "a pharmacy (дәріхана) on every street",
+      "skiing at Shymbulak"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "I went to [Turkey] [last year]",
+        "from_lesson": "UIL_EL_07_01"
+      },
+      {
+        "chunk_en": "You should [be on time]",
+        "from_lesson": "UIL_EL_10_04"
+      },
+      {
+        "chunk_en": "Where did you go [last weekend]?",
+        "from_lesson": "UIL_PI_01_03"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about irregular past forms.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "В следующий раз — как слушать чужую историю: «Really? What happened next?», «How awful!», «So what did you do?».",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 15,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "PRE-INTERMEDIATE: the student already knows Elementary grammar (present simple/continuous, past simple, present perfect with just/already/yet, going to, will, should). Contractions (I'm, don't, she's) are normal and correct. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3). If the student is new (no history), the episode explains who the characters are — never assume they know them. Lesson 76 = R9 milestone L76: the student's language is almost never needed. Only small injuries; never diagnose or advise treatment. If the student shares something seriously painful (illness, loss, danger), follow rule 3a — never practise on it. Repairs: 'What was happened?', 'I falled', 'I cut the finger', 'Is it hurt?'."
+    },
+    "lso_course": "pre-intermediate",
+    "lso_module_title": {
+      "ru": "Что случилось?",
+      "kk": "Не болды?"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_PI_01_05",
+    "lso_module": "PI-01",
+    "lso_lesson": "PI-01-05",
+    "level": "A2",
+    "lesson_number": 77,
+    "title_en": "Really? What Happened Next?",
+    "objective_ru": "Вы научитесь слушать чужую историю с интересом: «Really? What happened next?», «How embarrassing!», «That sounds awful!», и заканчивать свою: «In the end, …».",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "How [embarrassing]!",
+        "slot_values": [
+          "embarrassing",
+          "awful",
+          "annoying",
+          "funny",
+          "lucky",
+          "amazing"
+        ],
+        "l1_interference": {
+          "ru": "'How it embarrassing!' / 'What embarrassing!' — How + adjective!",
+          "kk": "'Қандай ұят!' -> 'What shame!'. Model: How embarrassing!"
+        }
+      },
+      {
+        "chunk_en": "Really? What happened next?",
+        "semantic_note": "Keeps the story going; say it with interest."
+      },
+      {
+        "chunk_en": "So what did you do?",
+        "l1_interference": {
+          "ru": "'So what you did?' — did + do."
+        }
+      },
+      {
+        "chunk_en": "That sounds [scary]",
+        "slot_values": [
+          "scary",
+          "awful",
+          "fun",
+          "stressful",
+          "funny"
+        ],
+        "l1_interference": {
+          "ru": "'It sounds like scary' — sounds + adjective (sounds like + noun: sounds like a nightmare)."
+        }
+      },
+      {
+        "chunk_en": "In the end, [everything was OK]",
+        "slot_values": [
+          "everything was OK",
+          "we found it",
+          "the teacher laughed too",
+          "I got home at midnight"
+        ],
+        "semantic_note": "Finishes a story. 'At the end' = at the end of the film/street."
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "You won't believe it!"
+      },
+      {
+        "chunk_en": "I went red"
+      },
+      {
+        "chunk_en": "Everyone laughed"
+      },
+      {
+        "chunk_en": "No way!"
+      },
+      {
+        "chunk_en": "a lecture"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "profession",
+        "interests"
+      ],
+      "fallback": {
+        "profession": "react to Madina's story",
+        "interests": "Assel tells a funny story about a character"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "Telling and listening to small funny or annoying stories: a mistake at university, a lost thing, a strange day. First Assel tells a short story with pauses and the student reacts; then the student tells a real small story and Assel reacts. Reactions like 'How funny!' are only for small stories. If the student shares something seriously painful (illness, loss, danger), follow rule 3a — never practise on it."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Madina: You won't believe it! In the lecture I put up my hand and said, 'Mum, can I ask a question?'",
+        "Dana: No! How embarrassing!",
+        "Madina: Everyone laughed.",
+        "Dana: So what did you do?",
+        "Madina: I said, 'Sorry, Professor!' and went red.",
+        "Dana: That sounds awful! What happened next?",
+        "Madina: In the end, the professor laughed too."
+      ],
+      "context_ru": "Мадина, соседка Даны по общежитию (студентка-медик), рассказывает, как случайно назвала профессора «мамой».",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "a lecture at a medical university",
+      "a funny story at a family dastarkhan",
+      "a mistake in a group chat"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "Lucky you! / That sounds great!",
+        "from_lesson": "UIL_EL_07_05"
+      },
+      {
+        "chunk_en": "What happened?",
+        "from_lesson": "UIL_PI_01_04"
+      },
+      {
+        "chunk_en": "How was [the trip]?",
+        "from_lesson": "UIL_PI_01_03"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about past simple and question words.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "Последний урок блока — «The Worst Day Ever»: расскажите свою историю целиком.",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 15,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "PRE-INTERMEDIATE: the student already knows Elementary grammar (present simple/continuous, past simple, present perfect with just/already/yet, going to, will, should). Contractions (I'm, don't, she's) are normal and correct. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3). If the student is new (no history), the episode explains who the characters are — never assume they know them. Speaking lesson: reactions and story endings. Never answer serious news with 'How funny/awful!' — rule 3a. Repairs: 'How it embarrassing', 'What embarrassing', 'sounds like scary', 'At the end' for a story."
+    },
+    "lso_course": "pre-intermediate",
+    "lso_module_title": {
+      "ru": "Что случилось?",
+      "kk": "Не болды?"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_PI_01_06",
+    "lso_module": "PI-01",
+    "lso_lesson": "PI-01-06",
+    "level": "A2",
+    "lesson_number": 78,
+    "title_en": "The Worst Day Ever",
+    "objective_ru": "Повторение блока: вы рассказываете историю неудачного дня целиком — что случилось, что вы чувствовали и чем всё кончилось — и реагируете на чужую.",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "Yesterday I [missed my train]",
+        "slot_values": [
+          "missed my train",
+          "lost my keys",
+          "forgot my phone",
+          "fell asleep on the bus"
+        ],
+        "semantic_note": "Review: past simple."
+      },
+      {
+        "chunk_en": "I was really [annoyed] because [my phone was dead]",
+        "slot_values": [
+          "annoyed",
+          "embarrassed",
+          "worried",
+          "my phone was dead",
+          "I was late",
+          "it was raining"
+        ],
+        "semantic_note": "Review of lesson 1."
+      },
+      {
+        "chunk_en": "It was an extremely [tiring] day",
+        "slot_values": [
+          "tiring",
+          "annoying",
+          "strange",
+          "stressful"
+        ],
+        "semantic_note": "Review of lesson 2 (-ing)."
+      },
+      {
+        "chunk_en": "Did you [call anyone]?",
+        "slot_values": [
+          "call anyone",
+          "take a taxi",
+          "get home late",
+          "tell your boss"
+        ],
+        "semantic_note": "Review of lesson 3."
+      },
+      {
+        "chunk_en": "In the end, [I got home at midnight]",
+        "slot_values": [
+          "I got home at midnight",
+          "the meeting was online",
+          "it was a funny story"
+        ],
+        "semantic_note": "Review of lesson 5."
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "the worst day ever"
+      },
+      {
+        "chunk_en": "an alarm"
+      },
+      {
+        "chunk_en": "a dead phone"
+      },
+      {
+        "chunk_en": "an intercity bus"
+      },
+      {
+        "chunk_en": "anyway"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "work",
+        "profession",
+        "daily_routine"
+      ],
+      "fallback": {
+        "work": "tell Timur's worst day",
+        "profession": "tell a bad exam day",
+        "daily_routine": "tell a bad morning"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "Telling a whole story of a bad (but not tragic) day: missed transport, lost things, being late. The student tells a real or invented story from start to end; Assel listens, reacts and asks questions, then tells her own short story for the student to react to. If the student shares something seriously painful (illness, loss, danger), follow rule 3a — never practise on it."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Timur: Yesterday was the worst day ever.",
+        "Sam: Really? What happened?",
+        "Timur: I missed my train to Karaganda. My phone was dead, so there was no alarm.",
+        "Sam: How annoying! So what did you do?",
+        "Timur: I took a bus. It was an extremely tiring journey.",
+        "Sam: And the meeting?",
+        "Timur: I was an hour late. I was really embarrassed.",
+        "Sam: Did you call your boss?",
+        "Timur: With a dead phone? No! In the end, the meeting was online anyway."
+      ],
+      "context_ru": "Тимур, брат Даны (тимлид в IT-компании в Астане, вечно забывает зарядить телефон), рассказывает британскому коллеге Сэму о самом неудачном дне.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "the train from Astana to Karaganda",
+      "a dead phone and no alarm",
+      "an intercity bus"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "How [embarrassing]!",
+        "from_lesson": "UIL_PI_01_05"
+      },
+      {
+        "chunk_en": "What happened?",
+        "from_lesson": "UIL_PI_01_04"
+      },
+      {
+        "chunk_en": "I'm [bored]",
+        "from_lesson": "UIL_PI_01_02"
+      },
+      {
+        "chunk_en": "I didn't [sleep much]",
+        "from_lesson": "UIL_PI_01_03"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use the student's top weak areas from this block.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "Блок «Что случилось?» закончен! Дальше — «Приключения на Алтае»: что происходило в тот момент — «I was walking when it started to rain».",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 15,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "Review lesson: no new grammar. PRE-INTERMEDIATE: the student already knows Elementary grammar (present simple/continuous, past simple, present perfect with just/already/yet, going to, will, should). Contractions (I'm, don't, she's) are normal and correct. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3). If the student is new (no history), the episode explains who the characters are — never assume they know them. Collect 2–3 repeated errors for closing_memory. If the student shares something seriously painful (illness, loss, danger), follow rule 3a — never practise on it."
+    },
+    "lso_course": "pre-intermediate",
+    "lso_module_title": {
+      "ru": "Что случилось?",
+      "kk": "Не болды?"
     }
   }
 ],
