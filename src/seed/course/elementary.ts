@@ -28,6 +28,10 @@ export const ELEMENTARY_MODULES: Record<string, { ru: string; kk: string }> = {
   "EL-06": {
     "ru": "Город вечером",
     "kk": "Кешкі қала"
+  },
+  "EL-07": {
+    "ru": "Известные люди Казахстана",
+    "kk": "Қазақстанның танымал адамдары"
   }
 };
 
@@ -38,11 +42,11 @@ export const ELEMENTARY_CHARACTERS = [
   },
   {
     "name": "Timur",
-    "about": "Dana's brother, 26, software developer in an office in Astana. Tall, short dark hair, glasses. Birthday: 8 March. Gets up at seven, goes to work at nine, comes home at seven. Likes coffee and boxing, does not like football, does not cook. Free time: does boxing at the gym three times a week (Mondays, Wednesdays, Fridays), watches boxing on TV, sometimes plays chess with Sam, never goes to bed early. Lives in a flat in Astana with a friend. Favourite boxer: Gennady Golovkin. Can play chess very well; cannot sing and cannot dance very well. At the той he is wearing a black suit and a white shirt. Thinks Burabay is the most beautiful place in Kazakhstan; he goes there every summer with friends. Last night he played chess online with a friend and watched boxing. He often forgets to charge his phone, so people leave messages with Sam."
+    "about": "Dana's brother, 26, software developer in an office in Astana. Tall, short dark hair, glasses. Birthday: 8 March. Gets up at seven, goes to work at nine, comes home at seven. Likes coffee and boxing, does not like football, does not cook. Free time: does boxing at the gym three times a week (Mondays, Wednesdays, Fridays), watches boxing on TV, sometimes plays chess with Sam, never goes to bed early. Lives in a flat in Astana with a friend. Favourite boxer: Gennady Golovkin. Can play chess very well; cannot sing and cannot dance very well. At the той he is wearing a black suit and a white shirt. Thinks Burabay is the most beautiful place in Kazakhstan; he goes there every summer with friends. Last night he played chess online with a friend and watched boxing. He often forgets to charge his phone, so people leave messages with Sam. A big fan of the boxer Gennady Golovkin (GGG), who was born in Karaganda; Timur saw one of his fights on TV with his father."
   },
   {
     "name": "Sam",
-    "about": "Sam Carter, 30, British, from Manchester. Has lived in Astana for one year; works with Timur. Does not speak Kazakh, speaks a little Russian. Likes plov and football. Has got one sister in Manchester. Free time: plays football every Saturday morning in a park in Astana with a team of friends; he and Timur are starting an English speaking club in a cafe. Hates shopping. Lives alone in a flat in Astana. Favourite band: Coldplay. Always drinks tea with milk in the morning (very British). Cannot dance, but he is learning the kara zhorga (a Kazakh dance) for the той; can cook a little (only pasta). Timur invites him to grandmother Gulnar's 70th birthday той in Shymkent. At the той he is wearing a grey suit and a blue tie. Has never been to Burabay or to the mountains; would like to see a snow leopard and the Charyn Canyon. Thinks Astana is colder than Manchester in winter. At grandmother Gulnar's той he danced the kara zhorga — very badly, but everybody laughed and clapped. Last night he stayed at home and cooked pasta."
+    "about": "Sam Carter, 30, British, from Manchester. Has lived in Astana for one year; works with Timur. Does not speak Kazakh, speaks a little Russian. Likes plov and football. Has got one sister in Manchester. Free time: plays football every Saturday morning in a park in Astana with a team of friends; he and Timur are starting an English speaking club in a cafe. Hates shopping. Lives alone in a flat in Astana. Favourite band: Coldplay. Always drinks tea with milk in the morning (very British). Cannot dance, but he is learning the kara zhorga (a Kazakh dance) for the той; can cook a little (only pasta). Timur invites him to grandmother Gulnar's 70th birthday той in Shymkent. At the той he is wearing a grey suit and a blue tie. Has never been to Burabay or to the mountains; would like to see a snow leopard and the Charyn Canyon. Thinks Astana is colder than Manchester in winter. At grandmother Gulnar's той he danced the kara zhorga — very badly, but everybody laughed and clapped. Last night he stayed at home and cooked pasta. Runs a quiz night «Famous Kazakhstanis» at the English club. Before Kazakhstan he did not know Abai or Golovkin; now he knows them all."
   },
   {
     "name": "Saule",
@@ -50,11 +54,11 @@ export const ELEMENTARY_CHARACTERS = [
   },
   {
     "name": "Erlan",
-    "about": "Dana and Timur's father, engineer, works in an office in Almaty. Likes football and watches it on TV. Usually goes fishing in summer. Goes fishing at Lake Kapchagay near Almaty."
+    "about": "Dana and Timur's father, engineer, works in an office in Almaty. Likes football and watches it on TV. Usually goes fishing in summer. Goes fishing at Lake Kapchagay near Almaty. As a boy he wanted to be a cosmonaut, like Tokhtar Aubakirov."
   },
   {
     "name": "Gulnar",
-    "about": "Dana and Timur's grandmother (әже), their mother's mother. Lives in Shymkent. Short, short grey hair, brown eyes. Loves cooking. Does not speak English. Always gets up at five. Never watches TV. Her 70th birthday is in July; the family is having a big той in a restaurant in Shymkent. She is wearing a white dress and a beautiful national hat (a kimeshek)."
+    "about": "Dana and Timur's grandmother (әже), their mother's mother. Lives in Shymkent. Short, short grey hair, brown eyes. Loves cooking. Does not speak English. Always gets up at five. Never watches TV. Her 70th birthday is in July; the family is having a big той in a restaurant in Shymkent. She is wearing a white dress and a beautiful national hat (a kimeshek). Remembers 1991 very well: she watched the first Kazakh cosmonaut, Tokhtar Aubakirov, on TV. She knows Abai's poems by heart."
   },
   {
     "name": "Aliya",
@@ -8535,6 +8539,1159 @@ export const ELEMENTARY_LESSONS: unknown[] = [
     "lso_module_title": {
       "ru": "Город вечером",
       "kk": "Кешкі қала"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_EL_07_01",
+    "lso_module": "EL-07",
+    "lso_lesson": "EL-07-01",
+    "level": "A1",
+    "lesson_number": 43,
+    "title_en": "Dimash Went to China",
+    "objective_ru": "Вы научитесь говорить о прошлом с неправильными глаголами — «went», «sang», «became», «won» — и о странах и национальностях: «He went to China. Chinese people love him».",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "[Dimash] went to [China] in [2017]",
+        "slot_values": [
+          "Dimash",
+          "Golovkin",
+          "Abai",
+          "Tokhtar Aubakirov",
+          "Olga Rypakova",
+          "my grandmother",
+          "my father",
+          "my friend",
+          "China",
+          "Russia",
+          "Turkey",
+          "the USA",
+          "Britain",
+          "Germany",
+          "Korea",
+          "Japan",
+          "2017",
+          "1991",
+          "2012",
+          "last year"
+        ],
+        "l1_interference": {
+          "ru": "'Dimash goed to China' / 'Dimash go to China in 2017' — go is special: went. 'in 2017' — years take in.",
+          "kk": "'Димаш 2017 жылы Қытайға барды' -> 'Dimash 2017 China went'. Model: Dimash went to China in 2017 — who, went, where, when."
+        }
+      },
+      {
+        "chunk_en": "He [sang] on [a TV show]",
+        "slot_values": [
+          "sang",
+          "won",
+          "became famous",
+          "had a concert",
+          "met his fans",
+          "a TV show",
+          "a big stage"
+        ],
+        "semantic_note": "Key irregular forms of the block: go-went, sing-sang, become-became, win-won, have-had, meet-met, see-saw, write-wrote, fly-flew, make-made."
+      },
+      {
+        "chunk_en": "[Chinese] people love [his songs]",
+        "slot_values": [
+          "Chinese",
+          "Russian",
+          "Turkish",
+          "American",
+          "British",
+          "German",
+          "Korean",
+          "Japanese",
+          "Kazakh",
+          "his songs",
+          "her music",
+          "Kazakh food",
+          "the dombra"
+        ],
+        "l1_interference": {
+          "ru": "'chinese', 'kazakh' — nationalities take a capital letter in English. 'Chinas people' / 'China people' -> Chinese people.",
+          "kk": "'Қытай халқы' -> 'China people'. Model: Chinese people: the nationality word."
+        }
+      },
+      {
+        "chunk_en": "I went to [Turkey] [last year]",
+        "slot_values": [
+          "China",
+          "Russia",
+          "Turkey",
+          "the USA",
+          "Britain",
+          "Germany",
+          "Korea",
+          "Japan",
+          "Almaty",
+          "Astana",
+          "the mountains",
+          "my grandmother's house",
+          "yesterday",
+          "last night",
+          "last weekend",
+          "last year",
+          "in 2017",
+          "in 1991",
+          "two years ago"
+        ],
+        "semantic_note": "The student's own past: trips, visits. Recycles 'last year', 'two years ago'."
+      },
+      {
+        "chunk_en": "I saw [Dimash] on TV",
+        "slot_values": [
+          "Dimash",
+          "Golovkin",
+          "Abai",
+          "Tokhtar Aubakirov",
+          "Olga Rypakova",
+          "my grandmother",
+          "my father",
+          "my friend",
+          "a good film",
+          "the match",
+          "the concert"
+        ],
+        "l1_interference": {
+          "ru": "'I seed' / 'I see him yesterday'. see -> saw."
+        }
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "famous"
+      },
+      {
+        "chunk_en": "a fan"
+      },
+      {
+        "chunk_en": "a TV show"
+      },
+      {
+        "chunk_en": "a stage"
+      },
+      {
+        "chunk_en": "abroad"
+      },
+      {
+        "chunk_en": "the world"
+      }
+    ],
+    "form_policy": "uncontracted_first",
+    "personal_facts": {
+      "used": [
+        "interests"
+      ],
+      "fallback": {
+        "interests": "talk about famous Kazakhstanis and the characters' trips"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": true,
+      "situation_constraint": "Talking about famous Kazakhstanis abroad and about the student's own trips: a fan talking about a singer, a quiz, a chat about travelling. Only athletes, artists, writers and the cosmonaut from the FACTS — never politicians. The student says what they did and saw."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Sam: Dana, why do Chinese people love Dimash?",
+        "Dana: He went to China in 2017. He sang on a TV show, and he became very famous!",
+        "Sam: Wow. Did he win?",
+        "Dana: He did not win — but everybody loved him! I saw the show on YouTube ten times.",
+        "Sam: Ten times?!",
+        "Dana: OK… twenty."
+      ],
+      "context_ru": "Сэм готовит квиз «Известные казахстанцы» для английского клуба и спрашивает Дану про Димаша.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "Dimash in China in 2017",
+      "Kazakh singers abroad",
+      "a trip to Turkey or China"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "Yesterday I [watched a film]",
+        "from_lesson": "UIL_EL_06_04"
+      },
+      {
+        "chunk_en": "I was [at home] [last night]",
+        "from_lesson": "UIL_EL_06_01"
+      },
+      {
+        "chunk_en": "I really like [boxing]",
+        "from_lesson": "UIL_EL_02_01"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about -ed or was/were.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "В следующий раз — история жизни: «He was born in Karaganda», «He became a boxer», «She won a gold medal».",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 15,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "Teach about 8 irregular forms by use, not a list: went, saw, sang, became, won, had, met, made. 'Did' appears in the episode as passive input (lessons 45–46). FACTS (true, keep to these; if unsure say 'I think' or 'I am not sure', never invent): Dimash Kudaibergen was born in Aktobe in 1994 and became very famous in China after the TV show 'Singer' in 2017. Gennady Golovkin (GGG), boxer, was born in Karaganda in 1982; he won a silver medal at the Olympic Games in Athens in 2004. Olga Rypakova won the gold medal in the triple jump at the London Olympics in 2012. Tokhtar Aubakirov became the first Kazakh cosmonaut; he flew to space from Baikonur in 1991. Yuri Gagarin flew to space from Baikonur in 1961. Abai Kunanbayev, poet, was born in 1845 near Semey; he wrote poems and the 'Book of Words' (Қара сөздер) and translated Pushkin and Krylov into Kazakh. Kurmangazy was a great kui composer and dombra player; his most famous kui is 'Saryarka'. Never discuss politicians, religious leaders or anyone's private life (rule 3). Repairs: 'goed', 'I seed', 'chinese people', 'China people', '2017 in'."
+    },
+    "lso_module_title": {
+      "ru": "Известные люди Казахстана",
+      "kk": "Қазақстанның танымал адамдары"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_EL_07_02",
+    "lso_module": "EL-07",
+    "lso_lesson": "EL-07-02",
+    "level": "A1",
+    "lesson_number": 44,
+    "title_en": "He Was Born in Karaganda",
+    "objective_ru": "Вы научитесь рассказывать историю жизни: «He was born in Karaganda in 1982», «He went to school…», «He became a boxer», «She won a gold medal», — и называть годы по-английски.",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "[Golovkin] was born in [Karaganda] in [1982]",
+        "slot_values": [
+          "Golovkin",
+          "Dimash",
+          "Abai",
+          "Karaganda",
+          "Aktobe",
+          "Semey",
+          "1982",
+          "1994",
+          "1845"
+        ],
+        "l1_interference": {
+          "ru": "'He born in Karaganda' / 'He is born in…' (из «родился»). Target: was born. Years: 1982 = nineteen eighty-two, not 'one thousand nine hundred…'.",
+          "kk": "'Ол Қарағандыда туған' -> 'He born Karaganda'. Model: He was born in Karaganda: was born + in."
+        }
+      },
+      {
+        "chunk_en": "I was born in [Shymkent]",
+        "slot_values": [
+          "Almaty",
+          "Astana",
+          "Shymkent",
+          "Karaganda",
+          "Aktobe",
+          "a village",
+          "a small town"
+        ],
+        "semantic_note": "The student's own birthplace — city or 'a village' only. Do NOT ask for the student's year of birth (rule 6: no personal data beyond what is needed); years are only for famous people."
+      },
+      {
+        "chunk_en": "He [became a boxer] when he was [ten]",
+        "slot_values": [
+          "became a boxer",
+          "began boxing",
+          "began to sing",
+          "wrote his first poem",
+          "began to play the dombra",
+          "a boy",
+          "a girl",
+          "ten",
+          "a student"
+        ],
+        "l1_interference": {
+          "ru": "'He became boxer' — a/an before a job: became a boxer. 'He begun' -> began."
+        }
+      },
+      {
+        "chunk_en": "She won a [gold] medal in [2012]",
+        "slot_values": [
+          "gold",
+          "silver",
+          "bronze",
+          "2004",
+          "2012"
+        ],
+        "semantic_note": "Olga Rypakova: gold, London 2012. Golovkin: silver, Athens 2004."
+      },
+      {
+        "chunk_en": "[Nineteen eighty-two] / [two thousand and twelve]",
+        "slot_values": [
+          "nineteen eighty-two",
+          "nineteen ninety-one",
+          "nineteen ninety-four",
+          "two thousand and four",
+          "two thousand and twelve",
+          "two thousand and seventeen"
+        ],
+        "l1_interference": {
+          "ru": "'one thousand nine hundred eighty two' — too long; years before 2000 are said in pairs: nineteen eighty-two. 2012: two thousand and twelve (or twenty twelve)."
+        }
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "a medal"
+      },
+      {
+        "chunk_en": "the Olympic Games"
+      },
+      {
+        "chunk_en": "a champion"
+      },
+      {
+        "chunk_en": "a boxer"
+      },
+      {
+        "chunk_en": "a poet"
+      },
+      {
+        "chunk_en": "life"
+      },
+      {
+        "chunk_en": "grew up"
+      }
+    ],
+    "form_policy": "uncontracted_first",
+    "personal_facts": {
+      "used": [
+        "city"
+      ],
+      "fallback": {
+        "city": "if the student does not want to say where they were born, tell the life stories of Golovkin, Dimash and Abai"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": true,
+      "situation_constraint": "Life stories: a quiz card about a famous Kazakhstani, a short biography for a school project, telling a new friend where you were born and what you did. Only the people in the FACTS. The student also tells a few facts about their own life (birthplace, school, first job) — never the year of birth."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Sam: Question one: this boxer was born in Karaganda in 1982.",
+        "Timur: GGG! Gennady Golovkin!",
+        "Sam: Yes! He began boxing when he was a boy.",
+        "Timur: And he won a silver medal at the Olympic Games in 2004.",
+        "Sam: Question two: she won a gold medal in London in 2012.",
+        "Dana: Olga Rypakova!"
+      ],
+      "context_ru": "Первая репетиция квиза: Сэм читает вопросы, Тимур отвечает про Головкина быстрее всех.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "Gennady Golovkin from Karaganda",
+      "Olga Rypakova, London 2012",
+      "Abai, born near Semey"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "[Dimash] went to [China] in [2017]",
+        "from_lesson": "UIL_EL_07_01"
+      },
+      {
+        "chunk_en": "When I was [five], I could [swim]",
+        "from_lesson": "UIL_EL_06_03"
+      },
+      {
+        "chunk_en": "My birthday is on the [fifteenth] of [September]",
+        "from_lesson": "UIL_EL_01_06"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about irregular verbs or numbers.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "В следующий раз — что НЕ было: «He did not win gold — he won silver», «I did not go».",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 15,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "FACTS (true, keep to these; if unsure say 'I think' or 'I am not sure', never invent): Dimash Kudaibergen was born in Aktobe in 1994 and became very famous in China after the TV show 'Singer' in 2017. Gennady Golovkin (GGG), boxer, was born in Karaganda in 1982; he won a silver medal at the Olympic Games in Athens in 2004. Olga Rypakova won the gold medal in the triple jump at the London Olympics in 2012. Tokhtar Aubakirov became the first Kazakh cosmonaut; he flew to space from Baikonur in 1991. Yuri Gagarin flew to space from Baikonur in 1961. Abai Kunanbayev, poet, was born in 1845 near Semey; he wrote poems and the 'Book of Words' (Қара сөздер) and translated Pushkin and Krylov into Kazakh. Kurmangazy was a great kui composer and dombra player; his most famous kui is 'Saryarka'. Never discuss politicians, religious leaders or anyone's private life (rule 3). Repairs: 'He born', 'He is born', 'became boxer', 'begun', long-form years. PRIVACY: the student's own year of birth is never asked; if the student offers it, accept the sentence and do not repeat it."
+    },
+    "lso_module_title": {
+      "ru": "Известные люди Казахстана",
+      "kk": "Қазақстанның танымал адамдары"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_EL_07_03",
+    "lso_module": "EL-07",
+    "lso_lesson": "EL-07-03",
+    "level": "A1",
+    "lesson_number": 45,
+    "title_en": "He Did Not Win Gold",
+    "objective_ru": "Вы научитесь говорить, чего не было: «He did not win gold — he won silver», «I did not go to the party», — и исправлять неверные факты.",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "He did not [win gold]",
+        "slot_values": [
+          "win gold",
+          "go to China",
+          "sing in English",
+          "fly to space",
+          "write a novel"
+        ],
+        "l1_interference": {
+          "ru": "'He did not won' / 'He didn't saw' — after did not: the base verb (win, go, see). The past is already in 'did'.",
+          "kk": "'Ол алтын алмады' -> 'He not won gold'. Model: He did not win gold: did not + win."
+        }
+      },
+      {
+        "chunk_en": "He did not [win gold]. He won [silver].",
+        "slot_values": [
+          "win gold",
+          "go to Russia",
+          "fly in 1961",
+          "gold",
+          "silver",
+          "China",
+          "1991"
+        ],
+        "semantic_note": "Correcting a wrong fact: negative + the right fact in the past."
+      },
+      {
+        "chunk_en": "I did not [go to the party] [last night]",
+        "slot_values": [
+          "go to the party",
+          "see the match",
+          "have breakfast",
+          "meet my friends",
+          "watch the news",
+          "make dinner",
+          "yesterday",
+          "last night",
+          "last weekend",
+          "last year",
+          "in 2017",
+          "in 1991",
+          "two years ago"
+        ],
+        "l1_interference": {
+          "ru": "'I not went' / 'I was not go'. Target: I did not go."
+        }
+      },
+      {
+        "chunk_en": "I did not [have time], so I [stayed at home]",
+        "slot_values": [
+          "have time",
+          "have money",
+          "feel well",
+          "stayed at home",
+          "watched TV",
+          "went to bed early"
+        ],
+        "semantic_note": "Recycles 'so' from lesson 39."
+      },
+      {
+        "chunk_en": "[My grandmother] did not [speak English]",
+        "slot_values": [
+          "My grandmother",
+          "My father",
+          "Abai",
+          "My teacher",
+          "speak English",
+          "have a phone",
+          "go abroad"
+        ],
+        "l1_interference": {
+          "ru": "'She did not spoke', 'She didn't speaks'. did not never takes -s or -ed after it."
+        }
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "That is not true."
+      },
+      {
+        "chunk_en": "Actually,…"
+      },
+      {
+        "chunk_en": "a mistake"
+      },
+      {
+        "chunk_en": "didn't"
+      },
+      {
+        "chunk_en": "a silver medal"
+      }
+    ],
+    "form_policy": "uncontracted_first",
+    "personal_facts": {
+      "used": [
+        "weekend",
+        "interests"
+      ],
+      "fallback": {
+        "weekend": "use the characters' weekends",
+        "interests": "use the quiz facts"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": true,
+      "situation_constraint": "Correcting false facts and talking about what did not happen: a 'true or false' quiz with mistakes, a friend who got the story wrong, a weekend when plans failed. Assel says a false fact, the student corrects it with did not; the student also says what they did not do last week."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Sam: Question three: Golovkin won a gold medal in 2004. True or false?",
+        "Timur: False! He did not win gold. He won silver.",
+        "Sam: Question four: Gagarin flew to space from Baikonur in 1991.",
+        "Dana: False! He did not fly in 1991. He flew in 1961.",
+        "Gulnar: In 1991 Tokhtar Aubakirov flew to space. I saw it on TV!"
+      ],
+      "context_ru": "Сэм проверяет квиз «правда или ложь» на семье — даже бабушка Гульнар звонит по видео.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "Golovkin's silver medal, 2004",
+      "Gagarin and Baikonur, 1961",
+      "Tokhtar Aubakirov, 1991"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "[Golovkin] was born in [Karaganda] in [1982]",
+        "from_lesson": "UIL_EL_07_02"
+      },
+      {
+        "chunk_en": "I could not [find a taxi]",
+        "from_lesson": "UIL_EL_06_03"
+      },
+      {
+        "chunk_en": "I was not [at work] [on Monday]",
+        "from_lesson": "UIL_EL_06_02"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about base verb after can/could or past forms.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "В следующий раз — вопросы: «Did you see the match?» — «Yes, I did / No, I did not».",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 15,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "FACTS (true, keep to these; if unsure say 'I think' or 'I am not sure', never invent): Dimash Kudaibergen was born in Aktobe in 1994 and became very famous in China after the TV show 'Singer' in 2017. Gennady Golovkin (GGG), boxer, was born in Karaganda in 1982; he won a silver medal at the Olympic Games in Athens in 2004. Olga Rypakova won the gold medal in the triple jump at the London Olympics in 2012. Tokhtar Aubakirov became the first Kazakh cosmonaut; he flew to space from Baikonur in 1991. Yuri Gagarin flew to space from Baikonur in 1961. Abai Kunanbayev, poet, was born in 1845 near Semey; he wrote poems and the 'Book of Words' (Қара сөздер) and translated Pushkin and Krylov into Kazakh. Kurmangazy was a great kui composer and dombra player; his most famous kui is 'Saryarka'. Never discuss politicians, religious leaders or anyone's private life (rule 3). The contraction didn't is passive only (uncontracted first). Repairs: 'did not won', 'I not went', 'I was not go', 'She did not spoke'."
+    },
+    "lso_module_title": {
+      "ru": "Известные люди Казахстана",
+      "kk": "Қазақстанның танымал адамдары"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_EL_07_04",
+    "lso_module": "EL-07",
+    "lso_lesson": "EL-07-04",
+    "level": "A1",
+    "lesson_number": 46,
+    "title_en": "Did You See the Match?",
+    "objective_ru": "Вы научитесь спрашивать о прошлом: «Did you see the match?» — «Yes, I did / No, I did not», «Did he win?», — и отличать «Did you…?» от «Were you…?».",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "Did you [see the match]?",
+        "slot_values": [
+          "see the match",
+          "go to the concert",
+          "watch the news",
+          "have a good weekend",
+          "meet Sam",
+          "make dinner"
+        ],
+        "l1_interference": {
+          "ru": "'Did you saw…?' / 'Did you went…?' — after Did: the base verb. 'You saw the match?' — intonation only.",
+          "kk": "'Матчты көрдің бе?' -> 'You saw match?'. Model: Did you see the match? — Did first, then see."
+        }
+      },
+      {
+        "chunk_en": "Yes, I did. / No, I did not.",
+        "l1_interference": {
+          "ru": "'Yes, I saw' (OK but not the short answer) / 'Yes, I was' after Did. Did → did; Were → was."
+        }
+      },
+      {
+        "chunk_en": "Did [he] [win]?",
+        "slot_values": [
+          "he",
+          "she",
+          "they",
+          "Golovkin",
+          "Dimash",
+          "win",
+          "sing",
+          "go to China",
+          "come back"
+        ],
+        "l1_interference": {
+          "ru": "'Did he won?' / 'Does he win?' for the past."
+        }
+      },
+      {
+        "chunk_en": "Were you [at home]? / Did you [stay at home]?",
+        "slot_values": [
+          "at home",
+          "at the concert",
+          "tired",
+          "stay at home",
+          "go to the concert",
+          "feel tired"
+        ],
+        "semantic_note": "Contrast: was/were with places and adjectives; did with other verbs. 'Did you be…?' and 'Were you go…?' are the typical mix-ups."
+      },
+      {
+        "chunk_en": "Did you [have] a good [weekend]?",
+        "slot_values": [
+          "have",
+          "weekend",
+          "holiday",
+          "day",
+          "time"
+        ],
+        "semantic_note": "A friendly question; prepares lesson 47."
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "a match"
+      },
+      {
+        "chunk_en": "a fight"
+      },
+      {
+        "chunk_en": "the news"
+      },
+      {
+        "chunk_en": "a round"
+      },
+      {
+        "chunk_en": "Really?"
+      },
+      {
+        "chunk_en": "Lucky you!"
+      }
+    ],
+    "form_policy": "uncontracted_first",
+    "personal_facts": {
+      "used": [
+        "weekend",
+        "interests"
+      ],
+      "fallback": {
+        "weekend": "use Timur's boxing night and Dana's concert",
+        "interests": "use sport and music"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": true,
+      "situation_constraint": "Asking about the past: friends on Monday asking about a match or a concert, an interview with a fan, a quiz where the student asks yes/no questions to guess a famous person. The student asks AND answers; real weekend answers welcome."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Timur: Did you see the fight last night?",
+        "Sam: No, I did not. Did Golovkin fight?",
+        "Timur: No — it was an old fight. My dad and I watched it on YouTube.",
+        "Sam: Did he win?",
+        "Timur: Yes, he did! In the third round.",
+        "Sam: Were you at home?",
+        "Timur: Yes, I was. Dad came to Astana for a week."
+      ],
+      "context_ru": "Понедельник, офис: Тимур полвечера смотрел с отцом старые бои Головкина.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "watching boxing with your father",
+      "a fight on YouTube",
+      "Monday morning at the office"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "He did not [win gold]",
+        "from_lesson": "UIL_EL_07_03"
+      },
+      {
+        "chunk_en": "Were you [at the concert]?",
+        "from_lesson": "UIL_EL_06_02"
+      },
+      {
+        "chunk_en": "Yes, I was. / No, I was not.",
+        "from_lesson": "UIL_EL_06_02"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about was/were or question word order.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "В следующий раз — «What did you do at the weekend?» и как посочувствовать: «Oh no! That is a shame».",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 15,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "Group by role (R12): questions first, then answers. Main contrast: Were you…? vs Did you…? — check the meaning before correcting (R3a). FACTS (true, keep to these; if unsure say 'I think' or 'I am not sure', never invent): Dimash Kudaibergen was born in Aktobe in 1994 and became very famous in China after the TV show 'Singer' in 2017. Gennady Golovkin (GGG), boxer, was born in Karaganda in 1982; he won a silver medal at the Olympic Games in Athens in 2004. Olga Rypakova won the gold medal in the triple jump at the London Olympics in 2012. Tokhtar Aubakirov became the first Kazakh cosmonaut; he flew to space from Baikonur in 1991. Yuri Gagarin flew to space from Baikonur in 1961. Abai Kunanbayev, poet, was born in 1845 near Semey; he wrote poems and the 'Book of Words' (Қара сөздер) and translated Pushkin and Krylov into Kazakh. Kurmangazy was a great kui composer and dombra player; his most famous kui is 'Saryarka'. Never discuss politicians, religious leaders or anyone's private life (rule 3). Repairs: 'Did you saw', 'You saw…?', 'Yes, I was' after Did, 'Were you go…?', 'Did you be…?'."
+    },
+    "lso_module_title": {
+      "ru": "Известные люди Казахстана",
+      "kk": "Қазақстанның танымал адамдары"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_EL_07_05",
+    "lso_module": "EL-07",
+    "lso_lesson": "EL-07-05",
+    "level": "A1",
+    "lesson_number": 47,
+    "title_en": "What Did You Do at the Weekend?",
+    "objective_ru": "Вы научитесь спрашивать и рассказывать о выходных — «What did you do at the weekend?», «Where did you go?» — реагировать «Lucky you!» / «Oh no! That is a shame» и говорить make/do: «I made dinner», «I did my homework».",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "What did you do [at the weekend]?",
+        "slot_values": [
+          "at the weekend",
+          "yesterday",
+          "last night",
+          "on Saturday",
+          "after work"
+        ],
+        "l1_interference": {
+          "ru": "'What you did?' / 'What did you did?'. Target: What + did + you + do?",
+          "kk": "'Демалыста не істедің?' -> 'Weekend what you did?'. Model: What did you do at the weekend?"
+        }
+      },
+      {
+        "chunk_en": "Where did you [go]?",
+        "slot_values": [
+          "go",
+          "have dinner",
+          "meet your friends",
+          "buy it",
+          "see the film"
+        ],
+        "l1_interference": {
+          "ru": "'Where you went?' / 'Where did you went?'."
+        }
+      },
+      {
+        "chunk_en": "I made [dinner] and did [my homework]",
+        "slot_values": [
+          "dinner",
+          "a cake",
+          "plov",
+          "breakfast",
+          "my homework",
+          "the shopping",
+          "the cleaning",
+          "some sport"
+        ],
+        "l1_interference": {
+          "ru": "'I did dinner', 'I made my homework' — both are «делать». make = cook/create (dinner, a cake, tea); do = tasks and activities (homework, the shopping, sport).",
+          "kk": "'жасадым / істедім' both -> 'did'. Model: made dinner, did homework."
+        }
+      },
+      {
+        "chunk_en": "Lucky you! / That sounds great!",
+        "semantic_note": "Reaction to good news."
+      },
+      {
+        "chunk_en": "Oh no! That is a shame. / I am sorry to hear that.",
+        "l1_interference": {
+          "ru": "'It is pity' / 'What a pity!' (OK, passive). Target: That is a shame / I am sorry to hear that — for small bad news (rain, a cancelled concert, a cold)."
+        },
+        "semantic_note": "Only for small everyday problems. If the student shares serious bad news (illness, a death), Assel answers kindly in L1 in one sentence and does not drill phrases on it."
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "How was your weekend?"
+      },
+      {
+        "chunk_en": "a cold"
+      },
+      {
+        "chunk_en": "It rained."
+      },
+      {
+        "chunk_en": "What a pity!"
+      },
+      {
+        "chunk_en": "a shame"
+      }
+    ],
+    "form_policy": "uncontracted_first",
+    "personal_facts": {
+      "used": [
+        "weekend"
+      ],
+      "fallback": {
+        "weekend": "if the student does not want to talk about their weekend, use Sam's and Madina's weekends"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": true,
+      "situation_constraint": "Monday small talk about the weekend: colleagues, classmates, a phone call with a friend. Good and bad small news; the student asks Wh- questions, tells their real weekend and reacts to the other person's news."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Madina: Hi, Sam! What did you do at the weekend?",
+        "Sam: I went to Burabay with Timur! We made plov by the lake.",
+        "Madina: Lucky you! I did my homework all weekend. And I had a cold.",
+        "Sam: Oh no! That is a shame. Where did you get the cold?",
+        "Madina: At the concert, I think. We walked home at midnight!"
+      ],
+      "context_ru": "Мадина и Сэм пересекаются в английском клубе: у Сэма были прекрасные выходные, у Мадины — простуда и учёба.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "plov by a lake in Burabay",
+      "homework all weekend",
+      "a cold in December"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "Did you [see the match]?",
+        "from_lesson": "UIL_EL_07_04"
+      },
+      {
+        "chunk_en": "First, we [walked in the park]",
+        "from_lesson": "UIL_EL_06_05"
+      },
+      {
+        "chunk_en": "How was [the concert]?",
+        "from_lesson": "UIL_EL_06_02"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about Wh- question order or -ed.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "Последний урок блока: вечер квиза «Известные казахстанцы» — вопросы, факты, «Who wrote…?», «When did he…?».",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 15,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "Wh- questions with did; make/do collocations only as listed. Sympathy phrases only for small news (see semantic_note). Repairs: 'What you did?', 'Where did you went?', 'I did dinner', 'I made my homework', 'It is pity'."
+    },
+    "lso_module_title": {
+      "ru": "Известные люди Казахстана",
+      "kk": "Қазақстанның танымал адамдары"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_EL_07_06",
+    "lso_module": "EL-07",
+    "lso_lesson": "EL-07-06",
+    "level": "A1",
+    "lesson_number": 48,
+    "title_en": "Quiz Night: Famous Kazakhstanis",
+    "objective_ru": "Повторение блока: вечер квиза — вы задаёте и отвечаете на вопросы о прошлом: «Who wrote…?», «When did he fly to space?», «He did not… — he…», — и рассказываете о своём прошлом.",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "Who [wrote the Book of Words]?",
+        "slot_values": [
+          "wrote the Book of Words",
+          "flew to space in 1991",
+          "won gold in London",
+          "sang in China",
+          "wrote the kui Saryarka"
+        ],
+        "l1_interference": {
+          "ru": "'Who did write…?' — when who is the subject, no did: Who wrote…?"
+        },
+        "semantic_note": "Answers: Abai; Tokhtar Aubakirov; Olga Rypakova; Dimash; Kurmangazy."
+      },
+      {
+        "chunk_en": "When did [he] [fly to space]?",
+        "slot_values": [
+          "he",
+          "she",
+          "Dimash",
+          "fly to space",
+          "go to China",
+          "win the medal",
+          "begin to sing"
+        ],
+        "semantic_note": "Review of lesson 47 order: When + did + person + base verb."
+      },
+      {
+        "chunk_en": "[Abai] was born in [1845]",
+        "slot_values": [
+          "Abai",
+          "Golovkin",
+          "Dimash",
+          "1845",
+          "1982",
+          "1994"
+        ],
+        "semantic_note": "Review of lesson 44."
+      },
+      {
+        "chunk_en": "He did not [fly in 1961]. He flew in [1991].",
+        "slot_values": [
+          "fly in 1961",
+          "win gold",
+          "go to Russia",
+          "1991",
+          "silver"
+        ],
+        "semantic_note": "Review of lesson 45."
+      },
+      {
+        "chunk_en": "Did you [know that]? Yes, I did. / No, I did not.",
+        "slot_values": [
+          "know that",
+          "read Abai at school",
+          "see the show"
+        ],
+        "semantic_note": "Review of lesson 46."
+      },
+      {
+        "chunk_en": "I [went to school] in [Almaty]",
+        "slot_values": [
+          "went to school",
+          "grew up",
+          "began to work",
+          "learned to swim",
+          "Almaty",
+          "a village",
+          "Taraz"
+        ],
+        "semantic_note": "The student's own past: life events, never the year of birth."
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "a team"
+      },
+      {
+        "chunk_en": "points"
+      },
+      {
+        "chunk_en": "the winner"
+      },
+      {
+        "chunk_en": "the right answer"
+      },
+      {
+        "chunk_en": "Well done!"
+      },
+      {
+        "chunk_en": "the Book of Words"
+      }
+    ],
+    "form_policy": "uncontracted_first",
+    "personal_facts": {
+      "used": [
+        "city",
+        "interests"
+      ],
+      "fallback": {
+        "city": "use the characters' life stories",
+        "interests": "use the quiz facts"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": true,
+      "situation_constraint": "A quiz night at the English club: two teams ask and answer questions about famous Kazakhstanis (only the FACTS), correct false statements, then each player tells two true facts and one false fact about their own past for the others to guess."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Sam: Last question! Who wrote the Book of Words?",
+        "Dana: Abai! He was born in 1845.",
+        "Sam: Correct! And when did Tokhtar Aubakirov fly to space?",
+        "Timur: In 1961!",
+        "Dana: No! He did not fly in 1961 — that was Gagarin. He flew in 1991.",
+        "Sam: Dana's team wins!",
+        "Timur: I did not know that…"
+      ],
+      "context_ru": "Вечер квиза в английском клубе: команда Даны против команды Тимура.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "the Book of Words (Қара сөздер) by Abai",
+      "Kurmangazy's kui Saryarka",
+      "Baikonur"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "What did you do [at the weekend]?",
+        "from_lesson": "UIL_EL_07_05"
+      },
+      {
+        "chunk_en": "We were [at a cafe] [on Saturday]",
+        "from_lesson": "UIL_EL_06_01"
+      },
+      {
+        "chunk_en": "Can I leave a message?",
+        "from_lesson": "UIL_EL_06_06"
+      },
+      {
+        "chunk_en": "[Khan Tengri] is the [highest] [mountain] in Kazakhstan",
+        "from_lesson": "UIL_EL_05_03"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use the student's top weak areas from blocks 5–7.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "Блок «Известные люди Казахстана» закончен! Дальше — «Казахская кухня и кафе»: «some / any», «How much / How many», заказ в кафе.",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 15,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "Review lesson: no new grammar except 'Who wrote…?' (subject question, no did). FACTS (true, keep to these; if unsure say 'I think' or 'I am not sure', never invent): Dimash Kudaibergen was born in Aktobe in 1994 and became very famous in China after the TV show 'Singer' in 2017. Gennady Golovkin (GGG), boxer, was born in Karaganda in 1982; he won a silver medal at the Olympic Games in Athens in 2004. Olga Rypakova won the gold medal in the triple jump at the London Olympics in 2012. Tokhtar Aubakirov became the first Kazakh cosmonaut; he flew to space from Baikonur in 1991. Yuri Gagarin flew to space from Baikonur in 1961. Abai Kunanbayev, poet, was born in 1845 near Semey; he wrote poems and the 'Book of Words' (Қара сөздер) and translated Pushkin and Krylov into Kazakh. Kurmangazy was a great kui composer and dombra player; his most famous kui is 'Saryarka'. Never discuss politicians, religious leaders or anyone's private life (rule 3). In the 'two truths and a lie' game the student's facts stay general (school, city, hobbies) — never addresses, workplaces by name or years of birth."
+    },
+    "lso_module_title": {
+      "ru": "Известные люди Казахстана",
+      "kk": "Қазақстанның танымал адамдары"
     }
   }
 ];
