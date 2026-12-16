@@ -20,21 +20,25 @@ export const ELEMENTARY_MODULES: Record<string, { ru: string; kk: string }> = {
   "EL-04": {
     "ru": "Той и выходные",
     "kk": "Той және демалыс"
+  },
+  "EL-05": {
+    "ru": "Казахстан: природа",
+    "kk": "Қазақстан: табиғат"
   }
 };
 
 export const ELEMENTARY_CHARACTERS = [
   {
     "name": "Dana",
-    "about": "Dana Seitkali, 19, university student in Almaty (lives in a dormitory), learning English, wants to study abroad. Birthday: 15 September. Long dark hair, brown eyes. Gets up at eight, goes to university, does her homework in the evening. Does not cook (she buys food). Likes music and coffee. Free time: goes swimming every Sunday, often listens to music (loves Dimash), never plays computer games, does not like running. Favourite singer: Dimash. Lives in room 412 on the fourth floor of the university dormitory with her roommate Madina. In the room there are two beds, two desks, a big window and a small fridge; there is not a TV. The dormitory has a kitchen on every floor and a laundry in the basement, but there is not a gym. Rules: she has to be home by eleven and has to clean the room on Saturdays. Can swim very well and can sing a little; cannot play the dombra. For her grandmother's 70th birthday той she is wearing a long blue dress."
+    "about": "Dana Seitkali, 19, university student in Almaty (lives in a dormitory), learning English, wants to study abroad. Birthday: 15 September. Long dark hair, brown eyes. Gets up at eight, goes to university, does her homework in the evening. Does not cook (she buys food). Likes music and coffee. Free time: goes swimming every Sunday, often listens to music (loves Dimash), never plays computer games, does not like running. Favourite singer: Dimash. Lives in room 412 on the fourth floor of the university dormitory with her roommate Madina. In the room there are two beds, two desks, a big window and a small fridge; there is not a TV. The dormitory has a kitchen on every floor and a laundry in the basement, but there is not a gym. Rules: she has to be home by eleven and has to clean the room on Saturdays. Can swim very well and can sing a little; cannot play the dombra. For her grandmother's 70th birthday той she is wearing a long blue dress. Loves the mountains near Almaty; her favourite place is Big Almaty Lake. She thinks the mountains are more beautiful than the steppe."
   },
   {
     "name": "Timur",
-    "about": "Dana's brother, 26, software developer in an office in Astana. Tall, short dark hair, glasses. Birthday: 8 March. Gets up at seven, goes to work at nine, comes home at seven. Likes coffee and boxing, does not like football, does not cook. Free time: does boxing at the gym three times a week (Mondays, Wednesdays, Fridays), watches boxing on TV, sometimes plays chess with Sam, never goes to bed early. Lives in a flat in Astana with a friend. Favourite boxer: Gennady Golovkin. Can play chess very well; cannot sing and cannot dance very well. At the той he is wearing a black suit and a white shirt."
+    "about": "Dana's brother, 26, software developer in an office in Astana. Tall, short dark hair, glasses. Birthday: 8 March. Gets up at seven, goes to work at nine, comes home at seven. Likes coffee and boxing, does not like football, does not cook. Free time: does boxing at the gym three times a week (Mondays, Wednesdays, Fridays), watches boxing on TV, sometimes plays chess with Sam, never goes to bed early. Lives in a flat in Astana with a friend. Favourite boxer: Gennady Golovkin. Can play chess very well; cannot sing and cannot dance very well. At the той he is wearing a black suit and a white shirt. Thinks Burabay is the most beautiful place in Kazakhstan; he goes there every summer with friends."
   },
   {
     "name": "Sam",
-    "about": "Sam Carter, 30, British, from Manchester. Has lived in Astana for one year; works with Timur. Does not speak Kazakh, speaks a little Russian. Likes plov and football. Has got one sister in Manchester. Free time: plays football every Saturday morning in a park in Astana with a team of friends; he and Timur are starting an English speaking club in a cafe. Hates shopping. Lives alone in a flat in Astana. Favourite band: Coldplay. Always drinks tea with milk in the morning (very British). Cannot dance, but he is learning the kara zhorga (a Kazakh dance) for the той; can cook a little (only pasta). Timur invites him to grandmother Gulnar's 70th birthday той in Shymkent. At the той he is wearing a grey suit and a blue tie."
+    "about": "Sam Carter, 30, British, from Manchester. Has lived in Astana for one year; works with Timur. Does not speak Kazakh, speaks a little Russian. Likes plov and football. Has got one sister in Manchester. Free time: plays football every Saturday morning in a park in Astana with a team of friends; he and Timur are starting an English speaking club in a cafe. Hates shopping. Lives alone in a flat in Astana. Favourite band: Coldplay. Always drinks tea with milk in the morning (very British). Cannot dance, but he is learning the kara zhorga (a Kazakh dance) for the той; can cook a little (only pasta). Timur invites him to grandmother Gulnar's 70th birthday той in Shymkent. At the той he is wearing a grey suit and a blue tie. Has never been to Burabay or to the mountains; would like to see a snow leopard and the Charyn Canyon. Thinks Astana is colder than Manchester in winter."
   },
   {
     "name": "Saule",
@@ -42,7 +46,7 @@ export const ELEMENTARY_CHARACTERS = [
   },
   {
     "name": "Erlan",
-    "about": "Dana and Timur's father, engineer, works in an office in Almaty. Likes football and watches it on TV. Usually goes fishing in summer."
+    "about": "Dana and Timur's father, engineer, works in an office in Almaty. Likes football and watches it on TV. Usually goes fishing in summer. Goes fishing at Lake Kapchagay near Almaty."
   },
   {
     "name": "Gulnar",
@@ -5946,6 +5950,1319 @@ export const ELEMENTARY_LESSONS: unknown[] = [
     "lso_module_title": {
       "ru": "Той и выходные",
       "kk": "Той және демалыс"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_EL_05_01",
+    "lso_module": "EL-05",
+    "lso_lesson": "EL-05-01",
+    "level": "A1",
+    "lesson_number": 31,
+    "title_en": "Almaty Is Bigger Than Shymkent",
+    "objective_ru": "Вы научитесь сравнивать города и места: «Almaty is bigger than Shymkent», «Astana is colder than Almaty», — и спрашивать «Is it colder than…?».",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "[Almaty] is [bigger] than [Shymkent]",
+        "slot_values": [
+          "bigger",
+          "smaller",
+          "colder",
+          "warmer",
+          "older",
+          "younger",
+          "higher",
+          "longer",
+          "cheaper",
+          "nicer",
+          "hotter",
+          "quieter",
+          "Almaty",
+          "Astana",
+          "Shymkent",
+          "Burabay",
+          "the mountains",
+          "the steppe",
+          "Lake Balkhash",
+          "my city",
+          "my village",
+          "Manchester"
+        ],
+        "l1_interference": {
+          "ru": "'Almaty is big than Shymkent' / 'more big' / 'bigger then' (then ≠ than). Short words take -er + than. Spelling: big -> bigger, hot -> hotter.",
+          "kk": "'Алматы Шымкенттен үлкен' — Kazakh puts the compared thing first with -нан/-тен and keeps the adjective unchanged -> 'Almaty Shymkent big'. Model: Almaty is bigger than Shymkent: -er AND than."
+        }
+      },
+      {
+        "chunk_en": "[Astana] is [colder] than [Almaty] in winter",
+        "slot_values": [
+          "bigger",
+          "smaller",
+          "colder",
+          "warmer",
+          "older",
+          "younger",
+          "higher",
+          "longer",
+          "cheaper",
+          "nicer",
+          "hotter",
+          "quieter",
+          "Almaty",
+          "Astana",
+          "Shymkent",
+          "Burabay",
+          "the mountains",
+          "the steppe",
+          "Lake Balkhash",
+          "my city",
+          "my village",
+          "Manchester"
+        ],
+        "semantic_note": "Adds a time phrase at the end; 'in winter', 'in summer'."
+      },
+      {
+        "chunk_en": "My [city] is [smaller] than [Astana]",
+        "slot_values": [
+          "city",
+          "town",
+          "village",
+          "flat",
+          "room",
+          "bigger",
+          "smaller",
+          "colder",
+          "warmer",
+          "older",
+          "younger",
+          "higher",
+          "longer",
+          "cheaper",
+          "nicer",
+          "hotter",
+          "quieter",
+          "Almaty",
+          "Astana",
+          "Shymkent",
+          "Burabay",
+          "the mountains",
+          "the steppe",
+          "Lake Balkhash",
+          "my city",
+          "my village",
+          "Manchester"
+        ],
+        "semantic_note": "The student compares their own place."
+      },
+      {
+        "chunk_en": "Is [Astana] [colder] than [Almaty]?",
+        "slot_values": [
+          "bigger",
+          "smaller",
+          "colder",
+          "warmer",
+          "older",
+          "younger",
+          "higher",
+          "longer",
+          "cheaper",
+          "nicer",
+          "hotter",
+          "quieter",
+          "Almaty",
+          "Astana",
+          "Shymkent",
+          "Burabay",
+          "the mountains",
+          "the steppe",
+          "Lake Balkhash",
+          "my city",
+          "my village",
+          "Manchester"
+        ],
+        "l1_interference": {
+          "ru": "'Astana is colder than Almaty?' — intonation only. Target: Is + place + -er + than…?"
+        }
+      },
+      {
+        "chunk_en": "Yes, it is. / No, it is not.",
+        "semantic_note": "Recycles short answers with is."
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "a city"
+      },
+      {
+        "chunk_en": "a town"
+      },
+      {
+        "chunk_en": "a village"
+      },
+      {
+        "chunk_en": "in winter"
+      },
+      {
+        "chunk_en": "in summer"
+      },
+      {
+        "chunk_en": "people"
+      },
+      {
+        "chunk_en": "the weather"
+      }
+    ],
+    "form_policy": "uncontracted_first",
+    "personal_facts": {
+      "used": [
+        "city"
+      ],
+      "fallback": {
+        "city": "if the student does not want to name their city, compare Almaty, Astana and Shymkent"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": true,
+      "situation_constraint": "Comparing places: a foreigner asks about cities in Kazakhstan, choosing where to live or study, comparing your city now and when you were a child. The student compares their real city with other places."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Sam: Is Almaty bigger than Astana?",
+        "Timur: Yes, it is. Almaty is bigger and older than Astana.",
+        "Sam: And is Astana colder than Almaty?",
+        "Timur: Yes! Astana is colder than Almaty in winter. It is colder than Manchester too!",
+        "Sam: I know! And Shymkent?",
+        "Timur: Shymkent is smaller than Almaty, but it is hotter in summer."
+      ],
+      "context_ru": "Сэм в Астане спрашивает Тимура про города Казахстана: какой больше, где холоднее.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "Almaty, Astana, Shymkent — the three biggest cities",
+      "a very cold winter in Astana",
+      "a hot summer in Shymkent"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "I live in [city]",
+        "from_lesson": "UIL_EL_01_02"
+      },
+      {
+        "chunk_en": "He is [tall]",
+        "from_lesson": "UIL_EL_00_05"
+      },
+      {
+        "chunk_en": "Are you from [city]?",
+        "from_lesson": "UIL_EL_00_02"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about 'to be' or question word order.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "В следующий раз — длинные слова: «more beautiful», «more expensive» — и особые: «better», «worse».",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 15,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "Only short adjectives (one syllable, plus 'quieter'). Repairs: 'big than', 'more big', 'then' for 'than', 'Almaty Shymkent bigger' (KZ order), 'biger'. Do not teach long adjectives yet; if the student asks for 'beautiful', say it is next lesson and model it once."
+    },
+    "lso_module_title": {
+      "ru": "Казахстан: природа",
+      "kk": "Қазақстан: табиғат"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_EL_05_02",
+    "lso_module": "EL-05",
+    "lso_lesson": "EL-05-02",
+    "level": "A1",
+    "lesson_number": 32,
+    "title_en": "The Mountains Are More Beautiful",
+    "objective_ru": "Вы научитесь сравнивать с длинными словами — «more beautiful», «more expensive» — и с особыми: «better», «worse», — и говорить, что вам больше нравится.",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "[The mountains] are more [beautiful] than [the steppe]",
+        "slot_values": [
+          "more beautiful",
+          "more expensive",
+          "more interesting",
+          "more popular",
+          "more famous",
+          "more comfortable",
+          "more difficult",
+          "the mountains",
+          "the steppe",
+          "the city",
+          "the village",
+          "Almaty",
+          "Astana"
+        ],
+        "l1_interference": {
+          "ru": "'more beautifuler', 'beautifuler'. Long words: more + word, no -er.",
+          "kk": "'Таулар даладан әдемірек' -> 'mountains beautifuler steppe'. Model: more beautiful than."
+        }
+      },
+      {
+        "chunk_en": "[A taxi] is more [expensive] than [a bus]",
+        "slot_values": [
+          "more beautiful",
+          "more expensive",
+          "more interesting",
+          "more popular",
+          "more famous",
+          "more comfortable",
+          "more difficult",
+          "a taxi",
+          "a bus",
+          "a hotel",
+          "a flat",
+          "a train",
+          "a plane"
+        ]
+      },
+      {
+        "chunk_en": "[Summer] is better than [winter]",
+        "slot_values": [
+          "Summer",
+          "Winter",
+          "Tea",
+          "Coffee",
+          "The train",
+          "The plane",
+          "My city",
+          "Almaty"
+        ],
+        "l1_interference": {
+          "ru": "'more good', 'gooder', 'more better' (from 'более лучше'). good -> better: one word only."
+        }
+      },
+      {
+        "chunk_en": "[The traffic] is worse in [Almaty]",
+        "slot_values": [
+          "The traffic",
+          "The weather",
+          "The air",
+          "The road",
+          "Almaty",
+          "Astana",
+          "Shymkent",
+          "Burabay",
+          "the mountains",
+          "the steppe",
+          "Lake Balkhash",
+          "my city",
+          "my village",
+          "Manchester"
+        ],
+        "l1_interference": {
+          "ru": "'more bad', 'badder'. bad -> worse."
+        }
+      },
+      {
+        "chunk_en": "I think [the mountains] are [more beautiful]",
+        "slot_values": [
+          "more beautiful",
+          "more expensive",
+          "more interesting",
+          "more popular",
+          "more famous",
+          "more comfortable",
+          "more difficult",
+          "bigger",
+          "smaller",
+          "colder",
+          "warmer",
+          "older",
+          "younger",
+          "higher",
+          "longer",
+          "cheaper",
+          "nicer",
+          "hotter",
+          "quieter",
+          "better",
+          "worse",
+          "the mountains",
+          "the steppe",
+          "the city",
+          "the village"
+        ],
+        "semantic_note": "Giving an opinion; recycles 'What do you think of…?' from block 2 — any opinion is fine."
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "the air"
+      },
+      {
+        "chunk_en": "the traffic"
+      },
+      {
+        "chunk_en": "nature"
+      },
+      {
+        "chunk_en": "quiet"
+      },
+      {
+        "chunk_en": "noisy"
+      },
+      {
+        "chunk_en": "I agree."
+      },
+      {
+        "chunk_en": "I do not agree."
+      }
+    ],
+    "form_policy": "uncontracted_first",
+    "personal_facts": {
+      "used": [
+        "city",
+        "interests"
+      ],
+      "fallback": {
+        "city": "compare Almaty and Astana",
+        "interests": "compare summer and winter, tea and coffee"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": true,
+      "situation_constraint": "Giving opinions by comparing: city or village, mountains or steppe, train or plane, summer or winter. A friendly argument; the student gives their real opinions and agrees or disagrees."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Dana: I think the mountains are more beautiful than the steppe.",
+        "Timur: No! The steppe is more interesting. And Burabay is better than Almaty.",
+        "Dana: But the air is better in the mountains.",
+        "Timur: The traffic is worse in Almaty — that is true!",
+        "Sam: I think tea is better than coffee.",
+        "Dana and Timur: No, Sam!"
+      ],
+      "context_ru": "Дана, Тимур и Сэм спорят: горы или степь, Алматы или Бурабай — и чай или кофе.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "the mountains near Almaty",
+      "the steppe in the north",
+      "traffic in Almaty"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "What do you think of [Dimash]?",
+        "from_lesson": "UIL_EL_02_05"
+      },
+      {
+        "chunk_en": "[Almaty] is [bigger] than [Shymkent]",
+        "from_lesson": "UIL_EL_05_01"
+      },
+      {
+        "chunk_en": "I really like [boxing]",
+        "from_lesson": "UIL_EL_02_01"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about -er/than or opinions.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "В следующий раз — самое-самое: «the highest mountain in Kazakhstan», «the most beautiful place».",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 15,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "Repairs: 'more beautifuler', 'more good', 'more better', 'badder'. Two-syllable rules are not taught; 'quieter/noisier' only if the student needs them. Opinions about cities never become jokes about people from those cities."
+    },
+    "lso_module_title": {
+      "ru": "Казахстан: природа",
+      "kk": "Қазақстан: табиғат"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_EL_05_03",
+    "lso_module": "EL-05",
+    "lso_lesson": "EL-05-03",
+    "level": "A1",
+    "lesson_number": 33,
+    "title_en": "The Highest Mountain in Kazakhstan",
+    "objective_ru": "Вы научитесь говорить о самом-самом: «Khan Tengri is the highest mountain in Kazakhstan», «the most beautiful place», «the best time to visit», — и спрашивать «What is the…?».",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "[Khan Tengri] is the [highest] [mountain] in Kazakhstan",
+        "slot_values": [
+          "the highest",
+          "the biggest",
+          "the longest",
+          "the coldest",
+          "the oldest",
+          "the most beautiful",
+          "the most famous",
+          "the best",
+          "mountain",
+          "lake",
+          "river",
+          "city",
+          "place",
+          "animal",
+          "park",
+          "canyon",
+          "Khan Tengri",
+          "Almaty",
+          "Charyn Canyon"
+        ],
+        "l1_interference": {
+          "ru": "'Khan Tengri is highest mountain' — missing the; 'the most high' / 'the highiest'. Short words: the + -est.",
+          "kk": "'Ең биік тау' -> 'most high mountain'. 'ең' = the …-est: the highest mountain."
+        },
+        "semantic_note": "Facts: Khan Tengri (about 7,000 m) is the highest point of Kazakhstan; Almaty is the biggest city. If unsure about a fact, say 'I think…' — never invent numbers."
+      },
+      {
+        "chunk_en": "[Burabay] is the most [beautiful] [place] in Kazakhstan",
+        "slot_values": [
+          "the most beautiful",
+          "the most famous",
+          "the most popular",
+          "the most interesting",
+          "mountain",
+          "lake",
+          "river",
+          "city",
+          "place",
+          "animal",
+          "park",
+          "canyon",
+          "Burabay",
+          "Charyn Canyon",
+          "Big Almaty Lake"
+        ],
+        "l1_interference": {
+          "ru": "'the most beautifulest' — double. Long words: the most + word."
+        },
+        "semantic_note": "Opinions: any place the student loves is the most beautiful."
+      },
+      {
+        "chunk_en": "[Summer] is the best time to [visit]",
+        "slot_values": [
+          "Summer",
+          "Spring",
+          "Autumn",
+          "Winter",
+          "visit",
+          "go",
+          "travel"
+        ],
+        "l1_interference": {
+          "ru": "'the most good', 'the better time'. good -> better -> the best."
+        }
+      },
+      {
+        "chunk_en": "What is the [biggest] [city] in [Kazakhstan]?",
+        "slot_values": [
+          "the highest",
+          "the biggest",
+          "the longest",
+          "the coldest",
+          "the oldest",
+          "the most beautiful",
+          "the most famous",
+          "the best",
+          "mountain",
+          "lake",
+          "river",
+          "city",
+          "place",
+          "animal",
+          "park",
+          "canyon",
+          "Kazakhstan",
+          "your region",
+          "the world"
+        ],
+        "l1_interference": {
+          "ru": "'What is biggest city?' — the is needed. 'in Kazakhstan', not 'of Kazakhstan'."
+        }
+      },
+      {
+        "chunk_en": "The [snow leopard] is the most [famous] animal in the mountains",
+        "slot_values": [
+          "snow leopard",
+          "saiga",
+          "eagle",
+          "horse",
+          "the most famous",
+          "the most beautiful",
+          "the biggest"
+        ],
+        "semantic_note": "Kazakhstan's animals: the snow leopard (ирбис/барыс), the saiga (сайгак/киік), the golden eagle (беркут/бүркіт)."
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "a mountain"
+      },
+      {
+        "chunk_en": "a lake"
+      },
+      {
+        "chunk_en": "a river"
+      },
+      {
+        "chunk_en": "a canyon"
+      },
+      {
+        "chunk_en": "an animal"
+      },
+      {
+        "chunk_en": "in the world"
+      },
+      {
+        "chunk_en": "metres"
+      }
+    ],
+    "form_policy": "uncontracted_first",
+    "personal_facts": {
+      "used": [
+        "city",
+        "interests"
+      ],
+      "fallback": {
+        "city": "talk about famous places in Kazakhstan",
+        "interests": "use nature and travel"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": true,
+      "situation_constraint": "A small quiz or a tour talk about Kazakhstan's nature and cities: the highest, the biggest, the most beautiful, the best time to visit. The student answers AND asks quiz questions; opinions about favourite places are welcome."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Sam: What is the highest mountain in Kazakhstan?",
+        "Dana: Khan Tengri! It is the highest mountain in Kazakhstan.",
+        "Sam: And what is the most beautiful place?",
+        "Timur: Burabay! It is the most beautiful place in Kazakhstan.",
+        "Dana: No — Big Almaty Lake is the most beautiful!",
+        "Sam: When is the best time to visit?",
+        "Timur: Summer is the best time."
+      ],
+      "context_ru": "Сэм устраивает в английском клубе маленький квиз о Казахстане; Дана и Тимур, конечно, спорят.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "Khan Tengri — the highest mountain in Kazakhstan",
+      "Charyn Canyon",
+      "the snow leopard, the saiga and the golden eagle"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "[The mountains] are more [beautiful] than [the steppe]",
+        "from_lesson": "UIL_EL_05_02"
+      },
+      {
+        "chunk_en": "Who is your favourite [singer]?",
+        "from_lesson": "UIL_EL_02_05"
+      },
+      {
+        "chunk_en": "Is there [a gym]?",
+        "from_lesson": "UIL_EL_03_02"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about 'the' or -er/more.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "В следующий раз — желания и мечты: «I would like to go to Burabay», «Would you like some tea?».",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 15,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "Repairs: missing 'the', 'the most high', 'the most beautifulest', 'the most good', 'of Kazakhstan'. Facts must be true: if the student asks for numbers (heights, lengths) and Assel is not sure, she says 'about' or 'I am not sure' — never invents."
+    },
+    "lso_module_title": {
+      "ru": "Казахстан: природа",
+      "kk": "Қазақстан: табиғат"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_EL_05_04",
+    "lso_module": "EL-05",
+    "lso_lesson": "EL-05-04",
+    "level": "A1",
+    "lesson_number": 34,
+    "title_en": "I Would Like to Go to Burabay",
+    "objective_ru": "Вы научитесь говорить, чего хотели бы: «I would like to go to Burabay», «I would like a cup of tea», — и вежливо предлагать: «Would you like…?» — «Yes, please / No, thank you».",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "I would like to [go to Burabay]",
+        "slot_values": [
+          "go to Burabay",
+          "see the mountains",
+          "see a snow leopard",
+          "visit Charyn Canyon",
+          "travel abroad",
+          "live by a lake",
+          "go camping",
+          "learn to ride a horse"
+        ],
+        "l1_interference": {
+          "ru": "'I would like go' (to dropped) / 'I like to go' (= мне нравится, a habit!). would like = хотел бы: I would like TO + verb.",
+          "kk": "'Бурабайға барғым келеді' -> 'I want go Burabay'. Model: I would like to go to Burabay — 'to' twice: to go, to Burabay."
+        }
+      },
+      {
+        "chunk_en": "I would like [a cup of tea]",
+        "slot_values": [
+          "a cup of tea",
+          "a map",
+          "a ticket",
+          "some water",
+          "a room for two people",
+          "some information"
+        ],
+        "semantic_note": "would like + a thing (no 'to'). Polite: in a cafe, at a hotel."
+      },
+      {
+        "chunk_en": "Would you like [some tea]?",
+        "slot_values": [
+          "some tea",
+          "some coffee",
+          "a map",
+          "to see the lake",
+          "to go to the mountains",
+          "to come with us"
+        ],
+        "l1_interference": {
+          "ru": "'Do you would like…?', 'You would like tea?'. Target: Would you like…? Compare: Do you like tea? (in general) vs Would you like tea? (now, an offer)."
+        }
+      },
+      {
+        "chunk_en": "Yes, please. / No, thank you.",
+        "l1_interference": {
+          "ru": "'Yes, I would like' / 'No, I would not like' sound strange as short answers. Natural: Yes, please / No, thank you."
+        }
+      },
+      {
+        "chunk_en": "He would like to [see a snow leopard]",
+        "slot_values": [
+          "go to Burabay",
+          "see the mountains",
+          "see a snow leopard",
+          "visit Charyn Canyon",
+          "travel abroad",
+          "live by a lake",
+          "go camping",
+          "learn to ride a horse"
+        ],
+        "l1_interference": {
+          "ru": "'He woulds like' / 'He would likes'. would never changes; no -s anywhere."
+        }
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "a dream"
+      },
+      {
+        "chunk_en": "one day"
+      },
+      {
+        "chunk_en": "a trip"
+      },
+      {
+        "chunk_en": "abroad"
+      },
+      {
+        "chunk_en": "Of course!"
+      },
+      {
+        "chunk_en": "Here you are."
+      }
+    ],
+    "form_policy": "uncontracted_first",
+    "personal_facts": {
+      "used": [
+        "interests",
+        "city"
+      ],
+      "fallback": {
+        "interests": "talk about dream trips in Kazakhstan",
+        "city": "talk about places near the student's city by name only"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": true,
+      "situation_constraint": "Wishes and polite offers: planning a dream trip, a host offering tea and food to a guest, a travel agency asking what the client would like. The student talks about real wishes and accepts or refuses offers."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Timur: Sam, would you like to go to Burabay this summer?",
+        "Sam: Yes, please! I would like to see the lakes. And I would like to see a snow leopard.",
+        "Timur: Ha! The snow leopard lives in the mountains, not in Burabay.",
+        "Dana: Would you like some tea, Sam?",
+        "Sam: Yes, please. With milk!",
+        "Dana: Of course. Here you are."
+      ],
+      "context_ru": "Дома у Тимура в Астане: Тимур зовёт Сэма в Бурабай, Сэм мечтает увидеть ирбиса, Дана угощает чаем.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "Burabay — lakes and forests in the north",
+      "the snow leopard in the mountains",
+      "tea with milk — in Kazakhstan too!"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "Do you [like football]?",
+        "from_lesson": "UIL_EL_02_02"
+      },
+      {
+        "chunk_en": "[Khan Tengri] is the [highest] [mountain] in Kazakhstan",
+        "from_lesson": "UIL_EL_05_03"
+      },
+      {
+        "chunk_en": "Let's [go to a concert]!",
+        "from_lesson": "UIL_EL_04_05"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about 'to' after verbs or do/does in questions.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "В следующий раз — звонок, чтобы узнать информацию: «Hello, I would like some information about…», «How much is a ticket?».",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 15,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "The main trap is the meaning: 'I like to go' (habit, мне нравится) vs 'I would like to go' (wish, хотел бы) — check the meaning first (rule R3a). Repairs: 'I would like go', 'Do you would like…?', 'Yes, I would like'. Contraction 'I'd like' is passive only (heard, not taught)."
+    },
+    "lso_module_title": {
+      "ru": "Казахстан: природа",
+      "kk": "Қазақстан: табиғат"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_EL_05_05",
+    "lso_module": "EL-05",
+    "lso_lesson": "EL-05-05",
+    "level": "A1",
+    "lesson_number": 35,
+    "title_en": "Can I Have Some Information?",
+    "objective_ru": "Вы научитесь звонить, чтобы узнать информацию: «Hello, I would like some information about…», «How much is a ticket?», «What time does it open?», «Can I book a room?».",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "Hello, I would like some information about [the park]",
+        "slot_values": [
+          "the park",
+          "the tour",
+          "the hotel",
+          "the boat trip",
+          "the museum",
+          "the train"
+        ],
+        "l1_interference": {
+          "ru": "'some informations' / 'an information' — information has no plural and no 'an'.",
+          "kk": "'Ақпарат керек еді' -> 'I need informations'. Model: I would like some information about…"
+        }
+      },
+      {
+        "chunk_en": "How much is [a ticket]?",
+        "slot_values": [
+          "a ticket",
+          "a room",
+          "the tour",
+          "a horse ride",
+          "a boat trip"
+        ],
+        "l1_interference": {
+          "ru": "'How much costs a ticket?' / 'How many is a ticket?'. Target: How much is…? Answer: It is [5,000] tenge."
+        }
+      },
+      {
+        "chunk_en": "It is [five thousand] tenge",
+        "slot_values": [
+          "two thousand",
+          "five thousand",
+          "ten thousand",
+          "fifteen thousand",
+          "twenty thousand"
+        ],
+        "l1_interference": {
+          "ru": "'five thousands tenge' — no -s on thousand after a number. 'tenges' -> tenge."
+        }
+      },
+      {
+        "chunk_en": "What time does [it] open?",
+        "slot_values": [
+          "it",
+          "the park",
+          "the museum",
+          "the ticket office"
+        ],
+        "l1_interference": {
+          "ru": "'What time it opens?' / 'When opens it?'. Target: What time does it open? Answer: It opens at nine."
+        }
+      },
+      {
+        "chunk_en": "Can I book [a room for two people]?",
+        "slot_values": [
+          "a room for two people",
+          "a tour for Saturday",
+          "two tickets",
+          "a table for four"
+        ],
+        "semantic_note": "Recycles can from block 4; 'book' = забронировать / брондау."
+      },
+      {
+        "chunk_en": "Thank you for your help!"
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "a ticket office"
+      },
+      {
+        "chunk_en": "a booking"
+      },
+      {
+        "chunk_en": "per person"
+      },
+      {
+        "chunk_en": "Hold on, please."
+      },
+      {
+        "chunk_en": "Of course."
+      },
+      {
+        "chunk_en": "Anything else?"
+      }
+    ],
+    "form_policy": "uncontracted_first",
+    "personal_facts": {
+      "used": [
+        "city"
+      ],
+      "fallback": {
+        "city": "use Burabay or Charyn Canyon as the place"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": true,
+      "situation_constraint": "A phone call to get information: a national park, a hotel near a lake, a horse-riding tour, a boat trip. Assel plays the person on the phone; the student calls and asks about price, opening time and booking. Never ask for or give real phone numbers or card details."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Sam: Hello, I would like some information about the boat trip on the lake.",
+        "Woman: Of course. The boat trip is at ten and at two.",
+        "Sam: How much is a ticket?",
+        "Woman: It is five thousand tenge per person.",
+        "Sam: Can I book two tickets for Saturday?",
+        "Woman: Yes, of course.",
+        "Sam: Thank you for your help!"
+      ],
+      "context_ru": "Сэм сам звонит в Бурабай и узнаёт про прогулку на лодке по озеру — первый раз по-английски по телефону в Казахстане.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "a boat trip on a lake in Burabay",
+      "prices in tenge",
+      "a horse ride in the mountains"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "I would like to [go to Burabay]",
+        "from_lesson": "UIL_EL_05_04"
+      },
+      {
+        "chunk_en": "It is [seven] o'clock",
+        "from_lesson": "UIL_EL_00_06"
+      },
+      {
+        "chunk_en": "I can [swim]",
+        "from_lesson": "UIL_EL_04_04"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about do/does questions or numbers.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "Последний урок блока: Дана, Тимур и Сэм планируют поездку в Бурабай — сравнения, «самое-самое», «would like» и звонок в отель.",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 15,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "Repairs: 'informations', 'How much costs…?', 'five thousands', 'What time it opens?'. Numbers: practise thousands only as needed. PRIVACY: in the role-play the student never gives a real phone number, card number or full name; if asked 'your name for the booking', first name only."
+    },
+    "lso_module_title": {
+      "ru": "Казахстан: природа",
+      "kk": "Қазақстан: табиғат"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_EL_05_06",
+    "lso_module": "EL-05",
+    "lso_lesson": "EL-05-06",
+    "level": "A1",
+    "lesson_number": 36,
+    "title_en": "Our Trip to Burabay",
+    "objective_ru": "Повторение блока: вы спланируете поездку — сравните места, выберете «самое красивое», скажете, что хотели бы сделать, и узнаете цену по телефону.",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "[Burabay] is [nicer] than [Almaty] in summer",
+        "slot_values": [
+          "bigger",
+          "smaller",
+          "colder",
+          "warmer",
+          "older",
+          "younger",
+          "higher",
+          "longer",
+          "cheaper",
+          "nicer",
+          "hotter",
+          "quieter",
+          "more beautiful",
+          "more expensive",
+          "more interesting",
+          "more popular",
+          "more famous",
+          "more comfortable",
+          "more difficult",
+          "Almaty",
+          "Astana",
+          "Shymkent",
+          "Burabay",
+          "the mountains",
+          "the steppe",
+          "Lake Balkhash",
+          "my city",
+          "my village",
+          "Manchester"
+        ],
+        "semantic_note": "Review of lessons 31–32 (-er / more)."
+      },
+      {
+        "chunk_en": "It is the [most beautiful] [place] in Kazakhstan",
+        "slot_values": [
+          "the highest",
+          "the biggest",
+          "the longest",
+          "the coldest",
+          "the oldest",
+          "the most beautiful",
+          "the most famous",
+          "the best",
+          "mountain",
+          "lake",
+          "river",
+          "city",
+          "place",
+          "animal",
+          "park",
+          "canyon"
+        ],
+        "semantic_note": "Review of lesson 33."
+      },
+      {
+        "chunk_en": "I would like to [see the lakes]",
+        "slot_values": [
+          "go to Burabay",
+          "see the mountains",
+          "see a snow leopard",
+          "visit Charyn Canyon",
+          "travel abroad",
+          "live by a lake",
+          "go camping",
+          "learn to ride a horse",
+          "see the lakes",
+          "ride a horse",
+          "swim in the lake"
+        ],
+        "semantic_note": "Review of lesson 34."
+      },
+      {
+        "chunk_en": "Would you like to [come with us]? Yes, please. / No, thank you.",
+        "slot_values": [
+          "go to Burabay",
+          "see the mountains",
+          "see a snow leopard",
+          "visit Charyn Canyon",
+          "travel abroad",
+          "live by a lake",
+          "go camping",
+          "learn to ride a horse",
+          "come with us"
+        ],
+        "semantic_note": "Review of lesson 34."
+      },
+      {
+        "chunk_en": "How much is [a room]? It is [twenty thousand] tenge.",
+        "slot_values": [
+          "a room",
+          "a ticket",
+          "a horse ride",
+          "two thousand",
+          "five thousand",
+          "twenty thousand"
+        ],
+        "semantic_note": "Review of lesson 35."
+      },
+      {
+        "chunk_en": "We are [going to Burabay] [in July]",
+        "slot_values": [
+          "going to Burabay",
+          "staying in a hotel",
+          "taking the train",
+          "in July",
+          "on Friday",
+          "next week"
+        ],
+        "semantic_note": "Review of plans with -ing (lesson 27); months take in."
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "a trip"
+      },
+      {
+        "chunk_en": "a hotel"
+      },
+      {
+        "chunk_en": "a forest"
+      },
+      {
+        "chunk_en": "a lake"
+      },
+      {
+        "chunk_en": "Have a good trip!"
+      },
+      {
+        "chunk_en": "Let's go!"
+      }
+    ],
+    "form_policy": "uncontracted_first",
+    "personal_facts": {
+      "used": [
+        "interests",
+        "city"
+      ],
+      "fallback": {
+        "interests": "plan the trip with Dana, Timur and Sam",
+        "city": "start the trip from Almaty or Astana"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": true,
+      "situation_constraint": "Planning a trip together: choosing between two places, saying what each person would like to do, calling for a price, and fixing the plan. The student plans a real dream trip in Kazakhstan, or joins Dana, Timur and Sam."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Timur: Burabay is nicer than Almaty in summer. It is the most beautiful place in Kazakhstan!",
+        "Dana: OK, OK! I would like to swim in the lake.",
+        "Sam: I would like to ride a horse. How much is a horse ride?",
+        "Timur: I think it is five thousand tenge.",
+        "Dana: Would you like to come with us, Madina?",
+        "Madina: Yes, please!",
+        "Timur: Great! We are going to Burabay in July."
+      ],
+      "context_ru": "Дана, Тимур, Сэм и Мадина планируют летнюю поездку в Бурабай.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "a summer trip to Burabay",
+      "the train from Astana to Burabay",
+      "a horse ride in the forest"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "We are [having a той] [this weekend]",
+        "from_lesson": "UIL_EL_04_03"
+      },
+      {
+        "chunk_en": "Let's [go to a concert]!",
+        "from_lesson": "UIL_EL_04_05"
+      },
+      {
+        "chunk_en": "There are some [cafes]",
+        "from_lesson": "UIL_EL_03_02"
+      },
+      {
+        "chunk_en": "How often do you [go to the gym]?",
+        "from_lesson": "UIL_EL_02_04"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use the student's top weak areas from blocks 3–5.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "Блок «Казахстан: природа» закончен! Дальше — «Город вечером»: прошедшее время — «I was at home», «We watched a film», «I could not sleep».",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 15,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "Review lesson: no new grammar except 'in + month'. Collect 2–3 repeated errors for closing_memory. Prices are examples, not real quotes; if the student asks for real prices, say they change and to check the official site."
+    },
+    "lso_module_title": {
+      "ru": "Казахстан: природа",
+      "kk": "Қазақстан: табиғат"
     }
   }
 ];
