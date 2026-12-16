@@ -16,21 +16,25 @@ export const ELEMENTARY_MODULES: Record<string, { ru: string; kk: string }> = {
   "EL-03": {
     "ru": "Учёба и общага",
     "kk": "Оқу және жатақхана"
+  },
+  "EL-04": {
+    "ru": "Той и выходные",
+    "kk": "Той және демалыс"
   }
 };
 
 export const ELEMENTARY_CHARACTERS = [
   {
     "name": "Dana",
-    "about": "Dana Seitkali, 19, university student in Almaty (lives in a dormitory), learning English, wants to study abroad. Birthday: 15 September. Long dark hair, brown eyes. Gets up at eight, goes to university, does her homework in the evening. Does not cook (she buys food). Likes music and coffee. Free time: goes swimming every Sunday, often listens to music (loves Dimash), never plays computer games, does not like running. Favourite singer: Dimash. Lives in room 412 on the fourth floor of the university dormitory with her roommate Madina. In the room there are two beds, two desks, a big window and a small fridge; there is not a TV. The dormitory has a kitchen on every floor and a laundry in the basement, but there is not a gym. Rules: she has to be home by eleven and has to clean the room on Saturdays."
+    "about": "Dana Seitkali, 19, university student in Almaty (lives in a dormitory), learning English, wants to study abroad. Birthday: 15 September. Long dark hair, brown eyes. Gets up at eight, goes to university, does her homework in the evening. Does not cook (she buys food). Likes music and coffee. Free time: goes swimming every Sunday, often listens to music (loves Dimash), never plays computer games, does not like running. Favourite singer: Dimash. Lives in room 412 on the fourth floor of the university dormitory with her roommate Madina. In the room there are two beds, two desks, a big window and a small fridge; there is not a TV. The dormitory has a kitchen on every floor and a laundry in the basement, but there is not a gym. Rules: she has to be home by eleven and has to clean the room on Saturdays. Can swim very well and can sing a little; cannot play the dombra. For her grandmother's 70th birthday той she is wearing a long blue dress."
   },
   {
     "name": "Timur",
-    "about": "Dana's brother, 26, software developer in an office in Astana. Tall, short dark hair, glasses. Birthday: 8 March. Gets up at seven, goes to work at nine, comes home at seven. Likes coffee and boxing, does not like football, does not cook. Free time: does boxing at the gym three times a week (Mondays, Wednesdays, Fridays), watches boxing on TV, sometimes plays chess with Sam, never goes to bed early. Lives in a flat in Astana with a friend. Favourite boxer: Gennady Golovkin."
+    "about": "Dana's brother, 26, software developer in an office in Astana. Tall, short dark hair, glasses. Birthday: 8 March. Gets up at seven, goes to work at nine, comes home at seven. Likes coffee and boxing, does not like football, does not cook. Free time: does boxing at the gym three times a week (Mondays, Wednesdays, Fridays), watches boxing on TV, sometimes plays chess with Sam, never goes to bed early. Lives in a flat in Astana with a friend. Favourite boxer: Gennady Golovkin. Can play chess very well; cannot sing and cannot dance very well. At the той he is wearing a black suit and a white shirt."
   },
   {
     "name": "Sam",
-    "about": "Sam Carter, 30, British, from Manchester. Has lived in Astana for one year; works with Timur. Does not speak Kazakh, speaks a little Russian. Likes plov and football. Has got one sister in Manchester. Free time: plays football every Saturday morning in a park in Astana with a team of friends; he and Timur are starting an English speaking club in a cafe. Hates shopping. Lives alone in a flat in Astana. Favourite band: Coldplay. Always drinks tea with milk in the morning (very British)."
+    "about": "Sam Carter, 30, British, from Manchester. Has lived in Astana for one year; works with Timur. Does not speak Kazakh, speaks a little Russian. Likes plov and football. Has got one sister in Manchester. Free time: plays football every Saturday morning in a park in Astana with a team of friends; he and Timur are starting an English speaking club in a cafe. Hates shopping. Lives alone in a flat in Astana. Favourite band: Coldplay. Always drinks tea with milk in the morning (very British). Cannot dance, but he is learning the kara zhorga (a Kazakh dance) for the той; can cook a little (only pasta). Timur invites him to grandmother Gulnar's 70th birthday той in Shymkent. At the той he is wearing a grey suit and a blue tie."
   },
   {
     "name": "Saule",
@@ -42,7 +46,7 @@ export const ELEMENTARY_CHARACTERS = [
   },
   {
     "name": "Gulnar",
-    "about": "Dana and Timur's grandmother (әже), their mother's mother. Lives in Shymkent. Short, short grey hair, brown eyes. Loves cooking. Does not speak English. Always gets up at five. Never watches TV."
+    "about": "Dana and Timur's grandmother (әже), their mother's mother. Lives in Shymkent. Short, short grey hair, brown eyes. Loves cooking. Does not speak English. Always gets up at five. Never watches TV. Her 70th birthday is in July; the family is having a big той in a restaurant in Shymkent. She is wearing a white dress and a beautiful national hat (a kimeshek)."
   },
   {
     "name": "Aliya",
@@ -50,7 +54,7 @@ export const ELEMENTARY_CHARACTERS = [
   },
   {
     "name": "Madina",
-    "about": "Madina Nurlanovna Abenova, 19, Dana's roommate in the dormitory. From Taraz. Studies medicine, so she has to study a lot. Very tidy: her desk is always clean, Dana's desk is not. Gets up at six and goes running. Plays the dombra. Speaks Kazakh, Russian and a little English. Often cannot find her phone (it is usually under her pillow)."
+    "about": "Madina Nurlanovna Abenova, 19, Dana's roommate in the dormitory. From Taraz. Studies medicine, so she has to study a lot. Very tidy: her desk is always clean, Dana's desk is not. Gets up at six and goes running. Plays the dombra. Speaks Kazakh, Russian and a little English. Often cannot find her phone (it is usually under her pillow). Can play the dombra very well and can sing; plays at the той. Likes Dimash too; she and Dana are going to his concert in Almaty."
   }
 ] as const;
 
@@ -4696,6 +4700,1252 @@ export const ELEMENTARY_LESSONS: unknown[] = [
     "lso_module_title": {
       "ru": "Учёба и общага",
       "kk": "Оқу және жатақхана"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_EL_04_01",
+    "lso_module": "EL-04",
+    "lso_lesson": "EL-04-01",
+    "level": "A1",
+    "lesson_number": 25,
+    "title_en": "I Am Wearing a Blue Dress",
+    "objective_ru": "Вы научитесь говорить, кто во что одет прямо сейчас: «I am wearing a blue dress», «He is wearing a black suit», — и называть цвета и одежду.",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "I am wearing [a blue dress]",
+        "slot_values": [
+          "a blue dress",
+          "a black suit",
+          "a white shirt",
+          "jeans",
+          "a red jumper",
+          "a T-shirt",
+          "a skirt",
+          "trainers",
+          "a jacket",
+          "a coat",
+          "a hat",
+          "a tie",
+          "shoes",
+          "a national costume"
+        ],
+        "l1_interference": {
+          "ru": "'I wear a blue dress' (now) — Russian has one present tense. Also 'I wearing' (no am). Target: am + verb-ing for what is happening now.",
+          "kk": "'Мен көк көйлек киіп жүрмін' -> 'I wearing blue dress' — am dropped. Model: I am + wearing + a + colour + thing."
+        }
+      },
+      {
+        "chunk_en": "He is wearing [a black suit]",
+        "slot_values": [
+          "a blue dress",
+          "a black suit",
+          "a white shirt",
+          "jeans",
+          "a red jumper",
+          "a T-shirt",
+          "a skirt",
+          "trainers",
+          "a jacket",
+          "a coat",
+          "a hat",
+          "a tie",
+          "shoes",
+          "a national costume"
+        ],
+        "l1_interference": {
+          "ru": "'He wearing' / 'He is wear'. Both parts are needed: is + -ing."
+        }
+      },
+      {
+        "chunk_en": "They are wearing [national costumes]",
+        "slot_values": [
+          "national costumes",
+          "jeans",
+          "suits",
+          "white shirts",
+          "hats"
+        ],
+        "semantic_note": "Plural people -> are. Plural clothes: jeans and trousers are always plural ('my jeans are blue', not 'a jeans')."
+      },
+      {
+        "chunk_en": "What are you wearing?",
+        "l1_interference": {
+          "ru": "'What you wearing?' / 'What do you wear?' (that is about habits). Target for now: What are you wearing?"
+        }
+      },
+      {
+        "chunk_en": "It is [blue]",
+        "slot_values": [
+          "blue",
+          "black",
+          "white",
+          "red",
+          "green",
+          "yellow",
+          "grey",
+          "brown",
+          "pink"
+        ],
+        "l1_interference": {
+          "ru": "Colour before the noun: 'a dress blue' -> 'a blue dress'. In a sentence: The dress is blue.",
+          "kk": "Kazakh also puts the colour first (көк көйлек) — usually easy; watch 'a' before the colour: a blue dress."
+        }
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "clothes"
+      },
+      {
+        "chunk_en": "a colour"
+      },
+      {
+        "chunk_en": "beautiful"
+      },
+      {
+        "chunk_en": "today"
+      },
+      {
+        "chunk_en": "now"
+      },
+      {
+        "chunk_en": "at the moment"
+      },
+      {
+        "chunk_en": "a той (a big celebration)"
+      }
+    ],
+    "form_policy": "uncontracted_first",
+    "personal_facts": {
+      "used": [
+        "interests"
+      ],
+      "fallback": {
+        "interests": "if the student does not want to describe their clothes, describe Dana, Timur or Sam at the той"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": true,
+      "situation_constraint": "Describing what people are wearing now: a video call before a celebration, describing a photo from a той or a wedding, finding someone in a crowd by their clothes. The student describes their real clothes now or people in a photo they know."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Dana: Hi, Mum! I am wearing my long blue dress for Grandma's той.",
+        "Saule: Beautiful! And Timur?",
+        "Dana: He is wearing a black suit and a white shirt.",
+        "Saule: And what is Sam wearing?",
+        "Dana: He is wearing a grey suit and a blue tie. He is very nervous!",
+        "Saule: Ha! Grandma is wearing her white dress and her kimeshek."
+      ],
+      "context_ru": "Дана по видеосвязи с мамой перед тоем в честь 70-летия бабушки Гульнар в Шымкенте: кто во что одет.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "a той for a 70th birthday in Shymkent",
+      "a kimeshek — a traditional Kazakh women's hat",
+      "a restaurant for a той"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "She has got [long dark] hair",
+        "from_lesson": "UIL_EL_00_05"
+      },
+      {
+        "chunk_en": "This is my [family member]",
+        "from_lesson": "UIL_EL_00_03"
+      },
+      {
+        "chunk_en": "He is [tall]",
+        "from_lesson": "UIL_EL_00_05"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about 'to be' (am/is/are) or a/an.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "В следующий раз — что люди делают прямо сейчас: «What are you doing?» — «I am cooking», «I am not watching TV».",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 15,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "First lesson of Present Continuous: only 'wearing' + clothes and colours, so the -ing form is one verb only. Repairs: 'I wearing', 'I wear now', 'a dress blue', 'a jeans'. Do not explain spelling rules of -ing yet."
+    },
+    "lso_module_title": {
+      "ru": "Той и выходные",
+      "kk": "Той және демалыс"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_EL_04_02",
+    "lso_module": "EL-04",
+    "lso_lesson": "EL-04-02",
+    "level": "A1",
+    "lesson_number": 26,
+    "title_en": "What Are You Doing?",
+    "objective_ru": "Вы научитесь спрашивать и говорить, что люди делают прямо сейчас: «What are you doing?» — «I am cooking», «I am not watching TV», «Is he dancing?» — «Yes, he is».",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "What are you doing?",
+        "l1_interference": {
+          "ru": "'What you do now?' / 'What do you do?' — that asks about the job. Now = What are you doing?",
+          "kk": "'Не істеп жатырсыз?' -> 'What you doing?' — are dropped. Model: What + are + you + doing?"
+        }
+      },
+      {
+        "chunk_en": "I am [cooking]",
+        "slot_values": [
+          "cooking",
+          "watching TV",
+          "working",
+          "studying",
+          "reading a book",
+          "listening to music",
+          "driving",
+          "dancing",
+          "talking on the phone",
+          "eating",
+          "sleeping",
+          "waiting for the bus"
+        ],
+        "l1_interference": {
+          "ru": "'I cook now' / 'I am cook'. Target: am + -ing. Spelling only when needed: dance -> dancing, sit -> sitting.",
+          "kk": "'Тамақ пісіріп жатырмын' -> 'I cooking'. 'жатыр' ≈ am/is/are + -ing."
+        }
+      },
+      {
+        "chunk_en": "I am not [watching TV]",
+        "slot_values": [
+          "cooking",
+          "watching TV",
+          "working",
+          "studying",
+          "reading a book",
+          "listening to music",
+          "driving",
+          "dancing",
+          "talking on the phone",
+          "eating",
+          "sleeping",
+          "waiting for the bus"
+        ],
+        "l1_interference": {
+          "ru": "'I not watching' / 'I don't watching' (mixing with Present Simple). Target: am not + -ing."
+        }
+      },
+      {
+        "chunk_en": "He is [working]",
+        "slot_values": [
+          "cooking",
+          "watching TV",
+          "working",
+          "studying",
+          "reading a book",
+          "listening to music",
+          "driving",
+          "dancing",
+          "talking on the phone",
+          "eating",
+          "sleeping",
+          "waiting for the bus"
+        ],
+        "semantic_note": "Third person; recycles is."
+      },
+      {
+        "chunk_en": "Is she [dancing]?",
+        "slot_values": [
+          "cooking",
+          "watching TV",
+          "working",
+          "studying",
+          "reading a book",
+          "listening to music",
+          "driving",
+          "dancing",
+          "talking on the phone",
+          "eating",
+          "sleeping",
+          "waiting for the bus"
+        ],
+        "l1_interference": {
+          "ru": "'She is dancing?' (intonation only) / 'Does she dancing?'. Target: Is she dancing?"
+        }
+      },
+      {
+        "chunk_en": "Yes, she is. / No, she is not.",
+        "l1_interference": {
+          "ru": "'Yes, she does' — copied from block 2. With is-questions the answer uses is."
+        }
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "right now"
+      },
+      {
+        "chunk_en": "at the moment"
+      },
+      {
+        "chunk_en": "busy"
+      },
+      {
+        "chunk_en": "Sorry, I am busy."
+      },
+      {
+        "chunk_en": "Call me later!"
+      }
+    ],
+    "form_policy": "uncontracted_first",
+    "personal_facts": {
+      "used": [
+        "daily_routine"
+      ],
+      "fallback": {
+        "daily_routine": "if the student does not want to talk about what they do, talk about Dana's family getting ready for the той"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": true,
+      "situation_constraint": "A phone call or chat: what are people doing right now? Calling a family member during preparations, a friend asks why you do not answer, describing a picture of a busy place. The student says what they and their family are really doing now (or at a typical moment)."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Dana: Hi, Timur! What are you doing?",
+        "Timur: I am driving to Shymkent. Sam is sleeping!",
+        "Dana: Ha! Is Sam dancing in the car?",
+        "Timur: No, he is not. He is sleeping. And you?",
+        "Dana: I am helping Grandma. Mum is cooking and Dad is talking on the phone.",
+        "Timur: And Grandma?",
+        "Dana: She is not working. She is watching us!"
+      ],
+      "context_ru": "Утро тоя: Дана звонит Тимуру, который едет с Сэмом в Шымкент. Все заняты подготовкой.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "driving from Almaty to Shymkent",
+      "cooking for a той",
+      "a big family at grandmother's house"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "I am wearing [a blue dress]",
+        "from_lesson": "UIL_EL_04_01"
+      },
+      {
+        "chunk_en": "Does he [play chess]?",
+        "from_lesson": "UIL_EL_02_02"
+      },
+      {
+        "chunk_en": "I do not [cook]",
+        "from_lesson": "UIL_EL_01_04"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about do/does vs am/is/are.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "В следующий раз — планы: «What are you doing on Saturday?» — «We are going to Shymkent».",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 15,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "Repairs: 'I cook now', 'I not watching', 'Does she dancing?', 'Yes, she does' for an is-question. Contrast with Present Simple only in one sentence if the student mixes them ('every day' vs 'now')."
+    },
+    "lso_module_title": {
+      "ru": "Той и выходные",
+      "kk": "Той және демалыс"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_EL_04_03",
+    "lso_module": "EL-04",
+    "lso_lesson": "EL-04-03",
+    "level": "A1",
+    "lesson_number": 27,
+    "title_en": "We Are Meeting on Saturday",
+    "objective_ru": "Вы научитесь говорить о планах на выходные: «What are you doing on Saturday?» — «We are going to Shymkent», «I am not working on Sunday».",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "What are you doing [on Saturday]?",
+        "slot_values": [
+          "on Saturday",
+          "on Sunday",
+          "this weekend",
+          "tonight",
+          "tomorrow",
+          "next week",
+          "on Friday evening"
+        ],
+        "l1_interference": {
+          "ru": "'What will you do on Saturday?' is fine but not today's form; 'What you do on Saturday?' — missing are. For fixed plans: What are you doing on Saturday?",
+          "kk": "'Сенбіде не істейсіз?' -> 'On Saturday what you do?'. Model: What are you doing + on Saturday? (time at the end)."
+        }
+      },
+      {
+        "chunk_en": "I am [going to Shymkent] [on Saturday]",
+        "slot_values": [
+          "going to Shymkent",
+          "meeting my friends",
+          "visiting my grandmother",
+          "working",
+          "playing football",
+          "going to a concert",
+          "staying at home",
+          "having a той",
+          "on Saturday",
+          "on Sunday",
+          "this weekend",
+          "tonight",
+          "tomorrow",
+          "next week",
+          "on Friday evening"
+        ],
+        "l1_interference": {
+          "ru": "'I go to Shymkent on Saturday' — understood, but for a plan we use am + -ing. 'In Saturday' / 'at Saturday' -> on Saturday.",
+          "kk": "'Сенбіде' -> 'in Saturday'. Days take on: on Saturday, on Sunday."
+        },
+        "semantic_note": "For people, not places: 'I am going to my grandmother' (calque of 'еду к бабушке') sounds odd — model 'I am visiting my grandmother' or 'going to my grandmother's house'."
+      },
+      {
+        "chunk_en": "We are [having a той] [this weekend]",
+        "slot_values": [
+          "going to Shymkent",
+          "meeting my friends",
+          "visiting my grandmother",
+          "working",
+          "playing football",
+          "going to a concert",
+          "staying at home",
+          "having a той",
+          "on Saturday",
+          "on Sunday",
+          "this weekend",
+          "tonight",
+          "tomorrow",
+          "next week",
+          "on Friday evening"
+        ],
+        "semantic_note": "'this weekend', 'tonight', 'tomorrow', 'next week' take no preposition: not 'on this weekend', not 'in next week'."
+      },
+      {
+        "chunk_en": "I am not [working] [on Sunday]",
+        "slot_values": [
+          "going to Shymkent",
+          "meeting my friends",
+          "visiting my grandmother",
+          "working",
+          "playing football",
+          "going to a concert",
+          "staying at home",
+          "having a той",
+          "on Saturday",
+          "on Sunday",
+          "this weekend",
+          "tonight",
+          "tomorrow",
+          "next week",
+          "on Friday evening"
+        ],
+        "l1_interference": {
+          "ru": "'I don't work on Sunday' — fine for habits, but for this Sunday's plan: I am not working on Sunday."
+        }
+      },
+      {
+        "chunk_en": "Are you [free] [on Friday evening]?",
+        "slot_values": [
+          "free",
+          "busy",
+          "on Saturday",
+          "on Sunday",
+          "this weekend",
+          "tonight",
+          "tomorrow",
+          "next week",
+          "on Friday evening"
+        ],
+        "semantic_note": "Recycles 'Are you…?' from block 0; answers: Yes, I am / No, I am not."
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "plans"
+      },
+      {
+        "chunk_en": "the weekend"
+      },
+      {
+        "chunk_en": "free"
+      },
+      {
+        "chunk_en": "busy"
+      },
+      {
+        "chunk_en": "Sounds great!"
+      },
+      {
+        "chunk_en": "an invitation"
+      }
+    ],
+    "form_policy": "uncontracted_first",
+    "personal_facts": {
+      "used": [
+        "weekend"
+      ],
+      "fallback": {
+        "weekend": "if the student has no plans, they can say 'I am staying at home' — every answer is fine"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": true,
+      "situation_constraint": "Talking about plans for the weekend or a holiday: colleagues on Friday, friends arranging to meet, a family planning a trip or a той. The student talks about their real plans for this or next weekend."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Sam: What are you doing on Saturday, Timur?",
+        "Timur: We are having a той! It is my grandmother's birthday. We are going to Shymkent on Friday evening.",
+        "Sam: Wow! Are you working on Monday?",
+        "Timur: No, I am not working on Monday. And you? Are you free on Saturday?",
+        "Sam: Yes, I am. I am not playing football this weekend.",
+        "Timur: Then come with us!"
+      ],
+      "context_ru": "Пятница в офисе в Астане: Сэм спрашивает Тимура о планах, и Тимур приглашает его на той.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "a той for grandmother's birthday",
+      "the train from Astana to Shymkent",
+      "Nauryz holidays"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "What do you do at the weekend?",
+        "from_lesson": "UIL_EL_02_03"
+      },
+      {
+        "chunk_en": "We meet every [Saturday] at [ten]",
+        "from_lesson": "UIL_EL_02_06"
+      },
+      {
+        "chunk_en": "Are you from [city]?",
+        "from_lesson": "UIL_EL_00_02"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about prepositions of time (on/in/at) or 'are'.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "В следующий раз — что вы умеете: «Can you dance?» — «Yes, I can. I can dance a little».",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 15,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "Present Continuous for arranged plans only; do not teach 'going to' or 'will' (block 10). Repairs: 'in Saturday', 'on this weekend', 'What you do on Saturday?'. Accept 'I go…' for meaning but model the -ing form. Contrast 'What do you do at the weekend?' (habit, lesson 15) vs 'What are you doing this weekend?' (plan) in ONE sentence only if the student asks."
+    },
+    "lso_module_title": {
+      "ru": "Той и выходные",
+      "kk": "Той және демалыс"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_EL_04_04",
+    "lso_module": "EL-04",
+    "lso_lesson": "EL-04-04",
+    "level": "A1",
+    "lesson_number": 28,
+    "title_en": "Can You Dance?",
+    "objective_ru": "Вы научитесь говорить, что вы умеете и не умеете: «I can swim very well», «I cannot sing», «Can you dance?» — «Yes, I can. A little».",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "I can [swim]",
+        "slot_values": [
+          "dance",
+          "sing",
+          "swim",
+          "cook",
+          "drive",
+          "play the dombra",
+          "play chess",
+          "speak Kazakh",
+          "speak English",
+          "ride a horse"
+        ],
+        "l1_interference": {
+          "ru": "'I can to swim' / 'I can swimming'. After can — the bare verb.",
+          "kk": "'Жүзе аламын' -> 'I can to swim' / 'I can swimming'. Model: I can + verb (no to, no -ing)."
+        }
+      },
+      {
+        "chunk_en": "I cannot [sing]",
+        "slot_values": [
+          "dance",
+          "sing",
+          "swim",
+          "cook",
+          "drive",
+          "play the dombra",
+          "play chess",
+          "speak Kazakh",
+          "speak English",
+          "ride a horse"
+        ],
+        "l1_interference": {
+          "ru": "'I not can' / 'I don't can'. Target: cannot (one word). Contraction can't comes later."
+        }
+      },
+      {
+        "chunk_en": "She can [play the dombra] very well",
+        "slot_values": [
+          "dance",
+          "sing",
+          "swim",
+          "cook",
+          "drive",
+          "play the dombra",
+          "play chess",
+          "speak Kazakh",
+          "speak English",
+          "ride a horse"
+        ],
+        "l1_interference": {
+          "ru": "'She cans' / 'She can plays' — can never takes -s, and the verb after it neither. 'very good' -> very well (how you do it).",
+          "kk": "'Ол домбыраны өте жақсы тартады' -> 'She plays very good'. Model: She can play the dombra very well."
+        }
+      },
+      {
+        "chunk_en": "Can you [dance]?",
+        "slot_values": [
+          "dance",
+          "sing",
+          "swim",
+          "cook",
+          "drive",
+          "play the dombra",
+          "play chess",
+          "speak Kazakh",
+          "speak English",
+          "ride a horse"
+        ],
+        "l1_interference": {
+          "ru": "'Do you can dance?' / 'You can dance?'. Target: Can you dance?"
+        }
+      },
+      {
+        "chunk_en": "Yes, I can. / No, I cannot.",
+        "l1_interference": {
+          "ru": "'Yes, I do' (block 2 habit). With can-questions: Yes, I can / No, I cannot."
+        }
+      },
+      {
+        "chunk_en": "I can [dance] a little",
+        "slot_values": [
+          "dance",
+          "sing",
+          "swim",
+          "cook",
+          "drive",
+          "play the dombra",
+          "play chess",
+          "speak Kazakh",
+          "speak English",
+          "ride a horse"
+        ],
+        "semantic_note": "a little = немного; scale: very well — well — a little — cannot."
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "well"
+      },
+      {
+        "chunk_en": "very well"
+      },
+      {
+        "chunk_en": "a little"
+      },
+      {
+        "chunk_en": "Really?"
+      },
+      {
+        "chunk_en": "Show me!"
+      },
+      {
+        "chunk_en": "to learn"
+      }
+    ],
+    "form_policy": "uncontracted_first",
+    "personal_facts": {
+      "used": [
+        "interests"
+      ],
+      "fallback": {
+        "interests": "if the student says they cannot do anything special, use everyday skills: cook, drive, swim, speak languages — every answer counts"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": true,
+      "situation_constraint": "Talking about abilities: getting ready for a той or a party (who can dance, sing, play music), a friendly talent questionnaire, a job interview for a summer job. The student talks about their real skills and languages."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Sam: Timur, can you dance the kara zhorga?",
+        "Timur: No, I cannot. I cannot dance very well!",
+        "Sam: Oh no! Can Dana dance?",
+        "Timur: She can dance a little. But she can sing.",
+        "Sam: And Madina?",
+        "Timur: Madina can play the dombra very well. Do not worry, Sam!"
+      ],
+      "context_ru": "Перед тоем Сэм волнуется: на тое все танцуют кара жорга. Он спрашивает Тимура, кто что умеет.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "the kara zhorga — a Kazakh dance",
+      "playing the dombra at a той",
+      "speaking three languages: Kazakh, Russian, English"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "I play [football]",
+        "from_lesson": "UIL_EL_02_01"
+      },
+      {
+        "chunk_en": "Yes, I do",
+        "from_lesson": "UIL_EL_02_02"
+      },
+      {
+        "chunk_en": "I am not [watching TV]",
+        "from_lesson": "UIL_EL_04_02"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about 'to' after verbs or -s on verbs.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "В следующий раз — как предложить и договориться: «Let's go to the concert!» — «That is a good idea!»",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 15,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "Repairs: 'I can to swim', 'I can swimming', 'She cans/She can plays', 'Do you can…?', 'very good' for 'very well', 'Yes, I do' for a can-question. Pronunciation note for voice: can (weak) vs cannot (strong) — model, do not explain."
+    },
+    "lso_module_title": {
+      "ru": "Той и выходные",
+      "kk": "Той және демалыс"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_EL_04_05",
+    "lso_module": "EL-04",
+    "lso_lesson": "EL-04-05",
+    "level": "A1",
+    "lesson_number": 29,
+    "title_en": "Let's Go to the Concert!",
+    "objective_ru": "Вы научитесь предлагать и договариваться: «Let's go to the concert!», «What about Saturday?», — соглашаться и вежливо отказываться: «That is a good idea!», «Sorry, I cannot. I am working».",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "Let's [go to a concert]!",
+        "slot_values": [
+          "go to the cinema",
+          "go to a concert",
+          "have coffee",
+          "go to the park",
+          "watch a film",
+          "go to the mountains",
+          "play football",
+          "cook plov"
+        ],
+        "l1_interference": {
+          "ru": "'Let's to go', 'Let's going', 'Let us go to concert' (missing a/the). Target: Let's + verb.",
+          "kk": "'Концертке барайық' -> 'Let's go concert' — 'to' dropped. Model: Let's go to a concert."
+        },
+        "semantic_note": "Let's is the one contraction we teach as a fixed chunk; do not expand it to 'let us'."
+      },
+      {
+        "chunk_en": "What about [Saturday]?",
+        "slot_values": [
+          "Saturday",
+          "Sunday",
+          "tonight",
+          "tomorrow",
+          "seven o'clock",
+          "the cinema",
+          "pizza"
+        ],
+        "l1_interference": {
+          "ru": "'What about to go?' / 'How about Saturday?' (fine, passive). Keep a noun or a time after 'What about'."
+        }
+      },
+      {
+        "chunk_en": "That is a good idea!",
+        "l1_interference": {
+          "ru": "'It is good idea' — missing a; 'Good idea!' is fine as a short form."
+        }
+      },
+      {
+        "chunk_en": "Sorry, I cannot. I am [working]",
+        "slot_values": [
+          "cooking",
+          "watching TV",
+          "working",
+          "studying",
+          "reading a book",
+          "listening to music",
+          "driving",
+          "dancing",
+          "talking on the phone",
+          "eating",
+          "sleeping",
+          "waiting for the bus",
+          "going to Shymkent",
+          "visiting my grandmother"
+        ],
+        "semantic_note": "Recycles cannot (lesson 28) and the -ing for plans (lesson 27). A polite refusal always gives a reason."
+      },
+      {
+        "chunk_en": "Where shall we meet? / Let's meet [at the cafe] at [seven]",
+        "slot_values": [
+          "at the cafe",
+          "at the bus stop",
+          "in front of the cinema",
+          "next to the metro",
+          "at my place",
+          "seven",
+          "half past six",
+          "eight"
+        ],
+        "semantic_note": "Only as a fixed question; do not teach 'shall' in other uses. Recycles prepositions of place from block 3."
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "a ticket"
+      },
+      {
+        "chunk_en": "a concert"
+      },
+      {
+        "chunk_en": "tonight"
+      },
+      {
+        "chunk_en": "OK!"
+      },
+      {
+        "chunk_en": "See you there!"
+      },
+      {
+        "chunk_en": "Maybe next time."
+      }
+    ],
+    "form_policy": "uncontracted_first",
+    "personal_facts": {
+      "used": [
+        "interests",
+        "city"
+      ],
+      "fallback": {
+        "interests": "if the student has no ideas, suggest the cinema, a cafe or a walk",
+        "city": "use Almaty or the student's city only by name, never an address"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": true,
+      "situation_constraint": "Arranging to meet: friends choose what to do at the weekend, colleagues plan an evening out, a couple plans a free day. The student suggests real things they like and refuses politely with a real reason at least once."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Madina: Dana! Dimash has a concert in Almaty on Saturday. Let's go!",
+        "Dana: That is a good idea! But I am working on Saturday.",
+        "Madina: What about Sunday? There is a concert on Sunday too.",
+        "Dana: Sunday is great! Where shall we meet?",
+        "Madina: Let's meet in front of the concert hall at seven.",
+        "Dana: OK! See you there!"
+      ],
+      "context_ru": "Мадина хочет пойти с Даной на концерт Димаша в Алматы; подруги выбирают день и место встречи.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "a Dimash concert in Almaty",
+      "meeting next to the metro in Almaty",
+      "going to the mountains (Medeu, Shymbulak)"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "What do you think of [Dimash]?",
+        "from_lesson": "UIL_EL_02_05"
+      },
+      {
+        "chunk_en": "It is in front of [the door]",
+        "from_lesson": "UIL_EL_03_03"
+      },
+      {
+        "chunk_en": "I can [swim]",
+        "from_lesson": "UIL_EL_04_04"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about 'to' after verbs, articles or prepositions of place.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "Последний урок блока: Сэм приезжает на той — кто во что одет, кто что делает, кто что умеет. Всё вместе.",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 15,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "Repairs: 'Let's to go', 'Let's going', 'Let's go concert', 'It is good idea', refusal without a reason. Dimash is allowed as a topic of taste (singer); talk only about his music."
+    },
+    "lso_module_title": {
+      "ru": "Той и выходные",
+      "kk": "Той және демалыс"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_EL_04_06",
+    "lso_module": "EL-04",
+    "lso_lesson": "EL-04-06",
+    "level": "A1",
+    "lesson_number": 30,
+    "title_en": "See You at the Той!",
+    "objective_ru": "Повторение блока: вы договоритесь о встрече на празднике и найдёте человека по телефону — во что он одет, что он делает, где стоит — и расскажете, что умеете.",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "Where are you? I am standing [next to the door]",
+        "slot_values": [
+          "next to the door",
+          "in front of the restaurant",
+          "near the stage",
+          "behind the big table",
+          "opposite the entrance"
+        ],
+        "semantic_note": "Review: -ing now + prepositions of place (block 3). 'standing' / 'sitting' are new verbs, both regular -ing."
+      },
+      {
+        "chunk_en": "I am wearing [a grey suit]",
+        "slot_values": [
+          "a blue dress",
+          "a black suit",
+          "a white shirt",
+          "jeans",
+          "a red jumper",
+          "a T-shirt",
+          "a skirt",
+          "trainers",
+          "a jacket",
+          "a coat",
+          "a hat",
+          "a tie",
+          "shoes",
+          "a national costume"
+        ],
+        "semantic_note": "Review of lesson 25."
+      },
+      {
+        "chunk_en": "What is [Timur] doing? He is [dancing]",
+        "slot_values": [
+          "Timur",
+          "Dana",
+          "your grandmother",
+          "Madina",
+          "cooking",
+          "watching TV",
+          "working",
+          "studying",
+          "reading a book",
+          "listening to music",
+          "driving",
+          "dancing",
+          "talking on the phone",
+          "eating",
+          "sleeping",
+          "waiting for the bus"
+        ],
+        "semantic_note": "Review of lesson 26."
+      },
+      {
+        "chunk_en": "Can you [dance the kara zhorga]? Yes, I can. / No, I cannot.",
+        "slot_values": [
+          "dance the kara zhorga",
+          "sing",
+          "play the dombra",
+          "cook beshbarmak"
+        ],
+        "semantic_note": "Review of lesson 28."
+      },
+      {
+        "chunk_en": "Let's [dance]! / That is a good idea!",
+        "slot_values": [
+          "go to the cinema",
+          "go to a concert",
+          "have coffee",
+          "go to the park",
+          "watch a film",
+          "go to the mountains",
+          "play football",
+          "cook plov",
+          "dance",
+          "sing a song",
+          "take a photo"
+        ],
+        "semantic_note": "Review of lesson 29."
+      },
+      {
+        "chunk_en": "What are you doing [tomorrow]?",
+        "slot_values": [
+          "on Saturday",
+          "on Sunday",
+          "this weekend",
+          "tonight",
+          "tomorrow",
+          "next week",
+          "on Friday evening"
+        ],
+        "semantic_note": "Review of lesson 27 (plans)."
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "Happy birthday!"
+      },
+      {
+        "chunk_en": "Congratulations!"
+      },
+      {
+        "chunk_en": "the stage"
+      },
+      {
+        "chunk_en": "the entrance"
+      },
+      {
+        "chunk_en": "Over here!"
+      },
+      {
+        "chunk_en": "I can see you!"
+      }
+    ],
+    "form_policy": "uncontracted_first",
+    "personal_facts": {
+      "used": [
+        "family_members",
+        "interests"
+      ],
+      "fallback": {
+        "family_members": "if the student does not want to talk about family, play Sam at the той",
+        "interests": "use everyday skills"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": true,
+      "situation_constraint": "At a celebration (a той, a wedding, a birthday party, a corporate party): finding each other by phone (where are you, what are you wearing), talking about who is doing what, what you can do, and making a plan for later. Asel plays a guest; then the student may play Sam."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Sam: Timur, I am here! Where are you?",
+        "Timur: I am standing next to the stage. I am wearing a black suit.",
+        "Sam: I can see you! What is your grandmother doing?",
+        "Timur: She is talking to her friends. Look, Madina is playing the dombra!",
+        "Sam: Can you dance the kara zhorga now?",
+        "Timur: No, I cannot! Let's take a photo with Grandma!",
+        "Sam: That is a good idea! Happy birthday, Gulnar apa!"
+      ],
+      "context_ru": "Той в честь 70-летия бабушки Гульнар в ресторане в Шымкенте. Сэм приходит и ищет Тимура по телефону.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "a той in a restaurant in Shymkent",
+      "Gulnar apa — 'apa' is a polite word for an older woman",
+      "the kara zhorga and the dombra at a той"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "It is next to [the lamp]",
+        "from_lesson": "UIL_EL_03_03"
+      },
+      {
+        "chunk_en": "Nice to meet you",
+        "from_lesson": "UIL_EL_00_01"
+      },
+      {
+        "chunk_en": "This is my [family member]",
+        "from_lesson": "UIL_EL_00_03"
+      },
+      {
+        "chunk_en": "When is your birthday?",
+        "from_lesson": "UIL_EL_00_06"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use the student's top weak areas from blocks 2–4.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "Блок «Той и выходные» закончен! Дальше — «Казахстан: природа»: «Almaty is bigger than Shymkent», «the highest mountain», «I would like to go to Burabay».",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 15,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "Review lesson: no new grammar except 'standing/sitting' as -ing verbs. Two parts: phone call to find each other, then the той itself. Collect 2–3 repeated errors for closing_memory."
+    },
+    "lso_module_title": {
+      "ru": "Той и выходные",
+      "kk": "Той және демалыс"
     }
   }
 ];
