@@ -1,5 +1,5 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { and, count, desc, eq, gt, gte, inArray, isNotNull, isNull, notInArray, notLike, or, sql, sum } from 'drizzle-orm';
+import { and, count, desc, eq, gt, gte, inArray, isNotNull, isNull, like, notInArray, notLike, or, sql, sum } from 'drizzle-orm';
 import type { Clock } from '../../common/clock.js';
 import { ApiError } from '../../common/errors.js';
 import { CLOCK, CONFIG, DB } from '../../common/tokens.js';
@@ -56,6 +56,9 @@ export class PlatformStatusService {
       .from(userRoles)
       .innerJoin(users, eq(users.id, userRoles.userId))
       .where(and(eq(userRoles.role, 'student'), eq(users.status, 'active'), notInArray(users.id, staff), or(isNull(users.email), notLike(users.email, '%.test'))));
+    // Lessons with a test account (…@uilearn.test etc.) do not count as real progress.
+    const testers = this.db.select({ id: users.id }).from(users).where(like(users.email, '%.test'));
+    const real = and(notInArray(bookings.studentId, testers), notInArray(bookings.tutorId, testers));
     const bookable = this.db.select({ id: tutorProfiles.userId }).from(tutorProfiles).innerJoin(users, eq(users.id, tutorProfiles.userId)).where(bookableTutor(now));
     const [usersAll, newUsers7d, realStudents, teachersListed, teachersWithHours, teachersWithPrice, teachersWithKaspi, lessonsDone, lessons7d, upcoming, sets, quizzes, games7d, minutes7d, paidSubs] =
       await Promise.all([
@@ -66,9 +69,9 @@ export class PlatformStatusService {
         this.n(this.db.select({ n: sql<number>`count(distinct ${tutorAvailabilityRules.tutorId})` }).from(tutorAvailabilityRules).where(inArray(tutorAvailabilityRules.tutorId, bookable))),
         this.n(this.db.select({ n: count() }).from(tutorProfiles).where(and(inArray(tutorProfiles.userId, bookable), isNotNull(tutorProfiles.lessonPriceKzt)))),
         this.n(this.db.select({ n: count() }).from(tutorProfiles).where(and(inArray(tutorProfiles.userId, bookable), or(isNotNull(tutorProfiles.kaspiPhone), isNotNull(tutorProfiles.kaspiPayUrl))))),
-        this.n(this.db.select({ n: count() }).from(bookings).where(eq(bookings.status, 'completed'))),
-        this.n(this.db.select({ n: count() }).from(bookings).where(and(eq(bookings.status, 'completed'), gt(bookings.startsAt, weekAgo)))),
-        this.n(this.db.select({ n: count() }).from(bookings).where(and(inArray(bookings.status, ['booked', 'in_progress']), gt(bookings.endsAt, now)))),
+        this.n(this.db.select({ n: count() }).from(bookings).where(and(eq(bookings.status, 'completed'), real))),
+        this.n(this.db.select({ n: count() }).from(bookings).where(and(eq(bookings.status, 'completed'), real, gt(bookings.startsAt, weekAgo)))),
+        this.n(this.db.select({ n: count() }).from(bookings).where(and(inArray(bookings.status, ['booked', 'in_progress']), real, gt(bookings.endsAt, now)))),
         this.n(this.db.select({ n: count() }).from(studySets)),
         this.n(this.db.select({ n: count() }).from(lessonQuizResults)),
         this.n(this.db.select({ n: count() }).from(gameResults).where(gt(gameResults.createdAt, weekAgo))),
