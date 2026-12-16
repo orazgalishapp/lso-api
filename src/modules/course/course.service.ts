@@ -11,6 +11,8 @@ import { bookings, courseLessons, courseSteps, lessonPlans, userRoles, users } f
 import { type LessonPlanView, planView } from '../bookings/lesson-plans.service.js';
 import { type CourseLessonBody, lessonToPlan, phrase } from './to-plan.js';
 
+const firstName = (displayName: string) => displayName.trim().split(/\s+/)[0] ?? '';
+
 export const courseStepInputSchema = z.strictObject({
   lessonId: z.string().trim().min(1).max(40),
   bookingId: z.uuid().nullable().default(null),
@@ -150,6 +152,7 @@ export class CourseService {
     return rows.map((s) => ({ role: s.studentId === userId ? 'student' : 'tutor', lessonId: s.lessonId, bookingId: s.bookingId, status: s.status, stoppedAt: s.stoppedAt, note: s.note, createdAt: s.createdAt.toISOString() }));
   }
 
+  /** Names are first names only, as everywhere else between tutors and students. */
   private async path(studentId: string, viewerId: string) {
     const [person] = await this.db.select({ id: users.id, displayName: users.displayName }).from(users).where(eq(users.id, studentId));
     const all = await this.db.select().from(courseLessons).where(eq(courseLessons.course, 'elementary')).orderBy(asc(courseLessons.position));
@@ -157,7 +160,7 @@ export class CourseService {
     const steps: StepRow[] = await this.db.select().from(courseSteps).where(eq(courseSteps.studentId, studentId)).orderBy(desc(courseSteps.createdAt));
     const tutorIds = [...new Set(steps.map((s) => s.tutorId).filter((x): x is string => !!x))];
     const names = new Map(
-      tutorIds.length ? (await this.db.select({ id: users.id, n: users.displayName }).from(users).where(inArray(users.id, tutorIds))).map((u) => [u.id, u.n]) : [],
+      tutorIds.length ? (await this.db.select({ id: users.id, n: users.displayName }).from(users).where(inArray(users.id, tutorIds))).map((u) => [u.id, firstName(u.n)]) : [],
     );
     const done = new Set(steps.filter((s) => s.status === 'done').map((s) => s.lessonId));
     const active = all.filter((l) => l.active);
@@ -175,7 +178,7 @@ export class CourseService {
     }
 
     return {
-      student: { id: studentId, displayName: person?.displayName ?? '' },
+      student: { id: studentId, displayName: firstName(person?.displayName ?? '') },
       total: active.length,
       doneCount: active.filter((l) => done.has(l.id)).length,
       next,

@@ -109,7 +109,7 @@ describe('platform course', () => {
     expect((await b.get(`/v1/course/students/${s.userId}`)).status).toBe(404);
     await book(s, b);
     const seen = await b.get(`/v1/course/students/${s.userId}`);
-    expect(seen.body.steps[0]).toMatchObject({ status: 'partial', stoppedAt: 'остановились на «I am from»', by: { displayName: 'Первый Учитель' }, mine: false });
+    expect(seen.body.steps[0]).toMatchObject({ status: 'partial', stoppedAt: 'остановились на «I am from»', by: { displayName: 'Первый' }, mine: false });
     // Not someone else's booking, and only the author takes a step back.
     expect((await b.post(`/v1/course/students/${s.userId}/steps`, { lessonId: 'EL-00-02', bookingId: lesson.id, status: 'done' })).status).toBe(404);
     expect((await b.del(`/v1/course/steps/${seen.body.steps[0].id}`)).status).toBe(404);

@@ -30,8 +30,8 @@ export const notice: Record<string, (lang: Lang, v: NoticeVars) => Text> = {
       : { subject: `UiLearn: новый урок — ${v.when}`, text: `${v.name} записался(-ась) к вам на урок ${v.when}.${footer(lang, v.link)}` },
   booking_cancelled: (lang, v) =>
     lang === 'kk'
-      ? { subject: `UiLearn: сабақ болмайды — ${v.when}`, text: `${v.name} ${v.when} сабақты болдырмады.${footer(lang, v.link)}` }
-      : { subject: `UiLearn: урок отменён — ${v.when}`, text: `${v.name} отменил(а) урок ${v.when}.${footer(lang, v.link)}` },
+      ? { subject: `UiLearn: сабақ болмайды — ${v.when}`, text: `${v.name} ${v.when} сабақты болдырмады.${v.reason ? ` Себебі: ${v.reason}` : ''}${footer(lang, v.link)}` }
+      : { subject: `UiLearn: урок отменён — ${v.when}`, text: `${v.name} отменил(а) урок ${v.when}.${v.reason ? ` Причина: ${v.reason}` : ''}${footer(lang, v.link)}` },
   booking_cancelled_admin: (lang, v) =>
     lang === 'kk'
       ? { subject: `UiLearn: сабақ болмайды — ${v.when}`, text: `UiLearn ${v.when} сабағын (${v.name}) болдырмады.${v.reason ? ` Себебі: ${v.reason}` : ''}\nСұрақтар болса, осы хатқа жауап беріңіз.${footer(lang, v.link)}` }
