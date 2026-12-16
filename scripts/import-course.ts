@@ -45,6 +45,7 @@ const COURSES: Array<{ id: string; dir: string; prefix: string; title: Text; mod
     modules: {
       'PI-00': { ru: 'Год спустя', kk: 'Бір жылдан кейін' },
       'PI-01': { ru: 'Что случилось?', kk: 'Не болды?' },
+      'PI-02': { ru: 'Приключения на Алтае', kk: 'Алтайдағы шытырман оқиғалар' },
     },
   },
 ];

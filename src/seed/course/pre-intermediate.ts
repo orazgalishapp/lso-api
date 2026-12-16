@@ -13,6 +13,10 @@ export const COURSE: CourseSource = {
   "PI-01": {
     "ru": "Что случилось?",
     "kk": "Не болды?"
+  },
+  "PI-02": {
+    "ru": "Приключения на Алтае",
+    "kk": "Алтайдағы шытырман оқиғалар"
   }
 },
   characters: [
@@ -2263,6 +2267,1097 @@ export const COURSE: CourseSource = {
     "lso_module_title": {
       "ru": "Что случилось?",
       "kk": "Не болды?"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_PI_02_01",
+    "lso_module": "PI-02",
+    "lso_lesson": "PI-02-01",
+    "level": "A2",
+    "lesson_number": 79,
+    "title_en": "Cliffs, Valleys and Lakes",
+    "objective_ru": "Вы научитесь описывать природу и пейзаж: «The path was very steep», «There are high cliffs on both sides», «It's flat and dry».",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "We camped next to [a lake]",
+        "slot_values": [
+          "a lake",
+          "a river",
+          "a waterfall",
+          "a forest",
+          "a small village"
+        ],
+        "l1_interference": {
+          "ru": "'We camped near of the lake' / 'next the lake' — next to / near (without of).",
+          "kk": "'Көлдің жанында' -> 'near of the lake'. Model: next to a lake."
+        }
+      },
+      {
+        "chunk_en": "The [path] was very [steep]",
+        "slot_values": [
+          "path",
+          "road",
+          "hill",
+          "slope",
+          "steep",
+          "narrow",
+          "rocky",
+          "muddy"
+        ],
+        "l1_interference": {
+          "ru": "'The way was very steep' — a path for walking; way = direction or method."
+        }
+      },
+      {
+        "chunk_en": "There are [high cliffs] on both sides",
+        "slot_values": [
+          "high cliffs",
+          "tall trees",
+          "snowy peaks",
+          "small hills"
+        ],
+        "semantic_note": "on both sides = слева и справа; also 'on the left / on the right'."
+      },
+      {
+        "chunk_en": "What's the landscape like [in your region]?",
+        "slot_values": [
+          "in your region",
+          "near your city",
+          "in the Altai",
+          "where your grandparents live"
+        ],
+        "l1_interference": {
+          "ru": "'How is the landscape?' — What's it like? asks for a description."
+        }
+      },
+      {
+        "chunk_en": "It's [flat] and [dry]",
+        "slot_values": [
+          "flat",
+          "hilly",
+          "green",
+          "dry",
+          "rocky",
+          "wooded",
+          "windy"
+        ],
+        "semantic_note": "Answer to 'What's the landscape like?'. Steppe = flat; mountains = rocky, steep."
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "a valley"
+      },
+      {
+        "chunk_en": "a peak"
+      },
+      {
+        "chunk_en": "a glacier"
+      },
+      {
+        "chunk_en": "a marmot"
+      },
+      {
+        "chunk_en": "the steppe"
+      },
+      {
+        "chunk_en": "a national park"
+      },
+      {
+        "chunk_en": "a view"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "city",
+        "weekend"
+      ],
+      "fallback": {
+        "city": "describe the landscape near the student's city",
+        "weekend": "describe Erik's photos from the Altai"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "Describing real places: the landscape near the student's city or village, a place from a trip, photos from the mountains or the steppe. The student describes what is there and what it is like."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Erik: Look, these are my photos from the Altai.",
+        "Dana: Wow! Where did you camp?",
+        "Erik: Here — we camped next to a lake. The water was freezing!",
+        "Dana: And this? The path looks very steep.",
+        "Erik: It was steep and rocky. There are high cliffs on both sides.",
+        "Dana: What's the landscape like near the lake?",
+        "Erik: It's green and quiet. And there are lots of marmots!"
+      ],
+      "context_ru": "Ерік, горный гид из Усть-Каменогорска и коллега Даны по туркомпании, показывает Дане фотографии маршрута по Алтаю.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "Katon-Karagay National Park in the Altai",
+      "the flat steppe near Karaganda",
+      "mountains near Almaty"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "[Khan Tengri] is the [highest] [mountain] in Kazakhstan",
+        "from_lesson": "UIL_EL_05_03"
+      },
+      {
+        "chunk_en": "How was [the trip]?",
+        "from_lesson": "UIL_PI_01_03"
+      },
+      {
+        "chunk_en": "Did you [enjoy it]?",
+        "from_lesson": "UIL_PI_01_03"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about prepositions and adjectives.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "В следующий раз — что происходило в тот момент: «At seven o'clock we were climbing».",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 15,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "PRE-INTERMEDIATE: the student already knows Elementary grammar (present simple/continuous, past simple, present perfect with just/already/yet, going to, will, should). Contractions (I'm, don't, she's) are normal and correct. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3). If the student is new (no history), the episode explains who the characters are — never assume they know them. Lesson 79: R9 L76 applies — the student's L1 almost never. Repairs: 'near of', 'next the lake', 'How is the landscape?', 'the way was steep'. Outdoor stories stay light: no real accidents, rescues or deaths; if the student shares a serious real accident, follow rule 3a."
+    },
+    "lso_course": "pre-intermediate",
+    "lso_module_title": {
+      "ru": "Приключения на Алтае",
+      "kk": "Алтайдағы шытырман оқиғалар"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_PI_02_02",
+    "lso_module": "PI-02",
+    "lso_lesson": "PI-02-02",
+    "level": "A2",
+    "lesson_number": 80,
+    "title_en": "What Were You Doing at Seven?",
+    "objective_ru": "Вы научитесь говорить, что происходило в какой-то момент в прошлом: «At seven o'clock we were climbing», «What were you doing at nine last night?».",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "At [seven o'clock] I was [having breakfast]",
+        "slot_values": [
+          "seven o'clock",
+          "nine last night",
+          "midnight",
+          "having breakfast",
+          "watching a film",
+          "driving home",
+          "talking to my mum"
+        ],
+        "l1_interference": {
+          "ru": "'I was have breakfast' / 'I had breakfast at seven' for an action in progress — was + -ing.",
+          "kk": "'Сағат жетіде таңғы ас ішіп отырдым' -> 'I was eat breakfast'. Model: I was having breakfast."
+        }
+      },
+      {
+        "chunk_en": "They were [climbing] all morning",
+        "slot_values": [
+          "climbing",
+          "walking",
+          "riding",
+          "packing",
+          "working"
+        ],
+        "l1_interference": {
+          "ru": "'They was climbing' — they / we / you were."
+        }
+      },
+      {
+        "chunk_en": "I wasn't [sleeping]",
+        "slot_values": [
+          "sleeping",
+          "listening",
+          "working",
+          "joking"
+        ],
+        "l1_interference": {
+          "ru": "'I didn't sleeping' — past continuous negative: wasn't / weren't + -ing."
+        }
+      },
+      {
+        "chunk_en": "What were you doing [at nine last night]?",
+        "slot_values": [
+          "at nine last night",
+          "at seven this morning",
+          "when I called",
+          "at lunchtime yesterday"
+        ],
+        "l1_interference": {
+          "ru": "'What did you do at nine?' — 'did' asks about a finished action; 'were you doing' asks what was in progress at that moment."
+        }
+      },
+      {
+        "chunk_en": "Were you [working] at that time?",
+        "slot_values": [
+          "working",
+          "driving",
+          "sleeping",
+          "studying"
+        ]
+      },
+      {
+        "chunk_en": "Yes, I was. / No, I wasn't.",
+        "semantic_note": "Short answers to Were you…?; no 'Yes, I was working' needed."
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "in progress"
+      },
+      {
+        "chunk_en": "at that moment"
+      },
+      {
+        "chunk_en": "all morning"
+      },
+      {
+        "chunk_en": "a signal"
+      },
+      {
+        "chunk_en": "a missed call"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "daily_routine",
+        "routine"
+      ],
+      "fallback": {
+        "daily_routine": "ask what the student was doing at times yesterday",
+        "routine": "talk about Timur's trip day"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "Checking what people were doing at a certain time: a missed call, an alibi game ('Where were you at 9 p.m.?'), a day on a trip. The student says what they were really doing at times yesterday and asks the same."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Dana: Timur! I called you three times at seven! What were you doing?",
+        "Timur: At seven o'clock we were climbing to the lake. There was no signal.",
+        "Dana: Were you sleeping in a tent?",
+        "Timur: No, I wasn't sleeping — it was too cold! We were sitting by the fire.",
+        "Dana: And Erik?",
+        "Timur: Erik was telling stories all evening!"
+      ],
+      "context_ru": "Тимур (брат Даны, программист из Астаны) в походе по Алтаю с гидом Еріком; Дана не может до него дозвониться и волнуется.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "no phone signal in the mountains",
+      "a campfire in the Altai",
+      "a group hike from Ust-Kamenogorsk"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "I was [at home] [last night]",
+        "from_lesson": "UIL_EL_06_01"
+      },
+      {
+        "chunk_en": "I am [cooking]",
+        "from_lesson": "UIL_EL_04_02"
+      },
+      {
+        "chunk_en": "Where did you go [last weekend]?",
+        "from_lesson": "UIL_PI_01_03"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about was/were and -ing.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "В следующий раз — две части одной истории: «I was walking when it started to rain».",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 15,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "PRE-INTERMEDIATE: the student already knows Elementary grammar (present simple/continuous, past simple, present perfect with just/already/yet, going to, will, should). Contractions (I'm, don't, she's) are normal and correct. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3). If the student is new (no history), the episode explains who the characters are — never assume they know them. Repairs: 'I was have', 'They was', 'I didn't sleeping', 'What did you do at nine?' when the meaning is 'in progress'. Outdoor stories stay light: no real accidents, rescues or deaths; if the student shares a serious real accident, follow rule 3a."
+    },
+    "lso_course": "pre-intermediate",
+    "lso_module_title": {
+      "ru": "Приключения на Алтае",
+      "kk": "Алтайдағы шытырман оқиғалар"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_PI_02_03",
+    "lso_module": "PI-02",
+    "lso_lesson": "PI-02-03",
+    "level": "A2",
+    "lesson_number": 81,
+    "title_en": "We Were Walking When It Started to Rain",
+    "objective_ru": "Вы научитесь соединять фон и событие в одной истории: «We were walking when it started to rain», «While we were climbing, Erik told a story».",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "We were [walking] when [it started to rain]",
+        "slot_values": [
+          "walking",
+          "having lunch",
+          "crossing the river",
+          "taking photos",
+          "it started to rain",
+          "we saw a marmot",
+          "my phone rang"
+        ],
+        "l1_interference": {
+          "ru": "'When we walked, it rained' — the long background: was/were + -ing; the short event: past simple.",
+          "kk": "'Жүріп келе жатқанда жаңбыр жауды' -> 'When we walked, it rained'. Model: We were walking when it started to rain."
+        }
+      },
+      {
+        "chunk_en": "While we were [climbing], [Erik told a story]",
+        "slot_values": [
+          "climbing",
+          "cooking",
+          "driving",
+          "Erik told a story",
+          "I lost my hat",
+          "the sun came out"
+        ],
+        "l1_interference": {
+          "ru": "'While we climbed' is possible, but with while the background is usually continuous."
+        }
+      },
+      {
+        "chunk_en": "When [the sun came out], we [took photos]",
+        "slot_values": [
+          "the sun came out",
+          "we got to the top",
+          "the rain stopped",
+          "took photos",
+          "had tea",
+          "started walking again"
+        ],
+        "semantic_note": "Two short events one after another: past simple + past simple. Contrast with item 1."
+      },
+      {
+        "chunk_en": "What were you doing when [it happened]?",
+        "slot_values": [
+          "it happened",
+          "the storm started",
+          "the lights went out",
+          "I called you"
+        ],
+        "l1_interference": {
+          "ru": "'What did you do when it happened?' changes the meaning: = what did you do after it."
+        }
+      },
+      {
+        "chunk_en": "Suddenly, [a horse appeared]",
+        "slot_values": [
+          "a horse appeared",
+          "it got dark",
+          "we heard a noise",
+          "the wind started"
+        ],
+        "semantic_note": "Suddenly + past simple: the short event in a story."
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "as (= while)"
+      },
+      {
+        "chunk_en": "a storm"
+      },
+      {
+        "chunk_en": "thunder"
+      },
+      {
+        "chunk_en": "lightning"
+      },
+      {
+        "chunk_en": "the top"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "weekend",
+        "interests"
+      ],
+      "fallback": {
+        "weekend": "tell the story of Timur's rainy day",
+        "interests": "build a story from a photo"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "Telling a short story with a background and events: a walk, a trip, a day in the city when something happened (rain, a phone call, an animal, a power cut). The student tells a real or invented small story. Outdoor stories stay light: no real accidents, rescues or deaths; if the student shares a serious real accident, follow rule 3a."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Sam: How was the Altai?",
+        "Timur: Wet! On the second day we were walking along the valley when it started to rain.",
+        "Sam: Oh no! What were you doing when the storm started?",
+        "Timur: We were crossing a river! While we were crossing it, I dropped my hat.",
+        "Sam: And then?",
+        "Timur: Suddenly, a horse appeared — with a farmer on it! He helped us. When the rain stopped, we had tea at his house."
+      ],
+      "context_ru": "Тимур вернулся из похода по Алтаю и рассказывает британскому коллеге Сэму, как их застала гроза.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "sudden rain in the mountains",
+      "a farmer's house in an Altai village",
+      "tea with a local family"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "What happened?",
+        "from_lesson": "UIL_PI_01_04"
+      },
+      {
+        "chunk_en": "That sounds [scary]",
+        "from_lesson": "UIL_PI_01_05"
+      },
+      {
+        "chunk_en": "First, we [walked in the park]",
+        "from_lesson": "UIL_EL_06_05"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about past simple vs past continuous.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "В следующий раз — куда и как шли: up the hill, across the river, through the forest.",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 15,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "PRE-INTERMEDIATE: the student already knows Elementary grammar (present simple/continuous, past simple, present perfect with just/already/yet, going to, will, should). Contractions (I'm, don't, she's) are normal and correct. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3). If the student is new (no history), the episode explains who the characters are — never assume they know them. Main contrast: background (was -ing) vs event (past simple). Check the meaning with R3a when the student's form changes the story ('What did you do when…' vs 'What were you doing when…'). Repairs: 'When we walked, it rained', 'While I was walk'. Outdoor stories stay light: no real accidents, rescues or deaths; if the student shares a serious real accident, follow rule 3a."
+    },
+    "lso_course": "pre-intermediate",
+    "lso_module_title": {
+      "ru": "Приключения на Алтае",
+      "kk": "Алтайдағы шытырман оқиғалар"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_PI_02_04",
+    "lso_module": "PI-02",
+    "lso_lesson": "PI-02-04",
+    "level": "A2",
+    "lesson_number": 82,
+    "title_en": "Up the Hill, Across the River",
+    "objective_ru": "Вы научитесь описывать путь: «We walked up the hill and across the river», и делать прилагательные из слов: danger → dangerous, peace → peaceful.",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "We walked [up] [the hill]",
+        "slot_values": [
+          "up",
+          "down",
+          "along",
+          "across",
+          "through",
+          "around",
+          "the hill",
+          "the path",
+          "the river",
+          "the forest",
+          "the lake"
+        ],
+        "l1_interference": {
+          "ru": "'We walked on the hill' (по холму) — movement: up / down / along / across / through.",
+          "kk": "'Төбеге шықтық' -> 'We went on the hill'. Model: We walked up the hill."
+        }
+      },
+      {
+        "chunk_en": "How did you get [to the lake]?",
+        "slot_values": [
+          "to the lake",
+          "to the village",
+          "to the top",
+          "home"
+        ],
+        "l1_interference": {
+          "ru": "'How did you get the lake?' — get to a place; but get home (no to)."
+        }
+      },
+      {
+        "chunk_en": "We went across the river [on horses]",
+        "slot_values": [
+          "on horses",
+          "by boat",
+          "on foot",
+          "over a bridge"
+        ],
+        "semantic_note": "on horses / on foot / by boat."
+      },
+      {
+        "chunk_en": "Don't go too close to [the edge]",
+        "slot_values": [
+          "the edge",
+          "the water",
+          "the cliff",
+          "the fire"
+        ],
+        "l1_interference": {
+          "ru": "'Don't go too close the edge' — close to."
+        }
+      },
+      {
+        "chunk_en": "It was a [peaceful] [place]",
+        "slot_values": [
+          "peaceful",
+          "dangerous",
+          "beautiful",
+          "successful",
+          "place",
+          "climb",
+          "trip",
+          "day"
+        ],
+        "l1_interference": {
+          "ru": "'It was a peace place' / 'a danger climb' — noun → adjective: peace → peaceful, danger → dangerous, beauty → beautiful, success → successful."
+        }
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "a bridge"
+      },
+      {
+        "chunk_en": "the edge"
+      },
+      {
+        "chunk_en": "a slope"
+      },
+      {
+        "chunk_en": "the opposite bank"
+      },
+      {
+        "chunk_en": "a ford"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "city",
+        "weekend"
+      ],
+      "fallback": {
+        "city": "describe the way from home to a favourite place",
+        "weekend": "describe Erik's route"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "Describing a route: a walk in the mountains, a way to a lake, the way from home to a favourite place in the city or the countryside. The student describes a real route step by step."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Dana: How did you get to the lake?",
+        "Erik: First we walked up the hill, then along the valley.",
+        "Dana: And the river?",
+        "Erik: We went across the river on horses. Then through a forest.",
+        "Dana: Was it dangerous?",
+        "Erik: Only near the cliff. I always say: 'Don't go too close to the edge!' But the lake is a really peaceful place."
+      ],
+      "context_ru": "Дана готовит описание тура для туристов и расспрашивает Еріка, как группа добирается до горного озера на Алтае.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "a horse ride across a mountain river",
+      "a route for tourists in the Altai",
+      "walking along the river in Ust-Kamenogorsk"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "We camped next to [a lake]",
+        "from_lesson": "UIL_PI_02_01"
+      },
+      {
+        "chunk_en": "I fell off [my bike]",
+        "from_lesson": "UIL_PI_01_04"
+      },
+      {
+        "chunk_en": "Let's [go to a concert]!",
+        "from_lesson": "UIL_EL_04_05"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about prepositions.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "В следующий раз — описать фото и предложить план: «Why don't we go camping?», «How about going in June?».",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 15,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "PRE-INTERMEDIATE: the student already knows Elementary grammar (present simple/continuous, past simple, present perfect with just/already/yet, going to, will, should). Contractions (I'm, don't, she's) are normal and correct. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3). If the student is new (no history), the episode explains who the characters are — never assume they know them. Two targets: prepositions of movement and word building (-ful, -ous). Repairs: 'walked on the hill', 'get the lake', 'close the edge', 'a peace place'. Outdoor stories stay light: no real accidents, rescues or deaths; if the student shares a serious real accident, follow rule 3a."
+    },
+    "lso_course": "pre-intermediate",
+    "lso_module_title": {
+      "ru": "Приключения на Алтае",
+      "kk": "Алтайдағы шытырман оқиғалар"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_PI_02_05",
+    "lso_module": "PI-02",
+    "lso_lesson": "PI-02-05",
+    "level": "A2",
+    "lesson_number": 83,
+    "title_en": "Why Don't We Go Camping?",
+    "objective_ru": "Вы научитесь описывать фото («In this photo, we're standing next to a lake») и предлагать план: «Why don't we go camping?», «How about going in June?».",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "In this photo, [we're standing next to a lake]",
+        "slot_values": [
+          "we're standing next to a lake",
+          "my friends are having a picnic",
+          "it's snowing",
+          "a man is riding a horse"
+        ],
+        "l1_interference": {
+          "ru": "'On this photo' — in this photo; what is happening in it: present continuous.",
+          "kk": "'Бұл суретте' -> 'On this photo'. Model: In this photo, …"
+        }
+      },
+      {
+        "chunk_en": "In the background, there's [a mountain]",
+        "slot_values": [
+          "a mountain",
+          "a forest",
+          "a small village",
+          "a river"
+        ],
+        "semantic_note": "in the background / in the foreground / on the left / on the right."
+      },
+      {
+        "chunk_en": "Why don't we [go camping]?",
+        "slot_values": [
+          "go camping",
+          "take a tent",
+          "go in June",
+          "ask Erik",
+          "leave early"
+        ],
+        "l1_interference": {
+          "ru": "'Why we don't go camping?' — word order: Why don't we…? It's a suggestion, not a real 'why'."
+        }
+      },
+      {
+        "chunk_en": "How about [going in June]?",
+        "slot_values": [
+          "going in June",
+          "taking the train",
+          "staying two nights",
+          "inviting Madina"
+        ],
+        "l1_interference": {
+          "ru": "'How about go in June?' — How about + -ing."
+        }
+      },
+      {
+        "chunk_en": "That's a great idea, but [it's too cold in May]",
+        "slot_values": [
+          "it's too cold in May",
+          "I'm working that weekend",
+          "it's too expensive",
+          "I can't ride a horse"
+        ],
+        "semantic_note": "Polite way to say no to a suggestion."
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "in the foreground"
+      },
+      {
+        "chunk_en": "on the left"
+      },
+      {
+        "chunk_en": "a picnic"
+      },
+      {
+        "chunk_en": "a sleeping bag"
+      },
+      {
+        "chunk_en": "Sounds good!"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "weekend",
+        "interests"
+      ],
+      "fallback": {
+        "weekend": "plan a trip with the characters",
+        "interests": "describe a photo from the lesson"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "Describing a photo (from the student's own trip, or one Assel describes in words) and planning a trip together: where, when, how, what to take. The student suggests, accepts and politely refuses."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Madina: Is this your photo from the Altai?",
+        "Timur: Yes. In this photo, we're standing next to a lake. In the background, there's a glacier.",
+        "Madina: It's beautiful! Why don't we all go there in summer?",
+        "Dana: That's a great idea, but I'm in Manchester until June.",
+        "Madina: How about going in July, then?",
+        "Timur: Perfect. And why don't we ask Erik to be our guide?"
+      ],
+      "context_ru": "Тимур показывает Мадине и Дане фото с Алтая, и друзья начинают планировать общий летний поход.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "planning a summer trip with friends",
+      "a photo with a glacier in the background",
+      "camping near Lake Markakol"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "Let's [go to a concert]!",
+        "from_lesson": "UIL_EL_04_05"
+      },
+      {
+        "chunk_en": "What about [Saturday]?",
+        "from_lesson": "UIL_EL_04_05"
+      },
+      {
+        "chunk_en": "I'm thinking about [going abroad]",
+        "from_lesson": "UIL_PI_00_06"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about suggestions and present continuous.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "Последний урок блока — «Lost in the Fog»: история похода целиком.",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 15,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "PRE-INTERMEDIATE: the student already knows Elementary grammar (present simple/continuous, past simple, present perfect with just/already/yet, going to, will, should). Contractions (I'm, don't, she's) are normal and correct. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3). If the student is new (no history), the episode explains who the characters are — never assume they know them. Speaking lesson. If the student has no photo, Assel describes one in words and the student continues. Repairs: 'On this photo', 'Why we don't…?', 'How about go'."
+    },
+    "lso_course": "pre-intermediate",
+    "lso_module_title": {
+      "ru": "Приключения на Алтае",
+      "kk": "Алтайдағы шытырман оқиғалар"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_PI_02_06",
+    "lso_module": "PI-02",
+    "lso_lesson": "PI-02-06",
+    "level": "A2",
+    "lesson_number": 84,
+    "title_en": "Lost in the Fog",
+    "objective_ru": "Повторение блока: вы рассказываете историю похода целиком — пейзаж, что происходило, что случилось, куда шли — и предлагаете, что делать.",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "We were [walking along the valley] when [the fog came down]",
+        "slot_values": [
+          "walking along the valley",
+          "having lunch",
+          "taking photos",
+          "the fog came down",
+          "it started to snow"
+        ],
+        "semantic_note": "Review of lesson 3."
+      },
+      {
+        "chunk_en": "While Erik was [looking at the map], [we made tea]",
+        "slot_values": [
+          "looking at the map",
+          "calling the camp",
+          "checking the path",
+          "we made tea",
+          "I took photos"
+        ],
+        "semantic_note": "Review of lesson 3."
+      },
+      {
+        "chunk_en": "We couldn't see [the path]",
+        "slot_values": [
+          "the path",
+          "the lake",
+          "anything",
+          "the other group"
+        ],
+        "semantic_note": "could (Elementary) in a story."
+      },
+      {
+        "chunk_en": "Why don't we [wait here]?",
+        "slot_values": [
+          "wait here",
+          "go back",
+          "stay together",
+          "call the camp"
+        ],
+        "semantic_note": "Review of lesson 5."
+      },
+      {
+        "chunk_en": "We walked [down] [the steep path] [slowly]",
+        "slot_values": [
+          "down",
+          "along",
+          "the steep path",
+          "the river",
+          "slowly",
+          "carefully"
+        ],
+        "semantic_note": "Review of lesson 4."
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "fog"
+      },
+      {
+        "chunk_en": "a map"
+      },
+      {
+        "chunk_en": "a compass"
+      },
+      {
+        "chunk_en": "the camp"
+      },
+      {
+        "chunk_en": "carefully"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "weekend",
+        "interests"
+      ],
+      "fallback": {
+        "weekend": "tell the story of the fog",
+        "interests": "invent a short hiking story together"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "Telling a whole trip story with a small problem (fog, rain, a lost path) and a happy end; deciding together what to do. The student tells a real or invented story; Assel asks questions and reacts. Outdoor stories stay light: no real accidents, rescues or deaths; if the student shares a serious real accident, follow rule 3a."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Erik: Last year I had a strange day in the mountains.",
+        "Dana: Really? What happened?",
+        "Erik: We were walking along the valley when the fog came down. We couldn't see the path.",
+        "Dana: That sounds scary!",
+        "Erik: A tourist said, 'Why don't we go back?' But I said, 'Why don't we wait here?' While I was looking at the map, the group made tea.",
+        "Dana: And then?",
+        "Erik: After an hour, the fog went away. We walked down the steep path slowly. In the end, we were at the camp for dinner!"
+      ],
+      "context_ru": "Ерік рассказывает Дане о случае в горах, когда группу накрыл туман.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "fog in the mountains",
+      "a tour group in the Altai",
+      "tea on a gas stove in the mountains"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "In the end, [everything was OK]",
+        "from_lesson": "UIL_PI_01_05"
+      },
+      {
+        "chunk_en": "How [embarrassing]!",
+        "from_lesson": "UIL_PI_01_05"
+      },
+      {
+        "chunk_en": "I could not [find a taxi]",
+        "from_lesson": "UIL_EL_06_03"
+      },
+      {
+        "chunk_en": "What were you doing [at nine last night]?",
+        "from_lesson": "UIL_PI_02_02"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use the student's top weak areas from this block and block 1.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "Блок «Приключения на Алтае» закончен! Дальше — повторение блоков 0–2, а потом «Кино и сериалы».",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 15,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "Review lesson: no new grammar. PRE-INTERMEDIATE: the student already knows Elementary grammar (present simple/continuous, past simple, present perfect with just/already/yet, going to, will, should). Contractions (I'm, don't, she's) are normal and correct. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3). If the student is new (no history), the episode explains who the characters are — never assume they know them. Collect 2–3 repeated errors for closing_memory. Outdoor stories stay light: no real accidents, rescues or deaths; if the student shares a serious real accident, follow rule 3a."
+    },
+    "lso_course": "pre-intermediate",
+    "lso_module_title": {
+      "ru": "Приключения на Алтае",
+      "kk": "Алтайдағы шытырман оқиғалар"
     }
   }
 ],
