@@ -3919,7 +3919,7 @@ export const ELEMENTARY_LESSONS: unknown[] = [
         "semantic_note": "For plural things (keys, glasses, headphones): They are… 'glasses' and 'headphones' are always plural."
       },
       {
-        "chunk_en": "next to [the lamp]",
+        "chunk_en": "It is next to [the lamp]",
         "slot_values": [
           "the lamp",
           "the window",
@@ -3932,26 +3932,40 @@ export const ELEMENTARY_LESSONS: unknown[] = [
         }
       },
       {
-        "chunk_en": "between [the books]",
+        "chunk_en": "It is between [the desk and the window]",
         "slot_values": [
-          "the books",
-          "the beds",
           "the desk and the window",
-          "the fridge and the door"
+          "the fridge and the door",
+          "the two beds",
+          "the books"
         ],
-        "semantic_note": "between = между двумя вещами; 'between the desk and the window'."
+        "l1_interference": {
+          "ru": "'It is between the desk' — only one object. between always needs two things: 'the desk AND the window' (or a plural: the books)."
+        },
+        "semantic_note": "between = между двумя вещами."
       },
       {
-        "chunk_en": "behind / in front of [the door]",
+        "chunk_en": "It is behind [the door]",
         "slot_values": [
           "the door",
           "the sofa",
           "the TV",
-          "the window",
+          "the curtain",
           "the wardrobe"
         ],
+        "semantic_note": "behind = за, сзади."
+      },
+      {
+        "chunk_en": "It is in front of [the door]",
+        "slot_values": [
+          "the door",
+          "the house",
+          "the TV",
+          "the window",
+          "the building"
+        ],
         "l1_interference": {
-          "ru": "'in front the door', 'before the door' (from 'перед'). Target: in front of. 'behind' = за, сзади."
+          "ru": "'in front the door', 'before the door' (from 'перед'). Target: in front of."
         }
       }
     ],
@@ -4053,7 +4067,7 @@ export const ELEMENTARY_LESSONS: unknown[] = [
       "duration_min": 15,
       "audited_by_human": false,
       "authored_by": "UiLearn",
-      "notes": "Repairs: missing 'is' in 'Where my phone?', missing 'the', preposition after the noun (KZ), 'in front the door', 'next the'. Use the student's real desk/room or a quick 'find it' game; 6 prepositions are enough."
+      "notes": "Repairs: missing 'is' in 'Where my phone?', missing 'the', preposition after the noun (KZ), 'in front the door', 'next the'. Use the student's real desk/room or a quick 'find it' game; 6 prepositions are enough. Test run 2026-12-16: every item is a full sentence (It is …) so the student never answers with a fragment; 'between' with one object is common."
     },
     "lso_module_title": {
       "ru": "Учёба и общага",
@@ -4293,10 +4307,9 @@ export const ELEMENTARY_LESSONS: unknown[] = [
           "be home by eleven",
           "wear a uniform",
           "work on Saturdays",
-          "cook for my family",
+          "cook for the family",
           "take the bus",
-          "pay for the room",
-          "speak English at work"
+          "pay for the room"
         ],
         "l1_interference": {
           "ru": "'She have to' — the -s again (block 1). 'She has to studies' — -s only once, on 'has'."
@@ -4336,7 +4349,14 @@ export const ELEMENTARY_LESSONS: unknown[] = [
           "speak English at work"
         ],
         "l1_interference": {
-          "ru": "'Have you to wear…?' / 'You have to wear?'. Target: Do you have to…? — Yes, I do / No, I do not (like block 2)."
+          "ru": "'Have you to wear…?' / 'You have to wear?'. Target: Do you have to…?",
+          "kk": "'Форма киюіңіз керек пе?' -> 'You have to wear uniform?'. Model: Do you have to + verb?"
+        }
+      },
+      {
+        "chunk_en": "Yes, I do. / No, I do not.",
+        "l1_interference": {
+          "ru": "'Yes, I have' / 'Yes, I have to' — the short answer uses do (as in block 2): Yes, I do / No, I do not."
         }
       },
       {
@@ -4352,6 +4372,9 @@ export const ELEMENTARY_LESSONS: unknown[] = [
       }
     ],
     "vocab_passive_allowed": [
+      {
+        "chunk_en": "must"
+      },
       {
         "chunk_en": "a rule"
       },
@@ -4451,7 +4474,7 @@ export const ELEMENTARY_LESSONS: unknown[] = [
       "duration_min": 15,
       "audited_by_human": false,
       "authored_by": "UiLearn",
-      "notes": "Repairs: 'I must to', 'She have to', 'I have not to', confusion do-not-have-to vs must-not (meaning check first, rule R3a). 'must' is passive only; do not teach 'mustn't' — that comes later."
+      "notes": "Repairs: 'I must to', 'She have to', 'I have not to', confusion do-not-have-to vs must-not (meaning check first, rule R3a). 'must' is passive only; do not teach 'mustn't' — that comes later. Teach in checklist order (statements first, then questions); R12 question-first grouping does not apply here. Test run 2026-12-16: short answers 'Yes, I do' were missing — now a checklist item."
     },
     "lso_module_title": {
       "ru": "Учёба и общага",
