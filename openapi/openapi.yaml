@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: LSO English API
-  version: 0.23.0
+  version: 0.24.0
   summary: Public API used by the LSO English website (Next.js).
   description: |
     Design-first contract between `lso-api` (NestJS) and `lso-web` (Next.js).
@@ -1362,6 +1362,31 @@ paths:
           content:
             application/json:
               schema: { $ref: '#/components/schemas/CoursePath' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+  /v1/course/students/{studentId}/profile:
+    parameters:
+      - name: studentId
+        in: path
+        required: true
+        schema: { type: string, format: uuid }
+    get:
+      tags: [course]
+      operationId: getStudentProfile
+      summary: «Профиль ученика» for a tutor — lessons, self-study totals and weak spots with lessons that teach them
+      description: |
+        Only for a tutor who has (or had) lessons with the student (otherwise 404). Weak spots are the student's
+        mistake topics, recent ones first, with up to 3 examples and the platform lessons that teach the topic
+        (`done` = the student already finished it, so it is a repeat). If the student turned off sharing their
+        mistakes with tutors (`sharesMistakes: false`), only mistakes marked in lessons with this tutor count.
+      security:
+        - sessionCookie: []
+      responses:
+        '200':
+          description: The profile
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/StudentProfile' }
         '401': { $ref: '#/components/responses/Unauthorized' }
         '404': { $ref: '#/components/responses/NotFound' }
   /v1/course/students/{studentId}/steps:
@@ -4410,6 +4435,82 @@ components:
         status: { type: string, enum: [done, partial] }
         stoppedAt: { type: string, maxLength: 300 }
         note: { type: string, maxLength: 500 }
+    StudentProfile:
+      type: object
+      additionalProperties: false
+      required: [student, lessons, selfStudy, weakSpots, course]
+      properties:
+        student:
+          type: object
+          additionalProperties: false
+          required: [id, firstName, level, goals, sharesMistakes]
+          properties:
+            id: { type: string, format: uuid }
+            firstName: { type: string }
+            level: { type: [string, 'null'] }
+            goals: { type: array, items: { type: string } }
+            sharesMistakes: { type: boolean }
+        lessons:
+          type: object
+          additionalProperties: false
+          required: [withYou, total, studentNoShows, lastWithYouAt, nextWithYouAt]
+          properties:
+            withYou: { type: integer, description: Completed lessons with this tutor }
+            total: { type: integer, description: Completed lessons with any tutor }
+            studentNoShows: { type: integer }
+            lastWithYouAt: { type: [string, 'null'], format: date-time }
+            nextWithYouAt: { type: [string, 'null'], format: date-time }
+        selfStudy:
+          type: object
+          additionalProperties: false
+          required: [minutesLast4Weeks, words, gamesLast4Weeks]
+          properties:
+            minutesLast4Weeks: { type: integer }
+            words: { type: integer }
+            gamesLast4Weeks: { type: integer }
+        weakSpots:
+          type: array
+          maxItems: 5
+          items:
+            type: object
+            additionalProperties: false
+            required: [tag, total, last30Days, lastAt, examples, lessons]
+            properties:
+              tag: { type: string }
+              total: { type: integer }
+              last30Days: { type: integer }
+              lastAt: { type: string, format: date-time }
+              examples:
+                type: array
+                maxItems: 3
+                items: { type: object, additionalProperties: false, required: [wrong, right], properties: { wrong: { type: string }, right: { type: string } } }
+              lessons:
+                type: array
+                items:
+                  type: object
+                  additionalProperties: false
+                  required: [id, position, title, done]
+                  properties:
+                    id: { type: string }
+                    position: { type: integer }
+                    title: { type: string }
+                    done: { type: boolean }
+        course:
+          type: object
+          additionalProperties: false
+          required: [doneCount, total, next]
+          properties:
+            doneCount: { type: integer }
+            total: { type: integer }
+            next:
+              oneOf:
+                - type: 'null'
+                - type: object
+                  additionalProperties: false
+                  required: [lesson, reason]
+                  properties:
+                    lesson: { $ref: '#/components/schemas/CourseLessonSummary' }
+                    reason: { type: string, enum: [start, continue, next] }
     CoursePath:
       type: object
       additionalProperties: false

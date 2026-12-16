@@ -1,5 +1,7 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { tutorAvailabilityRules, tutorProfiles, userRoles } from '../src/infra/db/schema.js';
+import { eq } from 'drizzle-orm';
+import { courseLessons, studentProfiles, tutorAvailabilityRules, tutorProfiles, userMistakes, userRoles } from '../src/infra/db/schema.js';
+import { LESSONS_FOR_TOPIC } from '../src/modules/course/student-profile.service.js';
 import { lessonPlanContentSchema } from '../src/modules/bookings/lesson-plans.service.js';
 import { lessonToPlan } from '../src/modules/course/to-plan.js';
 import { ELEMENTARY_LESSONS } from '../src/seed/course/elementary.js';
@@ -136,5 +138,50 @@ describe('platform course', () => {
     expect((await tu.post(`/v1/course/students/${s.userId}/steps`, { lessonId: 'XX', status: 'done' })).status).toBe(404);
     expect((await tu.post(`/v1/course/students/${s.userId}/steps`, { lessonId: 'EL-00-01', status: 'maybe' })).status).toBe(400);
     expect((await tu.post(`/v1/course/students/${s.userId}/steps`, { lessonId: 'EL-00-01', status: 'done', note: 'x'.repeat(501) })).status).toBe(400);
+  });
+});
+
+describe('student profile for the tutor (weak spots)', () => {
+  it('every lesson in the topic map exists in the course', async () => {
+    const ids = new Set((await t.db.select({ id: courseLessons.id }).from(courseLessons)).map((l) => l.id));
+    for (const list of Object.values(LESSONS_FOR_TOPIC)) for (const id of list) expect(ids.has(id), id).toBe(true);
+  });
+
+  it('shows weak spots with lessons to teach; respects «do not share my mistakes»; strangers get 404', async () => {
+    const s = await person('Айгерим Нурланқызы');
+    const a = await tutor('Данияр');
+    const b = await tutor('Самал');
+    const stranger = await tutor('Ерлан');
+    const withA = await book(s, a);
+    const withB = await book(s, b);
+    const now = t.clock.now();
+    await t.db.insert(userMistakes).values([
+      { userId: s.userId, tag: 'articles', source: 'self', wrong: 'I have cat', right: 'I have a cat', markedBy: 'self', createdAt: now },
+      { userId: s.userId, tag: 'articles', source: 'game', wrong: 'a apple', right: 'an apple', markedBy: 'system', createdAt: now },
+      { userId: s.userId, tag: 'to_be', source: 'lesson', sourceId: withA.id, wrong: 'I from Almaty', right: 'I am from Almaty', markedBy: 'tutor', createdAt: now },
+      { userId: s.userId, tag: 'tenses', source: 'lesson', sourceId: withB.id, wrong: 'He work', right: 'He works', markedBy: 'tutor', createdAt: now },
+    ]);
+    await a.post(`/v1/course/students/${s.userId}/steps`, { lessonId: 'EL-00-01', status: 'done' });
+
+    const res = await a.get(`/v1/course/students/${s.userId}/profile`);
+    expect(res.status, JSON.stringify(res.body)).toBe(200);
+    expectContract(res, 'get', '/v1/course/students/{studentId}/profile');
+    expect(res.body.student).toMatchObject({ firstName: 'Айгерим', sharesMistakes: true });
+    const tags = res.body.weakSpots.map((w: { tag: string }) => w.tag);
+    expect(tags[0]).toBe('articles');
+    expect([...tags].sort()).toEqual(['articles', 'tenses', 'to_be']);
+    const toBe = res.body.weakSpots.find((w: { tag: string }) => w.tag === 'to_be');
+    expect(toBe.examples).toEqual([{ wrong: 'I from Almaty', right: 'I am from Almaty' }]);
+    expect(toBe.lessons[0]).toMatchObject({ id: 'EL-00-01', done: true });
+    expect(res.body.weakSpots[0].lessons[0]).toMatchObject({ id: 'EL-00-04', done: false });
+    expect(res.body.course.doneCount).toBe(1);
+
+    expect((await stranger.get(`/v1/course/students/${s.userId}/profile`)).status).toBe(404);
+    expect((await s.get(`/v1/course/students/${a.userId}/profile`)).status).toBe(404);
+
+    await t.db.update(studentProfiles).set({ shareMistakesWithTutor: false }).where(eq(studentProfiles.userId, s.userId));
+    const priv = await a.get(`/v1/course/students/${s.userId}/profile`);
+    expect(priv.body.student.sharesMistakes).toBe(false);
+    expect(priv.body.weakSpots.map((w: { tag: string }) => w.tag)).toEqual(['to_be']);
   });
 });

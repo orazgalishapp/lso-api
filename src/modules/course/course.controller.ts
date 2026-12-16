@@ -3,11 +3,15 @@ import type { AppRequest } from '../../common/http.js';
 import { parseBody } from '../../common/validation.js';
 import { SessionGuard } from '../auth/session.guard.js';
 import { CourseService, courseStepInputSchema } from './course.service.js';
+import { StudentProfileService } from './student-profile.service.js';
 
 @Controller('v1/course')
 @UseGuards(SessionGuard)
 export class CourseController {
-  constructor(@Inject(CourseService) private readonly course: CourseService) {}
+  constructor(
+    @Inject(CourseService) private readonly course: CourseService,
+    @Inject(StudentProfileService) private readonly profiles: StudentProfileService,
+  ) {}
 
   @Get('lessons')
   async lessons() {
@@ -33,6 +37,11 @@ export class CourseController {
   @Get('students/:id')
   student(@Param('id') id: string, @Req() req: AppRequest) {
     return this.course.student(req.auth!.userId, id);
+  }
+
+  @Get('students/:id/profile')
+  profile(@Param('id') id: string, @Req() req: AppRequest) {
+    return this.profiles.get(req.auth!.userId, id);
   }
 
   @Post('students/:id/steps')

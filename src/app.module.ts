@@ -89,6 +89,7 @@ export interface AppDeps {
  */
 import { CourseController } from './modules/course/course.controller.js';
 import { CourseService } from './modules/course/course.service.js';
+import { StudentProfileService } from './modules/course/student-profile.service.js';
 @Module({})
 export class AppModule {
   static forRoot(deps: AppDeps): DynamicModule {
@@ -129,6 +130,7 @@ export class AppModule {
         LessonNotesService,
         LessonPlansService,
         CourseService,
+        StudentProfileService,
         AiGatewayService,
         EntitlementsService,
         LevelTestService,
