@@ -131,6 +131,22 @@ describe('platform course', () => {
     expect((await s.post(`/v1/course/students/${a.userId}/steps`, { lessonId: 'EL-00-01', status: 'done' })).status).toBe(404);
   });
 
+  it('self-study: the student marks lessons done alone (once each; unknown ids skipped)', async () => {
+    const s = await person();
+    const r = await s.post('/v1/course/me/steps', { lessonIds: ['EL-00-01', 'EL-00-02', 'EL-00-01', 'NOPE-1'] });
+    expectContract(r, 'post', '/v1/course/me/steps');
+    expect(r.body.steps.map((x: { lesson: { id: string } }) => x.lesson.id).sort()).toEqual(['EL-00-01', 'EL-00-02']);
+    expect(r.body.steps[0].by).toBeNull();
+    expect(r.body.next.lesson.id).toBe('EL-00-03');
+    const again = await s.post('/v1/course/me/steps', { lessonIds: ['EL-00-02'] });
+    expect(again.body.steps).toHaveLength(2);
+    expect((await s.post('/v1/course/me/steps', { lessonIds: [] })).status).toBe(400);
+    // Two tabs sending at the same moment still make one step.
+    await Promise.all([s.post('/v1/course/me/steps', { lessonIds: ['EL-00-05'] }), s.post('/v1/course/me/steps', { lessonIds: ['EL-00-05'] })]);
+    const me = await s.get('/v1/course/me');
+    expect(me.body.steps.filter((x: { lesson: { id: string } }) => x.lesson.id === 'EL-00-05')).toHaveLength(1);
+  });
+
   it('rejects unknown lessons and bad input', async () => {
     const s = await person();
     const tu = await tutor();

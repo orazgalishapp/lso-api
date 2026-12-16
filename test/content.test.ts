@@ -268,6 +268,11 @@ describe('results and reports', () => {
     const mine = await s.get('/v1/me/mistakes');
     expect(mine.body.topics[0]).toMatchObject({ tag: 'questions_with_do_does', total: 1 });
     expect((await s.post('/v1/me/game-results', { template: 'builder', topic: 'x', level: 'A2', score: 0, maxScore: 0, correct: 0, total: 0, minutes: 99 })).status).toBe(400);
+    // The recent list comes from the account, so it is the same on every device.
+    const recent = await s.get('/v1/me/game-results');
+    expectContract(recent, 'get', '/v1/me/game-results');
+    expect(recent.body.items).toHaveLength(1);
+    expect(recent.body.items[0]).not.toHaveProperty('userId');
   });
 
   it('«Сообщить об ошибке» reaches the methodologist; hiding takes the game out of the library', async () => {

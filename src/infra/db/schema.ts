@@ -717,7 +717,12 @@ export const courseSteps = pgTable(
     note: text('note').notNull().default(''),
     ...timestamps,
   },
-  (t) => [index('course_steps_student_ix').on(t.studentId, t.createdAt), check('course_steps_status_ck', sql`${t.status} in ('done','partial')`)],
+  (t) => [
+    index('course_steps_student_ix').on(t.studentId, t.createdAt),
+    check('course_steps_status_ck', sql`${t.status} in ('done','partial')`),
+    // A lesson finished alone is marked once (two tabs sending at the same time stay one step).
+    uniqueIndex('course_steps_self_done_ux').on(t.studentId, t.lessonId).where(sql`${t.tutorId} is null and ${t.status} = 'done'`),
+  ],
 );
 
 /**

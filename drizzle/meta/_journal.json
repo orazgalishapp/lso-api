@@ -141,6 +141,13 @@
       "when": 1797434113561,
       "tag": "0019_study_sets",
       "breakpoints": true
+    },
+    {
+      "idx": 20,
+      "version": "7",
+      "when": 1797434951405,
+      "tag": "0020_self_study_once",
+      "breakpoints": true
     }
   ]
 }

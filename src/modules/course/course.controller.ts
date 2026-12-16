@@ -1,3 +1,4 @@
+import { z } from 'zod';
 import { Body, Controller, Delete, Get, HttpCode, Inject, Param, Post, Req, UseGuards } from '@nestjs/common';
 import type { AppRequest } from '../../common/http.js';
 import { parseBody } from '../../common/validation.js';
@@ -5,6 +6,8 @@ import { SessionGuard } from '../auth/session.guard.js';
 import { CourseService, courseStepInputSchema } from './course.service.js';
 import { StudentProfileService } from './student-profile.service.js';
 
+
+const selfStepsSchema = z.strictObject({ lessonIds: z.array(z.string().trim().min(1).max(40)).min(1).max(200) });
 @Controller('v1/course')
 @UseGuards(SessionGuard)
 export class CourseController {
@@ -32,6 +35,13 @@ export class CourseController {
   @Get('me')
   me(@Req() req: AppRequest) {
     return this.course.me(req.auth!.userId);
+  }
+
+  /** The student finished course lessons alone (self-study lesson board). */
+  @Post('me/steps')
+  @HttpCode(200)
+  markSelf(@Body() body: unknown, @Req() req: AppRequest) {
+    return this.course.markSelf(req.auth!.userId, parseBody(selfStepsSchema, body).lessonIds);
   }
 
   @Get('students/:id')

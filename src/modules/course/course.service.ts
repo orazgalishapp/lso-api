@@ -125,6 +125,35 @@ export class CourseService {
     return this.path(studentId, tutorId);
   }
 
+  /**
+   * The student finished a course lesson alone (the self-study lesson board). Kept as a «done» step without a tutor;
+   * once is enough — a lesson already done (alone or with a tutor) is not marked again. `lessonIds` lets the site move
+   * lessons finished before this was saved to the account (they were kept only in the browser).
+   */
+  async markSelf(userId: string, lessonIds: string[]) {
+    await this.limits.hit([{ key: `course:self:${userId}`, max: 200, windowSec: 86_400 }]);
+    const ids = [...new Set(lessonIds)];
+    const known = ids.length ? (await this.db.select({ id: courseLessons.id }).from(courseLessons).where(inArray(courseLessons.id, ids))).map((r) => r.id) : [];
+    const done = known.length
+      ? new Set(
+          (
+            await this.db
+              .select({ id: courseSteps.lessonId })
+              .from(courseSteps)
+              .where(and(eq(courseSteps.studentId, userId), eq(courseSteps.status, 'done'), inArray(courseSteps.lessonId, known)))
+          ).map((r) => r.id),
+        )
+      : new Set<string>();
+    const fresh = known.filter((id) => !done.has(id));
+    const now = this.clock.now();
+    if (fresh.length)
+      await this.db
+        .insert(courseSteps)
+        .values(fresh.map((lessonId) => ({ studentId: userId, tutorId: null, lessonId, status: 'done', createdAt: now, updatedAt: now })))
+        .onConflictDoNothing();
+    return this.path(userId, userId);
+  }
+
   async addStep(tutorId: string, studentId: string, input: CourseStepInput) {
     await this.mustTeach(tutorId, studentId);
     await this.limits.hit([{ key: `course:steps:${tutorId}`, max: 120, windowSec: 3600 }]);

@@ -369,6 +369,21 @@ export class ContentService {
     return this.progress.record(userId, { minutes: input.minutes, speakingMinutes: 0 });
   }
 
+  /** My recent finished games (newest first), for «Недавние результаты» on any device. */
+  async recentGames(userId: string) {
+    const rows = await this.db.select().from(gameResults).where(eq(gameResults.userId, userId)).orderBy(desc(gameResults.createdAt)).limit(30);
+    return rows.map((r) => ({
+      template: r.template,
+      topic: r.topic,
+      level: r.level,
+      score: r.score,
+      maxScore: r.maxScore,
+      correct: r.correct,
+      total: r.total,
+      at: r.createdAt.toISOString(),
+    }));
+  }
+
   private async existingContent(id: string) {
     const [c] = await this.db.select({ id: generatedContent.id }).from(generatedContent).where(eq(generatedContent.id, id));
     return c?.id ?? null;

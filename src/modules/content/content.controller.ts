@@ -52,6 +52,11 @@ export class ContentController {
     await this.content.removeBook(req.auth!.userId, id);
   }
 
+  @Get('me/game-results')
+  async recentGames(@Req() req: AppRequest) {
+    return { items: await this.content.recentGames(req.auth!.userId) };
+  }
+
   @Post('me/game-results')
   @HttpCode(200)
   gameResult(@Body() body: unknown, @Req() req: AppRequest) {
