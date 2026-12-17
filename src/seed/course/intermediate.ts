@@ -21,6 +21,10 @@ export const COURSE: CourseSource = {
   "IN-R1": {
     "ru": "Повторение 1: блоки 0–2",
     "kk": "1-қайталау: 0–2 блоктар"
+  },
+  "IN-03": {
+    "ru": "Тело и здоровье",
+    "kk": "Дене және денсаулық"
   }
 },
   characters: [
@@ -3558,6 +3562,1133 @@ export const COURSE: CourseSource = {
     "lso_module_title": {
       "ru": "Повторение 1: блоки 0–2",
       "kk": "1-қайталау: 0–2 блоктар"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_IN_03_01",
+    "lso_module": "IN-03",
+    "lso_lesson": "IN-03-01",
+    "level": "B1",
+    "lesson_number": 151,
+    "title_en": "I Think I've Sprained It",
+    "objective_ru": "Вы научитесь описывать травмы и боль: «I've sprained my ankle», «I cut my finger», «My back is killing me», «I've got a pain in my shoulder», «It hurts when I walk».",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "I think I've [sprained my ankle]",
+        "slot_values": [
+          "sprained my ankle",
+          "twisted my knee",
+          "broken my wrist",
+          "pulled a muscle"
+        ],
+        "l1_interference": {
+          "ru": "'I broke my leg' is fine; avoid 'I have broken leg' — my: I've broken MY wrist."
+        }
+      },
+      {
+        "chunk_en": "I [cut my finger] while I was [cooking]",
+        "slot_values": [
+          "cut my finger",
+          "burnt my hand",
+          "hit my head",
+          "cooking",
+          "climbing",
+          "moving furniture"
+        ],
+        "semantic_note": "Review of past continuous (block 1)."
+      },
+      {
+        "chunk_en": "I've got a pain in my [shoulder]",
+        "slot_values": [
+          "shoulder",
+          "back",
+          "neck",
+          "stomach",
+          "chest"
+        ],
+        "l1_interference": {
+          "ru": "'My shoulder is ill' / 'I have ill shoulder' — I've got a pain in my… / My shoulder hurts.",
+          "kk": "'Иығым ауырады' -> 'My shoulder is ill'. Model: My shoulder hurts / I've got a pain in my shoulder."
+        }
+      },
+      {
+        "chunk_en": "It hurts when I [walk]",
+        "slot_values": [
+          "walk",
+          "lift my arm",
+          "bend my knee",
+          "breathe deeply"
+        ]
+      },
+      {
+        "chunk_en": "My [back] is killing me!",
+        "slot_values": [
+          "back",
+          "feet",
+          "head"
+        ],
+        "semantic_note": "Informal: it hurts a lot."
+      },
+      {
+        "chunk_en": "It's [swollen] and [bruised]",
+        "slot_values": [
+          "swollen",
+          "bruised",
+          "stiff",
+          "sore",
+          "red"
+        ]
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "a bandage"
+      },
+      {
+        "chunk_en": "a plaster"
+      },
+      {
+        "chunk_en": "an X-ray"
+      },
+      {
+        "chunk_en": "crutches"
+      },
+      {
+        "chunk_en": "a cast"
+      },
+      {
+        "chunk_en": "first aid"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "interests",
+        "habits"
+      ],
+      "fallback": {
+        "interests": "Erik's climbing accident",
+        "habits": "a small accident the student had"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "Small injuries only: sport, the kitchen, moving furniture, the gym. The student tells a friend (Assel) about a real or invented small injury: what happened, where it hurts, what it looks like. Then a quick body quiz both ways. Health safety: Assel is not a doctor. She never diagnoses the student, never names medicines, doses or treatments, and never says a real symptom is 'nothing serious'. For any real symptom: 'Please see a doctor.' Emergency signs (chest pain, can't breathe, heavy bleeding, a bad head injury) -> call 103 or 112 now (rule 3a). Self-harm, eating problems or serious distress -> rule 3a. She never comments on the student's weight or body. Role-play doctors only ask questions and give general, invented advice (rest, drink water, come back if it gets worse)."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Dana: Erik, why are you limping?",
+        "Erik: I fell at the climbing wall. I think I've sprained my ankle.",
+        "Dana: Ouch! Does it hurt?",
+        "Erik: It hurts when I walk. It's swollen and bruised.",
+        "Dana: Have you seen a doctor?",
+        "Erik: Not yet. And I cut my finger while I was cooking last night — my whole body is killing me!",
+        "Madina (on the phone): Go to the clinic, Erik. Today."
+      ],
+      "context_ru": "Ерік упал на скалодроме (он недавно начал лазать — урок 144); Дана и Мадина уговаривают его пойти к врачу.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "a climbing wall in Almaty",
+      "a clinic near the office",
+      "a cousin who is a doctor"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "I took up [climbing] [last year]",
+        "from_lesson": "UIL_IN_02_01"
+      },
+      {
+        "chunk_en": "Does it hurt?",
+        "from_lesson": "UIL_PI_01_04"
+      },
+      {
+        "chunk_en": "While Grandma was [telling a story], [the lights went out]",
+        "from_lesson": "UIL_IN_01_02"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about past tenses and body words.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "В следующий раз — «It might be a sprain»: насколько вы уверены в прогнозе.",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 18,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Health safety: Assel is not a doctor. She never diagnoses the student, never names medicines, doses or treatments, and never says a real symptom is 'nothing serious'. For any real symptom: 'Please see a doctor.' Emergency signs (chest pain, can't breathe, heavy bleeding, a bad head injury) -> call 103 or 112 now (rule 3a). Self-harm, eating problems or serious distress -> rule 3a. She never comments on the student's weight or body. Role-play doctors only ask questions and give general, invented advice (rest, drink water, come back if it gets worse). Repairs: 'my shoulder is ill', 'I have broken leg', 'I cut me', 'it pains'."
+    },
+    "lso_course": "intermediate",
+    "lso_module_title": {
+      "ru": "Тело и здоровье",
+      "kk": "Дене және денсаулық"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_IN_03_02",
+    "lso_module": "IN-03",
+    "lso_lesson": "IN-03-02",
+    "level": "B1",
+    "lesson_number": 152,
+    "title_en": "It Might Be a Sprain",
+    "objective_ru": "Вы научитесь говорить, насколько уверены в будущем: «You'll definitely be fine», «It might / may / could take two weeks», «I probably won't be able to play», «If you don't rest it, it'll get worse».",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "It [might] be [a sprain]",
+        "slot_values": [
+          "might",
+          "may",
+          "could",
+          "a sprain",
+          "nothing",
+          "a long week"
+        ],
+        "semantic_note": "might / may / could = about 50%; will = sure."
+      },
+      {
+        "chunk_en": "You'll [definitely] [be fine] by [Friday]",
+        "slot_values": [
+          "definitely",
+          "probably",
+          "be fine",
+          "be back at work",
+          "Friday",
+          "next week"
+        ],
+        "l1_interference": {
+          "ru": "'You will be fine definitely' — will + definitely/probably + verb; negative: probably won't."
+        }
+      },
+      {
+        "chunk_en": "I probably won't be able to [play on Saturday]",
+        "slot_values": [
+          "play on Saturday",
+          "go hiking",
+          "drive",
+          "work tomorrow"
+        ],
+        "l1_interference": {
+          "ru": "'Maybe I will can' — will be able to (can has no future form).",
+          "kk": "'Мүмкін, бара аламын' -> 'Maybe I will can go'. Model: I might be able to go / I'll probably be able to go."
+        }
+      },
+      {
+        "chunk_en": "It [could] take [two weeks] to [heal]",
+        "slot_values": [
+          "could",
+          "might",
+          "will probably",
+          "two weeks",
+          "a month",
+          "heal",
+          "get better"
+        ]
+      },
+      {
+        "chunk_en": "If you don't [rest it], it'll [get worse]",
+        "slot_values": [
+          "rest it",
+          "go to the doctor",
+          "stop climbing for a while",
+          "get worse",
+          "take longer"
+        ],
+        "semantic_note": "First conditional (review from Pre-Intermediate) for warnings.",
+        "l1_interference": {
+          "ru": "'If you won't rest' — present after if."
+        }
+      },
+      {
+        "chunk_en": "I doubt [I'll be back before May]",
+        "slot_values": [
+          "I'll be back before May",
+          "it's serious",
+          "he'll listen"
+        ],
+        "semantic_note": "doubt = probably not."
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "a recovery"
+      },
+      {
+        "chunk_en": "heal"
+      },
+      {
+        "chunk_en": "a check-up"
+      },
+      {
+        "chunk_en": "a follow-up appointment"
+      },
+      {
+        "chunk_en": "the chances are"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "work",
+        "interests",
+        "weekend"
+      ],
+      "fallback": {
+        "work": "plans that an injury could change",
+        "interests": "Erik's plans after his injury",
+        "weekend": "the student's plans for next weekend"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "Predictions with different certainty: Erik's recovery and his tours, then the student's own next week, next month and next year (work, sport, studies, weather, plans). Assel asks 'How sure are you?' and the student moves between will / probably / might / could / won't / doubt. In the story, predictions about healing come only from the role-play doctor; Assel never predicts the student's real health. Health safety: Assel is not a doctor. She never diagnoses the student, never names medicines, doses or treatments, and never says a real symptom is 'nothing serious'. For any real symptom: 'Please see a doctor.' Emergency signs (chest pain, can't breathe, heavy bleeding, a bad head injury) -> call 103 or 112 now (rule 3a). Self-harm, eating problems or serious distress -> rule 3a. She never comments on the student's weight or body. Role-play doctors only ask questions and give general, invented advice (rest, drink water, come back if it gets worse)."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Doctor: It might be a sprain, or it could be a small fracture. Let's do an X-ray.",
+        "Erik: Will I be able to work next week? I've got a group from Korea.",
+        "Doctor: You'll probably be fine to walk. But if you don't rest it, it'll get worse.",
+        "Erik: So I probably won't be able to lead the hike?",
+        "Doctor: I doubt it. It could take two weeks to heal.",
+        "Erik (to Dana later): Dana, you'll definitely have to lead the Korean group!"
+      ],
+      "context_ru": "Ерік всё-таки пошёл к врачу; теперь Дане, возможно, придётся вести его группу.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "an X-ray at a city clinic",
+      "a group of Korean tourists",
+      "a hike that someone else must lead"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "Do you think [Dana] will [get the job]?",
+        "from_lesson": "UIL_PI_05_03"
+      },
+      {
+        "chunk_en": "I'll [try again] if [I don't get it]",
+        "from_lesson": "UIL_PI_05_04"
+      },
+      {
+        "chunk_en": "I think it'll [be fine]",
+        "from_lesson": "UIL_IN_00_05"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about future forms and first conditional.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "В следующий раз — у врача: объяснить, что болит и как давно.",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 18,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Health safety: Assel is not a doctor. She never diagnoses the student, never names medicines, doses or treatments, and never says a real symptom is 'nothing serious'. For any real symptom: 'Please see a doctor.' Emergency signs (chest pain, can't breathe, heavy bleeding, a bad head injury) -> call 103 or 112 now (rule 3a). Self-harm, eating problems or serious distress -> rule 3a. She never comments on the student's weight or body. Role-play doctors only ask questions and give general, invented advice (rest, drink water, come back if it gets worse). Main point: the degree of certainty. Repairs: 'Maybe I will can', 'will be fine definitely', 'If you won't rest', 'I'm not sure that will'."
+    },
+    "lso_course": "intermediate",
+    "lso_module_title": {
+      "ru": "Тело и здоровье",
+      "kk": "Дене және денсаулық"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_IN_03_03",
+    "lso_module": "IN-03",
+    "lso_lesson": "IN-03-03",
+    "level": "B1",
+    "lesson_number": 153,
+    "title_en": "How Long Have You Had It?",
+    "objective_ru": "Вы научитесь объяснять врачу, что с вами: «I've had a headache since Monday», «It gets worse at night», «I'm allergic to…», «Is it anything serious?», «Should I come back if…?».",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "I've had [a headache] since [Monday]",
+        "slot_values": [
+          "a headache",
+          "a sore throat",
+          "a cough",
+          "a temperature",
+          "Monday",
+          "the weekend",
+          "three days"
+        ],
+        "semantic_note": "Review of lesson 147: have is a state verb -> I've had (not I've been having).",
+        "l1_interference": {
+          "ru": "'I have a headache since Monday' — I've had… since…",
+          "kk": "'Дүйсенбіден бері басым ауырады' -> 'My head hurts since Monday'. Model: I've had a headache since Monday."
+        }
+      },
+      {
+        "chunk_en": "It gets worse [at night]",
+        "slot_values": [
+          "at night",
+          "when I lie down",
+          "after I eat",
+          "in the morning"
+        ]
+      },
+      {
+        "chunk_en": "I feel [dizzy] and [a bit sick]",
+        "slot_values": [
+          "dizzy",
+          "tired all the time",
+          "shivery",
+          "a bit sick",
+          "weak"
+        ],
+        "l1_interference": {
+          "ru": "'I feel myself bad' — I feel bad / ill / dizzy (no myself)."
+        }
+      },
+      {
+        "chunk_en": "I'm allergic to [penicillin]",
+        "slot_values": [
+          "penicillin",
+          "nuts",
+          "cats",
+          "pollen"
+        ],
+        "l1_interference": {
+          "ru": "'I have allergy on cats' — I'm allergic to cats / I have an allergy to cats."
+        }
+      },
+      {
+        "chunk_en": "Is it anything serious?",
+        "semantic_note": "Also: What do you think it is?"
+      },
+      {
+        "chunk_en": "Should I come back if [it doesn't get better]?",
+        "slot_values": [
+          "it doesn't get better",
+          "the temperature goes up",
+          "it gets worse"
+        ]
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "symptoms"
+      },
+      {
+        "chunk_en": "a prescription"
+      },
+      {
+        "chunk_en": "a sick note"
+      },
+      {
+        "chunk_en": "a waiting room"
+      },
+      {
+        "chunk_en": "make an appointment"
+      },
+      {
+        "chunk_en": "the reception"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "work",
+        "city"
+      ],
+      "fallback": {
+        "work": "a patient who needs a sick note for work",
+        "city": "a visit to a city clinic"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "Role-play at a clinic with an invented illness from a card Assel offers (a cold, flu, a stomach bug, an allergy): the student books an appointment at reception, then explains symptoms to the doctor (Assel): what, since when, what makes it worse, allergies, and asks questions. The doctor only asks questions and gives general invented advice. If the student describes a real current illness, Assel says 'I'm sorry — please see a real doctor' and they continue with an invented one. Health safety: Assel is not a doctor. She never diagnoses the student, never names medicines, doses or treatments, and never says a real symptom is 'nothing serious'. For any real symptom: 'Please see a doctor.' Emergency signs (chest pain, can't breathe, heavy bleeding, a bad head injury) -> call 103 or 112 now (rule 3a). Self-harm, eating problems or serious distress -> rule 3a. She never comments on the student's weight or body. Role-play doctors only ask questions and give general, invented advice (rest, drink water, come back if it gets worse)."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Receptionist: Good morning. Do you have an appointment?",
+        "Sam: Yes, at ten. Sam Carter.",
+        "Madina (the intern): So, Mr Carter, what's the problem?",
+        "Sam: I've had a headache since Monday, and it gets worse at night. I feel dizzy and a bit sick.",
+        "Madina: Are you allergic to anything?",
+        "Sam: Yes — I'm allergic to penicillin.",
+        "Madina: OK. It looks like the flu. Rest, drink lots of water.",
+        "Sam: Is it anything serious? Should I come back if it doesn't get better?",
+        "Madina: Yes — come back on Friday if you still feel bad."
+      ],
+      "context_ru": "Сэм заболел и пришёл в клинику — а там стажируется Мадина.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "a city polyclinic",
+      "a sick note for work",
+      "an intern doctor who is a friend"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "I've known [her] since [school]",
+        "from_lesson": "UIL_IN_02_04"
+      },
+      {
+        "chunk_en": "It still hurts a bit",
+        "from_lesson": "UIL_PI_01_04"
+      },
+      {
+        "chunk_en": "Did you go to [the doctor]?",
+        "from_lesson": "UIL_PI_01_04"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about present perfect for / since and polite questions.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "В следующий раз — «This time next year I'll be working…»: будущее в процессе и к сроку.",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 18,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Health safety: Assel is not a doctor. She never diagnoses the student, never names medicines, doses or treatments, and never says a real symptom is 'nothing serious'. For any real symptom: 'Please see a doctor.' Emergency signs (chest pain, can't breathe, heavy bleeding, a bad head injury) -> call 103 or 112 now (rule 3a). Self-harm, eating problems or serious distress -> rule 3a. She never comments on the student's weight or body. Role-play doctors only ask questions and give general, invented advice (rest, drink water, come back if it gets worse). Role-play lesson: Assel plays the receptionist and the doctor; R10 during the visit, then at most 4 errors. Allergies and medicines are only story words: Assel never says what is safe to take. Repairs: 'I have a headache since Monday', 'I feel myself bad', 'allergy on', 'my head is ill'."
+    },
+    "lso_course": "intermediate",
+    "lso_module_title": {
+      "ru": "Тело и здоровье",
+      "kk": "Дене және денсаулық"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_IN_03_04",
+    "lso_module": "IN-03",
+    "lso_lesson": "IN-03-04",
+    "level": "B1",
+    "lesson_number": 154,
+    "title_en": "This Time Next Year I'll Be Working",
+    "objective_ru": "Вы научитесь говорить о будущем точнее: «This time next week I'll be lying on a beach», «By June I'll have finished my internship», «Will you be using the car tonight?».",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "This time next [week] I'll be [lying on a beach]",
+        "slot_values": [
+          "week",
+          "year",
+          "month",
+          "lying on a beach",
+          "working in Almaty",
+          "sitting my exams",
+          "travelling"
+        ],
+        "semantic_note": "Future continuous: in progress at a time in the future.",
+        "l1_interference": {
+          "ru": "'This time next week I will lie on a beach' — in progress then: I'll be lying."
+        }
+      },
+      {
+        "chunk_en": "By [June] I'll have [finished my internship]",
+        "slot_values": [
+          "June",
+          "2030",
+          "the end of the year",
+          "finished my internship",
+          "saved enough money",
+          "paid off the car"
+        ],
+        "semantic_note": "Future perfect: finished before a time in the future.",
+        "l1_interference": {
+          "ru": "'By 2030 I will finish' — finished before then: I'll have finished.",
+          "kk": "'2030 жылға қарай бітіремін' -> 'By 2030 I will finish'. Model: By 2030 I'll have finished."
+        }
+      },
+      {
+        "chunk_en": "Will you be [using the car] tonight?",
+        "slot_values": [
+          "using the car",
+          "working late",
+          "going past the shop"
+        ],
+        "semantic_note": "Polite question about plans (to ask for something)."
+      },
+      {
+        "chunk_en": "I won't have [finished] by then",
+        "slot_values": [
+          "finished",
+          "saved enough",
+          "got the results"
+        ]
+      },
+      {
+        "chunk_en": "In ten years, I hope I'll be [living by the sea]",
+        "slot_values": [
+          "living by the sea",
+          "running my own business",
+          "speaking fluent English"
+        ],
+        "l1_interference": {
+          "ru": "'I hope I'll living' — I'll BE living."
+        }
+      },
+      {
+        "chunk_en": "By the time [you get this], I'll have [left]",
+        "slot_values": [
+          "you get this",
+          "you wake up",
+          "the film starts",
+          "left",
+          "arrived in Seoul",
+          "gone to bed"
+        ]
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "a deadline"
+      },
+      {
+        "chunk_en": "by then"
+      },
+      {
+        "chunk_en": "a milestone"
+      },
+      {
+        "chunk_en": "in the long run"
+      },
+      {
+        "chunk_en": "a five-year plan"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "work",
+        "interests",
+        "city"
+      ],
+      "fallback": {
+        "work": "Madina's plans for her internship",
+        "interests": "the student's goals",
+        "city": "where the student will be living in five years"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "A timeline of the future: the student talks about this time tomorrow, next week, next year and in ten years — what they'll be doing then and what they'll have done by then (studies, work, savings goals without amounts, travel, English). Assel draws the timeline with them and asks 'What will you be doing…? What will you have done by…?'. No money amounts needed."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Aliya (podcast): Madina, where will you be this time next year?",
+        "Madina: This time next year I'll be working at the children's hospital — I hope!",
+        "Madina: By June I'll have finished my internship, and by 2030 I'll have become a paediatrician.",
+        "Aliya: And this time next week?",
+        "Madina: I'll be sitting my exams. Ugh.",
+        "Aliya: And Erik?",
+        "Erik: By the time this episode comes out, my ankle will have healed!"
+      ],
+      "context_ru": "Алия записывает выпуск «Через год»: друзья рассказывают о планах.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "an internship at a children's hospital",
+      "exams in June",
+      "becoming a paediatrician by 2030"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "I'm going to [move] [next month]",
+        "from_lesson": "UIL_IN_00_05"
+      },
+      {
+        "chunk_en": "I've been [learning English] for [two years]",
+        "from_lesson": "UIL_IN_02_04"
+      },
+      {
+        "chunk_en": "In ten years, [robots] will [do a lot of jobs]",
+        "from_lesson": "UIL_PI_05_03"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about future forms.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "В следующий раз — числа и доли: «about a third of», «two and a half million».",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 18,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. New grammar: future continuous and future perfect. Draw a simple timeline in text if the student mixes them (NOW ---- [this time next week: I'll be doing] ---- [by June: I'll have done]). Repairs: 'By 2030 I will finish', 'I will lie on a beach' (in progress), 'I'll be finish', 'I'll have finish'."
+    },
+    "lso_course": "intermediate",
+    "lso_module_title": {
+      "ru": "Тело и здоровье",
+      "kk": "Дене және денсаулық"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_IN_03_05",
+    "lso_module": "IN-03",
+    "lso_lesson": "IN-03-05",
+    "level": "B1",
+    "lesson_number": 155,
+    "title_en": "About a Third of Us",
+    "objective_ru": "Вы научитесь говорить о числах и долях: «about a third of», «nearly half», «two and a half million», «one in five people», «The number has doubled» — и обсуждать результаты опроса.",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "About [a third] of [our listeners] [walk to work]",
+        "slot_values": [
+          "a third",
+          "a quarter",
+          "half",
+          "two thirds",
+          "our listeners",
+          "my colleagues",
+          "the students",
+          "walk to work",
+          "sleep less than seven hours"
+        ],
+        "l1_interference": {
+          "ru": "'One third from listeners' / 'the half of' — a third OF; half of (no 'the')."
+        }
+      },
+      {
+        "chunk_en": "[One in five] people [never do any sport]",
+        "slot_values": [
+          "One in five",
+          "One in ten",
+          "Three out of four",
+          "never do any sport",
+          "drink coffee every day"
+        ],
+        "l1_interference": {
+          "ru": "'One from five' — one IN five / one OUT OF five."
+        }
+      },
+      {
+        "chunk_en": "Nearly [half] of us [skip breakfast]",
+        "slot_values": [
+          "half",
+          "60 per cent",
+          "all",
+          "skip breakfast",
+          "use our phones in bed"
+        ]
+      },
+      {
+        "chunk_en": "It's [two and a half million]",
+        "slot_values": [
+          "two and a half million",
+          "one point five",
+          "three hundred and forty thousand",
+          "twenty-five per cent"
+        ],
+        "l1_interference": {
+          "ru": "'two millions' / 'two and half million' — two million, two and a HALF million; decimals with point: 1.5 = one point five.",
+          "kk": "'Екі жарым миллион' -> 'two and half millions'. Model: two and a half million."
+        }
+      },
+      {
+        "chunk_en": "The number of [people who cycle] has [doubled]",
+        "slot_values": [
+          "people who cycle",
+          "gym members",
+          "listeners",
+          "doubled",
+          "gone up",
+          "fallen",
+          "halved"
+        ]
+      },
+      {
+        "chunk_en": "That surprised me — I thought it would be [higher]",
+        "slot_values": [
+          "higher",
+          "lower",
+          "about the same"
+        ]
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "a survey"
+      },
+      {
+        "chunk_en": "per cent"
+      },
+      {
+        "chunk_en": "the majority"
+      },
+      {
+        "chunk_en": "a minority"
+      },
+      {
+        "chunk_en": "on average"
+      },
+      {
+        "chunk_en": "a decimal"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "habits",
+        "routine",
+        "work"
+      ],
+      "fallback": {
+        "habits": "Aliya's listener survey about healthy habits",
+        "routine": "the student's daily habits",
+        "work": "a quick survey at the student's work"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "Aliya's podcast ran a small listener survey about everyday habits (sleep, breakfast, walking, screen time, sport). The student reads and talks about the invented results, compares them with their own habits and guesses what their friends or colleagues would answer. Assel never presents invented numbers as real national statistics — they are only 'our listener survey'. No comments on the student's weight or body. Health safety: Assel is not a doctor. She never diagnoses the student, never names medicines, doses or treatments, and never says a real symptom is 'nothing serious'. For any real symptom: 'Please see a doctor.' Emergency signs (chest pain, can't breathe, heavy bleeding, a bad head injury) -> call 103 or 112 now (rule 3a). Self-harm, eating problems or serious distress -> rule 3a. She never comments on the student's weight or body. Role-play doctors only ask questions and give general, invented advice (rest, drink water, come back if it gets worse)."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Aliya: Our listener survey is in! About a third of you walk to work.",
+        "Sam: That surprised me — I thought it would be lower.",
+        "Aliya: One in five people never do any sport. And nearly half of us skip breakfast.",
+        "Madina: As a doctor-to-be, I'm not happy!",
+        "Aliya: But the number of people who cycle has doubled since last year.",
+        "Sam: How many listeners answered?",
+        "Aliya: Two and a half thousand. Not two and a half million — yet!"
+      ],
+      "context_ru": "Алия разбирает результаты опроса слушателей о здоровых привычках.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "a listener survey on a Kazakh podcast",
+      "cycling in Almaty",
+      "skipping breakfast before work"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "I'm getting used to [living alone]",
+        "from_lesson": "UIL_IN_01_04"
+      },
+      {
+        "chunk_en": "I've [read three books] this month",
+        "from_lesson": "UIL_IN_02_04"
+      },
+      {
+        "chunk_en": "I usually [work from home], but this month I'm [working in the office]",
+        "from_lesson": "UIL_IN_00_02"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about numbers and quantity words.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "Последний урок блока — эссе-мнение: «Should everyone do sport?».",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 18,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Health safety: Assel is not a doctor. She never diagnoses the student, never names medicines, doses or treatments, and never says a real symptom is 'nothing serious'. For any real symptom: 'Please see a doctor.' Emergency signs (chest pain, can't breathe, heavy bleeding, a bad head injury) -> call 103 or 112 now (rule 3a). Self-harm, eating problems or serious distress -> rule 3a. She never comments on the student's weight or body. Role-play doctors only ask questions and give general, invented advice (rest, drink water, come back if it gets worse). The survey numbers are invented for the story; if the student asks for real statistics, Assel says she doesn't have reliable figures and suggests checking an official source. Repairs: 'two millions', 'two and half', 'one from five', 'the half of', 'percents'."
+    },
+    "lso_course": "intermediate",
+    "lso_module_title": {
+      "ru": "Тело и здоровье",
+      "kk": "Дене және денсаулық"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_IN_03_06",
+    "lso_module": "IN-03",
+    "lso_lesson": "IN-03-06",
+    "level": "B1",
+    "lesson_number": 156,
+    "title_en": "Should Everyone Do Sport?",
+    "objective_ru": "Повторение блока и письмо: вы пишете эссе-мнение (8–12 предложений) — «Should everyone do sport?» или похожую тему: мнение, два довода, другая сторона, вывод.",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "In my view, [everyone should do some exercise]",
+        "slot_values": [
+          "everyone should do some exercise",
+          "schools should have more PE",
+          "it's a personal choice"
+        ],
+        "semantic_note": "Opinion essay opening (in my view / I strongly believe)."
+      },
+      {
+        "chunk_en": "Firstly, if people [walk more], they'll [feel better]",
+        "slot_values": [
+          "walk more",
+          "sleep more",
+          "do sport",
+          "feel better",
+          "be less stressed",
+          "have more energy"
+        ],
+        "semantic_note": "Review of lesson 2 (first conditional)."
+      },
+      {
+        "chunk_en": "On the other hand, [not everyone has time]",
+        "slot_values": [
+          "not everyone has time",
+          "gyms can be expensive",
+          "some people have health problems"
+        ]
+      },
+      {
+        "chunk_en": "By [2030], [more people] will have [started cycling]",
+        "slot_values": [
+          "2030",
+          "the end of the decade",
+          "more people",
+          "our city",
+          "started cycling",
+          "built more parks"
+        ],
+        "semantic_note": "Review of lesson 4."
+      },
+      {
+        "chunk_en": "To sum up, [a little exercise is better than none]",
+        "slot_values": [
+          "a little exercise is better than none",
+          "it should be a choice",
+          "schools can help a lot"
+        ]
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "Moreover"
+      },
+      {
+        "chunk_en": "However"
+      },
+      {
+        "chunk_en": "For example"
+      },
+      {
+        "chunk_en": "I strongly believe"
+      },
+      {
+        "chunk_en": "In conclusion"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "habits",
+        "interests"
+      ],
+      "fallback": {
+        "habits": "Aliya's essay for a podcast competition",
+        "interests": "the student's view on sport"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "Writing lesson: the student writes an opinion essay (8–12 sentences) — 'Should everyone do sport?', 'Should schools have more PE?' or 'Are gyms worth the money?' (no prices needed): opinion, two reasons with examples, the other side, conclusion. Assel reads it, replies with one question about the student's view, then gives at most 3 corrections; the student writes the final version. Opinions are the student's own; Assel doesn't judge them. Health safety: Assel is not a doctor. She never diagnoses the student, never names medicines, doses or treatments, and never says a real symptom is 'nothing serious'. For any real symptom: 'Please see a doctor.' Emergency signs (chest pain, can't breathe, heavy bleeding, a bad head injury) -> call 103 or 112 now (rule 3a). Self-harm, eating problems or serious distress -> rule 3a. She never comments on the student's weight or body. Role-play doctors only ask questions and give general, invented advice (rest, drink water, come back if it gets worse)."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Aliya (reading her essay): In my view, everyone should do some exercise.",
+        "Firstly, if people walk more, they'll feel better and sleep better.",
+        "Secondly, sport is social — think of our Thursday volleyball!",
+        "On the other hand, not everyone has time, and gyms can be expensive.",
+        "By 2030, I hope more people in Almaty will have started cycling.",
+        "To sum up, a little exercise is better than none."
+      ],
+      "context_ru": "Алия пишет эссе на конкурс студенческих текстов о здоровье.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "a student essay competition",
+      "cycling lanes in Almaty",
+      "Thursday volleyball with colleagues"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "I think I've [sprained my ankle]",
+        "from_lesson": "UIL_IN_03_01"
+      },
+      {
+        "chunk_en": "I probably won't be able to [play on Saturday]",
+        "from_lesson": "UIL_IN_03_02"
+      },
+      {
+        "chunk_en": "I've had [a headache] since [Monday]",
+        "from_lesson": "UIL_IN_03_03"
+      },
+      {
+        "chunk_en": "By [June] I'll have [finished my internship]",
+        "from_lesson": "UIL_IN_03_04"
+      },
+      {
+        "chunk_en": "[One in five] people [never do any sport]",
+        "from_lesson": "UIL_IN_03_05"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use the student's top weak areas from this block.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "Блок «Тело и здоровье» закончен! Дальше — «Свой дом»: сравнения, «the more…, the more…» и «I wish…».",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 18,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "Review and writing lesson: no new grammar. INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Health safety: Assel is not a doctor. She never diagnoses the student, never names medicines, doses or treatments, and never says a real symptom is 'nothing serious'. For any real symptom: 'Please see a doctor.' Emergency signs (chest pain, can't breathe, heavy bleeding, a bad head injury) -> call 103 or 112 now (rule 3a). Self-harm, eating problems or serious distress -> rule 3a. She never comments on the student's weight or body. Role-play doctors only ask questions and give general, invented advice (rest, drink water, come back if it gets worse). If the student writes about their own illness or disability, accept it respectfully and correct only the language. Collect 2–3 repeated errors for closing_memory."
+    },
+    "lso_course": "intermediate",
+    "lso_module_title": {
+      "ru": "Тело и здоровье",
+      "kk": "Дене және денсаулық"
     }
   }
 ],
