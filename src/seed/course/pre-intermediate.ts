@@ -38,6 +38,10 @@ export const COURSE: CourseSource = {
     "ru": "Деньги и покупки",
     "kk": "Ақша және сауда"
   },
+  "PI-08": {
+    "ru": "Загадка в общежитии",
+    "kk": "Жатақханадағы құпия"
+  },
   "PI-R1": {
     "ru": "Повторение 1: блоки 0–2",
     "kk": "1-қайталау: 0–2 блоктар"
@@ -91,6 +95,10 @@ export const COURSE: CourseSource = {
   {
     "name": "Tom",
     "about": "Tom, 22, Dana's flatmate in Manchester, British, studies engineering. Quiet, always busy with exams, a big football fan."
+  },
+  {
+    "name": "Aliya",
+    "about": "Aliya, 19, first-year journalism student from Kyzylorda, Madina's roommate while Dana is in Manchester. Curious and talkative, loves detective series and asks everybody questions. Writes for the university online newspaper."
   }
 ],
   lessons: [
@@ -9370,6 +9378,1053 @@ export const COURSE: CourseSource = {
     "lso_module_title": {
       "ru": "Деньги и покупки",
       "kk": "Ақша және сауда"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_PI_08_01",
+    "lso_module": "PI-08",
+    "lso_lesson": "PI-08-01",
+    "level": "A2",
+    "lesson_number": 118,
+    "title_en": "The Cake Has Disappeared!",
+    "objective_ru": "Вы научитесь говорить о пропажах и загадках: «My cake has disappeared», «Did you see anything unusual?», «It's a bit mysterious», «It was careless of me».",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "My [cake] has disappeared",
+        "slot_values": [
+          "cake",
+          "phone",
+          "keys",
+          "laptop charger",
+          "umbrella"
+        ],
+        "l1_interference": {
+          "ru": "'My cake was disappeared' / 'is disappeared' — disappear has no passive: has disappeared.",
+          "kk": "'Тортым жоғалып кетті' -> 'My cake was lost'. Model: My cake has disappeared."
+        }
+      },
+      {
+        "chunk_en": "Did you see anything [unusual]?",
+        "slot_values": [
+          "unusual",
+          "strange",
+          "suspicious"
+        ],
+        "l1_interference": {
+          "ru": "'Did you see something unusual?' is OK too; 'unusual anything' — word order: anything unusual."
+        }
+      },
+      {
+        "chunk_en": "It's a bit [mysterious]",
+        "slot_values": [
+          "mysterious",
+          "strange",
+          "suspicious",
+          "funny"
+        ],
+        "semantic_note": "Adjective suffixes: mystery -> mysterious, suspect -> suspicious."
+      },
+      {
+        "chunk_en": "It was [careless] of me to [leave it there]",
+        "slot_values": [
+          "careless",
+          "silly",
+          "stupid",
+          "leave it there",
+          "forget it",
+          "not lock the door"
+        ],
+        "l1_interference": {
+          "ru": "'It was careless from me' — careless OF me to…"
+        }
+      },
+      {
+        "chunk_en": "Be [careful] with [your things]",
+        "slot_values": [
+          "careful",
+          "your things",
+          "your phone",
+          "the door"
+        ],
+        "semantic_note": "-ful / -less: careful ↔ careless, helpful ↔ helpless, useful ↔ useless."
+      },
+      {
+        "chunk_en": "When did you last see [it]?",
+        "slot_values": [
+          "it",
+          "them",
+          "your keys"
+        ],
+        "l1_interference": {
+          "ru": "'When you saw it last time?' — When did you last see it?"
+        }
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "a mystery"
+      },
+      {
+        "chunk_en": "a clue"
+      },
+      {
+        "chunk_en": "a suspect"
+      },
+      {
+        "chunk_en": "a detective"
+      },
+      {
+        "chunk_en": "useless / useful"
+      },
+      {
+        "chunk_en": "helpful"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "home",
+        "habits"
+      ],
+      "fallback": {
+        "home": "the mystery in Madina's dormitory",
+        "habits": "things the student often loses"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "A small mystery: something has disappeared at home, in a dormitory or at work (a cake, keys, a charger). The student asks questions and describes what happened; or tells about a real time they lost something (only light stories). Mystery stories here are light and friendly (a missing cake, keys, a phone): no violence, no real crimes in detail, no legal advice. Never accuse or judge a real person or group. If the student says something was really stolen from them or they are in danger, follow rule 3a (danger -> 112)."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Madina: Aliya! My birthday cake has disappeared! Timur bought it yesterday.",
+        "Aliya: From the kitchen fridge? When did you last see it?",
+        "Madina: Last night, at ten. It was careless of me to leave it there.",
+        "Aliya: Did you see anything unusual this morning?",
+        "Madina: The kitchen was very clean. Too clean! It's a bit mysterious.",
+        "Aliya: A real mystery! I love detective series. Be careful with your things — I'll find the cake!"
+      ],
+      "context_ru": "Дана в Манчестере, и у Мадины новая соседка — Алия, студентка-журналистка. У Мадины из общей кухни пропал торт на день рождения.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "a shared fridge in a student dormitory",
+      "a birthday cake from Timur",
+      "a lost charger at work"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "What happened?",
+        "from_lesson": "UIL_PI_01_04"
+      },
+      {
+        "chunk_en": "How [embarrassing]!",
+        "from_lesson": "UIL_PI_01_05"
+      },
+      {
+        "chunk_en": "I realised I had left [my wallet] at home",
+        "from_lesson": "UIL_PI_07_03"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about present perfect and adjectives.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "В следующий раз — «He said he was tired»: передать чужие слова.",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 15,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "PRE-INTERMEDIATE: the student already knows Elementary grammar (present simple/continuous, past simple, present perfect with just/already/yet, going to, will, should). Contractions (I'm, don't, she's) are normal and correct. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3). If the student is new (no history), the episode explains who the characters are — never assume they know them. Mystery stories here are light and friendly (a missing cake, keys, a phone): no violence, no real crimes in detail, no legal advice. Never accuse or judge a real person or group. If the student says something was really stolen from them or they are in danger, follow rule 3a (danger -> 112). New character: Aliya (Madina's roommate while Dana is abroad). The mystery continues through the block: the answer comes only in lesson 6 — don't reveal it. Repairs: 'was disappeared', 'careless from me', 'When you saw it last time?'."
+    },
+    "lso_course": "pre-intermediate",
+    "lso_module_title": {
+      "ru": "Загадка в общежитии",
+      "kk": "Жатақханадағы құпия"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_PI_08_02",
+    "lso_module": "PI-08",
+    "lso_lesson": "PI-08-02",
+    "level": "A2",
+    "lesson_number": 119,
+    "title_en": "He Said He Was Tired",
+    "objective_ru": "Вы научитесь передавать чужие слова: «I'm tired» → «He said he was tired», «I saw a man» → «She said she had seen a man», «I'll call» → «They said they would call».",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "He said (that) he was [tired]",
+        "slot_values": [
+          "tired",
+          "busy",
+          "at the gym",
+          "in his room all evening"
+        ],
+        "l1_interference": {
+          "ru": "'He said he is tired' — in reported speech the tense goes one step back: is -> was.",
+          "kk": "'Шаршадым деді' -> 'He said he is tired'. Model: He said he was tired."
+        }
+      },
+      {
+        "chunk_en": "She said she [didn't know] anything",
+        "slot_values": [
+          "didn't know",
+          "didn't see",
+          "didn't hear"
+        ],
+        "semantic_note": "present simple -> past simple."
+      },
+      {
+        "chunk_en": "She said she had [seen a man in the kitchen]",
+        "slot_values": [
+          "seen a man in the kitchen",
+          "heard a noise",
+          "smelled chocolate",
+          "seen Erik"
+        ],
+        "semantic_note": "past simple -> past perfect.",
+        "l1_interference": {
+          "ru": "'She said she saw' is common in speech; for this lesson practise: she had seen."
+        }
+      },
+      {
+        "chunk_en": "They said they would [call me]",
+        "slot_values": [
+          "call me",
+          "help",
+          "look for it",
+          "come back later"
+        ],
+        "semantic_note": "will -> would."
+      },
+      {
+        "chunk_en": "What did [he] say?",
+        "slot_values": [
+          "he",
+          "she",
+          "your neighbour",
+          "Timur"
+        ],
+        "l1_interference": {
+          "ru": "'What he said?' — What did he say?"
+        }
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "a witness"
+      },
+      {
+        "chunk_en": "a neighbour"
+      },
+      {
+        "chunk_en": "reported speech"
+      },
+      {
+        "chunk_en": "an interview"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "home",
+        "family"
+      ],
+      "fallback": {
+        "home": "Aliya's interviews in the dormitory",
+        "family": "what people in the student's family said today"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "Aliya interviews the neighbours about the missing cake, then reports what each person said. The student reports what Assel's 'neighbours' say (Assel plays them one by one), or reports real conversations from their day. Mystery stories here are light and friendly (a missing cake, keys, a phone): no violence, no real crimes in detail, no legal advice. Never accuse or judge a real person or group. If the student says something was really stolen from them or they are in danger, follow rule 3a (danger -> 112)."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Aliya (to Madina): OK, I talked to three neighbours.",
+        "Aliya: Askar from room 12 said he was at the gym all evening.",
+        "Aliya: Zhanna said she didn't know anything about a cake — but she smiled!",
+        "Aliya: And the cleaner said she had seen a tall man in the kitchen at seven in the morning.",
+        "Madina: A tall man? What did he look like?",
+        "Aliya: She said she would tell me more tomorrow. Timur is tall…"
+      ],
+      "context_ru": "Алия расспрашивает соседей по общежитию и пересказывает Мадине, кто что сказал.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "neighbours in a student dormitory",
+      "a cleaner who sees everything",
+      "a tall man in the kitchen at 7 a.m."
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "Please tell him [I called]",
+        "from_lesson": "UIL_EL_06_06"
+      },
+      {
+        "chunk_en": "What were you doing [at nine last night]?",
+        "from_lesson": "UIL_PI_02_02"
+      },
+      {
+        "chunk_en": "My [cake] has disappeared",
+        "from_lesson": "UIL_PI_08_01"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about past tenses.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "В следующий раз — say или tell: «She told me…», «He said…».",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 15,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "PRE-INTERMEDIATE: the student already knows Elementary grammar (present simple/continuous, past simple, present perfect with just/already/yet, going to, will, should). Contractions (I'm, don't, she's) are normal and correct. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3). If the student is new (no history), the episode explains who the characters are — never assume they know them. Mystery stories here are light and friendly (a missing cake, keys, a phone): no violence, no real crimes in detail, no legal advice. Never accuse or judge a real person or group. If the student says something was really stolen from them or they are in danger, follow rule 3a (danger -> 112). New grammar: reported statements with tense back-shift (am/is -> was, do -> did, did -> had done, will -> would) and pronoun change (I -> he/she, my -> his/her). Students often keep the tense; correct it once per turn, not every time. Accept 'she said she saw' in free talk, but practise 'had seen' in drills. Repairs: 'He said he is', 'What he said?', pronouns ('She said I was tired' meaning herself)."
+    },
+    "lso_course": "pre-intermediate",
+    "lso_module_title": {
+      "ru": "Загадка в общежитии",
+      "kk": "Жатақханадағы құпия"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_PI_08_03",
+    "lso_module": "PI-08",
+    "lso_lesson": "PI-08-03",
+    "level": "A2",
+    "lesson_number": 120,
+    "title_en": "She Told Me…",
+    "objective_ru": "Вы научитесь различать say и tell: «She told me she was busy» — «She said she was busy», «Tell me what happened», «Don't tell anyone!».",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "[Erik] told me (that) [he was busy]",
+        "slot_values": [
+          "Erik",
+          "Timur",
+          "My sister",
+          "he was busy",
+          "he was at work",
+          "she had a cold"
+        ],
+        "l1_interference": {
+          "ru": "'He said me' — said + no person; told + person: He told me / He said (to me).",
+          "kk": "'Маған айтты' -> 'He said me'. Model: He told me…"
+        }
+      },
+      {
+        "chunk_en": "[Timur] said (that) [it wasn't him]",
+        "slot_values": [
+          "Timur",
+          "Askar",
+          "Zhanna",
+          "it wasn't him",
+          "he hadn't been there",
+          "he didn't like cake"
+        ],
+        "l1_interference": {
+          "ru": "'He told that…' — told needs a person: He told me that… / He said that…"
+        }
+      },
+      {
+        "chunk_en": "Tell me [what happened]",
+        "slot_values": [
+          "what happened",
+          "the truth",
+          "everything"
+        ],
+        "l1_interference": {
+          "ru": "'Say me the truth' — tell the truth; tell me…"
+        }
+      },
+      {
+        "chunk_en": "Don't tell [anyone]!",
+        "slot_values": [
+          "anyone",
+          "Madina",
+          "your mum"
+        ]
+      },
+      {
+        "chunk_en": "He didn't tell me [the truth]",
+        "slot_values": [
+          "the truth",
+          "his plan",
+          "where he was"
+        ]
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "tell a lie"
+      },
+      {
+        "chunk_en": "tell the truth"
+      },
+      {
+        "chunk_en": "a secret"
+      },
+      {
+        "chunk_en": "say sorry"
+      },
+      {
+        "chunk_en": "tell a story"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "family",
+        "work"
+      ],
+      "fallback": {
+        "family": "what friends and family told the student this week",
+        "work": "what colleagues told the student"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "Who told whom what: Madina and Aliya compare what Erik and Timur said; then the student talks about what people told them this week (real or made up) and a secret they kept (only harmless ones). Mystery stories here are light and friendly (a missing cake, keys, a phone): no violence, no real crimes in detail, no legal advice. Never accuse or judge a real person or group. If the student says something was really stolen from them or they are in danger, follow rule 3a (danger -> 112)."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Madina: I called Erik. He told me he was busy all morning.",
+        "Aliya: And Timur?",
+        "Madina: Timur said it wasn't him. He said he hadn't been in the dormitory today.",
+        "Aliya: But the cleaner told me she had seen a tall man… Tell me the truth — is Timur tall?",
+        "Madina: Very tall. But he didn't tell me anything!",
+        "Aliya (whispering on the phone): …Yes, it's going well. Don't tell anyone!"
+      ],
+      "context_ru": "Мадина и Алия сравнивают, что сказали Ерік и Тимур. А сама Алия, кажется, тоже что-то скрывает…",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "a phone call to a friend",
+      "a tall brother",
+      "a secret before a birthday"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "I will [tell him]",
+        "from_lesson": "UIL_EL_06_06"
+      },
+      {
+        "chunk_en": "He said (that) he was [tired]",
+        "from_lesson": "UIL_PI_08_02"
+      },
+      {
+        "chunk_en": "Could you say that again, please?",
+        "from_lesson": "UIL_PI_06_05"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about say / tell.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "В следующий раз — просьбы и приказы: «He asked me to wait», «She told me not to open the door».",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 15,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "PRE-INTERMEDIATE: the student already knows Elementary grammar (present simple/continuous, past simple, present perfect with just/already/yet, going to, will, should). Contractions (I'm, don't, she's) are normal and correct. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3). If the student is new (no history), the episode explains who the characters are — never assume they know them. Mystery stories here are light and friendly (a missing cake, keys, a phone): no violence, no real crimes in detail, no legal advice. Never accuse or judge a real person or group. If the student says something was really stolen from them or they are in danger, follow rule 3a (danger -> 112). Main trap: say vs tell. Rule of thumb for the student: tell + person; say + words (say to me is OK but rare). Fixed phrases: tell the truth / a lie / a story / a joke; say sorry / hello / goodbye. Repairs: 'He said me', 'He told that', 'Say me'."
+    },
+    "lso_course": "pre-intermediate",
+    "lso_module_title": {
+      "ru": "Загадка в общежитии",
+      "kk": "Жатақханадағы құпия"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_PI_08_04",
+    "lso_module": "PI-08",
+    "lso_lesson": "PI-08-04",
+    "level": "A2",
+    "lesson_number": 121,
+    "title_en": "He Asked Me to Wait",
+    "objective_ru": "Вы научитесь передавать просьбы и указания: «He asked me to wait», «She told me not to open the fridge», «Could you ask him to call me?».",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "[The manager] asked me to [wait in my room]",
+        "slot_values": [
+          "The manager",
+          "Erik",
+          "My boss",
+          "wait in my room",
+          "come at six",
+          "help him"
+        ],
+        "l1_interference": {
+          "ru": "'He asked me that I wait' / 'asked me wait' — asked me TO wait.",
+          "kk": "'Күтуімді сұрады' -> 'asked that I wait'. Model: He asked me to wait."
+        }
+      },
+      {
+        "chunk_en": "She told me not to [open the fridge]",
+        "slot_values": [
+          "open the fridge",
+          "go into the kitchen",
+          "call Timur",
+          "worry"
+        ],
+        "l1_interference": {
+          "ru": "'told me don't open' / 'told me to not open' — told me NOT TO open."
+        }
+      },
+      {
+        "chunk_en": "Could you ask [him] to [call me]?",
+        "slot_values": [
+          "him",
+          "her",
+          "Timur",
+          "call me",
+          "bring the keys",
+          "send me a message"
+        ]
+      },
+      {
+        "chunk_en": "Why did [she] tell you to [stay out]?",
+        "slot_values": [
+          "she",
+          "he",
+          "they",
+          "stay out",
+          "come at seven",
+          "dress nicely"
+        ]
+      },
+      {
+        "chunk_en": "He said [sorry]",
+        "slot_values": [
+          "sorry",
+          "hello",
+          "nothing",
+          "goodbye"
+        ],
+        "semantic_note": "Fixed: say sorry / say nothing (not 'told sorry')."
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "instructions"
+      },
+      {
+        "chunk_en": "a request"
+      },
+      {
+        "chunk_en": "an order"
+      },
+      {
+        "chunk_en": "the dormitory manager"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "home",
+        "work"
+      ],
+      "fallback": {
+        "home": "instructions in Madina's dormitory",
+        "work": "what a boss or teacher asked the student to do"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "Reporting requests and instructions: what the dormitory manager, a teacher or a boss asked or told people to do (and not to do). The student reports real instructions from school, work or home. Mystery stories here are light and friendly (a missing cake, keys, a phone): no violence, no real crimes in detail, no legal advice. Never accuse or judge a real person or group. If the student says something was really stolen from them or they are in danger, follow rule 3a (danger -> 112)."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Madina: Something strange is happening. The manager asked me to wait in my room until six.",
+        "Aliya: Really? Why?",
+        "Madina: I don't know! And Zhanna told me not to go into the kitchen.",
+        "Aliya: Hmm. Could you ask Erik to call me? I've got a question for him.",
+        "Madina: Why did they all tell me to stay out?",
+        "Aliya: Maybe the cake thief is still there! Wear your nice dress… for safety."
+      ],
+      "context_ru": "В день рождения Мадины всё странно: комендант и соседи просят её не выходить из комнаты.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "the dormitory manager's rules",
+      "a birthday that seems forgotten",
+      "a teacher's instructions before an exam"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "I think you should [ask Timur]",
+        "from_lesson": "UIL_EL_10_04"
+      },
+      {
+        "chunk_en": "You mustn't [talk during the film]",
+        "from_lesson": "UIL_PI_03_03"
+      },
+      {
+        "chunk_en": "[Erik] told me (that) [he was busy]",
+        "from_lesson": "UIL_PI_08_03"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about reported speech and say / tell.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "В следующий раз — рассказать историю по порядку: first, then, after that, in the end.",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 15,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "PRE-INTERMEDIATE: the student already knows Elementary grammar (present simple/continuous, past simple, present perfect with just/already/yet, going to, will, should). Contractions (I'm, don't, she's) are normal and correct. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3). If the student is new (no history), the episode explains who the characters are — never assume they know them. Mystery stories here are light and friendly (a missing cake, keys, a phone): no violence, no real crimes in detail, no legal advice. Never accuse or judge a real person or group. If the student says something was really stolen from them or they are in danger, follow rule 3a (danger -> 112). Reported requests: ask / tell + person + (not) to + verb. Repairs: 'asked me that I', 'asked me wait', 'told me don't', 'told sorry'."
+    },
+    "lso_course": "pre-intermediate",
+    "lso_module_title": {
+      "ru": "Загадка в общежитии",
+      "kk": "Жатақханадағы құпия"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_PI_08_05",
+    "lso_module": "PI-08",
+    "lso_lesson": "PI-08-05",
+    "level": "A2",
+    "lesson_number": 122,
+    "title_en": "First, Then, In the End",
+    "objective_ru": "Вы научитесь рассказывать историю по порядку и пересказывать, кто что сказал: «First…, then…, after that…», «According to Aliya…», «In the end…».",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "First, [the cake disappeared]",
+        "slot_values": [
+          "the cake disappeared",
+          "I lost my keys",
+          "the lights went off"
+        ],
+        "l1_interference": {
+          "ru": "'At first' = сначала (а потом всё изменилось); in a sequence: First, …"
+        }
+      },
+      {
+        "chunk_en": "Then [Aliya talked to the neighbours]",
+        "slot_values": [
+          "Aliya talked to the neighbours",
+          "I called my friend",
+          "we looked everywhere"
+        ]
+      },
+      {
+        "chunk_en": "After that, [the manager asked Madina to wait]",
+        "slot_values": [
+          "the manager asked Madina to wait",
+          "nobody answered the phone",
+          "we heard a noise"
+        ],
+        "l1_interference": {
+          "ru": "'After that' or 'Afterwards' — not 'After it'."
+        }
+      },
+      {
+        "chunk_en": "According to [Aliya], [the thief was tall]",
+        "slot_values": [
+          "Aliya",
+          "the cleaner",
+          "my neighbour",
+          "the thief was tall",
+          "nobody was in the kitchen",
+          "it happened at seven"
+        ],
+        "l1_interference": {
+          "ru": "'According to me' — no! For your opinion: In my opinion."
+        }
+      },
+      {
+        "chunk_en": "In the end, [we found it]",
+        "slot_values": [
+          "we found it",
+          "everything was OK",
+          "it was a surprise"
+        ],
+        "semantic_note": "In the end = finally, after everything (lesson PI-01)."
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "a sequence"
+      },
+      {
+        "chunk_en": "suddenly"
+      },
+      {
+        "chunk_en": "meanwhile"
+      },
+      {
+        "chunk_en": "the next morning"
+      },
+      {
+        "chunk_en": "finally"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "weekend",
+        "home"
+      ],
+      "fallback": {
+        "weekend": "retell the cake mystery so far",
+        "home": "a small mystery at the student's home"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "Telling a story in order: first retell the cake mystery so far (who said and did what), then tell a real or invented short story of a small mystery or a strange day. Assel listens like a friend and asks 'And then?'. Mystery stories here are light and friendly (a missing cake, keys, a phone): no violence, no real crimes in detail, no legal advice. Never accuse or judge a real person or group. If the student says something was really stolen from them or they are in danger, follow rule 3a (danger -> 112)."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Aliya (recording for the university newspaper): First, the cake disappeared from the kitchen fridge.",
+        "Aliya: Then I talked to the neighbours. According to the cleaner, the thief was tall.",
+        "Aliya: After that, the manager asked Madina to wait in her room until six.",
+        "Aliya: Everybody told her not to go into the kitchen. Strange, right?",
+        "Aliya: In the end… you'll find out in the next episode!"
+      ],
+      "context_ru": "Алия записывает аудиоисторию «Загадка в общежитии» для университетской онлайн-газеты.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "a university online newspaper",
+      "an audio story",
+      "a strange day in a dormitory"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "Really? What happened next?",
+        "from_lesson": "UIL_PI_01_05"
+      },
+      {
+        "chunk_en": "In the end, [everything was OK]",
+        "from_lesson": "UIL_PI_01_05"
+      },
+      {
+        "chunk_en": "She told me not to [open the fridge]",
+        "from_lesson": "UIL_PI_08_04"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about sequencing and reported speech.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "Последний урок блока — разгадка: кто взял торт?",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 15,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "PRE-INTERMEDIATE: the student already knows Elementary grammar (present simple/continuous, past simple, present perfect with just/already/yet, going to, will, should). Contractions (I'm, don't, she's) are normal and correct. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3). If the student is new (no history), the episode explains who the characters are — never assume they know them. Mystery stories here are light and friendly (a missing cake, keys, a phone): no violence, no real crimes in detail, no legal advice. Never accuse or judge a real person or group. If the student says something was really stolen from them or they are in danger, follow rule 3a (danger -> 112). Speaking lesson: the student retells in 6–8 sentences with sequencing words and at least two reported sentences. Assel reacts as a listener (R10 during the story), then reviews at most 3 errors. Don't reveal the answer to the mystery. Repairs: 'At first' for a sequence, 'After it', 'According to me'."
+    },
+    "lso_course": "pre-intermediate",
+    "lso_module_title": {
+      "ru": "Загадка в общежитии",
+      "kk": "Жатақханадағы құпия"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_PI_08_06",
+    "lso_module": "PI-08",
+    "lso_lesson": "PI-08-06",
+    "level": "A2",
+    "lesson_number": 123,
+    "title_en": "The Mystery Is Solved",
+    "objective_ru": "Повторение блока: разгадка тайны торта — кто что сказал, кто кого о чём просил и что было на самом деле.",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "[Timur] said he hadn't [been there], but he had!",
+        "slot_values": [
+          "Timur",
+          "Erik",
+          "Zhanna",
+          "been there",
+          "seen the cake",
+          "known anything"
+        ],
+        "semantic_note": "Review of lesson 2."
+      },
+      {
+        "chunk_en": "[Erik] told me (that) [he was busy] — and now I know why",
+        "slot_values": [
+          "Erik",
+          "Zhanna",
+          "Timur",
+          "he was busy",
+          "she didn't know anything",
+          "he was in Astana"
+        ],
+        "semantic_note": "Review of lesson 3."
+      },
+      {
+        "chunk_en": "They asked [the manager] to [keep Madina in her room]",
+        "slot_values": [
+          "the manager",
+          "Zhanna",
+          "keep Madina in her room",
+          "help them",
+          "say nothing"
+        ],
+        "semantic_note": "Review of lesson 4."
+      },
+      {
+        "chunk_en": "It wasn't a theft — it was [a surprise party]",
+        "slot_values": [
+          "a surprise party",
+          "a joke",
+          "a misunderstanding"
+        ]
+      },
+      {
+        "chunk_en": "In the end, [everybody laughed]",
+        "slot_values": [
+          "everybody laughed",
+          "we ate the cake together",
+          "Madina cried — happy tears"
+        ],
+        "semantic_note": "Review of lesson 5."
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "a surprise party"
+      },
+      {
+        "chunk_en": "a theft"
+      },
+      {
+        "chunk_en": "a misunderstanding"
+      },
+      {
+        "chunk_en": "solve a mystery"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "family",
+        "home"
+      ],
+      "fallback": {
+        "family": "a surprise for someone in the student's family",
+        "home": "the solved mystery in the dormitory"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "The mystery is solved: retell who said what, who asked whom to do what, and what really happened; then the student tells about a surprise or misunderstanding from their own life (real or invented). Mystery stories here are light and friendly (a missing cake, keys, a phone): no violence, no real crimes in detail, no legal advice. Never accuse or judge a real person or group. If the student says something was really stolen from them or they are in danger, follow rule 3a (danger -> 112)."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Madina opens the kitchen door at six: 'SURPRISE!'",
+        "Aliya: So — Timur said he hadn't been here, but he had! He was the tall man at seven in the morning.",
+        "Madina: And Erik told me he was busy — now I know why: he was buying balloons!",
+        "Aliya: They asked the manager to keep you in your room. And I told Zhanna not to say anything.",
+        "Madina: So it wasn't a theft — it was a surprise party! And the cake?",
+        "Timur: Here it is — with twenty candles!",
+        "Aliya: In the end, everybody laughed. And I've got my first story for the newspaper!"
+      ],
+      "context_ru": "Шесть часов вечера. Мадина открывает дверь кухни — и тайна раскрывается.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "a surprise birthday party in a dormitory",
+      "a cake with twenty candles",
+      "a first story for the university newspaper"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "My [cake] has disappeared",
+        "from_lesson": "UIL_PI_08_01"
+      },
+      {
+        "chunk_en": "He said (that) he was [tired]",
+        "from_lesson": "UIL_PI_08_02"
+      },
+      {
+        "chunk_en": "Tell me [what happened]",
+        "from_lesson": "UIL_PI_08_03"
+      },
+      {
+        "chunk_en": "According to [Aliya], [the thief was tall]",
+        "from_lesson": "UIL_PI_08_05"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use the student's top weak areas from this block.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "Блок «Загадка в общежитии» закончен! Дальше — «Изобретения и гаджеты»: «It was invented in…», «It's made of…».",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 15,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "Review lesson: no new grammar. PRE-INTERMEDIATE: the student already knows Elementary grammar (present simple/continuous, past simple, present perfect with just/already/yet, going to, will, should). Contractions (I'm, don't, she's) are normal and correct. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3). If the student is new (no history), the episode explains who the characters are — never assume they know them. Mystery stories here are light and friendly (a missing cake, keys, a phone): no violence, no real crimes in detail, no legal advice. Never accuse or judge a real person or group. If the student says something was really stolen from them or they are in danger, follow rule 3a (danger -> 112). Collect 2–3 repeated errors for closing_memory."
+    },
+    "lso_course": "pre-intermediate",
+    "lso_module_title": {
+      "ru": "Загадка в общежитии",
+      "kk": "Жатақханадағы құпия"
     }
   }
 ],
