@@ -106,6 +106,17 @@ const COURSES: Array<{ id: string; dir: string; prefix: string; title: Text; mod
       'UP-R5': { ru: 'Повторение 5: итог уровня', kk: '5-қайталау: деңгей қорытындысы' },
     },
   },
+  {
+    id: 'advanced',
+    dir: 'Advanced',
+    prefix: 'AD',
+    title: { ru: 'Advanced (B2 → C1)', kk: 'Advanced (B2 → C1)' },
+    modules: {
+      'AD-01': { ru: 'Память и истоки', kk: 'Жад және тамырлар' },
+      'AD-02': { ru: 'Истории на экране и в книгах', kk: 'Экран мен кітаптағы әңгімелер' },
+      'AD-R1': { ru: 'Повторение 1: блоки 1–2', kk: '1-қайталау: 1–2 блоктар' },
+    },
+  },
 ];
 
 const all: Array<{ lso_lesson: string; lesson_number: number }> = [];

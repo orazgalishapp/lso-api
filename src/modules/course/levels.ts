@@ -7,6 +7,7 @@ export const COURSE_LEVELS = [
   { id: 'pre-intermediate', title: { ru: 'Pre-Intermediate (A2 → B1)', kk: 'Pre-Intermediate (A2 → B1)' } },
   { id: 'intermediate', title: { ru: 'Intermediate (B1 → B1+)', kk: 'Intermediate (B1 → B1+)' } },
   { id: 'upper-intermediate', title: { ru: 'Upper-Intermediate (B1+ → B2)', kk: 'Upper-Intermediate (B1+ → B2)' } },
+  { id: 'advanced', title: { ru: 'Advanced (B2 → C1)', kk: 'Advanced (B2 → C1)' } },
 ] as const;
 
 export type CourseId = (typeof COURSE_LEVELS)[number]['id'];
