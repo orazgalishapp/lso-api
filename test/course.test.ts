@@ -172,6 +172,13 @@ describe('platform course', () => {
     expect(mb.body.next).toMatchObject({ lesson: { id: 'PI-00-01', position: 67 }, reason: 'start' });
     expect(mb.body.total).toBe(mb.body.courses[1].total);
 
+    // B1 by the level test → Intermediate from its first lesson.
+    const b1 = await person();
+    await t.db.update(studentProfiles).set({ level: 'B1', levelSource: 'test' }).where(eq(studentProfiles.userId, b1.userId));
+    const m1 = await b1.get('/v1/course/me');
+    expect(m1.body.course.id).toBe('intermediate');
+    expect(m1.body.next).toMatchObject({ lesson: { id: 'IN-00-01', position: 132 }, reason: 'start' });
+
     // All of Elementary done → moves on to Pre-Intermediate by itself.
     const c = await person();
     const el = (await t.db.select({ id: courseLessons.id }).from(courseLessons).where(eq(courseLessons.course, 'elementary'))).map((r) => r.id);

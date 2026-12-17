@@ -12,7 +12,7 @@ export type CourseId = (typeof COURSE_LEVELS)[number]['id'];
 export const COURSE_IDS = COURSE_LEVELS.map((c) => c.id) as [CourseId, ...CourseId[]];
 
 /**
- * Where a student starts by their level (the level test or what they chose): A1 → Elementary, A2 and B1 → Pre-Intermediate.
- * B1 moves to Intermediate once its first blocks are on the site (decision in the vault's Intermediate map).
+ * Where a student starts by their level (the level test or what they chose): A1 → Elementary, A2 → Pre-Intermediate, B1 → Intermediate
+ * (switched 2026-12-17 once Intermediate blocks 0–2 and review 1 were on the site; decision in the vault's Intermediate map).
  */
-export const START_BY_LEVEL: Record<string, CourseId> = { A1: 'elementary', A2: 'pre-intermediate', B1: 'pre-intermediate' };
+export const START_BY_LEVEL: Record<string, CourseId> = { A1: 'elementary', A2: 'pre-intermediate', B1: 'intermediate' };
