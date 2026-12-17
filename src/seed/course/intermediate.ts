@@ -37,6 +37,10 @@ export const COURSE: CourseSource = {
   "IN-05": {
     "ru": "Технологии",
     "kk": "Технологиялар"
+  },
+  "IN-06": {
+    "ru": "Люди, которые вдохновляют",
+    "kk": "Шабыттандыратын адамдар"
   }
 },
   characters: [
@@ -7117,6 +7121,1114 @@ export const COURSE: CourseSource = {
     "lso_module_title": {
       "ru": "Технологии",
       "kk": "Технологиялар"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_IN_06_01",
+    "lso_module": "IN-06",
+    "lso_lesson": "IN-06-01",
+    "level": "B1",
+    "lesson_number": 170,
+    "title_en": "What I Admire Most",
+    "objective_ru": "Вы научитесь описывать характер существительными и прилагательными: «She's very determined — her determination amazes me», «What I admire most about him is his patience», «He showed real courage».",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "She's very [determined]",
+        "slot_values": [
+          "determined",
+          "generous",
+          "ambitious",
+          "brave",
+          "patient",
+          "creative",
+          "honest",
+          "confident"
+        ],
+        "semantic_note": "Pairs: determined - determination, generous - generosity, ambitious - ambition, brave - bravery / courage, patient - patience, creative - creativity, honest - honesty, confident - confidence."
+      },
+      {
+        "chunk_en": "What I admire most about [her] is her [determination]",
+        "slot_values": [
+          "her",
+          "him",
+          "my grandmother",
+          "determination",
+          "generosity",
+          "patience",
+          "sense of humour"
+        ],
+        "l1_interference": {
+          "ru": "'What I admire in her most is she is determined' — What I admire most about her is her determination (noun).",
+          "kk": "'Оның табандылығы ұнайды' -> 'I like her determined'. Model: I admire her determination."
+        }
+      },
+      {
+        "chunk_en": "He showed real [courage] when [he spoke up]",
+        "slot_values": [
+          "courage",
+          "patience",
+          "kindness",
+          "he spoke up",
+          "he started again",
+          "he helped a stranger"
+        ]
+      },
+      {
+        "chunk_en": "She's [hard-working] and never [gives up]",
+        "slot_values": [
+          "hard-working",
+          "easy-going",
+          "open-minded",
+          "gives up",
+          "complains",
+          "loses her temper"
+        ],
+        "semantic_note": "Compound adjectives of character."
+      },
+      {
+        "chunk_en": "He's a bit [stubborn], but [in a good way]",
+        "slot_values": [
+          "stubborn",
+          "bossy",
+          "shy",
+          "impatient",
+          "in a good way",
+          "I love him anyway"
+        ]
+      },
+      {
+        "chunk_en": "I'd describe [my mum] as [a really generous person]",
+        "slot_values": [
+          "my mum",
+          "my best friend",
+          "my boss",
+          "a really generous person",
+          "someone who never gives up"
+        ]
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "a role model"
+      },
+      {
+        "chunk_en": "admire"
+      },
+      {
+        "chunk_en": "inspire"
+      },
+      {
+        "chunk_en": "a quality"
+      },
+      {
+        "chunk_en": "a personality"
+      },
+      {
+        "chunk_en": "a strength"
+      },
+      {
+        "chunk_en": "a weakness"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "family",
+        "family_members",
+        "work"
+      ],
+      "fallback": {
+        "family": "the person Aliya admires most",
+        "family_members": "an older relative the student admires",
+        "work": "a colleague or teacher the student respects"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "Describing character: the student describes people they admire (family, teachers, friends, colleagues) with adjectives and nouns, gives an example of what they did, and says what they admire most. Assel asks for examples. Real famous people only with widely known facts. Real people: never invent facts or biographies about real, famous people; if the student names one, use only widely known facts, or ask the student to tell about them, and say 'I'm not sure about that' when unsure. Stay neutral about politicians and religious leaders — no praise or criticism; no gossip about anyone's private life. The student's own heroes (family, teachers, neighbours) are welcome; respond warmly and never judge them."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Aliya (podcast 'People Who Inspire Us'): Dana, who do you admire most?",
+        "Dana: My mum. She's very determined — she started learning English at fifty!",
+        "Aliya: What do you admire most about her?",
+        "Dana: Her patience. She's a teacher, so she's hard-working and never gives up on her students.",
+        "Aliya: Any weaknesses?",
+        "Dana: She's a bit stubborn, but in a good way. I'd describe her as a really generous person."
+      ],
+      "context_ru": "Алия начинает новую серию подкаста «Люди, которые нас вдохновляют».",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "a teacher who learns English at fifty",
+      "a podcast series about inspiring people",
+      "a hard-working mother"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "I really look up to [my grandmother]",
+        "from_lesson": "UIL_IN_01_05"
+      },
+      {
+        "chunk_en": "[A good guide] has to be [patient]",
+        "from_lesson": "UIL_PI_05_01"
+      },
+      {
+        "chunk_en": "The news was [shocking] — I was really [shocked]",
+        "from_lesson": "UIL_IN_00_03"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about adjectives and nouns of character.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "В следующий раз — «the teacher who changed my life»: who, which, where, whose.",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 18,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Real people: never invent facts or biographies about real, famous people; if the student names one, use only widely known facts, or ask the student to tell about them, and say 'I'm not sure about that' when unsure. Stay neutral about politicians and religious leaders — no praise or criticism; no gossip about anyone's private life. The student's own heroes (family, teachers, neighbours) are welcome; respond warmly and never judge them. Repairs: adjective where a noun is needed ('I admire her generous'), 'brave' vs 'courage' as nouns, 'ambitious' as negative (in English it's often positive)."
+    },
+    "lso_course": "intermediate",
+    "lso_module_title": {
+      "ru": "Люди, которые вдохновляют",
+      "kk": "Шабыттандыратын адамдар"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_IN_06_02",
+    "lso_module": "IN-06",
+    "lso_lesson": "IN-06-02",
+    "level": "B1",
+    "lesson_number": 171,
+    "title_en": "The Teacher Who Changed My Life",
+    "objective_ru": "Вы научитесь уточнять, о ком или о чём речь: «She's the teacher who changed my life», «the school where my mum works», «a doctor whose patients love her», «the book (that) I read last year».",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "She's the [teacher] who [changed my life]",
+        "slot_values": [
+          "teacher",
+          "neighbour",
+          "coach",
+          "doctor",
+          "changed my life",
+          "believed in me",
+          "taught me to read"
+        ],
+        "l1_interference": {
+          "ru": "'the teacher which' — people: who (or that); things: which (or that).",
+          "kk": "'Өмірімді өзгерткен мұғалім' -> 'the teacher which changed'. Model: the teacher who changed my life."
+        }
+      },
+      {
+        "chunk_en": "It's the [school] where [my mum works]",
+        "slot_values": [
+          "school",
+          "village",
+          "hospital",
+          "café",
+          "my mum works",
+          "I grew up",
+          "we first met"
+        ]
+      },
+      {
+        "chunk_en": "He's [a doctor] whose [patients] [love him]",
+        "slot_values": [
+          "a doctor",
+          "a writer",
+          "a coach",
+          "patients",
+          "books",
+          "students",
+          "love him",
+          "are famous",
+          "always win"
+        ],
+        "l1_interference": {
+          "ru": "'who's patients' — whose = чей (possession); who's = who is."
+        }
+      },
+      {
+        "chunk_en": "This is the [book] (that) I [read last summer]",
+        "slot_values": [
+          "book",
+          "song",
+          "film",
+          "read last summer",
+          "can't stop listening to",
+          "watched three times"
+        ],
+        "semantic_note": "You can leave out who / which / that when it's the object: the book I read."
+      },
+      {
+        "chunk_en": "Is there anyone who [inspires you]?",
+        "slot_values": [
+          "inspires you",
+          "you'd like to meet",
+          "you'd call a hero"
+        ]
+      },
+      {
+        "chunk_en": "That's the thing that [surprised me most]",
+        "slot_values": [
+          "surprised me most",
+          "I remember best",
+          "made me want to try"
+        ]
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "a mentor"
+      },
+      {
+        "chunk_en": "a hero"
+      },
+      {
+        "chunk_en": "influence"
+      },
+      {
+        "chunk_en": "an achievement"
+      },
+      {
+        "chunk_en": "a turning point"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "family",
+        "work",
+        "city"
+      ],
+      "fallback": {
+        "family": "the people who inspired Madina",
+        "work": "a mentor at work",
+        "city": "a place in the student's town that means a lot"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "People and places that mattered: the student describes a teacher, coach, relative or neighbour who influenced them, the place where it happened, a book / song / film that changed something. Assel asks follow-up questions with who / where / whose / which so the student uses all of them. Real people: never invent facts or biographies about real, famous people; if the student names one, use only widely known facts, or ask the student to tell about them, and say 'I'm not sure about that' when unsure. Stay neutral about politicians and religious leaders — no praise or criticism; no gossip about anyone's private life. The student's own heroes (family, teachers, neighbours) are welcome; respond warmly and never judge them."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Aliya: Madina, why medicine?",
+        "Madina: Because of Dr Aiman — she's the doctor who looked after me when I was eight.",
+        "Madina: It's the hospital where I work now, actually!",
+        "Aliya: Wow. Is she still there?",
+        "Madina: Yes — she's a doctor whose patients all remember her. And this is the book she gave me then.",
+        "Aliya: That's the thing that surprised me most — you kept it for thirteen years!"
+      ],
+      "context_ru": "Мадина рассказывает в подкасте, почему стала врачом: из-за врача, которая лечила её в детстве.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "a children's doctor in Taraz",
+      "a book kept for thirteen years",
+      "working in the hospital you were treated in"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "She's [a nurse] and he's [an engineer]",
+        "from_lesson": "UIL_IN_00_04"
+      },
+      {
+        "chunk_en": "I'm really into [board games]",
+        "from_lesson": "UIL_IN_02_01"
+      },
+      {
+        "chunk_en": "He was brought up by [his grandparents]",
+        "from_lesson": "UIL_IN_01_01"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about relative pronouns.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "В следующий раз — «My grandmother, who is 72, …»: дополнительная информация с запятыми.",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 18,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Real people: never invent facts or biographies about real, famous people; if the student names one, use only widely known facts, or ask the student to tell about them, and say 'I'm not sure about that' when unsure. Stay neutral about politicians and religious leaders — no praise or criticism; no gossip about anyone's private life. The student's own heroes (family, teachers, neighbours) are welcome; respond warmly and never judge them. New grammar: defining relative clauses. Repairs: 'the man which', 'who's' for whose, 'the book which I read it' (no extra pronoun), 'the place which I was born' (where)."
+    },
+    "lso_course": "intermediate",
+    "lso_module_title": {
+      "ru": "Люди, которые вдохновляют",
+      "kk": "Шабыттандыратын адамдар"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_IN_06_03",
+    "lso_module": "IN-06",
+    "lso_lesson": "IN-06-03",
+    "level": "B1",
+    "lesson_number": 172,
+    "title_en": "My Grandmother, Who Is 72, …",
+    "objective_ru": "Вы научитесь добавлять информацию к предложению: «My grandmother, who is 72, has just started a blog», «Shymkent, where she lives, is very hot in summer», «She learned to swim, which surprised everyone».",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "My [grandmother], who is [72], has just [started a blog]",
+        "slot_values": [
+          "grandmother",
+          "uncle",
+          "neighbour",
+          "72",
+          "sixty",
+          "retired",
+          "started a blog",
+          "learned to swim",
+          "run a half-marathon"
+        ],
+        "semantic_note": "Non-defining: extra information between commas; never 'that'.",
+        "l1_interference": {
+          "ru": "'My grandmother that is 72' / no commas — extra information: commas + who / which (not that)."
+        }
+      },
+      {
+        "chunk_en": "[Shymkent], where [she lives], is [very hot in summer]",
+        "slot_values": [
+          "Shymkent",
+          "Taraz",
+          "Semey",
+          "she lives",
+          "I grew up",
+          "very hot in summer",
+          "famous for its parks"
+        ]
+      },
+      {
+        "chunk_en": "She [learned to swim at 70], which [surprised everyone]",
+        "slot_values": [
+          "learned to swim at 70",
+          "went to university at 40",
+          "moved abroad alone",
+          "surprised everyone",
+          "made us all very proud"
+        ],
+        "semantic_note": "which = the whole idea before it.",
+        "l1_interference": {
+          "ru": "', what surprised everyone' — , WHICH surprised everyone.",
+          "kk": "'…бұл бәрін таң қалдырды' -> 'what surprised everyone'. Model: which surprised everyone."
+        }
+      },
+      {
+        "chunk_en": "[Erik], whose [company] is [only a year old], [already has twenty clients]",
+        "slot_values": [
+          "Erik",
+          "My cousin",
+          "company",
+          "café",
+          "only a year old",
+          "tiny",
+          "already has twenty clients",
+          "is always full"
+        ]
+      },
+      {
+        "chunk_en": "My brother, who you met [at the wedding], [is a pilot]",
+        "slot_values": [
+          "at the wedding",
+          "last year",
+          "at my birthday",
+          "is a pilot",
+          "lives in Astana now"
+        ],
+        "semantic_note": "In spoken English 'who' is fine for objects too (whom is formal)."
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "whom"
+      },
+      {
+        "chunk_en": "a comma"
+      },
+      {
+        "chunk_en": "extra information"
+      },
+      {
+        "chunk_en": "a clause"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "family",
+        "family_members",
+        "city"
+      ],
+      "fallback": {
+        "family": "Grandma Gulnar's surprising year",
+        "family_members": "relatives with surprising stories",
+        "city": "the student's home town"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "Telling people about your family and town with extra details: the student introduces relatives, friends and places with who / which / where / whose clauses and adds a surprising fact. Assel plays a new friend asking questions. Then the student writes 3–4 sentences joining two short ones into one with commas. Real people: never invent facts or biographies about real, famous people; if the student names one, use only widely known facts, or ask the student to tell about them, and say 'I'm not sure about that' when unsure. Stay neutral about politicians and religious leaders — no praise or criticism; no gossip about anyone's private life. The student's own heroes (family, teachers, neighbours) are welcome; respond warmly and never judge them."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Sam's blog: «Meet Gulnar, the coolest grandmother in Kazakhstan»",
+        "Gulnar, who is 72, has just started a cooking blog with Timur's help.",
+        "Shymkent, where she lives, is very hot in summer, so she films early in the morning.",
+        "Last year she learned to swim, which surprised everyone in the family.",
+        "Her granddaughter Dana, whose English is excellent, translates her recipes.",
+        "Her beshbarmak video, which took four hours to film, has 20,000 views!"
+      ],
+      "context_ru": "Сэм пишет в блоге о бабушке Гульнар, которая в 72 года начала вести кулинарный блог.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "a 72-year-old grandmother with a cooking blog",
+      "filming early in the Shymkent heat",
+      "a beshbarmak video with 20,000 views"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "She retired [ten years ago], but she's still [very active]",
+        "from_lesson": "UIL_IN_01_01"
+      },
+      {
+        "chunk_en": "She's in her [seventies] now",
+        "from_lesson": "UIL_IN_01_01"
+      },
+      {
+        "chunk_en": "[One in five] people [never do any sport]",
+        "from_lesson": "UIL_IN_03_05"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about relative clauses and commas.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "В следующий раз — фразовые глаголы о людях: take after, stand up for, come up with.",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 18,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Real people: never invent facts or biographies about real, famous people; if the student names one, use only widely known facts, or ask the student to tell about them, and say 'I'm not sure about that' when unsure. Stay neutral about politicians and religious leaders — no praise or criticism; no gossip about anyone's private life. The student's own heroes (family, teachers, neighbours) are welcome; respond warmly and never judge them. New grammar: non-defining relative clauses. In speaking, commas are pauses — Assel checks commas only in written answers. Repairs: 'that' in non-defining, ', what surprised', 'who's' for whose, missing second comma."
+    },
+    "lso_course": "intermediate",
+    "lso_module_title": {
+      "ru": "Люди, которые вдохновляют",
+      "kk": "Шабыттандыратын адамдар"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_IN_06_04",
+    "lso_module": "IN-06",
+    "lso_lesson": "IN-06-04",
+    "level": "B1",
+    "lesson_number": 173,
+    "title_en": "She Takes After Her Mother",
+    "objective_ru": "Вы научитесь говорить о людях фразовыми глаголами: «She takes after her mother», «He stood up for me», «Aliya came up with the idea», «Erik set up his own company», «I can't put up with…».",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "[Dana] takes after [her mother]",
+        "slot_values": [
+          "Dana",
+          "My son",
+          "I",
+          "her mother",
+          "his grandfather",
+          "my dad"
+        ],
+        "semantic_note": "take after = be similar to an older relative.",
+        "l1_interference": {
+          "ru": "'She looks like her mother' (appearance) vs 'takes after' (character too)."
+        }
+      },
+      {
+        "chunk_en": "[My friend] stood up for me when [others laughed]",
+        "slot_values": [
+          "My friend",
+          "My teacher",
+          "My brother",
+          "others laughed",
+          "I was new",
+          "the boss was unfair"
+        ]
+      },
+      {
+        "chunk_en": "[Aliya] came up with [the idea for the podcast]",
+        "slot_values": [
+          "Aliya",
+          "My colleague",
+          "the idea for the podcast",
+          "a great plan",
+          "a name for the company"
+        ],
+        "l1_interference": {
+          "ru": "'came up the idea' — came up WITH."
+        }
+      },
+      {
+        "chunk_en": "[Erik] set up [his own company] [last year]",
+        "slot_values": [
+          "Erik",
+          "My aunt",
+          "his own company",
+          "a small café",
+          "a charity",
+          "last year",
+          "at 25"
+        ]
+      },
+      {
+        "chunk_en": "I can't put up with [people who are always late]",
+        "slot_values": [
+          "people who are always late",
+          "rude comments",
+          "loud music at night"
+        ],
+        "l1_interference": {
+          "ru": "'I can't stand with' — can't stand + noun / -ing; can't put up WITH."
+        }
+      },
+      {
+        "chunk_en": "She carried on [working] even when [things got hard]",
+        "slot_values": [
+          "working",
+          "studying",
+          "training",
+          "things got hard",
+          "nobody believed in her",
+          "she was ill"
+        ]
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "get on with"
+      },
+      {
+        "chunk_en": "look up to"
+      },
+      {
+        "chunk_en": "bring up"
+      },
+      {
+        "chunk_en": "give up"
+      },
+      {
+        "chunk_en": "turn down"
+      },
+      {
+        "chunk_en": "look after"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "family",
+        "work",
+        "interests"
+      ],
+      "fallback": {
+        "family": "who takes after whom in Dana's family",
+        "work": "someone who set up a business",
+        "interests": "people who never give up"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "People's stories with phrasal verbs: who the student takes after, who stood up for them, someone who set up something, an idea someone came up with, what they can't put up with. Assel asks for short stories, not single sentences. Keep stories about the student's own people or the characters. Real people: never invent facts or biographies about real, famous people; if the student names one, use only widely known facts, or ask the student to tell about them, and say 'I'm not sure about that' when unsure. Stay neutral about politicians and religious leaders — no praise or criticism; no gossip about anyone's private life. The student's own heroes (family, teachers, neighbours) are welcome; respond warmly and never judge them."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Aliya: Erik, you set up your own company at 25. Who do you take after?",
+        "Erik: My grandfather — he carried on working in the mountains until he was seventy.",
+        "Aliya: Did anyone help you at the start?",
+        "Erik: Dana did. When the bank turned me down, she stood up for me in front of everyone.",
+        "Aliya: And the name 'Altai Steps'?",
+        "Erik: Dana came up with that too! The only thing I can't put up with is her singing on the bus."
+      ],
+      "context_ru": "Алия берёт интервью у Ерика: как он открыл турфирму и кто ему помог.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "setting up a tour company in the Altai",
+      "a grandfather working in the mountains until seventy",
+      "a bank saying no at first"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "I get on well with [my sister]",
+        "from_lesson": "UIL_IN_01_05"
+      },
+      {
+        "chunk_en": "I took up [climbing] [last year]",
+        "from_lesson": "UIL_IN_02_01"
+      },
+      {
+        "chunk_en": "We fell out over [something silly]",
+        "from_lesson": "UIL_IN_01_05"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about phrasal verbs.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "В следующий раз — обсуждаем, кого и за что мы уважаем.",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 18,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Real people: never invent facts or biographies about real, famous people; if the student names one, use only widely known facts, or ask the student to tell about them, and say 'I'm not sure about that' when unsure. Stay neutral about politicians and religious leaders — no praise or criticism; no gossip about anyone's private life. The student's own heroes (family, teachers, neighbours) are welcome; respond warmly and never judge them. Phrasal verbs: three-part verbs keep all parts (come up with, put up with, stand up for). Repairs: 'came up the idea', 'set up it', 'can't stand with', 'took after to'."
+    },
+    "lso_course": "intermediate",
+    "lso_module_title": {
+      "ru": "Люди, которые вдохновляют",
+      "kk": "Шабыттандыратын адамдар"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_IN_06_05",
+    "lso_module": "IN-06",
+    "lso_lesson": "IN-06-05",
+    "level": "B1",
+    "lesson_number": 174,
+    "title_en": "For Me, It Has to Be…",
+    "objective_ru": "Вы научитесь обсуждать, кто достоин уважения: выбрать, обосновать, согласиться и возразить: «For me, it has to be…», «What makes her special is…», «I take your point, but…», «We'll have to agree to disagree».",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "For me, it has to be [my first teacher]",
+        "slot_values": [
+          "my first teacher",
+          "the nurse",
+          "my grandfather",
+          "the volunteer"
+        ]
+      },
+      {
+        "chunk_en": "What makes [her] special is [that she never gives up]",
+        "slot_values": [
+          "her",
+          "him",
+          "this person",
+          "that she never gives up",
+          "that he helps everyone",
+          "her honesty"
+        ]
+      },
+      {
+        "chunk_en": "I take your point, but [I'd still choose the doctor]",
+        "slot_values": [
+          "I'd still choose the doctor",
+          "that's true of everyone",
+          "he was just lucky"
+        ],
+        "l1_interference": {
+          "ru": "'I take your opinion' — I take your point / I see your point."
+        }
+      },
+      {
+        "chunk_en": "That's a fair point",
+        "semantic_note": "Agreeing in part."
+      },
+      {
+        "chunk_en": "It's not just about [being famous] — it's about [helping others]",
+        "slot_values": [
+          "being famous",
+          "money",
+          "talent",
+          "helping others",
+          "hard work",
+          "being kind"
+        ]
+      },
+      {
+        "chunk_en": "We'll have to agree to disagree"
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "a nominee"
+      },
+      {
+        "chunk_en": "an award"
+      },
+      {
+        "chunk_en": "deserve"
+      },
+      {
+        "chunk_en": "an everyday hero"
+      },
+      {
+        "chunk_en": "a vote"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "work",
+        "city",
+        "family"
+      ],
+      "fallback": {
+        "work": "the 'Everyday Hero' award at Timur's company",
+        "city": "people who help others in the student's town",
+        "family": "the student's personal hero"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "Like the speaking exam: choosing one person for an 'Everyday Hero' award from 3–4 short invented profiles Assel gives (a nurse, a volunteer, a teacher, a bus driver), then the student nominates someone from their own life. The student compares, justifies, agrees in part and disagrees politely; Assel takes a different view on purpose. Profiles are invented, not real people. Real people: never invent facts or biographies about real, famous people; if the student names one, use only widely known facts, or ask the student to tell about them, and say 'I'm not sure about that' when unsure. Stay neutral about politicians and religious leaders — no praise or criticism; no gossip about anyone's private life. The student's own heroes (family, teachers, neighbours) are welcome; respond warmly and never judge them."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Timur: We're choosing our company's 'Everyday Hero'. Ideas?",
+        "Sam: For me, it has to be Aigerim from reception — she remembers everyone's birthday.",
+        "Timur: I take your point, but what makes Nurlan special is that he stayed all night to fix the server.",
+        "Sam: That's a fair point. But it's not just about work — it's about being kind.",
+        "Timur: Hmm. We'll have to agree to disagree.",
+        "Sam: Or… we give it to both of them!"
+      ],
+      "context_ru": "В компании Тимура выбирают «героя будней»; Тимур и Сэм спорят.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "an 'Everyday Hero' award at an IT company",
+      "a receptionist who remembers birthdays",
+      "a colleague who fixed the server overnight"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "I see where you're coming from, but [I don't agree]",
+        "from_lesson": "UIL_IN_01_05"
+      },
+      {
+        "chunk_en": "I think [a picnic] would suit everyone",
+        "from_lesson": "UIL_IN_02_05"
+      },
+      {
+        "chunk_en": "It's by far the [most convenient] [option]",
+        "from_lesson": "UIL_IN_04_02"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about opinions and relative clauses.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "Последний урок блока — эссе «за и против»: должны ли знаменитости быть примером?",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 18,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Real people: never invent facts or biographies about real, famous people; if the student names one, use only widely known facts, or ask the student to tell about them, and say 'I'm not sure about that' when unsure. Stay neutral about politicians and religious leaders — no praise or criticism; no gossip about anyone's private life. The student's own heroes (family, teachers, neighbours) are welcome; respond warmly and never judge them. Speaking lesson: Assel disagrees on purpose so the student must justify; R10 during the discussion, then at most 4 errors. Repairs: 'I take your opinion', 'What makes her special is she…' (that), 'agree with disagree'."
+    },
+    "lso_course": "intermediate",
+    "lso_module_title": {
+      "ru": "Люди, которые вдохновляют",
+      "kk": "Шабыттандыратын адамдар"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_IN_06_06",
+    "lso_module": "IN-06",
+    "lso_lesson": "IN-06-06",
+    "level": "B1",
+    "lesson_number": 175,
+    "title_en": "Should Famous People Be Role Models?",
+    "objective_ru": "Повторение блока и письмо: вы пишете эссе «за и против» (8–12 предложений) — «Should famous people be role models?» или похожая тема: обе стороны, свои примеры и вывод.",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "Some people argue that [famous people should set a good example]",
+        "slot_values": [
+          "famous people should set a good example",
+          "influencers have too much power",
+          "sports stars are good role models"
+        ]
+      },
+      {
+        "chunk_en": "On the one hand, [young people copy them]",
+        "slot_values": [
+          "young people copy them",
+          "they have millions of followers",
+          "they inspire people to work hard"
+        ]
+      },
+      {
+        "chunk_en": "On the other hand, [they are only human]",
+        "slot_values": [
+          "they are only human",
+          "their job is to act or play",
+          "real heroes are often ordinary people"
+        ]
+      },
+      {
+        "chunk_en": "A person who [inspires me] is [my aunt], whose [patience] [is amazing]",
+        "slot_values": [
+          "inspires me",
+          "I really admire",
+          "my aunt",
+          "my coach",
+          "patience",
+          "kindness",
+          "is amazing",
+          "never runs out"
+        ],
+        "semantic_note": "Review of lessons 2–3 (both kinds of relative clauses)."
+      },
+      {
+        "chunk_en": "In conclusion, [I believe real role models are often people we know]",
+        "slot_values": [
+          "I believe real role models are often people we know",
+          "famous people should try to set a good example"
+        ]
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "Furthermore"
+      },
+      {
+        "chunk_en": "However"
+      },
+      {
+        "chunk_en": "For instance"
+      },
+      {
+        "chunk_en": "To conclude"
+      },
+      {
+        "chunk_en": "a role model"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "family",
+        "interests"
+      ],
+      "fallback": {
+        "family": "Aliya's essay for her journalism course",
+        "interests": "the student's view on role models"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "Writing lesson: the student writes a for-and-against essay (8–12 sentences) — 'Should famous people be role models?', 'Are influencers good role models?' or 'Are everyday heroes more important than famous ones?': introduction, arguments for, arguments against, a personal example with a relative clause, conclusion. Assel reads it, asks one question, then gives at most 3 corrections; the student writes the final version. No invented facts about real famous people; examples can be general or from the student's life. Real people: never invent facts or biographies about real, famous people; if the student names one, use only widely known facts, or ask the student to tell about them, and say 'I'm not sure about that' when unsure. Stay neutral about politicians and religious leaders — no praise or criticism; no gossip about anyone's private life. The student's own heroes (family, teachers, neighbours) are welcome; respond warmly and never judge them."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Aliya (essay): Some people argue that famous people should set a good example.",
+        "On the one hand, young people copy them, and they have millions of followers.",
+        "On the other hand, they are only human, and their job is to act, sing or play.",
+        "A person who really inspires me is my aunt, whose patience never runs out — she has taught village children for thirty years.",
+        "In conclusion, I believe real role models are often people we know."
+      ],
+      "context_ru": "Алия пишет эссе «за и против» для курса журналистики.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "a village teacher for thirty years",
+      "a journalism course essay",
+      "role models with millions of followers"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "What I admire most about [her] is her [determination]",
+        "from_lesson": "UIL_IN_06_01"
+      },
+      {
+        "chunk_en": "He's [a doctor] whose [patients] [love him]",
+        "from_lesson": "UIL_IN_06_02"
+      },
+      {
+        "chunk_en": "She [learned to swim at 70], which [surprised everyone]",
+        "from_lesson": "UIL_IN_06_03"
+      },
+      {
+        "chunk_en": "[Aliya] came up with [the idea for the podcast]",
+        "from_lesson": "UIL_IN_06_04"
+      },
+      {
+        "chunk_en": "I take your point, but [I'd still choose the doctor]",
+        "from_lesson": "UIL_IN_06_05"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use the student's top weak areas from this block.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "Блок «Люди, которые вдохновляют» закончен! Дальше — повторение блоков 5–6, а потом «Искусство вокруг нас».",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 18,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "Review and writing lesson: no new grammar. INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Real people: never invent facts or biographies about real, famous people; if the student names one, use only widely known facts, or ask the student to tell about them, and say 'I'm not sure about that' when unsure. Stay neutral about politicians and religious leaders — no praise or criticism; no gossip about anyone's private life. The student's own heroes (family, teachers, neighbours) are welcome; respond warmly and never judge them. Collect 2–3 repeated errors for closing_memory."
+    },
+    "lso_course": "intermediate",
+    "lso_module_title": {
+      "ru": "Люди, которые вдохновляют",
+      "kk": "Шабыттандыратын адамдар"
     }
   }
 ],
