@@ -9,6 +9,10 @@ export const COURSE: CourseSource = {
   "IN-00": {
     "ru": "Новая глава",
     "kk": "Жаңа тарау"
+  },
+  "IN-01": {
+    "ru": "Три поколения",
+    "kk": "Үш буын"
   }
 },
   characters: [
@@ -1160,6 +1164,1060 @@ export const COURSE: CourseSource = {
     "lso_module_title": {
       "ru": "Новая глава",
       "kk": "Жаңа тарау"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_IN_01_01",
+    "lso_module": "IN-01",
+    "lso_lesson": "IN-01-01",
+    "level": "B1",
+    "lesson_number": 138,
+    "title_en": "Ages and Stages",
+    "objective_ru": "Вы научитесь рассказывать о жизни человека по этапам: «She was born in 1952», «He was brought up by his grandparents», «They got married in their twenties», «She retired ten years ago».",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "She was born in [1952] in [a village near Shymkent]",
+        "slot_values": [
+          "1952",
+          "the sixties",
+          "1990",
+          "a village near Shymkent",
+          "Almaty",
+          "Taraz"
+        ],
+        "l1_interference": {
+          "ru": "'She was born in 1952 year' / 'She born in…' — was born in + year (no 'year').",
+          "kk": "'1952 жылы туған' -> 'born in 1952 year'. Model: She was born in 1952."
+        }
+      },
+      {
+        "chunk_en": "He was brought up by [his grandparents]",
+        "slot_values": [
+          "his grandparents",
+          "his aunt",
+          "his mum",
+          "a big family"
+        ],
+        "l1_interference": {
+          "ru": "'He grew up by his grandparents' — grow up (сам вырос) IN a place; bring up (воспитать) — be brought up BY."
+        }
+      },
+      {
+        "chunk_en": "They got married when they were [twenty]",
+        "slot_values": [
+          "twenty",
+          "very young",
+          "students",
+          "in their thirties"
+        ],
+        "l1_interference": {
+          "ru": "'They married with each other' — got married; married to someone."
+        }
+      },
+      {
+        "chunk_en": "She's in her [seventies] now",
+        "slot_values": [
+          "seventies",
+          "twenties",
+          "forties",
+          "early sixties",
+          "late thirties"
+        ],
+        "l1_interference": {
+          "ru": "'She is in her seventy' — in her seventies (plural)."
+        }
+      },
+      {
+        "chunk_en": "She retired [ten years ago], but she's still [very active]",
+        "slot_values": [
+          "ten years ago",
+          "last year",
+          "very active",
+          "busy every day",
+          "learning new things"
+        ]
+      },
+      {
+        "chunk_en": "When I was a teenager, I [wanted to be a singer]",
+        "slot_values": [
+          "wanted to be a singer",
+          "lived with my grandparents",
+          "spent every summer in the village"
+        ],
+        "semantic_note": "Stages: a baby, a child, a teenager, in your twenties, middle-aged, elderly / retired."
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "a centenarian"
+      },
+      {
+        "chunk_en": "an adult"
+      },
+      {
+        "chunk_en": "middle-aged"
+      },
+      {
+        "chunk_en": "elderly"
+      },
+      {
+        "chunk_en": "settle down"
+      },
+      {
+        "chunk_en": "a grandchild"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "family",
+        "family_members"
+      ],
+      "fallback": {
+        "family": "Grandma Gulnar's life",
+        "family_members": "the life of someone older the student knows"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "Telling the life story of an older person — a grandparent, a neighbour, a teacher (or Grandma Gulnar): born, brought up, school, work, married, retired, now. The student tells a real or partly invented story; Assel asks about the stages. Family talk stays light: Assel never takes sides about the student's real relatives and gives no advice on serious family or legal problems. If the student mentions violence, danger or real distress at home, follow rule 3a (danger -> 112). Talking about relatives who have died is normal; respond warmly and don't push for details."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Aliya (podcast, 'Three Generations'): Today I'm talking to Dana about her grandmother.",
+        "Dana: Әже Gulnar was born in 1952 in a village near Shymkent.",
+        "Dana: Her mother worked in the fields, so she was brought up by her grandparents.",
+        "Dana: She and Grandpa got married when they were twenty — and they were together fifty years.",
+        "Aliya: And now?",
+        "Dana: She's in her seventies now. She retired ten years ago, but she's still very active — she sends voice messages to everyone!"
+      ],
+      "context_ru": "Алия начинает в подкасте серию «Три поколения»; первая гостья — Дана, она рассказывает о бабушке Гульнар.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "a village near Shymkent in the 1950s",
+      "grandparents bringing up a child",
+      "a grandmother sending voice messages"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "She's [a nurse] and he's [an engineer]",
+        "from_lesson": "UIL_IN_00_04"
+      },
+      {
+        "chunk_en": "I don't [know] [anyone] here yet",
+        "from_lesson": "UIL_IN_00_02"
+      },
+      {
+        "chunk_en": "I was [delighted] when [I got the place]",
+        "from_lesson": "UIL_PI_01_01"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about past simple and life events.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "В следующий раз — день рождения әже: что уже случилось, что происходило и что случилось потом.",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 18,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Family talk stays light: Assel never takes sides about the student's real relatives and gives no advice on serious family or legal problems. If the student mentions violence, danger or real distress at home, follow rule 3a (danger -> 112). Talking about relatives who have died is normal; respond warmly and don't push for details. Repairs: 'born in 1952 year', 'grew up by', 'married with', 'in her seventy'."
+    },
+    "lso_course": "intermediate",
+    "lso_module_title": {
+      "ru": "Три поколения",
+      "kk": "Үш буын"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_IN_01_02",
+    "lso_module": "IN-01",
+    "lso_lesson": "IN-01-02",
+    "level": "B1",
+    "lesson_number": 139,
+    "title_en": "When We Arrived, Everyone Was Dancing",
+    "objective_ru": "Вы научитесь точно передавать порядок событий в прошлом: «When we arrived, they were dancing / they started dancing / they had already eaten», «I'd never seen her so happy».",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "When we arrived, everyone was [dancing]",
+        "slot_values": [
+          "dancing",
+          "singing",
+          "sitting at the table",
+          "watching the video"
+        ],
+        "semantic_note": "Past continuous: it was already in progress.",
+        "l1_interference": {
+          "ru": "'When we arrived, everyone danced' — means they started after we came. In progress: was dancing."
+        }
+      },
+      {
+        "chunk_en": "When Grandma came in, we [started singing]",
+        "slot_values": [
+          "started singing",
+          "turned off the lights",
+          "all stood up"
+        ],
+        "semantic_note": "Past simple: it happened after."
+      },
+      {
+        "chunk_en": "By the time Timur arrived, we had already [eaten the beshbarmak]",
+        "slot_values": [
+          "eaten the beshbarmak",
+          "cut the cake",
+          "given her the presents"
+        ],
+        "l1_interference": {
+          "ru": "'When Timur came, we already ate' — earlier action: had already eaten.",
+          "kk": "'Тимур келгенде, біз жеп қойған едік' -> 'we already ate'. Model: we had already eaten."
+        }
+      },
+      {
+        "chunk_en": "While Grandma was [telling a story], [the lights went out]",
+        "slot_values": [
+          "telling a story",
+          "opening her presents",
+          "making a speech",
+          "the lights went out",
+          "her phone rang",
+          "Timur arrived"
+        ]
+      },
+      {
+        "chunk_en": "I'd never seen her so [happy] before",
+        "slot_values": [
+          "happy",
+          "surprised",
+          "emotional",
+          "excited"
+        ]
+      },
+      {
+        "chunk_en": "What had happened?",
+        "semantic_note": "Asking about an earlier event in a story."
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "a toi"
+      },
+      {
+        "chunk_en": "a toast"
+      },
+      {
+        "chunk_en": "a speech"
+      },
+      {
+        "chunk_en": "a cake with candles"
+      },
+      {
+        "chunk_en": "relatives"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "family",
+        "family_members"
+      ],
+      "fallback": {
+        "family": "Grandma Gulnar's birthday party",
+        "family_members": "a family celebration the student remembers"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "Telling the story of a family celebration (a birthday, a toi, a wedding, a New Year evening): what was happening when you arrived, what happened next, what had already happened. The student tells a real or invented story; Assel asks 'What had happened before?' and 'What were people doing?'. Family talk stays light: Assel never takes sides about the student's real relatives and gives no advice on serious family or legal problems. If the student mentions violence, danger or real distress at home, follow rule 3a (danger -> 112). Talking about relatives who have died is normal; respond warmly and don't push for details."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Madina: How was Grandma's birthday?",
+        "Dana: Amazing! When we arrived, everyone was dancing in the yard.",
+        "Dana: Timur was late. By the time he arrived, we had already eaten the beshbarmak!",
+        "Madina: Oh no!",
+        "Dana: And while Grandma was making a speech, the lights went out. When they came back on, we all started singing.",
+        "Dana: I'd never seen her so happy before."
+      ],
+      "context_ru": "Дана рассказывает Мадине, как прошёл 72-й день рождения бабушки Гульнар в Шымкенте.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "a 72nd birthday toi in Shymkent",
+      "beshbarmak for forty relatives",
+      "a power cut during a speech"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "We were [walking] when [it started to rain]",
+        "from_lesson": "UIL_PI_02_03"
+      },
+      {
+        "chunk_en": "When I got to [the shop], it had [closed]",
+        "from_lesson": "UIL_PI_07_03"
+      },
+      {
+        "chunk_en": "I realised I had left [my wallet] at home",
+        "from_lesson": "UIL_PI_07_03"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about past tenses.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "В следующий раз — «My grandma used to…»: как жили раньше.",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 18,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Family talk stays light: Assel never takes sides about the student's real relatives and gives no advice on serious family or legal problems. If the student mentions violence, danger or real distress at home, follow rule 3a (danger -> 112). Talking about relatives who have died is normal; respond warmly and don't push for details. Main point: the three past forms change the meaning (was dancing / danced / had danced). Check the meaning before correcting (R3a): 'Were they already dancing, or did they start when you came?'. Repairs: 'we already ate' (earlier), 'everyone danced' (in progress), 'I never saw her so happy'."
+    },
+    "lso_course": "intermediate",
+    "lso_module_title": {
+      "ru": "Три поколения",
+      "kk": "Үш буын"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_IN_01_03",
+    "lso_module": "IN-01",
+    "lso_lesson": "IN-01-03",
+    "level": "B1",
+    "lesson_number": 140,
+    "title_en": "She Used to Walk to School",
+    "objective_ru": "Вы научитесь рассказывать, как было раньше: «My grandma used to walk to school», «We didn't use to have a TV», «There used to be a cinema here», «Did you use to…?».",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "My grandma used to [walk five kilometres to school]",
+        "slot_values": [
+          "walk five kilometres to school",
+          "make all her clothes",
+          "write letters",
+          "milk the cows every morning"
+        ],
+        "l1_interference": {
+          "ru": "'My grandma was used to walk' — past habit: used to + verb.",
+          "kk": "'Әжем мектепке жаяу баратын' -> 'was used to walk'. Model: used to walk."
+        }
+      },
+      {
+        "chunk_en": "We didn't use to [have a TV]",
+        "slot_values": [
+          "have a TV",
+          "have a phone at home",
+          "eat out",
+          "travel abroad"
+        ],
+        "l1_interference": {
+          "ru": "'didn't used to' — after didn't: use (no d)."
+        }
+      },
+      {
+        "chunk_en": "Did you use to [play outside all day]?",
+        "slot_values": [
+          "play outside all day",
+          "spend summers in the village",
+          "have a pet",
+          "wear a school uniform"
+        ]
+      },
+      {
+        "chunk_en": "There used to be [a cinema] here",
+        "slot_values": [
+          "a cinema",
+          "a market",
+          "a park",
+          "a small shop"
+        ]
+      },
+      {
+        "chunk_en": "Now I usually [text my friends], but I used to [call them]",
+        "slot_values": [
+          "text my friends",
+          "shop online",
+          "call them",
+          "visit them",
+          "go to the market"
+        ],
+        "l1_interference": {
+          "ru": "'I use to get up early' (now) — present habit: I usually…; used to is only past."
+        }
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "in those days"
+      },
+      {
+        "chunk_en": "nowadays"
+      },
+      {
+        "chunk_en": "back then"
+      },
+      {
+        "chunk_en": "a landline"
+      },
+      {
+        "chunk_en": "a letter"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "family",
+        "city",
+        "habits"
+      ],
+      "fallback": {
+        "family": "how Grandma Gulnar used to live",
+        "city": "how the student's city used to be",
+        "habits": "the student's childhood habits"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "Then and now: how life used to be for grandparents, for the student as a child, and in the student's town. The student compares real memories with life today. Assel plays Grandma Gulnar or asks the student about their childhood. Keep it about everyday life — no politics about the past. Family talk stays light: Assel never takes sides about the student's real relatives and gives no advice on serious family or legal problems. If the student mentions violence, danger or real distress at home, follow rule 3a (danger -> 112). Talking about relatives who have died is normal; respond warmly and don't push for details."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Gulnar (voice message): Timur, you young people don't walk anywhere! I used to walk five kilometres to school.",
+        "Timur: Әже, did you use to walk in winter too?",
+        "Gulnar: Of course! And we didn't use to have a TV — we told stories in the evenings.",
+        "Timur: There used to be a cinema in your village, right?",
+        "Gulnar: Yes — it's a shop now. Now I usually watch films on my phone, but I used to love that cinema."
+      ],
+      "context_ru": "Бабушка Гульнар отвечает Тимуру голосовыми сообщениями: как жили, когда она была маленькой.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "walking to school in winter in the 1960s",
+      "a village cinema that is a shop now",
+      "evening stories instead of TV"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "I usually [work from home], but this month I'm [working in the office]",
+        "from_lesson": "UIL_IN_00_02"
+      },
+      {
+        "chunk_en": "[Our school] was built in [the 1970s]",
+        "from_lesson": "UIL_PI_09_02"
+      },
+      {
+        "chunk_en": "I can't stand [waiting], but I don't mind [cooking]",
+        "from_lesson": "UIL_PI_00_06"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about used to and present habits.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "В следующий раз — «I'm used to…» и «I'm getting used to…»: привыкнуть к новому.",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 18,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Family talk stays light: Assel never takes sides about the student's real relatives and gives no advice on serious family or legal problems. If the student mentions violence, danger or real distress at home, follow rule 3a (danger -> 112). Talking about relatives who have died is normal; respond warmly and don't push for details. Talk about the past only as everyday life (school, home, food, technology) — no political judgements about historical periods (rule 3); if the student brings them up, one polite sentence and back to everyday life. Repairs: 'was used to walk', 'didn't used to', 'I use to' for the present."
+    },
+    "lso_course": "intermediate",
+    "lso_module_title": {
+      "ru": "Три поколения",
+      "kk": "Үш буын"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_IN_01_04",
+    "lso_module": "IN-01",
+    "lso_lesson": "IN-01-04",
+    "level": "B1",
+    "lesson_number": 141,
+    "title_en": "I'm Getting Used to It",
+    "objective_ru": "Вы научитесь говорить о привычке и привыкании: «I'm used to getting up early», «I'm getting used to living alone», «I'll never get used to the traffic» — и не путать это с «used to + глагол».",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "I'm used to [getting up early]",
+        "slot_values": [
+          "getting up early",
+          "working at night",
+          "the cold",
+          "living with lots of people"
+        ],
+        "semantic_note": "be used to + -ing / noun = it is normal for me.",
+        "l1_interference": {
+          "ru": "'I am used to get up early' — be used to + -ING.",
+          "kk": "'Ерте тұруға үйренгенмін' -> 'I am used to get up'. Model: I'm used to getting up."
+        }
+      },
+      {
+        "chunk_en": "I'm getting used to [living alone]",
+        "slot_values": [
+          "living alone",
+          "the traffic",
+          "my new job",
+          "the mountains outside my window"
+        ],
+        "semantic_note": "get used to = become used to (it's changing)."
+      },
+      {
+        "chunk_en": "I'll never get used to [the traffic]",
+        "slot_values": [
+          "the traffic",
+          "the heat",
+          "night shifts",
+          "cooking for myself"
+        ]
+      },
+      {
+        "chunk_en": "It took me a while to get used to [the new city]",
+        "slot_values": [
+          "the new city",
+          "the food",
+          "speaking English all day"
+        ]
+      },
+      {
+        "chunk_en": "I used to [live in Astana], so I'm used to [the cold]",
+        "slot_values": [
+          "live in Astana",
+          "work nights",
+          "share a room",
+          "the cold",
+          "noise",
+          "little sleep"
+        ],
+        "semantic_note": "Contrast in one sentence: used to + verb (past habit) vs be used to + -ing/noun.",
+        "l1_interference": {
+          "ru": "'I used to living' / 'I'm used to live' — mixed patterns."
+        }
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "adapt"
+      },
+      {
+        "chunk_en": "a routine"
+      },
+      {
+        "chunk_en": "homesick"
+      },
+      {
+        "chunk_en": "a change"
+      },
+      {
+        "chunk_en": "settle in"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "city",
+        "routine",
+        "home"
+      ],
+      "fallback": {
+        "city": "Timur getting used to Almaty",
+        "routine": "a change in the student's routine",
+        "home": "living in a new place"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "Getting used to changes: a new city, a new job, living alone, a new baby, night shifts, a new language. The student talks about real changes in their life — what they're used to, what they're getting used to, and what they'll never get used to."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Sam: So, Timur, how's Almaty after Astana?",
+        "Timur: I used to live in Astana, so I'm used to the cold — Almaty winters are easy!",
+        "Timur: But I'll never get used to the traffic here.",
+        "Sam: And living alone?",
+        "Timur: I'm getting used to it. It took me a while to get used to cooking for myself.",
+        "Madina (joining): Try night shifts! I'm used to sleeping four hours now."
+      ],
+      "context_ru": "Тимур рассказывает Сэму и Мадине, как привыкает к жизни в Алматы.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "Almaty traffic after Astana",
+      "an Astana winter",
+      "a doctor's night shifts"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "I'm thinking about [doing a master's]",
+        "from_lesson": "UIL_IN_00_02"
+      },
+      {
+        "chunk_en": "I enjoy [shopping online]",
+        "from_lesson": "UIL_PI_07_04"
+      },
+      {
+        "chunk_en": "I'm going to [move] [next month]",
+        "from_lesson": "UIL_IN_00_05"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about -ing forms and used to.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "В следующий раз — семейные разногласия: как спокойно поговорить.",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 18,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Main trap: three similar patterns. Write the contrast once if needed (used to do = past habit; be used to doing = normal for me; get used to doing = becoming normal). Repairs: 'I'm used to get up', 'I used to living', 'I'm use to'."
+    },
+    "lso_course": "intermediate",
+    "lso_module_title": {
+      "ru": "Три поколения",
+      "kk": "Үш буын"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_IN_01_05",
+    "lso_module": "IN-01",
+    "lso_lesson": "IN-01-05",
+    "level": "B1",
+    "lesson_number": 142,
+    "title_en": "Let's Talk About It Calmly",
+    "objective_ru": "Вы научитесь спокойно обсуждать разногласия: «I see where you're coming from, but…», «I didn't mean to upset you», «Let's talk about it calmly» — и говорить об отношениях: get on with, look up to, fall out.",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "I get on well with [my sister]",
+        "slot_values": [
+          "my sister",
+          "my parents",
+          "my flatmate",
+          "my grandmother"
+        ],
+        "l1_interference": {
+          "ru": "'I get well with' / 'We have good relations' — get on (well) with.",
+          "kk": "'Әпкеммен тіл табысамын' -> 'I find language with'. Model: I get on well with my sister."
+        }
+      },
+      {
+        "chunk_en": "I really look up to [my grandmother]",
+        "slot_values": [
+          "my grandmother",
+          "my dad",
+          "my teacher",
+          "my older brother"
+        ],
+        "semantic_note": "look up to = respect and admire."
+      },
+      {
+        "chunk_en": "We fell out over [something silly]",
+        "slot_values": [
+          "something silly",
+          "money",
+          "the wedding plans",
+          "housework"
+        ]
+      },
+      {
+        "chunk_en": "I see where you're coming from, but [I don't agree]",
+        "slot_values": [
+          "I don't agree",
+          "it's my decision",
+          "it's too expensive"
+        ],
+        "semantic_note": "Polite disagreement (B1 level of 'I see your point, but…')."
+      },
+      {
+        "chunk_en": "I didn't mean to [upset you]",
+        "slot_values": [
+          "upset you",
+          "shout",
+          "sound rude",
+          "make you angry"
+        ],
+        "l1_interference": {
+          "ru": "'I didn't want to upset you' is OK; 'I didn't mean upset you' — mean TO."
+        }
+      },
+      {
+        "chunk_en": "Let's talk about it calmly",
+        "semantic_note": "Also: Can we find a compromise?"
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "an argument"
+      },
+      {
+        "chunk_en": "accusing"
+      },
+      {
+        "chunk_en": "defensive"
+      },
+      {
+        "chunk_en": "make up"
+      },
+      {
+        "chunk_en": "a compromise"
+      },
+      {
+        "chunk_en": "a generation gap"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "family",
+        "siblings"
+      ],
+      "fallback": {
+        "family": "Timur and Saule's wedding argument",
+        "siblings": "a small disagreement between friends"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "A small family disagreement (wedding plans, housework, money for a trip, screen time) as a role-play: the student and Assel take opposite sides and find a compromise calmly. Then the student talks about who they get on with and look up to. Keep the conflict small and invented; never judge the student's real relatives. Family talk stays light: Assel never takes sides about the student's real relatives and gives no advice on serious family or legal problems. If the student mentions violence, danger or real distress at home, follow rule 3a (danger -> 112). Talking about relatives who have died is normal; respond warmly and don't push for details."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Saule: Timur, three hundred guests is normal for a wedding! All our relatives must come.",
+        "Timur: Mum, I see where you're coming from, but it's too expensive.",
+        "Saule: So you don't want your aunts there?",
+        "Timur: I didn't mean to upset you. Let's talk about it calmly.",
+        "Saule: …All right. A hundred and fifty?",
+        "Timur (to Sam later): We fell out over something silly. But I get on well with Mum — I really look up to her."
+      ],
+      "context_ru": "Тимур и мама спорят о свадьбе: сколько гостей приглашать.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "how many guests to invite to a wedding",
+      "aunts and cousins at a toi",
+      "a compromise with parents"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "I [disagree] with you",
+        "from_lesson": "UIL_PI_03_04"
+      },
+      {
+        "chunk_en": "I see your point, but [it's too expensive]",
+        "from_lesson": "UIL_PI_04_05"
+      },
+      {
+        "chunk_en": "That's [unfair]!",
+        "from_lesson": "UIL_IN_00_03"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about polite phrases and phrasal verbs.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "Последний урок блока — сообщение бабушке: всё, что вы выучили, в одном письме.",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 18,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Family talk stays light: Assel never takes sides about the student's real relatives and gives no advice on serious family or legal problems. If the student mentions violence, danger or real distress at home, follow rule 3a (danger -> 112). Talking about relatives who have died is normal; respond warmly and don't push for details. Role-play lesson: Assel plays the other side firmly but kindly (R10 during the role-play), then reviews at most 4 errors. Repairs: 'get well with', 'look up at', 'I didn't mean upset', 'We have good relations'."
+    },
+    "lso_course": "intermediate",
+    "lso_module_title": {
+      "ru": "Три поколения",
+      "kk": "Үш буын"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_IN_01_06",
+    "lso_module": "IN-01",
+    "lso_lesson": "IN-01-06",
+    "level": "B1",
+    "lesson_number": 143,
+    "title_en": "A Message to Grandma",
+    "objective_ru": "Повторение блока и письмо: вы пишете тёплое сообщение бабушке (или другому старшему родственнику) — извиниться, рассказать новости, вспомнить прошлое и поделиться, к чему привыкаете.",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "Sorry I couldn't make it to [your birthday]",
+        "slot_values": [
+          "your birthday",
+          "the party",
+          "dinner on Sunday"
+        ],
+        "semantic_note": "make it = manage to come."
+      },
+      {
+        "chunk_en": "I was [working] when you called",
+        "slot_values": [
+          "working",
+          "driving",
+          "in a meeting",
+          "on a night shift"
+        ],
+        "semantic_note": "Review of lesson 2."
+      },
+      {
+        "chunk_en": "I still remember how you used to [tell us stories]",
+        "slot_values": [
+          "tell us stories",
+          "make baursaks for us",
+          "take us to the river"
+        ],
+        "semantic_note": "Review of lesson 3."
+      },
+      {
+        "chunk_en": "I'm slowly getting used to [living in the city]",
+        "slot_values": [
+          "living in the city",
+          "my new job",
+          "the early mornings"
+        ],
+        "semantic_note": "Review of lesson 4."
+      },
+      {
+        "chunk_en": "Can't wait to see you!",
+        "semantic_note": "Informal message ending; also: Lots of love, Take care."
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "Lots of love"
+      },
+      {
+        "chunk_en": "Take care"
+      },
+      {
+        "chunk_en": "Give my love to…"
+      },
+      {
+        "chunk_en": "I miss you"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "family",
+        "family_members"
+      ],
+      "fallback": {
+        "family": "Timur's message to Grandma Gulnar",
+        "family_members": "a message to an older relative"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "Writing lesson: the student writes an informal message (8–12 sentences) to a grandparent or another older person they love (or to Grandma Gulnar): an apology for missing something, news, a memory with 'used to', a change they're getting used to, a warm ending. Assel reads it as the grandparent would, replies warmly, then gives at most 3 corrections; the student writes the final version. No real addresses or phone numbers. Family talk stays light: Assel never takes sides about the student's real relatives and gives no advice on serious family or legal problems. If the student mentions violence, danger or real distress at home, follow rule 3a (danger -> 112). Talking about relatives who have died is normal; respond warmly and don't push for details."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Timur (writing): Hi Әже! Sorry I couldn't make it to your birthday — I had a work trip.",
+        "Timur: I was in a meeting when you called, so I didn't answer. Sorry!",
+        "Timur: I still remember how you used to tell us stories in the summer kitchen.",
+        "Timur: I'm slowly getting used to living in Almaty — the traffic is terrible, but the mountains are beautiful.",
+        "Timur: Can't wait to see you at New Year! Lots of love, Timur"
+      ],
+      "context_ru": "Тимур пропустил день рождения бабушки (опоздал — см. урок 2) и пишет ей тёплое сообщение.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "a message to a grandmother in Shymkent",
+      "a summer kitchen in the village",
+      "New Year with the family"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "She was born in [1952] in [a village near Shymkent]",
+        "from_lesson": "UIL_IN_01_01"
+      },
+      {
+        "chunk_en": "By the time Timur arrived, we had already [eaten the beshbarmak]",
+        "from_lesson": "UIL_IN_01_02"
+      },
+      {
+        "chunk_en": "There used to be [a cinema] here",
+        "from_lesson": "UIL_IN_01_03"
+      },
+      {
+        "chunk_en": "I'll never get used to [the traffic]",
+        "from_lesson": "UIL_IN_01_04"
+      },
+      {
+        "chunk_en": "I really look up to [my grandmother]",
+        "from_lesson": "UIL_IN_01_05"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use the student's top weak areas from this block.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "Блок «Три поколения» закончен! Дальше — «Свободное время»: «I've been learning English for two years».",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 18,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "Review and writing lesson: no new grammar. INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Family talk stays light: Assel never takes sides about the student's real relatives and gives no advice on serious family or legal problems. If the student mentions violence, danger or real distress at home, follow rule 3a (danger -> 112). Talking about relatives who have died is normal; respond warmly and don't push for details. If the student writes to a relative who has died, accept it warmly as a 'letter to remember' and never correct the feelings — only the language, gently. Collect 2–3 repeated errors for closing_memory."
+    },
+    "lso_course": "intermediate",
+    "lso_module_title": {
+      "ru": "Три поколения",
+      "kk": "Үш буын"
     }
   }
 ],

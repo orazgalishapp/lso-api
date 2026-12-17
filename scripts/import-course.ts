@@ -67,6 +67,7 @@ const COURSES: Array<{ id: string; dir: string; prefix: string; title: Text; mod
     title: { ru: 'Intermediate (B1 → B1+)', kk: 'Intermediate (B1 → B1+)' },
     modules: {
       'IN-00': { ru: 'Новая глава', kk: 'Жаңа тарау' },
+      'IN-01': { ru: 'Три поколения', kk: 'Үш буын' },
     },
   },
 ];
