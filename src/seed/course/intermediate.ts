@@ -41,6 +41,10 @@ export const COURSE: CourseSource = {
   "IN-06": {
     "ru": "Люди, которые вдохновляют",
     "kk": "Шабыттандыратын адамдар"
+  },
+  "IN-R3": {
+    "ru": "Повторение 3: блоки 5–6",
+    "kk": "3-қайталау: 5–6 блоктар"
   }
 },
   characters: [
@@ -8229,6 +8233,221 @@ export const COURSE: CourseSource = {
     "lso_module_title": {
       "ru": "Люди, которые вдохновляют",
       "kk": "Шабыттандыратын адамдар"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_IN_R3_01",
+    "lso_module": "IN-R3",
+    "lso_lesson": "IN-R3-01",
+    "level": "B1",
+    "lesson_number": 176,
+    "title_en": "Review 3: The Lost Episode",
+    "objective_ru": "Повторение блоков 5–6: пропала запись выпуска подкаста. Сначала выясните, что случилось и что надо было сделать, — потом запишите выпуск заново: расскажите о человеке, который вас вдохновляет.",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "Neither of [the laptops] [has the file]",
+        "slot_values": [
+          "the laptops",
+          "our phones",
+          "the memory cards",
+          "has the file",
+          "has a copy",
+          "was charged"
+        ],
+        "semantic_note": "Review of block 5 (lesson 165).",
+        "l1_interference": {
+          "ru": "'Neither of them doesn't have' — Neither of them has…"
+        }
+      },
+      {
+        "chunk_en": "Someone must have [deleted it by accident]",
+        "slot_values": [
+          "deleted it by accident",
+          "recorded over it",
+          "closed it without saving"
+        ],
+        "semantic_note": "Review of block 5 (lesson 166): must / can't / might have done.",
+        "l1_interference": {
+          "ru": "'must had deleted' / 'must have deleted' — must HAVE + V3.",
+          "kk": "'Біреу байқамай өшіріп тастаған болуы керек' -> 'someone must deleted'. Model: Someone must have deleted it."
+        }
+      },
+      {
+        "chunk_en": "We should have [saved a copy]",
+        "slot_values": [
+          "saved a copy",
+          "checked the battery",
+          "recorded on two phones"
+        ],
+        "semantic_note": "Review of block 5 (lesson 167).",
+        "l1_interference": {
+          "ru": "'We should saved' — should HAVE saved."
+        }
+      },
+      {
+        "chunk_en": "The person who [inspires me most] is [my grandfather]",
+        "slot_values": [
+          "inspires me most",
+          "I admire most",
+          "changed my life",
+          "my grandfather",
+          "my first coach",
+          "a neighbour"
+        ],
+        "semantic_note": "Review of block 6 (lesson 171).",
+        "l1_interference": {
+          "ru": "'The person which' — people: who."
+        }
+      },
+      {
+        "chunk_en": "[He], who [is 80], still [works in the garden every day]",
+        "slot_values": [
+          "He",
+          "She",
+          "My grandfather",
+          "is 80",
+          "never went to university",
+          "lives in a village",
+          "works in the garden every day",
+          "reads three books a month"
+        ],
+        "semantic_note": "Review of block 6 (lesson 172): extra information with commas, never 'that'."
+      },
+      {
+        "chunk_en": "What I admire most about him is his [patience]",
+        "slot_values": [
+          "patience",
+          "honesty",
+          "sense of humour",
+          "determination",
+          "generosity"
+        ],
+        "semantic_note": "Review of block 6 (lesson 170): noun after 'his / her'."
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "a recording"
+      },
+      {
+        "chunk_en": "a microphone"
+      },
+      {
+        "chunk_en": "a memory card"
+      },
+      {
+        "chunk_en": "Let's start again"
+      },
+      {
+        "chunk_en": "We're recording"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "family",
+        "family_members",
+        "work"
+      ],
+      "fallback": {
+        "family": "the person who inspires the student",
+        "family_members": "an older relative the student admires",
+        "work": "a colleague the student respects"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "Two parts. 1) A small tech mystery: the recording of the student's podcast interview has disappeared; Assel (Aliya) gives clues and the student works out what must / can't / might have happened and what they should have done. 2) The interview again: the student talks about a person who inspires them (family, teacher, coach, neighbour) — who they are, extra facts with commas, what they admire most, phrasal verbs (take after, stand up for, came up with). At the end the student asks Aliya 2 questions. Tech: no passwords or codes. People: no invented facts about real famous people; neutral about politicians; the student's own heroes are welcome."
+    },
+    "lso_story": {
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ],
+      "episode_en": [
+        "Aliya: Disaster! Yesterday's episode has gone. Neither of the laptops has the file.",
+        "Madina: Someone must have deleted it by accident. It can't have been me — I wasn't there!",
+        "Aliya: We should have saved a copy. OK — let's record it again. Dana, ready?",
+        "Dana: Sure. The person who inspires me most is my grandmother.",
+        "Dana: Gulnar, who is 72, has just started a cooking blog.",
+        "Dana: What I admire most about her is her determination — I think I take after her!"
+      ],
+      "context_ru": "Пропала запись выпуска подкаста Алии «Люди, которые нас вдохновляют»; приходится записывать заново."
+    },
+    "lso_examples_kz": [
+      "a student podcast recorded in a dormitory",
+      "a lost recording",
+      "a 72-year-old grandmother with a blog"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "My [laptop] keeps [crashing]",
+        "from_lesson": "UIL_IN_05_01"
+      },
+      {
+        "chunk_en": "Every [student] has [a laptop] now",
+        "from_lesson": "UIL_IN_05_02"
+      },
+      {
+        "chunk_en": "I'm having trouble with [my internet]",
+        "from_lesson": "UIL_IN_05_05"
+      },
+      {
+        "chunk_en": "She's very [determined]",
+        "from_lesson": "UIL_IN_06_01"
+      },
+      {
+        "chunk_en": "It's the [school] where [my mum works]",
+        "from_lesson": "UIL_IN_06_02"
+      },
+      {
+        "chunk_en": "[Aliya] came up with [the idea for the podcast]",
+        "from_lesson": "UIL_IN_06_04"
+      },
+      {
+        "chunk_en": "I take your point, but [I'd still choose the doctor]",
+        "from_lesson": "UIL_IN_06_05"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 5,
+      "max_items": 3,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "This is a review lesson: the student's top weak areas from blocks 5–6 (computer verbs and keeps + -ing, every / each / both / either / neither / none of, must / can't / might have done, should / could / needn't have done, polite requests to support, character nouns and adjectives, defining and non-defining relative clauses, phrasal verbs about people, agreeing and disagreeing) come first.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "Дальше — блок «Искусство вокруг нас»: пассив во всех временах, «I had my hair cut» и айтыс.",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 15,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "Review lesson for blocks 5–6: no new grammar. INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Work mostly in simulation: keep the flow (R10) in both parts and review at most 4 distinct errors at the end (R11 T2) — the most important ones; put the rest into closing_memory, never a longer list. Priority traps: 'must had / should saved', 'neither … doesn't', 'every students', 'the person which', 'that' in non-defining clauses, 'who's' for whose. Tech: never ask for or repeat passwords or codes. People: no invented facts about real famous people; neutral about politicians and religious leaders. Prioritise the student's own repeated errors over the checklist order. Collect 2–3 errors for closing_memory."
+    },
+    "lso_course": "intermediate",
+    "lso_module_title": {
+      "ru": "Повторение 3: блоки 5–6",
+      "kk": "3-қайталау: 5–6 блоктар"
     }
   }
 ],
