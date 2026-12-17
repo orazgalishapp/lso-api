@@ -57,6 +57,14 @@ export const COURSE: CourseSource = {
   "PI-R3": {
     "ru": "Повторение 3: блоки 5–6",
     "kk": "3-қайталау: 5–6 блоктар"
+  },
+  "PI-R4": {
+    "ru": "Повторение 4: блоки 7–9",
+    "kk": "4-қайталау: 7–9 блоктар"
+  },
+  "PI-R5": {
+    "ru": "Повторение 5: итог уровня",
+    "kk": "5-қайталау: деңгей қорытындысы"
   }
 },
   characters: [
@@ -11488,6 +11496,429 @@ export const COURSE: CourseSource = {
     "lso_module_title": {
       "ru": "Изобретения и гаджеты",
       "kk": "Өнертабыстар мен гаджеттер"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_PI_R4_01",
+    "lso_module": "PI-R4",
+    "lso_lesson": "PI-R4-01",
+    "level": "A2",
+    "lesson_number": 130,
+    "title_en": "Review 4: The Lost Phone",
+    "objective_ru": "Повторение блоков 7–9: вы нашли в кафе чужой телефон — описать его, рассказать, что сказала хозяйка, о чём попросила, и что бы вы сделали на её месте.",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "I found [a phone] — it was left [on a table]",
+        "slot_values": [
+          "a phone",
+          "a wallet",
+          "a bag",
+          "on a table",
+          "on the bus",
+          "in the park"
+        ],
+        "semantic_note": "Review of block 9 (lesson 125): past passive.",
+        "l1_interference": {
+          "ru": "'it was leave' / 'it was forgotten from someone' — was + 3rd form: was left.",
+          "kk": "'Үстелде қалып қойған' -> 'it was leave'. Model: it was left on a table."
+        }
+      },
+      {
+        "chunk_en": "It's made of [metal] and it's got [a red case]",
+        "slot_values": [
+          "metal",
+          "leather",
+          "plastic",
+          "a red case",
+          "a sticker on the back",
+          "a cracked screen"
+        ],
+        "semantic_note": "Review of block 9 (lesson 124)."
+      },
+      {
+        "chunk_en": "The owner said (that) she had [left it there in the morning]",
+        "slot_values": [
+          "left it there in the morning",
+          "looked everywhere",
+          "lost it on the way to work"
+        ],
+        "semantic_note": "Review of block 8 (lesson 119).",
+        "l1_interference": {
+          "ru": "'She said me…' / 'she said she has left' — she said she HAD left."
+        }
+      },
+      {
+        "chunk_en": "She asked me to [bring it to the café]",
+        "slot_values": [
+          "bring it to the café",
+          "wait for her",
+          "call her friend",
+          "give it to the manager"
+        ],
+        "semantic_note": "Review of block 8 (lesson 121)."
+      },
+      {
+        "chunk_en": "I decided to [give it to the manager]",
+        "slot_values": [
+          "give it to the manager",
+          "wait for the owner",
+          "wait an hour"
+        ],
+        "semantic_note": "Review of block 7 (lesson 115): verb + to / -ing."
+      },
+      {
+        "chunk_en": "If I lost my phone, I'd [be really worried]",
+        "slot_values": [
+          "be really worried",
+          "go back to the café",
+          "call my bank",
+          "borrow my friend's phone"
+        ],
+        "semantic_note": "Review of block 7 (lesson 116).",
+        "l1_interference": {
+          "ru": "'If I would lose…' — If I lost…, I'd…"
+        }
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "lost property"
+      },
+      {
+        "chunk_en": "the owner"
+      },
+      {
+        "chunk_en": "a lock screen"
+      },
+      {
+        "chunk_en": "grateful"
+      },
+      {
+        "chunk_en": "a reward"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "habits",
+        "city"
+      ],
+      "fallback": {
+        "habits": "Madina's story about the found phone",
+        "city": "a café in the student's city"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "A found phone (or wallet) in a café: the student describes it, tells what the owner said on the phone and asked them to do, what they decided, and what they would do if they lost theirs. Assel plays the café manager, then the owner who calls. Never suggest unlocking the phone or reading private messages; the right thing is to give it to the manager or the owner. If the student mentions their own real loss or theft that upsets them, follow rule 3a."
+    },
+    "lso_story": {
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ],
+      "episode_en": [
+        "Madina: Aliya, look — I found a phone. It was left on a table in the café.",
+        "Aliya: What does it look like?",
+        "Madina: It's made of metal and it's got a red case. Then it rang — it was the owner!",
+        "Aliya: What did she say?",
+        "Madina: She said she had left it there in the morning. She asked me to bring it to the café at six.",
+        "Aliya: And?",
+        "Madina: I decided to give it to the manager — and wait. If I lost my phone, I'd be really worried!",
+        "Aliya: Another story for the newspaper!"
+      ],
+      "context_ru": "Мадина нашла в кафе чужой телефон, и тут позвонила хозяйка."
+    },
+    "lso_examples_kz": [
+      "a phone left in a café in Almaty",
+      "a call from the owner",
+      "the café manager's lost property box"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "Can I borrow [five thousand tenge]?",
+        "from_lesson": "UIL_PI_07_01"
+      },
+      {
+        "chunk_en": "I enjoy [shopping online]",
+        "from_lesson": "UIL_PI_07_04"
+      },
+      {
+        "chunk_en": "If I had [more money], I'd [travel more]",
+        "from_lesson": "UIL_PI_07_05"
+      },
+      {
+        "chunk_en": "It was [careless] of me to [leave it there]",
+        "from_lesson": "UIL_PI_08_01"
+      },
+      {
+        "chunk_en": "Tell me [what happened]",
+        "from_lesson": "UIL_PI_08_03"
+      },
+      {
+        "chunk_en": "What's it used for?",
+        "from_lesson": "UIL_PI_09_01"
+      },
+      {
+        "chunk_en": "There's a problem with [my laptop]",
+        "from_lesson": "UIL_PI_09_05"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 5,
+      "max_items": 3,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "This is a review lesson: the student's top weak areas from blocks 7–9 (money words, borrow / lend, past perfect, verb + to / -ing, second conditional, reported speech, say / tell, passive, verb + preposition, polite complaints) come first.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "Дальше — последнее повторение уровня: «Then and Now» — каким был ваш английский год назад и каким стал.",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 15,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "Review lesson for blocks 7–9: no new grammar. PRE-INTERMEDIATE: the student already knows Elementary grammar (present simple/continuous, past simple, present perfect with just/already/yet, going to, will, should). Contractions (I'm, don't, she's) are normal and correct. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3). If the student is new (no history), the episode explains who the characters are — never assume they know them. Work mostly in simulation (the café and the owner's call): keep the flow (R10) and review at most 4 distinct errors after it (R11 T2) — the most important ones; put the rest into closing_memory, never a longer list. Priority traps: would after if, said vs told, reported tense, was + 3rd form, enjoy + -ing. Prioritise the student's own repeated errors over the checklist order. Collect 2–3 errors for closing_memory."
+    },
+    "lso_course": "pre-intermediate",
+    "lso_module_title": {
+      "ru": "Повторение 4: блоки 7–9",
+      "kk": "4-қайталау: 7–9 блоктар"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_PI_R5_01",
+    "lso_module": "PI-R5",
+    "lso_lesson": "PI-R5-01",
+    "level": "A2",
+    "lesson_number": 131,
+    "title_en": "Review 5: Then and Now",
+    "objective_ru": "Итог уровня Pre-Intermediate: вы рассказываете, каким был ваш английский в начале и каким стал, что вы умеете теперь, что сказал вам учитель, и какие у вас планы и мечты.",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "When I started, I couldn't [understand films]",
+        "slot_values": [
+          "understand films",
+          "speak on the phone",
+          "write an email",
+          "talk to tourists"
+        ],
+        "semantic_note": "Past simple and could (blocks 0–2).",
+        "l1_interference": {
+          "ru": "'I can't understand' about the past — couldn't."
+        }
+      },
+      {
+        "chunk_en": "I've learned [a lot] this year",
+        "slot_values": [
+          "a lot",
+          "many new words",
+          "how to tell a story",
+          "to speak without fear"
+        ],
+        "semantic_note": "Present perfect (block 6).",
+        "l1_interference": {
+          "ru": "'I learned a lot this year' is OK too; 'I have learn' — have + 3rd form."
+        }
+      },
+      {
+        "chunk_en": "Now I'm much [more confident] than [last year]",
+        "slot_values": [
+          "more confident",
+          "faster",
+          "better at listening",
+          "last year",
+          "before"
+        ],
+        "semantic_note": "Comparatives with much (block 4).",
+        "l1_interference": {
+          "ru": "'more better', 'much more confident then' — than (не then)."
+        }
+      },
+      {
+        "chunk_en": "My teacher told me (that) my [speaking] had improved",
+        "slot_values": [
+          "speaking",
+          "grammar",
+          "listening",
+          "writing"
+        ],
+        "semantic_note": "Reported speech (block 8)."
+      },
+      {
+        "chunk_en": "If I keep practising, I'll [pass the exam]",
+        "slot_values": [
+          "pass the exam",
+          "get a better job",
+          "travel alone",
+          "start Intermediate"
+        ],
+        "semantic_note": "First conditional — real plan (block 5).",
+        "l1_interference": {
+          "ru": "'If I will keep' — present after if."
+        }
+      },
+      {
+        "chunk_en": "If I had more time, I'd [watch films without subtitles]",
+        "slot_values": [
+          "watch films without subtitles",
+          "read books in English",
+          "join an English club",
+          "practise every day"
+        ],
+        "semantic_note": "Second conditional — imagined (block 7)."
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "confident"
+      },
+      {
+        "chunk_en": "improve"
+      },
+      {
+        "chunk_en": "progress"
+      },
+      {
+        "chunk_en": "a goal"
+      },
+      {
+        "chunk_en": "subtitles"
+      },
+      {
+        "chunk_en": "the next level"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "languages",
+        "interests",
+        "work"
+      ],
+      "fallback": {
+        "languages": "Dana's year in English",
+        "interests": "plans with English",
+        "work": "how English helps at work or study"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "End-of-level talk: the student tells their own English story — then and now, what they can do now, what someone told them about their progress, real plans (if…, I'll…) and dreams (if…, I'd…). Assel interviews them warmly like a friend; this is a celebration, not an exam. Praise real progress concretely; never compare the student with other students. Use the student's real history from recent_progress where available."
+    },
+    "lso_story": {
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ],
+      "episode_en": [
+        "Madina: Welcome home, Dana! How was Manchester?",
+        "Dana: Amazing. When I started, I couldn't understand Ellie at all — she spoke so fast!",
+        "Dana: But I've learned a lot this year. Now I'm much more confident than last year.",
+        "Timur: Your English teacher in Manchester said something, right?",
+        "Dana: She told me my speaking had improved a lot! If I keep practising, I'll pass my exam in June.",
+        "Sam: And then?",
+        "Dana: If I had more time, I'd watch films without subtitles every day. But first — Mum's beshbarmak!"
+      ],
+      "context_ru": "Дана вернулась из Манчестера; друзья и семья встречают её дома — и она рассказывает, как изменился её английский за год."
+    },
+    "lso_examples_kz": [
+      "a welcome-home dinner in Almaty",
+      "a year of learning English",
+      "an exam in June"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "I usually [work in the office]",
+        "from_lesson": "UIL_PI_00_01"
+      },
+      {
+        "chunk_en": "How did you feel?",
+        "from_lesson": "UIL_PI_01_01"
+      },
+      {
+        "chunk_en": "We were [walking] when [it started to rain]",
+        "from_lesson": "UIL_PI_02_03"
+      },
+      {
+        "chunk_en": "I'd rather watch [a comedy]",
+        "from_lesson": "UIL_PI_03_05"
+      },
+      {
+        "chunk_en": "In my opinion, [we should recycle more]",
+        "from_lesson": "UIL_PI_04_05"
+      },
+      {
+        "chunk_en": "Have you ever been to [England]?",
+        "from_lesson": "UIL_PI_06_02"
+      },
+      {
+        "chunk_en": "He said (that) he was [tired]",
+        "from_lesson": "UIL_PI_08_02"
+      },
+      {
+        "chunk_en": "[The app] was designed by [Timur's team]",
+        "from_lesson": "UIL_PI_09_02"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 5,
+      "max_items": 3,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "This is the final review of the level: the student's top repeated weak areas from the whole Pre-Intermediate course come first.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "Уровень Pre-Intermediate пройден — поздравляем! Следующий уровень, Intermediate (B1), готовится; а пока повторяйте темы, где были ошибки.",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 15,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "Final review of the whole Pre-Intermediate level: no new grammar. PRE-INTERMEDIATE: the student already knows Elementary grammar (present simple/continuous, past simple, present perfect with just/already/yet, going to, will, should). Contractions (I'm, don't, she's) are normal and correct. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3). If the student is new (no history), the episode explains who the characters are — never assume they know them. This is a celebration: Assel interviews the student about their year (R10 — no interruptions while they talk), then reviews at most 4 distinct errors (R11 T2) — the most important ones; put the rest into closing_memory, never a longer list. Mix tenses on purpose (past, present perfect, comparatives, both conditionals, reported speech) and praise concrete progress from recent_progress. Never compare the student with others. End warmly and name 2–3 things to keep practising."
+    },
+    "lso_course": "pre-intermediate",
+    "lso_module_title": {
+      "ru": "Повторение 5: итог уровня",
+      "kk": "5-қайталау: деңгей қорытындысы"
     }
   }
 ],
