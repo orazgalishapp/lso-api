@@ -29,6 +29,10 @@ export const COURSE: CourseSource = {
   "PI-R1": {
     "ru": "Повторение 1: блоки 0–2",
     "kk": "1-қайталау: 0–2 блоктар"
+  },
+  "PI-R2": {
+    "ru": "Повторение 2: блоки 3–4",
+    "kk": "2-қайталау: 3–4 блоктар"
   }
 },
   characters: [
@@ -3591,7 +3595,7 @@ export const COURSE: CourseSource = {
       "duration_min": 15,
       "audited_by_human": false,
       "authored_by": "UiLearn",
-      "notes": "Review lesson for blocks 0–2: no new grammar. PRE-INTERMEDIATE: the student already knows Elementary grammar (present simple/continuous, past simple, present perfect with just/already/yet, going to, will, should). Contractions (I'm, don't, she's) are normal and correct. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3). If the student is new (no history), the episode explains who the characters are — never assume they know them. Work mostly in simulation (the podcast): the student talks freely; Assel keeps the flow (R10) and reviews 3–4 distinct errors after it (R11 T2). Prioritise the student's own repeated errors from these blocks over the checklist order. Collect 2–3 errors for closing_memory."
+      "notes": "Review lesson for blocks 0–2: no new grammar. PRE-INTERMEDIATE: the student already knows Elementary grammar (present simple/continuous, past simple, present perfect with just/already/yet, going to, will, should). Contractions (I'm, don't, she's) are normal and correct. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3). If the student is new (no history), the episode explains who the characters are — never assume they know them. Work mostly in simulation (the podcast): the student talks freely; Assel keeps the flow (R10) and reviews at most 4 distinct errors after it (R11 T2) — the most important ones; put the rest into closing_memory, never a longer list. Prioritise the student's own repeated errors from these blocks over the checklist order. Collect 2–3 errors for closing_memory."
     },
     "lso_course": "pre-intermediate",
     "lso_module_title": {
@@ -5732,6 +5736,221 @@ export const COURSE: CourseSource = {
     "lso_module_title": {
       "ru": "Наша планета: Арал и Балхаш",
       "kk": "Біздің планета: Арал мен Балқаш"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_PI_R2_01",
+    "lso_module": "PI-R2",
+    "lso_lesson": "PI-R2-01",
+    "level": "A2",
+    "lesson_number": 98,
+    "title_en": "Review 2: The Cinema or the Lake?",
+    "objective_ru": "Повторение блоков 3–4: вы с другом выбираете, как провести субботу — кино или озеро: прогноз погоды, правила, сколько мест и времени, догадки и ваше мнение.",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "The forecast says it's going to be [boiling]",
+        "slot_values": [
+          "boiling",
+          "windy",
+          "rainy",
+          "sunny",
+          "freezing"
+        ],
+        "semantic_note": "Review of block 4 (lesson 92).",
+        "l1_interference": {
+          "ru": "'The forecast says it will boiling' — going to be + adjective.",
+          "kk": "'Болжам бойынша ыстық болады' -> 'it will hot'. Model: it's going to be boiling."
+        }
+      },
+      {
+        "chunk_en": "It's too [far] to [drive there and back in one day]",
+        "slot_values": [
+          "far",
+          "hot",
+          "late",
+          "expensive",
+          "drive there and back in one day",
+          "sit in the car",
+          "go now"
+        ],
+        "semantic_note": "Review of block 4 (lesson 94).",
+        "l1_interference": {
+          "ru": "'too much far' — too + adjective + to."
+        }
+      },
+      {
+        "chunk_en": "We don't have to [come back on Saturday]",
+        "slot_values": [
+          "come back on Saturday",
+          "buy tickets online",
+          "take food",
+          "leave early"
+        ],
+        "semantic_note": "Review of block 3 (lesson 88): not necessary.",
+        "l1_interference": {
+          "ru": "'We mustn't come back' (= нельзя!) — not necessary: don't have to."
+        }
+      },
+      {
+        "chunk_en": "There are only a few [seats] left, so we must [book today]",
+        "slot_values": [
+          "seats",
+          "tickets",
+          "rooms",
+          "book today",
+          "decide now",
+          "hurry"
+        ],
+        "semantic_note": "Review of block 3 (lessons 87–88).",
+        "l1_interference": {
+          "ru": "'only a little seats' — countable: a few."
+        }
+      },
+      {
+        "chunk_en": "It must be [crowded] on Saturday",
+        "slot_values": [
+          "crowded",
+          "noisy",
+          "really busy",
+          "expensive"
+        ],
+        "semantic_note": "Review of block 4 (lesson 95): must = almost sure (a guess)."
+      },
+      {
+        "chunk_en": "In my opinion, [sci-fi films are a bit unrealistic]",
+        "slot_values": [
+          "sci-fi films are a bit unrealistic",
+          "the lake is much nicer than the cinema",
+          "the ending was unexpected",
+          "it's too hot to sit inside"
+        ],
+        "semantic_note": "Review of blocks 3–4 (lessons 89, 93, 96).",
+        "l1_interference": {
+          "ru": "'On my opinion', 'non-realistic' — In my opinion; un-realistic."
+        }
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "a day off"
+      },
+      {
+        "chunk_en": "there and back"
+      },
+      {
+        "chunk_en": "a compromise"
+      },
+      {
+        "chunk_en": "Let's toss a coin!"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "weekend",
+        "interests",
+        "city"
+      ],
+      "fallback": {
+        "weekend": "plan Timur and Erik's Saturday",
+        "interests": "choose between a film and a trip",
+        "city": "plan a free day in the student's city"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "Planning a free Saturday with a friend who wants something different: a film or a trip to a lake or the mountains near the student's city. Weather forecast, rules and tickets, how far and how long, guesses about crowds, opinions — and a final compromise. Assel plays the friend with the opposite wish. Never invent facts about real films or places; if the student names one, ask them."
+    },
+    "lso_story": {
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ],
+      "episode_en": [
+        "Erik: What do you fancy doing on Saturday — the cinema or the lake?",
+        "Timur: The forecast says it's going to be boiling. I'd rather go to the lake.",
+        "Erik: But it's too far to drive there and back in one day.",
+        "Timur: We don't have to come back on Saturday — we can camp!",
+        "Erik: It must be crowded on Saturday, though. And the new sci-fi film? There are only a few seats left, so we must book today.",
+        "Timur: In my opinion, sci-fi films are a bit unrealistic. Lake!",
+        "Erik: You must be joking — you loved the last one!"
+      ],
+      "context_ru": "Тимур приехал в Алматы, и они с Еріком решают, как провести жаркую субботу: кино или озеро в горах."
+    },
+    "lso_examples_kz": [
+      "a hot Saturday in Almaty",
+      "a lake in the mountains near the city",
+      "the last seats for a new film"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "How many [episodes] are there?",
+        "from_lesson": "UIL_PI_03_02"
+      },
+      {
+        "chunk_en": "You mustn't [talk during the film]",
+        "from_lesson": "UIL_PI_03_03"
+      },
+      {
+        "chunk_en": "I [disagree] with you",
+        "from_lesson": "UIL_PI_03_04"
+      },
+      {
+        "chunk_en": "What do you fancy watching?",
+        "from_lesson": "UIL_PI_03_05"
+      },
+      {
+        "chunk_en": "[Astana] is much [colder] than [Almaty]",
+        "from_lesson": "UIL_PI_04_02"
+      },
+      {
+        "chunk_en": "The water isn't [warm] enough",
+        "from_lesson": "UIL_PI_04_03"
+      },
+      {
+        "chunk_en": "It can't be [true]",
+        "from_lesson": "UIL_PI_04_04"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 5,
+      "max_items": 3,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "This is a review lesson: the student's top weak areas from blocks 3–4 (a few / a little / much / many, must / mustn't / don't have to, un- / dis- adjectives, I'd rather, weather, comparatives with much, too / enough, must / can't for guesses, opinions) come first.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "Дальше — блок «Мечты и профессии»: прогнозы с will и going to, «If I get the job, I'll…».",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 15,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "Review lesson for blocks 3–4: no new grammar. PRE-INTERMEDIATE: the student already knows Elementary grammar (present simple/continuous, past simple, present perfect with just/already/yet, going to, will, should). Contractions (I'm, don't, she's) are normal and correct. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3). If the student is new (no history), the episode explains who the characters are — never assume they know them. Work mostly in simulation (the Saturday plan): Assel plays the friend who wants the opposite, so the student must argue, compare and suggest; keep the flow (R10) and review at most 4 distinct errors after it (R11 T2) — the most important ones; put the rest into closing_memory, never a longer list. Priority traps: mustn't vs don't have to, must (guess) vs can't, too/enough word order, much + comparative. Prioritise the student's own repeated errors over the checklist order. Collect 2–3 errors for closing_memory."
+    },
+    "lso_course": "pre-intermediate",
+    "lso_module_title": {
+      "ru": "Повторение 2: блоки 3–4",
+      "kk": "2-қайталау: 3–4 блоктар"
     }
   }
 ],
