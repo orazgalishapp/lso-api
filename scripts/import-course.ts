@@ -60,6 +60,15 @@ const COURSES: Array<{ id: string; dir: string; prefix: string; title: Text; mod
       'PI-R5': { ru: 'Повторение 5: итог уровня', kk: '5-қайталау: деңгей қорытындысы' },
     },
   },
+  {
+    id: 'intermediate',
+    dir: 'Intermediate',
+    prefix: 'IN',
+    title: { ru: 'Intermediate (B1 → B1+)', kk: 'Intermediate (B1 → B1+)' },
+    modules: {
+      'IN-00': { ru: 'Новая глава', kk: 'Жаңа тарау' },
+    },
+  },
 ];
 
 const all: Array<{ lso_lesson: string; lesson_number: number }> = [];

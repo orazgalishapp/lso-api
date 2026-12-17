@@ -151,15 +151,17 @@ describe('platform course', () => {
 
   it('levels: picked by the student\'s level, by progress (next level once all done), or by the student\'s choice', async () => {
     const levels = new Set((await t.db.select({ c: courseLessons.course }).from(courseLessons)).map((r) => r.c));
-    expect([...levels].sort()).toEqual(['elementary', 'pre-intermediate']);
+    expect([...levels].sort()).toEqual(['elementary', 'intermediate', 'pre-intermediate']);
     const pi = (await t.db.select().from(courseLessons).where(eq(courseLessons.course, 'pre-intermediate'))).map((l) => l.position);
     expect(Math.min(...pi)).toBe(67); // lesson numbers run on after Elementary (Асель's language milestones)
+    const inter = (await t.db.select().from(courseLessons).where(eq(courseLessons.course, 'intermediate'))).map((l) => l.position);
+    expect(Math.min(...inter)).toBe(Math.max(...pi) + 1); // … and after Pre-Intermediate
 
     const a = await person();
     const me = await a.get('/v1/course/me');
     expectContract(me, 'get', '/v1/course/me');
     expect(me.body.course).toEqual({ id: 'elementary', chosen: false });
-    expect(me.body.courses.map((c: { id: string }) => c.id)).toEqual(['elementary', 'pre-intermediate']);
+    expect(me.body.courses.map((c: { id: string }) => c.id)).toEqual(['elementary', 'pre-intermediate', 'intermediate']);
     expect(me.body.next.lesson.id).toBe('EL-00-01');
 
     // A2 by the level test → Pre-Intermediate from its first lesson.
