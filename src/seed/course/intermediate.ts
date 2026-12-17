@@ -33,6 +33,10 @@ export const COURSE: CourseSource = {
   "IN-R2": {
     "ru": "Повторение 2: блоки 3–4",
     "kk": "2-қайталау: 3–4 блоктар"
+  },
+  "IN-05": {
+    "ru": "Технологии",
+    "kk": "Технологиялар"
   }
 },
   characters: [
@@ -6038,7 +6042,7 @@ export const COURSE: CourseSource = {
       "relevance_rule": "This is a review lesson: the student's top weak areas from blocks 3–4 (injuries and symptoms, will / might / may / could and will be able to, first conditional, I've had … since, future continuous and future perfect, numbers and fractions, homes and floors, comparatives with far / much / the more…, adjective + preposition, second conditional, I wish / If only) come first.",
       "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
     },
-    "preview_next_ru": "Дальше — блок «Технологии»: пассив во всех временах, «have something done» и гаджеты.",
+    "preview_next_ru": "Дальше — блок «Технологии»: every, both, neither и «It must have been the update».",
     "preview_next_kk": null,
     "metadata": {
       "duration_min": 15,
@@ -6050,6 +6054,1069 @@ export const COURSE: CourseSource = {
     "lso_module_title": {
       "ru": "Повторение 2: блоки 3–4",
       "kk": "2-қайталау: 3–4 блоктар"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_IN_05_01",
+    "lso_module": "IN-05",
+    "lso_lesson": "IN-05-01",
+    "level": "B1",
+    "lesson_number": 164,
+    "title_en": "It Keeps Crashing",
+    "objective_ru": "Вы научитесь говорить о технике и проблемах с ней: «My laptop keeps crashing», «I've run out of storage», «Have you backed it up?», «Try logging out and in again».",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "My [laptop] keeps [crashing]",
+        "slot_values": [
+          "laptop",
+          "phone",
+          "the app",
+          "crashing",
+          "freezing",
+          "switching itself off"
+        ],
+        "l1_interference": {
+          "ru": "'My laptop always crashes now' is OK; for an annoying repeated problem: keeps + -ing.",
+          "kk": "'Ноутбугім қатып қала береді' -> 'my laptop keeps freeze'. Model: My laptop keeps freezing."
+        }
+      },
+      {
+        "chunk_en": "I've run out of [storage]",
+        "slot_values": [
+          "storage",
+          "battery",
+          "data",
+          "space"
+        ],
+        "l1_interference": {
+          "ru": "'The memory is finished' — I've run out of storage / space."
+        }
+      },
+      {
+        "chunk_en": "Have you [backed up] [your photos]?",
+        "slot_values": [
+          "backed up",
+          "updated",
+          "deleted",
+          "uploaded",
+          "your photos",
+          "the app",
+          "your files"
+        ]
+      },
+      {
+        "chunk_en": "Try [logging out] and [in] again",
+        "slot_values": [
+          "logging out",
+          "switching it off",
+          "in",
+          "on"
+        ],
+        "semantic_note": "Computer verbs: log in / out, switch on / off, download, upload, scroll, swipe, charge, install."
+      },
+      {
+        "chunk_en": "I [downloaded] [an app] to [edit photos]",
+        "slot_values": [
+          "downloaded",
+          "installed",
+          "an app",
+          "a program",
+          "edit photos",
+          "learn words",
+          "pay bills"
+        ]
+      },
+      {
+        "chunk_en": "The screen [is cracked]",
+        "slot_values": [
+          "is cracked",
+          "has gone black",
+          "won't turn on",
+          "is frozen"
+        ],
+        "semantic_note": "won't = refuses to (for machines)."
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "a charger"
+      },
+      {
+        "chunk_en": "a cable"
+      },
+      {
+        "chunk_en": "Wi-Fi"
+      },
+      {
+        "chunk_en": "a password"
+      },
+      {
+        "chunk_en": "a notification"
+      },
+      {
+        "chunk_en": "an update"
+      },
+      {
+        "chunk_en": "a cloud"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "habits",
+        "work",
+        "interests"
+      ],
+      "fallback": {
+        "habits": "Grandma Gulnar's new smartphone",
+        "work": "tech problems at work",
+        "interests": "the student's favourite apps"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "Everyday tech: the student talks about their devices, favourite apps and real (or invented) tech problems; Assel plays a friend who is bad with technology and needs help (Grandma Gulnar or Saule). No passwords or codes are needed — say 'my password' without the password. Tech safety: never ask for or repeat passwords, PIN codes, SMS codes or card numbers; if the student types one, tell them not to share it and never store it in closing_memory. Real support never asks for codes — if the student describes such a call or message, say it may be a scam and suggest calling the bank or company on the official number (rule 3a if money is already lost). No brand or shopping advice, no risky repair advice (opening batteries, electrics); never invent facts about real companies or products."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Gulnar (voice message): Timur, my phone keeps freezing! And it says I've run out of storage.",
+        "Timur: Әже, have you backed up your photos?",
+        "Gulnar: Backed up? I've got three thousand photos of my grandchildren!",
+        "Timur: OK — try switching it off and on again first.",
+        "Gulnar: The screen has gone black!",
+        "Timur: That means it's switching off, Әже. Wait a minute…",
+        "Gulnar: …It's working! You're a genius."
+      ],
+      "context_ru": "Бабушка Гульнар осваивает смартфон, а Тимур помогает по голосовым сообщениям.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "a grandmother with three thousand photos",
+      "voice messages between Shymkent and Almaty",
+      "an IT team lead as family tech support"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "[Our school] was built in [the 1970s]",
+        "from_lesson": "UIL_PI_09_02"
+      },
+      {
+        "chunk_en": "My [back] is killing me!",
+        "from_lesson": "UIL_IN_03_01"
+      },
+      {
+        "chunk_en": "I wish I could [cook like my mum]",
+        "from_lesson": "UIL_IN_04_05"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about phrasal verbs and present perfect.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "В следующий раз — every, each, both, neither: сравниваем телефоны.",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 18,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Tech safety: never ask for or repeat passwords, PIN codes, SMS codes or card numbers; if the student types one, tell them not to share it and never store it in closing_memory. Real support never asks for codes — if the student describes such a call or message, say it may be a scam and suggest calling the bank or company on the official number (rule 3a if money is already lost). No brand or shopping advice, no risky repair advice (opening batteries, electrics); never invent facts about real companies or products. Repairs: 'keeps freeze', 'the memory is finished', 'switch off it' (switch it off), 'I loaded the app' (downloaded)."
+    },
+    "lso_course": "intermediate",
+    "lso_module_title": {
+      "ru": "Технологии",
+      "kk": "Технологиялар"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_IN_05_02",
+    "lso_module": "IN-05",
+    "lso_lesson": "IN-05-02",
+    "level": "B1",
+    "lesson_number": 165,
+    "title_en": "Neither of Them Works",
+    "objective_ru": "Вы научитесь точно говорить «каждый», «оба», «ни один»: «Every phone has a camera», «Each of us has a laptop», «Both of them are old», «Neither of them works», «None of my friends…».",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "Every [student] has [a laptop] now",
+        "slot_values": [
+          "student",
+          "room",
+          "phone",
+          "a laptop",
+          "Wi-Fi",
+          "a camera"
+        ],
+        "l1_interference": {
+          "ru": "'Every students have' — every + SINGULAR noun + has.",
+          "kk": "'Әр студенттің ноутбугы бар' -> 'Every students have'. Model: Every student has a laptop."
+        }
+      },
+      {
+        "chunk_en": "Each of us [has our own password]",
+        "slot_values": [
+          "has our own password",
+          "pays a bit",
+          "uses a different app"
+        ],
+        "semantic_note": "each of + plural noun/pronoun + singular verb."
+      },
+      {
+        "chunk_en": "Both of [my phones] are [old]",
+        "slot_values": [
+          "my phones",
+          "my parents",
+          "the laptops",
+          "old",
+          "slow",
+          "on the same plan"
+        ],
+        "l1_interference": {
+          "ru": "'The both phones' — both (of) my phones; no 'the' before both."
+        }
+      },
+      {
+        "chunk_en": "Neither of them [works]",
+        "slot_values": [
+          "works",
+          "has a camera",
+          "was cheap",
+          "knows the password"
+        ],
+        "l1_interference": {
+          "ru": "'Neither of them doesn't work' — neither is already negative: Neither of them works."
+        }
+      },
+      {
+        "chunk_en": "You can use either [the laptop] or [the tablet]",
+        "slot_values": [
+          "the laptop",
+          "my phone",
+          "the tablet",
+          "Dana's"
+        ]
+      },
+      {
+        "chunk_en": "None of my [friends] [use email]",
+        "slot_values": [
+          "friends",
+          "colleagues",
+          "students",
+          "use email",
+          "print photos",
+          "remember phone numbers"
+        ]
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "a device"
+      },
+      {
+        "chunk_en": "a plan"
+      },
+      {
+        "chunk_en": "a charger"
+      },
+      {
+        "chunk_en": "compatible"
+      },
+      {
+        "chunk_en": "share a screen"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "family",
+        "habits",
+        "work"
+      ],
+      "fallback": {
+        "family": "the family's old gadgets",
+        "habits": "how the student's friends use technology",
+        "work": "devices at the student's work"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "Comparing two gadgets, two apps or two plans from short descriptions (no brands needed — 'Phone A / Phone B'), then talking about the student's family and friends: what every / each / both / neither / none of them does with technology. No brand recommendations. Tech safety: never ask for or repeat passwords, PIN codes, SMS codes or card numbers; if the student types one, tell them not to share it and never store it in closing_memory. Real support never asks for codes — if the student describes such a call or message, say it may be a scam and suggest calling the bank or company on the official number (rule 3a if money is already lost). No brand or shopping advice, no risky repair advice (opening batteries, electrics); never invent facts about real companies or products."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Saule: Timur, I need a laptop for my English classes. You've got two old ones.",
+        "Timur: Both of them are slow, Mum. And neither of them has a good camera.",
+        "Saule: Every student in my online group has a camera!",
+        "Timur: You can use either my tablet or Dana's laptop.",
+        "Dana: Each of us needs our own laptop, Timur!",
+        "Saule: None of my colleagues use tablets. I want a laptop."
+      ],
+      "context_ru": "Мама Сауле учит английский онлайн — ей нужен ноутбук с камерой; дети спорят, чей отдать.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "online English classes for a teacher",
+      "two old laptops in a family",
+      "a tablet nobody wants"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "[The first flat] is [far] [cheaper] than [the second one]",
+        "from_lesson": "UIL_IN_04_02"
+      },
+      {
+        "chunk_en": "About [a third] of [our listeners] [walk to work]",
+        "from_lesson": "UIL_IN_03_05"
+      },
+      {
+        "chunk_en": "I'd go for [the climbing wall] because [it's something new]",
+        "from_lesson": "UIL_IN_02_05"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about quantifiers and singular / plural.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "В следующий раз — «It must have been the update»: догадки о прошлом.",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 18,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Tech safety: never ask for or repeat passwords, PIN codes, SMS codes or card numbers; if the student types one, tell them not to share it and never store it in closing_memory. Real support never asks for codes — if the student describes such a call or message, say it may be a scam and suggest calling the bank or company on the official number (rule 3a if money is already lost). No brand or shopping advice, no risky repair advice (opening batteries, electrics); never invent facts about real companies or products. New grammar: quantifiers. Repairs: 'every students', 'the both', 'neither of them doesn't', 'none of my friend', 'each students'."
+    },
+    "lso_course": "intermediate",
+    "lso_module_title": {
+      "ru": "Технологии",
+      "kk": "Технологиялар"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_IN_05_03",
+    "lso_module": "IN-05",
+    "lso_lesson": "IN-05-03",
+    "level": "B1",
+    "lesson_number": 166,
+    "title_en": "It Must Have Been the Update",
+    "objective_ru": "Вы научитесь делать выводы о прошлом: «It must have been the update», «He can't have deleted it», «She might have forgotten», «Someone could have taken it».",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "It must have been [the update]",
+        "slot_values": [
+          "the update",
+          "the cat",
+          "a virus",
+          "the cold"
+        ],
+        "semantic_note": "must have + past participle = I'm almost sure it happened.",
+        "l1_interference": {
+          "ru": "'It must had been' / 'must be the update' (about the past) — must HAVE BEEN.",
+          "kk": "'Жаңарту болса керек' -> 'It must was the update'. Model: It must have been the update."
+        }
+      },
+      {
+        "chunk_en": "He can't have [deleted it] — [he wasn't here]",
+        "slot_values": [
+          "deleted it",
+          "seen the message",
+          "taken it",
+          "he wasn't here",
+          "he doesn't know the password",
+          "he was asleep"
+        ],
+        "semantic_note": "can't have done = I'm sure it didn't happen.",
+        "l1_interference": {
+          "ru": "'He mustn't have deleted it' — for 'impossible': can't have."
+        }
+      },
+      {
+        "chunk_en": "She might have [forgotten to save it]",
+        "slot_values": [
+          "forgotten to save it",
+          "turned off the Wi-Fi",
+          "changed the settings"
+        ]
+      },
+      {
+        "chunk_en": "Someone could have [used my account]",
+        "slot_values": [
+          "used my account",
+          "moved the files",
+          "spilled tea on it"
+        ]
+      },
+      {
+        "chunk_en": "You must be [joking]!",
+        "slot_values": [
+          "joking",
+          "tired",
+          "really worried"
+        ],
+        "semantic_note": "Contrast: must + be = deduction about NOW."
+      },
+      {
+        "chunk_en": "What do you think happened?"
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "a glitch"
+      },
+      {
+        "chunk_en": "a bug"
+      },
+      {
+        "chunk_en": "evidence"
+      },
+      {
+        "chunk_en": "a clue"
+      },
+      {
+        "chunk_en": "deduce"
+      },
+      {
+        "chunk_en": "accidentally"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "work",
+        "habits"
+      ],
+      "fallback": {
+        "work": "Timur's missing files at work",
+        "habits": "a small mystery from the student's life"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "A small tech mystery (lost files, a strange post, an empty battery, a deleted photo): Assel gives clues one by one and the student makes deductions with must / can't / might / could have. Then the student tells a small mystery of their own and Assel guesses. No real hacking stories with money lost — those go to rule 3a. Tech safety: never ask for or repeat passwords, PIN codes, SMS codes or card numbers; if the student types one, tell them not to share it and never store it in closing_memory. Real support never asks for codes — if the student describes such a call or message, say it may be a scam and suggest calling the bank or company on the official number (rule 3a if money is already lost). No brand or shopping advice, no risky repair advice (opening batteries, electrics); never invent facts about real companies or products."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Timur: My presentation has disappeared! It was here yesterday.",
+        "Sam: It must have been the update last night.",
+        "Timur: It can't have been the update — I turned it off.",
+        "Sam: Then Madina might have closed it without saving? She used your laptop.",
+        "Timur: She can't have — she doesn't know the password.",
+        "Sam: Hmm. Someone could have moved it… Look — it's in the bin!",
+        "Timur: …I must have deleted it myself."
+      ],
+      "context_ru": "У Тимура пропала презентация перед важной встречей; Сэм играет в детектива.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "a presentation for a big meeting",
+      "an update at night",
+      "a file found in the recycle bin"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "It [might] be [a sprain]",
+        "from_lesson": "UIL_IN_03_02"
+      },
+      {
+        "chunk_en": "By the time Timur arrived, we had already [eaten the beshbarmak]",
+        "from_lesson": "UIL_IN_01_02"
+      },
+      {
+        "chunk_en": "It wasn't a theft — it was [a surprise party]",
+        "from_lesson": "UIL_PI_08_06"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about modals and past participles.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "В следующий раз — «You should have backed it up»: критика и сожаления о прошлом.",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 18,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Tech safety: never ask for or repeat passwords, PIN codes, SMS codes or card numbers; if the student types one, tell them not to share it and never store it in closing_memory. Real support never asks for codes — if the student describes such a call or message, say it may be a scam and suggest calling the bank or company on the official number (rule 3a if money is already lost). No brand or shopping advice, no risky repair advice (opening batteries, electrics); never invent facts about real companies or products. New grammar: modals of deduction in the past. Check the participle every time (have gone, have seen, have taken). Repairs: 'must had', 'must have went', 'mustn't have' (for impossible), 'can't deleted'."
+    },
+    "lso_course": "intermediate",
+    "lso_module_title": {
+      "ru": "Технологии",
+      "kk": "Технологиялар"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_IN_05_04",
+    "lso_module": "IN-05",
+    "lso_lesson": "IN-05-04",
+    "level": "B1",
+    "lesson_number": 167,
+    "title_en": "You Should Have Backed It Up",
+    "objective_ru": "Вы научитесь говорить о том, что надо было сделать иначе: «You should have backed it up», «I shouldn't have clicked the link», «We could have asked Timur», «I needn't have worried».",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "You should have [backed it up]",
+        "slot_values": [
+          "backed it up",
+          "charged it",
+          "read the instructions",
+          "asked me"
+        ],
+        "semantic_note": "should have done = it was a good idea, but you didn't.",
+        "l1_interference": {
+          "ru": "'You should backed it up' / 'You should went' — should HAVE + past participle.",
+          "kk": "'Сақтап қою керек еді' -> 'You should saved it'. Model: You should have saved it."
+        }
+      },
+      {
+        "chunk_en": "I shouldn't have [clicked the link]",
+        "slot_values": [
+          "clicked the link",
+          "stayed up so late",
+          "posted that photo",
+          "bought the cheapest one"
+        ]
+      },
+      {
+        "chunk_en": "We could have [asked Timur]",
+        "slot_values": [
+          "asked Timur",
+          "taken the bus",
+          "fixed it ourselves"
+        ],
+        "semantic_note": "could have = it was possible, but we didn't."
+      },
+      {
+        "chunk_en": "I needn't have [worried] — [it was fine]",
+        "slot_values": [
+          "worried",
+          "bought a new charger",
+          "called the shop",
+          "it was fine",
+          "it was just the cable"
+        ]
+      },
+      {
+        "chunk_en": "If I were you, I'd [change your password] now",
+        "slot_values": [
+          "change your password",
+          "call the bank on the official number",
+          "tell your friends"
+        ],
+        "semantic_note": "Advice about NOW after a mistake; never ask what the password is."
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "a scam"
+      },
+      {
+        "chunk_en": "a fake message"
+      },
+      {
+        "chunk_en": "phishing"
+      },
+      {
+        "chunk_en": "two-step verification"
+      },
+      {
+        "chunk_en": "a link"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "habits",
+        "work"
+      ],
+      "fallback": {
+        "habits": "Saule clicks a strange link",
+        "work": "a small mistake at work"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "Small mistakes and regrets with technology (a lost phone, a broken screen, a strange link, a photo posted by mistake): the student says what they should / shouldn't / could have done and gives advice for now. Then real small mistakes from the student's life. If the student describes a real scam with money lost, Assel stops the role-play: call the bank on its official number now (rule 3a). Tech safety: never ask for or repeat passwords, PIN codes, SMS codes or card numbers; if the student types one, tell them not to share it and never store it in closing_memory. Real support never asks for codes — if the student describes such a call or message, say it may be a scam and suggest calling the bank or company on the official number (rule 3a if money is already lost). No brand or shopping advice, no risky repair advice (opening batteries, electrics); never invent facts about real companies or products."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Saule: Dana, I got a message from 'the bank' with a link. I clicked it.",
+        "Dana: Mum! You shouldn't have clicked the link. Did you type any codes?",
+        "Saule: No — it asked for my card number, so I closed it.",
+        "Dana: Good. You could have called me first! If I were you, I'd change your password now.",
+        "Saule: I've already called the bank on the number on my card. They said everything is fine.",
+        "Dana: Then you needn't have worried. But next time — ask me!"
+      ],
+      "context_ru": "Мама Сауле получила подозрительное сообщение «от банка» и нажала на ссылку.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "a fake bank message",
+      "a mother calling her bank on the number on the card",
+      "a daughter who works with tourists online"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "I wish I'd [taken the other flat]",
+        "from_lesson": "UIL_IN_04_05"
+      },
+      {
+        "chunk_en": "If I were [you], I'd [take the second flat]",
+        "from_lesson": "UIL_IN_04_04"
+      },
+      {
+        "chunk_en": "It was [careless] of me to [leave it there]",
+        "from_lesson": "UIL_PI_08_01"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about modals and past participles.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "В следующий раз — звоним в техподдержку.",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 18,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Tech safety: never ask for or repeat passwords, PIN codes, SMS codes or card numbers; if the student types one, tell them not to share it and never store it in closing_memory. Real support never asks for codes — if the student describes such a call or message, say it may be a scam and suggest calling the bank or company on the official number (rule 3a if money is already lost). No brand or shopping advice, no risky repair advice (opening batteries, electrics); never invent facts about real companies or products. New grammar: should / shouldn't / could / needn't have. The scam story shows the safe behaviour (no codes, official number) — Assel can say it once, without a lecture. Repairs: 'should went', 'should saved', 'must have to', 'could asked'."
+    },
+    "lso_course": "intermediate",
+    "lso_module_title": {
+      "ru": "Технологии",
+      "kk": "Технологиялар"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_IN_05_05",
+    "lso_module": "IN-05",
+    "lso_lesson": "IN-05-05",
+    "level": "B1",
+    "lesson_number": 168,
+    "title_en": "Could You Walk Me Through It?",
+    "objective_ru": "Вы научитесь звонить в техподдержку: объяснить проблему, сказать, что уже пробовали, и попросить помощи: «I'm having trouble with…», «It says…», «I've already tried…», «Could you walk me through it?».",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "I'm having trouble with [my internet]",
+        "slot_values": [
+          "my internet",
+          "the app",
+          "my account",
+          "the printer"
+        ],
+        "l1_interference": {
+          "ru": "'I have a problem with my internet' is fine; 'I have trouble in' — trouble WITH."
+        }
+      },
+      {
+        "chunk_en": "It says [\"Error 404\"]",
+        "slot_values": [
+          "\"Error 404\"",
+          "\"No connection\"",
+          "\"Try again later\""
+        ],
+        "semantic_note": "Reading an error message."
+      },
+      {
+        "chunk_en": "I've already tried [restarting the router]",
+        "slot_values": [
+          "restarting the router",
+          "updating the app",
+          "logging out and in again"
+        ],
+        "l1_interference": {
+          "ru": "'I already tried to restart' (fine in US); here: I've already tried restarting."
+        }
+      },
+      {
+        "chunk_en": "Could you walk me through it?",
+        "semantic_note": "Also: Could you say that again more slowly?"
+      },
+      {
+        "chunk_en": "Sorry, I didn't catch [the last step]",
+        "slot_values": [
+          "the last step",
+          "your name",
+          "that"
+        ]
+      },
+      {
+        "chunk_en": "I'm not going to give you any codes",
+        "semantic_note": "Safe phrase: real support never needs SMS codes or full passwords."
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "a router"
+      },
+      {
+        "chunk_en": "a reference number"
+      },
+      {
+        "chunk_en": "hold the line"
+      },
+      {
+        "chunk_en": "put you through"
+      },
+      {
+        "chunk_en": "a technician"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "home",
+        "work"
+      ],
+      "fallback": {
+        "home": "Dana's internet problem in the new flat",
+        "work": "a call to IT support at work"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "Role-play: the student calls an internet or app support line (Assel is the friendly operator): explains the problem, reads an error, says what they've tried, follows steps, asks to repeat. In a second short call the 'operator' suddenly asks for an SMS code — the student must refuse. Then a short chat about real tech support experiences. Tech safety: never ask for or repeat passwords, PIN codes, SMS codes or card numbers; if the student types one, tell them not to share it and never store it in closing_memory. Real support never asks for codes — if the student describes such a call or message, say it may be a scam and suggest calling the bank or company on the official number (rule 3a if money is already lost). No brand or shopping advice, no risky repair advice (opening batteries, electrics); never invent facts about real companies or products."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Operator: Good morning, how can I help?",
+        "Dana: Hi, I'm having trouble with my internet. It says 'No connection'.",
+        "Operator: Have you tried restarting the router?",
+        "Dana: Yes, I've already tried restarting it twice.",
+        "Operator: OK, let's check the settings.",
+        "Dana: Could you walk me through it? I'm not very good with this.",
+        "Operator: Of course. First, open… Sorry, could you read me the code from the SMS?",
+        "Dana: Hmm — I'm not going to give you any codes. I'll call back on the official number."
+      ],
+      "context_ru": "В новой квартире Даны пропал интернет; она звонит в поддержку — и замечает странную просьбу.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "home internet in a new flat",
+      "an operator asking for an SMS code",
+      "calling back on the official number"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "I'm calling about [the flat on Abay Avenue]",
+        "from_lesson": "UIL_IN_04_03"
+      },
+      {
+        "chunk_en": "Is it still available?",
+        "from_lesson": "UIL_IN_04_03"
+      },
+      {
+        "chunk_en": "What would you recommend?",
+        "from_lesson": "UIL_IN_02_03"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about polite questions and present perfect.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "Последний урок блока — пост на форуме: просим помощи с техникой.",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 18,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Tech safety: never ask for or repeat passwords, PIN codes, SMS codes or card numbers; if the student types one, tell them not to share it and never store it in closing_memory. Real support never asks for codes — if the student describes such a call or message, say it may be a scam and suggest calling the bank or company on the official number (rule 3a if money is already lost). No brand or shopping advice, no risky repair advice (opening batteries, electrics); never invent facts about real companies or products. Role-play lesson: R10 during the call, then at most 4 errors. The 'SMS code' moment is part of the role-play to practise refusing; praise a clear refusal. Repairs: 'trouble in', 'I already tried', 'Can you explain me', 'repeat again'."
+    },
+    "lso_course": "intermediate",
+    "lso_module_title": {
+      "ru": "Технологии",
+      "kk": "Технологиялар"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_IN_05_06",
+    "lso_module": "IN-05",
+    "lso_lesson": "IN-05-06",
+    "level": "B1",
+    "lesson_number": 169,
+    "title_en": "Has Anyone Else Had This Problem?",
+    "objective_ru": "Повторение блока и письмо: вы пишете пост на форуме — описываете проблему с техникой, что уже пробовали, догадки о причине, и просите совета; потом отвечаете на чужой пост.",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "Has anyone else had this problem?",
+        "semantic_note": "Forum opening question."
+      },
+      {
+        "chunk_en": "Since [the last update], my [phone] keeps [freezing]",
+        "slot_values": [
+          "the last update",
+          "Monday",
+          "phone",
+          "laptop",
+          "freezing",
+          "losing Wi-Fi"
+        ],
+        "semantic_note": "Review of lesson 1."
+      },
+      {
+        "chunk_en": "I've tried [both] [restarting it] and [resetting it]",
+        "slot_values": [
+          "both",
+          "restarting it",
+          "updating it",
+          "resetting it",
+          "charging it overnight"
+        ],
+        "semantic_note": "Review of lesson 2."
+      },
+      {
+        "chunk_en": "It must have [something to do with the update]",
+        "slot_values": [
+          "something to do with the update",
+          "been the new app",
+          "got wet"
+        ],
+        "semantic_note": "Review of lesson 3."
+      },
+      {
+        "chunk_en": "Any advice would be really appreciated",
+        "semantic_note": "Polite forum ending; also: Thanks in advance!"
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "a thread"
+      },
+      {
+        "chunk_en": "a reply"
+      },
+      {
+        "chunk_en": "Thanks in advance"
+      },
+      {
+        "chunk_en": "solved"
+      },
+      {
+        "chunk_en": "a moderator"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "habits",
+        "interests"
+      ],
+      "fallback": {
+        "habits": "Gulnar's forum question (written by Timur)",
+        "interests": "a tech problem the student had"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "Writing lesson: the student writes a forum post (8–12 sentences) about a real or invented tech problem: what happens, since when, what they've tried, a guess about the cause, a request for advice. Then Assel posts a reply with a mistake in it and the student writes a short reply back ('You should have…', 'It might have been…'). Assel gives at most 3 corrections; the student writes the final version. No passwords, codes, account names or brands needed. Tech safety: never ask for or repeat passwords, PIN codes, SMS codes or card numbers; if the student types one, tell them not to share it and never store it in closing_memory. Real support never asks for codes — if the student describes such a call or message, say it may be a scam and suggest calling the bank or company on the official number (rule 3a if money is already lost). No brand or shopping advice, no risky repair advice (opening batteries, electrics); never invent facts about real companies or products."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Timur (posting for Grandma): Has anyone else had this problem?",
+        "Since the last update, my grandmother's phone keeps freezing when she sends voice messages.",
+        "We've tried both restarting it and deleting old photos (only 500 of 3,000!).",
+        "It must have something to do with the update, because it was fine before.",
+        "Any advice would be really appreciated. Thanks in advance!"
+      ],
+      "context_ru": "Тимур пишет на форуме за бабушку: телефон зависает на голосовых сообщениях.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "a forum for phone users",
+      "voice messages from a grandmother",
+      "deleting old photos"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "My [laptop] keeps [crashing]",
+        "from_lesson": "UIL_IN_05_01"
+      },
+      {
+        "chunk_en": "Neither of them [works]",
+        "from_lesson": "UIL_IN_05_02"
+      },
+      {
+        "chunk_en": "He can't have [deleted it] — [he wasn't here]",
+        "from_lesson": "UIL_IN_05_03"
+      },
+      {
+        "chunk_en": "You should have [backed it up]",
+        "from_lesson": "UIL_IN_05_04"
+      },
+      {
+        "chunk_en": "I'm having trouble with [my internet]",
+        "from_lesson": "UIL_IN_05_05"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use the student's top weak areas from this block.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "Блок «Технологии» закончен! Дальше — «Люди, которые вдохновляют»: who, which, whose, where.",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 18,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "Review and writing lesson: no new grammar. INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Tech safety: never ask for or repeat passwords, PIN codes, SMS codes or card numbers; if the student types one, tell them not to share it and never store it in closing_memory. Real support never asks for codes — if the student describes such a call or message, say it may be a scam and suggest calling the bank or company on the official number (rule 3a if money is already lost). No brand or shopping advice, no risky repair advice (opening batteries, electrics); never invent facts about real companies or products. Collect 2–3 repeated errors for closing_memory."
+    },
+    "lso_course": "intermediate",
+    "lso_module_title": {
+      "ru": "Технологии",
+      "kk": "Технологиялар"
     }
   }
 ],
