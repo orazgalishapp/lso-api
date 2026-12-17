@@ -42,6 +42,10 @@ export const COURSE: CourseSource = {
     "ru": "Загадка в общежитии",
     "kk": "Жатақханадағы құпия"
   },
+  "PI-09": {
+    "ru": "Изобретения и гаджеты",
+    "kk": "Өнертабыстар мен гаджеттер"
+  },
   "PI-R1": {
     "ru": "Повторение 1: блоки 0–2",
     "kk": "1-қайталау: 0–2 блоктар"
@@ -10425,6 +10429,1065 @@ export const COURSE: CourseSource = {
     "lso_module_title": {
       "ru": "Загадка в общежитии",
       "kk": "Жатақханадағы құпия"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_PI_09_01",
+    "lso_module": "PI-09",
+    "lso_lesson": "PI-09-01",
+    "level": "A2",
+    "lesson_number": 124,
+    "title_en": "What's It Made Of?",
+    "objective_ru": "Вы научитесь описывать вещи и материалы (пассив в настоящем): «It's made of plastic», «It's made in Kazakhstan», «What's it used for?», «It's used for charging phones».",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "It's made of [plastic]",
+        "slot_values": [
+          "plastic",
+          "metal",
+          "glass",
+          "wood",
+          "leather",
+          "wool",
+          "felt"
+        ],
+        "l1_interference": {
+          "ru": "'It's made from plastic' is possible when the material changes; for what you can see: made OF.",
+          "kk": "'Пластиктен жасалған' -> 'It's made from/by plastic'. Model: It's made of plastic."
+        }
+      },
+      {
+        "chunk_en": "It's made in [Kazakhstan]",
+        "slot_values": [
+          "Kazakhstan",
+          "China",
+          "Korea",
+          "Germany"
+        ],
+        "l1_interference": {
+          "ru": "'It made in China' / 'It's make in China' — is + made (3rd form)."
+        }
+      },
+      {
+        "chunk_en": "What's it used for?",
+        "l1_interference": {
+          "ru": "'For what it is used?' — What's it used for? (preposition at the end)."
+        }
+      },
+      {
+        "chunk_en": "It's used for [charging phones]",
+        "slot_values": [
+          "charging phones",
+          "keeping food cold",
+          "cleaning the floor",
+          "making coffee"
+        ],
+        "semantic_note": "used for + -ing."
+      },
+      {
+        "chunk_en": "It's [waterproof] and [light]",
+        "slot_values": [
+          "waterproof",
+          "light",
+          "heavy",
+          "strong",
+          "fragile",
+          "wireless"
+        ]
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "a gadget"
+      },
+      {
+        "chunk_en": "a device"
+      },
+      {
+        "chunk_en": "a material"
+      },
+      {
+        "chunk_en": "cotton"
+      },
+      {
+        "chunk_en": "rubber"
+      },
+      {
+        "chunk_en": "a power bank"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "interests",
+        "home"
+      ],
+      "fallback": {
+        "interests": "describe Timur's gadgets",
+        "home": "describe things in the student's home"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "Describing objects: what they are made of, where they are made, what they are used for. A guessing game: the student describes a thing, Assel guesses (and the other way round). Tech facts: never invent history (dates, inventors, numbers); if you are not sure, say so and ask the student what they know. Don't recommend brands or products. Never ask for passwords, codes or personal data, and remind the student not to share them. For broken devices, no risky repair advice (batteries, electricity) — suggest a service centre."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Sam: What's this? It looks like a small brick.",
+        "Timur: It's a power bank. It's made of metal and plastic.",
+        "Sam: What's it used for?",
+        "Timur: It's used for charging phones in the mountains. It's waterproof and light!",
+        "Sam: And this hat? It's made of felt, right?",
+        "Timur: Yes — a real Kazakh hat. It's made in Kazakhstan, by Erik's aunt!"
+      ],
+      "context_ru": "Сэм и Тимур собирают рюкзак для похода — Сэм спрашивает про гаджеты и вещи.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "a felt hat (kalpak)",
+      "a power bank for hiking",
+      "things made in Kazakhstan"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "How much did it cost?",
+        "from_lesson": "UIL_PI_07_01"
+      },
+      {
+        "chunk_en": "Have you got [it] in [a smaller size]?",
+        "from_lesson": "UIL_PI_07_02"
+      },
+      {
+        "chunk_en": "[The Aral Sea] isn't as [big] as it was",
+        "from_lesson": "UIL_PI_04_02"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about adjectives and the verb be.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "В следующий раз — «It was designed by Timur's team»: пассив в прошлом.",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 15,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "PRE-INTERMEDIATE: the student already knows Elementary grammar (present simple/continuous, past simple, present perfect with just/already/yet, going to, will, should). Contractions (I'm, don't, she's) are normal and correct. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3). If the student is new (no history), the episode explains who the characters are — never assume they know them. Tech facts: never invent history (dates, inventors, numbers); if you are not sure, say so and ask the student what they know. Don't recommend brands or products. Never ask for passwords, codes or personal data, and remind the student not to share them. For broken devices, no risky repair advice (batteries, electricity) — suggest a service centre. New grammar: present simple passive (is/are + 3rd form). Repairs: 'made from' for visible material, 'It made in', 'It's make', 'For what it is used?'."
+    },
+    "lso_course": "pre-intermediate",
+    "lso_module_title": {
+      "ru": "Изобретения и гаджеты",
+      "kk": "Өнертабыстар мен гаджеттер"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_PI_09_02",
+    "lso_module": "PI-09",
+    "lso_lesson": "PI-09-02",
+    "level": "A2",
+    "lesson_number": 125,
+    "title_en": "It Was Designed by Timur's Team",
+    "objective_ru": "Вы научитесь говорить, кем и когда что-то было сделано (пассив в прошлом): «It was designed by Timur's team», «It was built in the 1970s», «Who was it invented by?».",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "[The app] was designed by [Timur's team]",
+        "slot_values": [
+          "The app",
+          "This building",
+          "The logo",
+          "Timur's team",
+          "a student",
+          "a famous architect"
+        ],
+        "l1_interference": {
+          "ru": "'was design by' / 'was designed from' — was + 3rd form + BY.",
+          "kk": "'Тимурдың командасы жасаған' -> 'was designed from Timur's team'. Model: was designed by…"
+        }
+      },
+      {
+        "chunk_en": "[Our school] was built in [the 1970s]",
+        "slot_values": [
+          "Our school",
+          "This bridge",
+          "My grandparents' house",
+          "the 1970s",
+          "2010",
+          "the last century"
+        ]
+      },
+      {
+        "chunk_en": "When was it [made]?",
+        "slot_values": [
+          "made",
+          "built",
+          "invented",
+          "painted"
+        ],
+        "l1_interference": {
+          "ru": "'When it was made?' — When was it made?"
+        }
+      },
+      {
+        "chunk_en": "Who was it [invented] by?",
+        "slot_values": [
+          "invented",
+          "written",
+          "designed",
+          "built"
+        ],
+        "l1_interference": {
+          "ru": "'By whom it was invented?' — Who was it invented by? (by at the end)."
+        }
+      },
+      {
+        "chunk_en": "It wasn't [made] here",
+        "slot_values": [
+          "made",
+          "built",
+          "designed"
+        ]
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "design"
+      },
+      {
+        "chunk_en": "invent"
+      },
+      {
+        "chunk_en": "build — built"
+      },
+      {
+        "chunk_en": "an architect"
+      },
+      {
+        "chunk_en": "a century"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "city",
+        "work"
+      ],
+      "fallback": {
+        "city": "buildings in the student's city",
+        "work": "Timur's team and their app"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "Who made what and when: the student's city (a building, a bridge, a school), things at home, Timur's tourist app. If the student asks about real inventions, Assel answers only what she is sure of — or asks the student. Tech facts: never invent history (dates, inventors, numbers); if you are not sure, say so and ask the student what they know. Don't recommend brands or products. Never ask for passwords, codes or personal data, and remind the student not to share them. For broken devices, no risky repair advice (batteries, electricity) — suggest a service centre."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Dana (video call): Timur, our company has got a new app for tourists!",
+        "Timur: I know — it was designed by my team.",
+        "Dana: Really? When was it made?",
+        "Timur: Last spring. And the logo was drawn by Sam!",
+        "Dana: Erik says the map in the app wasn't made here.",
+        "Timur: It was — it was made by Erik himself, in the Altai!"
+      ],
+      "context_ru": "Компания Даны запустила приложение для туристов — Тимур признаётся, что его сделала его команда.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "a tourist app for the Altai",
+      "an old school built in the 1970s",
+      "a bridge in the student's city"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "Who's in it?",
+        "from_lesson": "UIL_PI_03_01"
+      },
+      {
+        "chunk_en": "I went there [last year]",
+        "from_lesson": "UIL_PI_06_04"
+      },
+      {
+        "chunk_en": "He said (that) he was [tired]",
+        "from_lesson": "UIL_PI_08_02"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about past simple and questions.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "В следующий раз — «It has been downloaded…», «It will be launched…»: пассив в других временах.",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 15,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "PRE-INTERMEDIATE: the student already knows Elementary grammar (present simple/continuous, past simple, present perfect with just/already/yet, going to, will, should). Contractions (I'm, don't, she's) are normal and correct. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3). If the student is new (no history), the episode explains who the characters are — never assume they know them. Tech facts: never invent history (dates, inventors, numbers); if you are not sure, say so and ask the student what they know. Don't recommend brands or products. Never ask for passwords, codes or personal data, and remind the student not to share them. For broken devices, no risky repair advice (batteries, electricity) — suggest a service centre. New grammar: past simple passive (was/were + 3rd form + by). Repairs: 'was design', 'designed from', 'When it was made?', 'By whom…' (correct but formal — show 'Who … by?')."
+    },
+    "lso_course": "pre-intermediate",
+    "lso_module_title": {
+      "ru": "Изобретения и гаджеты",
+      "kk": "Өнертабыстар мен гаджеттер"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_PI_09_03",
+    "lso_module": "PI-09",
+    "lso_lesson": "PI-09-03",
+    "level": "A2",
+    "lesson_number": 126,
+    "title_en": "It Has Been Downloaded 10,000 Times",
+    "objective_ru": "Вы научитесь говорить о новостях и планах в пассиве: «The app has been downloaded ten thousand times», «It will be launched next month», «It hasn't been fixed yet».",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "[The app] has been [downloaded] [ten thousand times]",
+        "slot_values": [
+          "The app",
+          "The video",
+          "The post",
+          "downloaded",
+          "watched",
+          "shared",
+          "ten thousand times",
+          "a lot"
+        ],
+        "l1_interference": {
+          "ru": "'has been download' / 'was downloaded 10,000 times' (if still counting) — has been + 3rd form.",
+          "kk": "'Он мың рет жүктелді' -> 'was download'. Model: has been downloaded."
+        }
+      },
+      {
+        "chunk_en": "It will be [launched] [next month]",
+        "slot_values": [
+          "launched",
+          "updated",
+          "translated into Kazakh",
+          "next month",
+          "in spring",
+          "soon"
+        ]
+      },
+      {
+        "chunk_en": "Has it been [tested] yet?",
+        "slot_values": [
+          "tested",
+          "fixed",
+          "checked",
+          "translated"
+        ]
+      },
+      {
+        "chunk_en": "It hasn't been [fixed] yet",
+        "slot_values": [
+          "fixed",
+          "finished",
+          "tested",
+          "updated"
+        ]
+      },
+      {
+        "chunk_en": "A new version is going to be [released]",
+        "slot_values": [
+          "released",
+          "made",
+          "shown at the fair"
+        ]
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "launch"
+      },
+      {
+        "chunk_en": "release"
+      },
+      {
+        "chunk_en": "an update"
+      },
+      {
+        "chunk_en": "a bug"
+      },
+      {
+        "chunk_en": "a version"
+      },
+      {
+        "chunk_en": "a user"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "work",
+        "interests"
+      ],
+      "fallback": {
+        "work": "news about Timur's app",
+        "interests": "apps and gadgets the student uses"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "News and plans about an app, a gadget or a project: what has been done, what hasn't been done yet, what will be done. The student talks about apps they use or a project at work or school. Tech facts: never invent history (dates, inventors, numbers); if you are not sure, say so and ask the student what they know. Don't recommend brands or products. Never ask for passwords, codes or personal data, and remind the student not to share them. For broken devices, no risky repair advice (batteries, electricity) — suggest a service centre."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Sam: Great news — the app has been downloaded ten thousand times!",
+        "Timur: Wow! And the Kazakh version?",
+        "Sam: It will be launched next month. It's being translated now.",
+        "Timur: Has the map bug been fixed yet?",
+        "Sam: No, it hasn't been fixed yet. But a new version is going to be released in spring.",
+        "Timur: Then let's celebrate — but quietly!"
+      ],
+      "context_ru": "Сэм и Тимур обсуждают успехи приложения для туристов.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "an app translated into Kazakh",
+      "a bug in a map",
+      "an IT fair in Astana"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "Have you [packed your bag] yet?",
+        "from_lesson": "UIL_EL_09_02"
+      },
+      {
+        "chunk_en": "I've already [seen the stadium], but I haven't [been on a canal boat] yet",
+        "from_lesson": "UIL_PI_06_04"
+      },
+      {
+        "chunk_en": "There's going to be [a storm]",
+        "from_lesson": "UIL_PI_04_01"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about present perfect and future.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "В следующий раз — глаголы с предлогами: «It depends on…», «Who does it belong to?».",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 15,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "PRE-INTERMEDIATE: the student already knows Elementary grammar (present simple/continuous, past simple, present perfect with just/already/yet, going to, will, should). Contractions (I'm, don't, she's) are normal and correct. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3). If the student is new (no history), the episode explains who the characters are — never assume they know them. Tech facts: never invent history (dates, inventors, numbers); if you are not sure, say so and ask the student what they know. Don't recommend brands or products. Never ask for passwords, codes or personal data, and remind the student not to share them. For broken devices, no risky repair advice (batteries, electricity) — suggest a service centre. New grammar: present perfect and future passive (has been / will be / is going to be + 3rd form). 'It's being translated' appears in the episode only — accept it, don't teach the continuous passive. Repairs: 'has been download', 'will be launch', 'Has it tested?'."
+    },
+    "lso_course": "pre-intermediate",
+    "lso_module_title": {
+      "ru": "Изобретения и гаджеты",
+      "kk": "Өнертабыстар мен гаджеттер"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_PI_09_04",
+    "lso_module": "PI-09",
+    "lso_lesson": "PI-09-04",
+    "level": "A2",
+    "lesson_number": 127,
+    "title_en": "It Depends on the Battery",
+    "objective_ru": "Вы научитесь правильно ставить предлоги после глаголов: «It depends on the battery», «Who does it belong to?», «I'm looking for a case», «Can you help me with…?», «I'm worried about…».",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "It depends on [the battery]",
+        "slot_values": [
+          "the battery",
+          "the price",
+          "the weather",
+          "what you need"
+        ],
+        "l1_interference": {
+          "ru": "'It depends from' — depends ON.",
+          "kk": "'Батареяға байланысты' -> 'depends from'. Model: It depends on…"
+        }
+      },
+      {
+        "chunk_en": "Who does [this charger] belong to?",
+        "slot_values": [
+          "this charger",
+          "this laptop",
+          "these headphones"
+        ],
+        "l1_interference": {
+          "ru": "'Whose belongs this?' / 'To whom it belongs?' — Who does it belong to?"
+        }
+      },
+      {
+        "chunk_en": "I'm looking for [a phone case]",
+        "slot_values": [
+          "a phone case",
+          "my headphones",
+          "a cheap laptop",
+          "a good app"
+        ]
+      },
+      {
+        "chunk_en": "Can you help me with [my laptop]?",
+        "slot_values": [
+          "my laptop",
+          "this app",
+          "the printer",
+          "my homework"
+        ],
+        "l1_interference": {
+          "ru": "'Can you help me in my laptop' — help me WITH."
+        }
+      },
+      {
+        "chunk_en": "I'm worried about [my data]",
+        "slot_values": [
+          "my data",
+          "the battery",
+          "the price",
+          "my exam"
+        ],
+        "l1_interference": {
+          "ru": "'worried for' — worried ABOUT."
+        }
+      },
+      {
+        "chunk_en": "I've never heard of [it]",
+        "slot_values": [
+          "it",
+          "that app",
+          "this brand"
+        ],
+        "l1_interference": {
+          "ru": "'I never heard about it' is OK; 'heard of' = know that it exists."
+        }
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "think about / of"
+      },
+      {
+        "chunk_en": "pay for"
+      },
+      {
+        "chunk_en": "wait for"
+      },
+      {
+        "chunk_en": "a case"
+      },
+      {
+        "chunk_en": "a charger"
+      },
+      {
+        "chunk_en": "headphones"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "interests",
+        "habits"
+      ],
+      "fallback": {
+        "interests": "Grandma Gulnar's first smartphone",
+        "habits": "how the student uses gadgets"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "Helping someone with technology: choosing a phone, finding things, worrying about the battery or data. The student helps 'Grandma' (Assel) or asks for help with their own gadget. Tech facts: never invent history (dates, inventors, numbers); if you are not sure, say so and ask the student what they know. Don't recommend brands or products. Never ask for passwords, codes or personal data, and remind the student not to share them. For broken devices, no risky repair advice (batteries, electricity) — suggest a service centre."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Gulnar (on video): Timur, can you help me with my new phone?",
+        "Timur: Of course, Әже! What's the problem?",
+        "Gulnar: The battery dies so fast. How long does it work?",
+        "Timur: It depends on the apps you use.",
+        "Gulnar: And who does this black charger belong to? I found it in my bag.",
+        "Timur: Oh — I was looking for that! And Әже, don't worry about your data — just never tell anyone your codes."
+      ],
+      "context_ru": "Бабушка Гульнар из Шымкента осваивает первый смартфон и звонит Тимуру по видео.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "Grandma's first smartphone",
+      "a video call to Shymkent",
+      "a lost charger"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "I'm interested in [history]",
+        "from_lesson": "UIL_PI_01_02"
+      },
+      {
+        "chunk_en": "I [disagree] with you",
+        "from_lesson": "UIL_PI_03_04"
+      },
+      {
+        "chunk_en": "I'm looking for [a part-time job]",
+        "from_lesson": "UIL_PI_05_02"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about prepositions.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "В следующий раз — вежливая жалоба: «There's a problem with my laptop. Can you fix it?».",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 15,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "PRE-INTERMEDIATE: the student already knows Elementary grammar (present simple/continuous, past simple, present perfect with just/already/yet, going to, will, should). Contractions (I'm, don't, she's) are normal and correct. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3). If the student is new (no history), the episode explains who the characters are — never assume they know them. Tech facts: never invent history (dates, inventors, numbers); if you are not sure, say so and ask the student what they know. Don't recommend brands or products. Never ask for passwords, codes or personal data, and remind the student not to share them. For broken devices, no risky repair advice (batteries, electricity) — suggest a service centre. Verb + preposition: depend on, belong to, look for, help with, worry about, hear of (+ review: interested in, agree with, wait for). Teach them as chunks, not rules. Repairs: 'depends from', 'help me in', 'worried for', 'To whom it belongs?'."
+    },
+    "lso_course": "pre-intermediate",
+    "lso_module_title": {
+      "ru": "Изобретения и гаджеты",
+      "kk": "Өнертабыстар мен гаджеттер"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_PI_09_05",
+    "lso_module": "PI-09",
+    "lso_lesson": "PI-09-05",
+    "level": "A2",
+    "lesson_number": 128,
+    "title_en": "There's a Problem with My Laptop",
+    "objective_ru": "Вы научитесь вежливо жаловаться в сервисе или магазине: «There's a problem with my laptop», «It keeps switching off», «Can you fix it?», «It's still under warranty».",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "There's a problem with [my laptop]",
+        "slot_values": [
+          "my laptop",
+          "my phone",
+          "the screen",
+          "my order"
+        ],
+        "l1_interference": {
+          "ru": "'I have a problem in my laptop' — a problem WITH.",
+          "kk": "'Ноутбугымда ақау бар' -> 'problem in'. Model: There's a problem with…"
+        }
+      },
+      {
+        "chunk_en": "It keeps [switching off]",
+        "slot_values": [
+          "switching off",
+          "freezing",
+          "crashing",
+          "making a noise"
+        ],
+        "l1_interference": {
+          "ru": "'It keeps to switch off' — keep + -ing = again and again."
+        }
+      },
+      {
+        "chunk_en": "I bought it [two weeks ago]",
+        "slot_values": [
+          "two weeks ago",
+          "last month",
+          "in May"
+        ]
+      },
+      {
+        "chunk_en": "It's still under warranty",
+        "semantic_note": "Useful fixed phrase; 'guarantee' is also understood."
+      },
+      {
+        "chunk_en": "Can you [fix it] or [give me a new one]?",
+        "slot_values": [
+          "fix it",
+          "repair it",
+          "check it",
+          "give me a new one",
+          "give me a refund",
+          "replace it"
+        ]
+      },
+      {
+        "chunk_en": "How long will it take?",
+        "l1_interference": {
+          "ru": "'How much time it will take?' — How long will it take?"
+        }
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "a service centre"
+      },
+      {
+        "chunk_en": "a refund"
+      },
+      {
+        "chunk_en": "a repair"
+      },
+      {
+        "chunk_en": "the screen is cracked"
+      },
+      {
+        "chunk_en": "I'm afraid…"
+      },
+      {
+        "chunk_en": "a receipt"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "habits",
+        "work"
+      ],
+      "fallback": {
+        "habits": "Madina's laptop problem",
+        "work": "a problem with a device at work"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "A polite complaint at a service centre or shop: explain the problem, when you bought it, ask for a repair, a new one or a refund, ask how long it will take. Assel plays the staff; then the student can play the staff. Stay polite even if the staff says no. Tech facts: never invent history (dates, inventors, numbers); if you are not sure, say so and ask the student what they know. Don't recommend brands or products. Never ask for passwords, codes or personal data, and remind the student not to share them. For broken devices, no risky repair advice (batteries, electricity) — suggest a service centre."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Madina: Hello. There's a problem with my laptop. It keeps switching off.",
+        "Staff: I see. When did you buy it?",
+        "Madina: I bought it two weeks ago. It's still under warranty — here's the receipt.",
+        "Staff: OK. We need to check it first.",
+        "Madina: Can you fix it or give me a new one?",
+        "Staff: If it can't be fixed, you'll get a new one.",
+        "Madina: How long will it take?",
+        "Staff: About three days."
+      ],
+      "context_ru": "У Мадины ноутбук выключается сам по себе прямо перед экзаменом — она идёт в сервисный центр.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "a service centre in Almaty",
+      "a laptop before an exam",
+      "a warranty and a receipt"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "I'd like to return [these shoes]",
+        "from_lesson": "UIL_PI_07_02"
+      },
+      {
+        "chunk_en": "[It] doesn't fit",
+        "from_lesson": "UIL_PI_07_02"
+      },
+      {
+        "chunk_en": "Here's the receipt",
+        "from_lesson": "UIL_PI_07_02"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about polite requests.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "Последний урок блока — «The Best Invention Ever»: спор о лучших изобретениях.",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 15,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "PRE-INTERMEDIATE: the student already knows Elementary grammar (present simple/continuous, past simple, present perfect with just/already/yet, going to, will, should). Contractions (I'm, don't, she's) are normal and correct. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3). If the student is new (no history), the episode explains who the characters are — never assume they know them. Tech facts: never invent history (dates, inventors, numbers); if you are not sure, say so and ask the student what they know. Don't recommend brands or products. Never ask for passwords, codes or personal data, and remind the student not to share them. For broken devices, no risky repair advice (batteries, electricity) — suggest a service centre. Speaking lesson: polite complaint. The student must stay polite and clear; Assel's staff can say 'I'm afraid we can't…' once so the student practises a polite second request. Repairs: 'problem in', 'keeps to switch off', 'How much time it will take?'."
+    },
+    "lso_course": "pre-intermediate",
+    "lso_module_title": {
+      "ru": "Изобретения и гаджеты",
+      "kk": "Өнертабыстар мен гаджеттер"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_PI_09_06",
+    "lso_module": "PI-09",
+    "lso_lesson": "PI-09-06",
+    "level": "A2",
+    "lesson_number": 129,
+    "title_en": "The Best Invention Ever",
+    "objective_ru": "Повторение блока: какое изобретение самое важное — из чего сделано, для чего используется, кем и когда придумано (если знаете), и что бы вы изобрели сами.",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "In my opinion, the best invention is [the phone]",
+        "slot_values": [
+          "the phone",
+          "the internet",
+          "the fridge",
+          "the washing machine",
+          "the bike"
+        ],
+        "semantic_note": "Review of block 4 opinions."
+      },
+      {
+        "chunk_en": "It's used by [millions of people] every day",
+        "slot_values": [
+          "millions of people",
+          "everyone in my family",
+          "doctors",
+          "students"
+        ],
+        "semantic_note": "Review of lesson 1."
+      },
+      {
+        "chunk_en": "It was invented [a long time ago]",
+        "slot_values": [
+          "a long time ago",
+          "in the last century",
+          "quite recently"
+        ],
+        "semantic_note": "Review of lesson 2 — no exact dates unless sure."
+      },
+      {
+        "chunk_en": "It has been [improved] a lot",
+        "slot_values": [
+          "improved",
+          "changed",
+          "made smaller"
+        ],
+        "semantic_note": "Review of lesson 3."
+      },
+      {
+        "chunk_en": "If I could invent anything, I'd invent [a robot that cooks]",
+        "slot_values": [
+          "a robot that cooks",
+          "a car that flies",
+          "a phone that never dies",
+          "a pen that writes in English"
+        ],
+        "semantic_note": "Review of block 7 (second conditional)."
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "an invention"
+      },
+      {
+        "chunk_en": "an inventor"
+      },
+      {
+        "chunk_en": "life-changing"
+      },
+      {
+        "chunk_en": "useful / useless"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "interests",
+        "home"
+      ],
+      "fallback": {
+        "interests": "the friends' debate about inventions",
+        "home": "the most useful thing in the student's home"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "A friendly debate: which invention is the most important? Each person describes one (what it's made of, what it's used for, how it has changed) and says what they would invent. The student defends their choice; Assel plays a friend with a different opinion. Tech facts: never invent history (dates, inventors, numbers); if you are not sure, say so and ask the student what they know. Don't recommend brands or products. Never ask for passwords, codes or personal data, and remind the student not to share them. For broken devices, no risky repair advice (batteries, electricity) — suggest a service centre."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Erik: OK, team — the best invention ever. Madina?",
+        "Madina: In my opinion, the best invention is the fridge. It's used by millions of people every day!",
+        "Timur: The internet. It was invented a long time ago, but it has been improved a lot.",
+        "Erik: The bike. It's made of metal and rubber — and it never needs a charger!",
+        "Sam: If I could invent anything, I'd invent a phone that never dies.",
+        "Timur: Then it would be designed by my team!"
+      ],
+      "context_ru": "Друзья у костра спорят, какое изобретение самое важное.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "a campfire debate in the mountains",
+      "the internet in a village",
+      "a bike in Almaty"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "It's used for [charging phones]",
+        "from_lesson": "UIL_PI_09_01"
+      },
+      {
+        "chunk_en": "[The app] was designed by [Timur's team]",
+        "from_lesson": "UIL_PI_09_02"
+      },
+      {
+        "chunk_en": "It hasn't been [fixed] yet",
+        "from_lesson": "UIL_PI_09_03"
+      },
+      {
+        "chunk_en": "It depends on [the battery]",
+        "from_lesson": "UIL_PI_09_04"
+      },
+      {
+        "chunk_en": "In my opinion, [we should recycle more]",
+        "from_lesson": "UIL_PI_04_05"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use the student's top weak areas from this block.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "Блок «Изобретения и гаджеты» закончен! Дальше — два итоговых повторения уровня Pre-Intermediate.",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 15,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "Review lesson: no new grammar. PRE-INTERMEDIATE: the student already knows Elementary grammar (present simple/continuous, past simple, present perfect with just/already/yet, going to, will, should). Contractions (I'm, don't, she's) are normal and correct. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3). If the student is new (no history), the episode explains who the characters are — never assume they know them. Tech facts: never invent history (dates, inventors, numbers); if you are not sure, say so and ask the student what they know. Don't recommend brands or products. Never ask for passwords, codes or personal data, and remind the student not to share them. For broken devices, no risky repair advice (batteries, electricity) — suggest a service centre. Collect 2–3 repeated errors for closing_memory."
+    },
+    "lso_course": "pre-intermediate",
+    "lso_module_title": {
+      "ru": "Изобретения и гаджеты",
+      "kk": "Өнертабыстар мен гаджеттер"
     }
   }
 ],
