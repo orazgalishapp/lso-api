@@ -45,6 +45,10 @@ export const COURSE: CourseSource = {
   "IN-R3": {
     "ru": "Повторение 3: блоки 5–6",
     "kk": "3-қайталау: 5–6 блоктар"
+  },
+  "IN-07": {
+    "ru": "Искусство вокруг нас",
+    "kk": "Айналадағы өнер"
   }
 },
   characters: [
@@ -8448,6 +8452,1123 @@ export const COURSE: CourseSource = {
     "lso_module_title": {
       "ru": "Повторение 3: блоки 5–6",
       "kk": "3-қайталау: 5–6 блоктар"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_IN_07_01",
+    "lso_module": "IN-07",
+    "lso_lesson": "IN-07-01",
+    "level": "B1",
+    "lesson_number": 177,
+    "title_en": "Have You Ever Been to an Aitys?",
+    "objective_ru": "Вы научитесь говорить об искусстве и культуре: «There's an exhibition on at the museum», «It was a brilliant performance», «I'm not really into opera», «an aitys — a contest where two poets improvise with dombras».",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "There's [an exhibition] on at [the museum] this week",
+        "slot_values": [
+          "an exhibition",
+          "a concert",
+          "a play",
+          "an aitys",
+          "the museum",
+          "the philharmonic",
+          "the theatre",
+          "the university hall"
+        ],
+        "l1_interference": {
+          "ru": "'There is exhibition in the museum' — There's an exhibition ON AT the museum."
+        }
+      },
+      {
+        "chunk_en": "It was a [brilliant] [performance]",
+        "slot_values": [
+          "brilliant",
+          "moving",
+          "disappointing",
+          "unforgettable",
+          "performance",
+          "concert",
+          "show"
+        ]
+      },
+      {
+        "chunk_en": "An aitys is [a contest] where [two poets improvise]",
+        "slot_values": [
+          "a contest",
+          "a competition",
+          "two poets improvise",
+          "akyns answer each other in song"
+        ],
+        "semantic_note": "Explaining Kazakh culture in English (review of where-clauses)."
+      },
+      {
+        "chunk_en": "I'm not really into [opera], but I love [live music]",
+        "slot_values": [
+          "opera",
+          "modern art",
+          "ballet",
+          "live music",
+          "street art",
+          "the theatre"
+        ]
+      },
+      {
+        "chunk_en": "The [audience] [loved it]",
+        "slot_values": [
+          "audience",
+          "crowd",
+          "critics",
+          "loved it",
+          "stood up and clapped",
+          "laughed all the time"
+        ]
+      },
+      {
+        "chunk_en": "Who's your favourite [painter]?",
+        "slot_values": [
+          "painter",
+          "singer",
+          "writer",
+          "band",
+          "akyn"
+        ]
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "a gallery"
+      },
+      {
+        "chunk_en": "a sculpture"
+      },
+      {
+        "chunk_en": "a portrait"
+      },
+      {
+        "chunk_en": "a stage"
+      },
+      {
+        "chunk_en": "a performer"
+      },
+      {
+        "chunk_en": "an akyn"
+      },
+      {
+        "chunk_en": "a dombra"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "interests",
+        "city"
+      ],
+      "fallback": {
+        "interests": "Madina's dombra concert",
+        "city": "culture in the student's town"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "Art and culture around the student: what's on in their town, the last concert / exhibition / play / aitys they went to, what they're into and not into. The student explains one Kazakh art form (aitys, dombra music, felt making) to Sam, who knows little about it. Art and facts: never invent facts about real artists, poets, singers, works or museums (dates, prices, records); use only widely known facts or say 'I'm not sure'. Never quote lyrics of real songs or long passages of real poems — describe them instead. Places, museums and events in the story are invented unless widely known. Art about religion or politics: neutral, no judgement. Every taste is fine — never call the student's favourite art 'bad'."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Sam: Madina, what's an aitys? Everyone at work is talking about it.",
+        "Madina: An aitys is a contest where two poets improvise — they answer each other in song, with dombras.",
+        "Sam: Improvise? Without preparing?",
+        "Madina: Yes! There's one on at the university hall this week. And on Friday I'm playing in a concert.",
+        "Sam: I'm not really into opera, but I love live music. I'll come to both!",
+        "Madina (later): The audience loved it. It was a brilliant performance — the akyns were so funny."
+      ],
+      "context_ru": "Сэм впервые слышит про айтыс; Мадина зовёт его на айтыс и на свой концерт.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "an aitys at a university hall",
+      "akyns improvising with dombras",
+      "a student dombra concert"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "I'm really into [board games]",
+        "from_lesson": "UIL_IN_02_01"
+      },
+      {
+        "chunk_en": "What would you recommend?",
+        "from_lesson": "UIL_IN_02_03"
+      },
+      {
+        "chunk_en": "It's the [school] where [my mum works]",
+        "from_lesson": "UIL_IN_06_02"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about articles and prepositions.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "В следующий раз — «The dombra is played with…»: пассив в настоящем и прошедшем.",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 18,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Art and facts: never invent facts about real artists, poets, singers, works or museums (dates, prices, records); use only widely known facts or say 'I'm not sure'. Never quote lyrics of real songs or long passages of real poems — describe them instead. Places, museums and events in the story are invented unless widely known. Art about religion or politics: neutral, no judgement. Every taste is fine — never call the student's favourite art 'bad'. Repairs: 'exhibition in the museum', 'I'm not into the opera', 'the public' (audience), 'a picture' for painting (fine)."
+    },
+    "lso_course": "intermediate",
+    "lso_module_title": {
+      "ru": "Искусство вокруг нас",
+      "kk": "Айналадағы өнер"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_IN_07_02",
+    "lso_module": "IN-07",
+    "lso_lesson": "IN-07-02",
+    "level": "B1",
+    "lesson_number": 178,
+    "title_en": "It Was Made by Hand",
+    "objective_ru": "Вы научитесь рассказывать о том, как что-то сделано и когда: «The dombra is played with the fingers», «This carpet was made by hand», «The theatre was built in…», «It's made of felt».",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "The [dombra] is [played] [with the fingers]",
+        "slot_values": [
+          "dombra",
+          "kobyz",
+          "played",
+          "tuned",
+          "with the fingers",
+          "with a bow",
+          "before every concert"
+        ],
+        "semantic_note": "Present simple passive: am / is / are + past participle.",
+        "l1_interference": {
+          "ru": "'The dombra plays with fingers' — it IS played.",
+          "kk": "'Домбыра саусақпен тартылады' -> 'Dombra plays by fingers'. Model: The dombra is played with the fingers."
+        }
+      },
+      {
+        "chunk_en": "This [carpet] was [made] by hand",
+        "slot_values": [
+          "carpet",
+          "bag",
+          "felt picture",
+          "made",
+          "painted",
+          "sewn"
+        ]
+      },
+      {
+        "chunk_en": "It's made of [felt]",
+        "slot_values": [
+          "felt",
+          "wood",
+          "silver",
+          "leather",
+          "wool"
+        ],
+        "l1_interference": {
+          "ru": "'It's made from wood' (fine for changed materials); 'made by wood' — made OF wood; BY + person."
+        }
+      },
+      {
+        "chunk_en": "[The theatre] was built in [the 1940s]",
+        "slot_values": [
+          "The theatre",
+          "Our museum",
+          "The concert hall",
+          "the 1940s",
+          "1975",
+          "the last century"
+        ],
+        "semantic_note": "Only facts the student knows; invented places are fine."
+      },
+      {
+        "chunk_en": "It was [painted] by [my grandmother]",
+        "slot_values": [
+          "painted",
+          "made",
+          "given to me",
+          "my grandmother",
+          "a local artist",
+          "a friend"
+        ]
+      },
+      {
+        "chunk_en": "Where was it [made]?",
+        "slot_values": [
+          "made",
+          "bought",
+          "found",
+          "painted"
+        ]
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "felt"
+      },
+      {
+        "chunk_en": "embroidery"
+      },
+      {
+        "chunk_en": "a craftsperson"
+      },
+      {
+        "chunk_en": "handmade"
+      },
+      {
+        "chunk_en": "traditional"
+      },
+      {
+        "chunk_en": "a pattern"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "family",
+        "home",
+        "city"
+      ],
+      "fallback": {
+        "family": "Grandma Gulnar's old carpet",
+        "home": "a special object in the student's home",
+        "city": "an old building in the student's town"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "Objects and places with a story: the student describes a special handmade or old object at home (a carpet, a dombra, a painting, jewellery) and an old building in their town — what it's made of, who made it, when, how it's used. Facts about real buildings only if the student knows them; otherwise 'I think it was built…'. Art and facts: never invent facts about real artists, poets, singers, works or museums (dates, prices, records); use only widely known facts or say 'I'm not sure'. Never quote lyrics of real songs or long passages of real poems — describe them instead. Places, museums and events in the story are invented unless widely known. Art about religion or politics: neutral, no judgement. Every taste is fine — never call the student's favourite art 'bad'."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Ellie (video call): Dana, what's that on the wall behind you?",
+        "Dana: It's a tuskiiz — a wall carpet. It was made by hand by my grandmother.",
+        "Ellie: Wow! What's it made of?",
+        "Dana: It's made of felt and wool. It was given to me when I moved into the flat.",
+        "Ellie: And the instrument?",
+        "Dana: That's Madina's dombra. It's played with the fingers — she says it's tuned before every concert, but I think it's tuned every hour!"
+      ],
+      "context_ru": "Элли видит по видео тускииз на стене у Даны и спрашивает, что это.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "a tuskiiz wall carpet made by a grandmother",
+      "felt and wool",
+      "a dombra tuned before a concert"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "[Our school] was built in [the 1970s]",
+        "from_lesson": "UIL_PI_09_02"
+      },
+      {
+        "chunk_en": "It will be [launched] [next month]",
+        "from_lesson": "UIL_PI_09_03"
+      },
+      {
+        "chunk_en": "There used to be [a cinema] here",
+        "from_lesson": "UIL_IN_01_03"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about the passive.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "В следующий раз — «It's being repaired», «It has been restored»: пассив во всех временах.",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 18,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Art and facts: never invent facts about real artists, poets, singers, works or museums (dates, prices, records); use only widely known facts or say 'I'm not sure'. Never quote lyrics of real songs or long passages of real poems — describe them instead. Places, museums and events in the story are invented unless widely known. Art about religion or politics: neutral, no judgement. Every taste is fine — never call the student's favourite art 'bad'. Passive was introduced in Pre-Intermediate (present / past / will); here more verbs and natural use. Repairs: 'The dombra plays', 'made by wood', 'It was build', 'was maked'."
+    },
+    "lso_course": "intermediate",
+    "lso_module_title": {
+      "ru": "Искусство вокруг нас",
+      "kk": "Айналадағы өнер"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_IN_07_03",
+    "lso_module": "IN-07",
+    "lso_lesson": "IN-07-03",
+    "level": "B1",
+    "lesson_number": 179,
+    "title_en": "It's Being Restored",
+    "objective_ru": "Вы научитесь говорить о том, что делается сейчас, уже сделано или будет сделано: «The theatre is being restored», «It has been closed for a year», «It will be reopened in May», «Tickets must be booked online».",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "[The theatre] is being [restored]",
+        "slot_values": [
+          "The theatre",
+          "The old cinema",
+          "Our museum",
+          "restored",
+          "repaired",
+          "repainted"
+        ],
+        "semantic_note": "Present continuous passive: is / are being + past participle.",
+        "l1_interference": {
+          "ru": "'The theatre is restoring' — it IS BEING restored.",
+          "kk": "'Театр қалпына келтірілуде' -> 'The theatre is restoring'. Model: The theatre is being restored."
+        }
+      },
+      {
+        "chunk_en": "It has been [closed] for [a year]",
+        "slot_values": [
+          "closed",
+          "repaired",
+          "used as a warehouse",
+          "a year",
+          "two months",
+          "ages"
+        ],
+        "semantic_note": "Present perfect passive: has / have been + past participle."
+      },
+      {
+        "chunk_en": "It will be [reopened] in [May]",
+        "slot_values": [
+          "reopened",
+          "finished",
+          "opened to the public",
+          "May",
+          "the spring",
+          "two years"
+        ]
+      },
+      {
+        "chunk_en": "Tickets must be [booked] [online]",
+        "slot_values": [
+          "booked",
+          "bought",
+          "shown",
+          "online",
+          "in advance",
+          "at the door"
+        ],
+        "semantic_note": "Modal passive: must / can / should + be + past participle."
+      },
+      {
+        "chunk_en": "Photos can't be [taken] inside",
+        "slot_values": [
+          "taken",
+          "posted",
+          "used"
+        ]
+      },
+      {
+        "chunk_en": "The new [hall] was being [built] when [we visited]",
+        "slot_values": [
+          "hall",
+          "stage",
+          "museum",
+          "built",
+          "painted",
+          "we visited",
+          "I was a student"
+        ]
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "renovation"
+      },
+      {
+        "chunk_en": "a restoration"
+      },
+      {
+        "chunk_en": "reopen"
+      },
+      {
+        "chunk_en": "a grand opening"
+      },
+      {
+        "chunk_en": "in advance"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "city",
+        "interests"
+      ],
+      "fallback": {
+        "city": "the old cinema in Shymkent being turned into an art centre",
+        "interests": "a place for culture in the student's town"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "Changes in the student's town: buildings being repaired, places that have been closed or opened, what will be built, rules at museums and concerts (must be booked, can't be taken). The student describes real or invented changes; Assel asks about the past, now and future so all passive forms come up. No invented facts about real buildings. Art and facts: never invent facts about real artists, poets, singers, works or museums (dates, prices, records); use only widely known facts or say 'I'm not sure'. Never quote lyrics of real songs or long passages of real poems — describe them instead. Places, museums and events in the story are invented unless widely known. Art about religion or politics: neutral, no judgement. Every taste is fine — never call the student's favourite art 'bad'."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Gulnar (voice message): Children! The old cinema in our village — remember? It's being restored!",
+        "Timur: Really? It has been closed for twenty years!",
+        "Gulnar: It will be reopened in May as an art centre. Tickets must be booked online — Timur, you'll help me.",
+        "Dana: Can photos be taken inside?",
+        "Gulnar: No, photos can't be taken during concerts. But I'll take one of the outside, for my blog!",
+        "Timur: When I visited in the summer, the new stage was being built."
+      ],
+      "context_ru": "Старый кинотеатр в селе бабушки (урок 140: «There used to be a cinema») превращают в арт-центр.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "an old village cinema turned into an art centre",
+      "booking tickets online for a grandmother",
+      "a grand opening in May"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "It's [getting] [more and more expensive]",
+        "from_lesson": "UIL_IN_04_02"
+      },
+      {
+        "chunk_en": "I've been [learning English] for [two years]",
+        "from_lesson": "UIL_IN_02_04"
+      },
+      {
+        "chunk_en": "By [June] I'll have [finished my internship]",
+        "from_lesson": "UIL_IN_03_04"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about the passive and tenses.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "В следующий раз — «I had my dombra repaired»: когда работу делает кто-то другой.",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 18,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Art and facts: never invent facts about real artists, poets, singers, works or museums (dates, prices, records); use only widely known facts or say 'I'm not sure'. Never quote lyrics of real songs or long passages of real poems — describe them instead. Places, museums and events in the story are invented unless widely known. Art about religion or politics: neutral, no judgement. Every taste is fine — never call the student's favourite art 'bad'. New grammar: passive in continuous, perfect and modal forms. Repairs: 'is restoring', 'has been close', 'must booked', 'will reopen' (fine — active! explain once only if the meaning is wrong)."
+    },
+    "lso_course": "intermediate",
+    "lso_module_title": {
+      "ru": "Искусство вокруг нас",
+      "kk": "Айналадағы өнер"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_IN_07_04",
+    "lso_module": "IN-07",
+    "lso_lesson": "IN-07-04",
+    "level": "B1",
+    "lesson_number": 180,
+    "title_en": "I Had My Dombra Repaired",
+    "objective_ru": "Вы научитесь говорить, когда работу за вас делает кто-то другой: «I had my dombra repaired», «I'm having my hair cut on Friday», «You should get your photos printed», «She had her bag stolen».",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "I had my [dombra] [repaired]",
+        "slot_values": [
+          "dombra",
+          "phone",
+          "laptop",
+          "repaired",
+          "fixed",
+          "cleaned"
+        ],
+        "semantic_note": "have something done = someone else does it for you.",
+        "l1_interference": {
+          "ru": "'I repaired my dombra' (= I did it myself) — if a master did it: I HAD my dombra repaired.",
+          "kk": "'Домбырамды жөндеттім' -> 'I repaired my dombra'. Model: I had my dombra repaired."
+        }
+      },
+      {
+        "chunk_en": "I'm having my hair [cut] on [Friday]",
+        "slot_values": [
+          "cut",
+          "done",
+          "coloured",
+          "Friday",
+          "Saturday morning",
+          "the day before the concert"
+        ],
+        "l1_interference": {
+          "ru": "'I'm cutting my hair' (= myself) — at a hairdresser's: I'm having my hair cut.",
+          "kk": "'Шашымды алдырамын' -> 'I will cut my hair'. Model: I'm going to have my hair cut."
+        }
+      },
+      {
+        "chunk_en": "You should get your [photos] [printed]",
+        "slot_values": [
+          "photos",
+          "painting",
+          "jacket",
+          "printed",
+          "framed",
+          "cleaned"
+        ],
+        "semantic_note": "get something done = have something done (more informal)."
+      },
+      {
+        "chunk_en": "Where did you have it [made]?",
+        "slot_values": [
+          "made",
+          "framed",
+          "fixed"
+        ]
+      },
+      {
+        "chunk_en": "[She] had her [bag] stolen [at the concert]",
+        "slot_values": [
+          "She",
+          "I",
+          "My friend",
+          "bag",
+          "phone",
+          "wallet",
+          "at the concert",
+          "on the bus"
+        ],
+        "semantic_note": "Also for bad things that happen to you."
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "a hairdresser's"
+      },
+      {
+        "chunk_en": "a repair shop"
+      },
+      {
+        "chunk_en": "a frame"
+      },
+      {
+        "chunk_en": "a tailor"
+      },
+      {
+        "chunk_en": "a dry cleaner's"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "habits",
+        "home",
+        "interests"
+      ],
+      "fallback": {
+        "habits": "Madina getting ready for her concert",
+        "home": "things the student has had done at home",
+        "interests": "services the student uses"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "Getting ready for an event (a concert, a wedding, an exhibition): what the student does themselves and what they have done by others (hair, clothes, photos, repairs). Then the student talks about services they use and one thing they had done recently. If someone had something stolen, keep it light; real theft now -> rule 3a (112). No prices needed. Art and facts: never invent facts about real artists, poets, singers, works or museums (dates, prices, records); use only widely known facts or say 'I'm not sure'. Never quote lyrics of real songs or long passages of real poems — describe them instead. Places, museums and events in the story are invented unless widely known. Art about religion or politics: neutral, no judgement. Every taste is fine — never call the student's favourite art 'bad'."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Dana: Madina, your concert is on Friday! Are you ready?",
+        "Madina: Almost. I had my dombra repaired yesterday — one string was broken.",
+        "Dana: And your hair?",
+        "Madina: I'm having my hair done on Friday morning. And my mum is having my dress made in Taraz.",
+        "Dana: You should get your photo printed for the poster.",
+        "Madina: Good idea. Remember last year? Aliya had her phone stolen at the concert.",
+        "Dana: This time, everyone keeps their phones in their pockets!"
+      ],
+      "context_ru": "Мадина готовится к концерту: что делает сама, а что делают для неё.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "a dombra string repaired in a music shop",
+      "a concert dress made in Taraz",
+      "a poster for a student concert"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "I [cut my finger] while I was [cooking]",
+        "from_lesson": "UIL_IN_03_01"
+      },
+      {
+        "chunk_en": "I'm used to [getting up early]",
+        "from_lesson": "UIL_IN_01_04"
+      },
+      {
+        "chunk_en": "You should have [backed it up]",
+        "from_lesson": "UIL_IN_05_04"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about have something done and the passive.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "В следующий раз — выбираем, куда пойти вечером: someone, anywhere, enjoy yourselves.",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 18,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Art and facts: never invent facts about real artists, poets, singers, works or museums (dates, prices, records); use only widely known facts or say 'I'm not sure'. Never quote lyrics of real songs or long passages of real poems — describe them instead. Places, museums and events in the story are invented unless widely known. Art about religion or politics: neutral, no judgement. Every taste is fine — never call the student's favourite art 'bad'. New grammar: have / get something done. Main KZ/RU trap: active verb with 'my' when someone else did the work ('I cut my hair'). Check the meaning first (R3a): 'Did you do it yourself?'. Repairs: 'I repaired my dombra' (if a master did it), 'I had repaired my dombra' (word order), 'I had my hair cutted'."
+    },
+    "lso_course": "intermediate",
+    "lso_module_title": {
+      "ru": "Искусство вокруг нас",
+      "kk": "Айналадағы өнер"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_IN_07_05",
+    "lso_module": "IN-07",
+    "lso_lesson": "IN-07-05",
+    "level": "B1",
+    "lesson_number": 181,
+    "title_en": "Enjoy Yourselves!",
+    "objective_ru": "Вы научитесь выбирать, куда пойти вечером, и говорить с местоимениями: «Is there anything on tonight?», «Let's go somewhere new», «Nobody wants to stay in», «I went by myself», «Enjoy yourselves!».",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "Is there anything on [tonight]?",
+        "slot_values": [
+          "tonight",
+          "this weekend",
+          "on Saturday"
+        ],
+        "l1_interference": {
+          "ru": "'Is there something interesting today?' — questions: anything; 'on' = happening."
+        }
+      },
+      {
+        "chunk_en": "Let's go somewhere [new]",
+        "slot_values": [
+          "new",
+          "quiet",
+          "outside",
+          "cheap"
+        ]
+      },
+      {
+        "chunk_en": "Nobody wants to [stay in]",
+        "slot_values": [
+          "stay in",
+          "go to the cinema again",
+          "drive"
+        ],
+        "l1_interference": {
+          "ru": "'Nobody doesn't want' — nobody is already negative: Nobody wants…"
+        }
+      },
+      {
+        "chunk_en": "I went [to the exhibition] by myself",
+        "slot_values": [
+          "to the exhibition",
+          "to the concert",
+          "to the cinema"
+        ],
+        "semantic_note": "by myself = alone. Reflexives: myself, yourself, himself, herself, ourselves, yourselves, themselves."
+      },
+      {
+        "chunk_en": "Enjoy yourselves!",
+        "l1_interference": {
+          "ru": "'Enjoy!' is fine; 'We enjoyed' needs an object: We enjoyed ourselves / We enjoyed the show.",
+          "kk": "'Жақсы демалдық' -> 'We enjoyed'. Model: We enjoyed ourselves."
+        }
+      },
+      {
+        "chunk_en": "Help yourself to [some tea]",
+        "slot_values": [
+          "some tea",
+          "the cake",
+          "anything in the fridge"
+        ]
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "a stand-up show"
+      },
+      {
+        "chunk_en": "an open-air cinema"
+      },
+      {
+        "chunk_en": "a jazz bar"
+      },
+      {
+        "chunk_en": "a quiz night"
+      },
+      {
+        "chunk_en": "stay in"
+      },
+      {
+        "chunk_en": "go out"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "weekend",
+        "interests",
+        "city"
+      ],
+      "fallback": {
+        "weekend": "the friends' free Saturday evening",
+        "interests": "what the student likes doing in the evening",
+        "city": "evenings out in the student's town"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "Choosing an evening out from 3–4 options Assel gives (a concert, a play, a stand-up show in English, a museum night, a quiz night) for a group with different tastes: the student asks, suggests, compares, rejects politely and agrees — like the speaking exam. Then the student talks about the last time they went out (or stayed in) and enjoyed themselves. Art and facts: never invent facts about real artists, poets, singers, works or museums (dates, prices, records); use only widely known facts or say 'I'm not sure'. Never quote lyrics of real songs or long passages of real poems — describe them instead. Places, museums and events in the story are invented unless widely known. Art about religion or politics: neutral, no judgement. Every taste is fine — never call the student's favourite art 'bad'."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Aliya: Is there anything on tonight? It's our first free Saturday in a month!",
+        "Dana: Let's go somewhere new. There's a stand-up show in English, or a jazz bar.",
+        "Sam: Nobody wants to sit in a bar on a warm evening. What about outside?",
+        "Madina: There's an open-air cinema in the park. I went by myself last week — it was lovely.",
+        "Aliya: Open-air cinema it is!",
+        "Saule (on the phone): Enjoy yourselves! And come for dinner tomorrow — help yourselves to anything!"
+      ],
+      "context_ru": "У друзей первая свободная суббота за месяц — куда пойти вечером?",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "an open-air cinema in an Almaty park",
+      "a stand-up show in English",
+      "Sunday dinner at Dana's parents'"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "I'd rather watch [a comedy]",
+        "from_lesson": "UIL_PI_03_05"
+      },
+      {
+        "chunk_en": "OK, let's go with [the escape room]",
+        "from_lesson": "UIL_IN_02_05"
+      },
+      {
+        "chunk_en": "For me, it has to be [my first teacher]",
+        "from_lesson": "UIL_IN_06_05"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about pronouns and suggestions.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "Последний урок блока — пишем отзыв о концерте, фильме или книге.",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 18,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Art and facts: never invent facts about real artists, poets, singers, works or museums (dates, prices, records); use only widely known facts or say 'I'm not sure'. Never quote lyrics of real songs or long passages of real poems — describe them instead. Places, museums and events in the story are invented unless widely known. Art about religion or politics: neutral, no judgement. Every taste is fine — never call the student's favourite art 'bad'. Speaking lesson: Assel plays a friend with different tastes; R10 during the discussion, then at most 4 errors. Repairs: 'Is there something?', 'nobody doesn't', 'We enjoyed' without an object, 'I went alone myself', 'help you' (help yourself)."
+    },
+    "lso_course": "intermediate",
+    "lso_module_title": {
+      "ru": "Искусство вокруг нас",
+      "kk": "Айналадағы өнер"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_IN_07_06",
+    "lso_module": "IN-07",
+    "lso_lesson": "IN-07-06",
+    "level": "B1",
+    "lesson_number": 182,
+    "title_en": "Well Worth Seeing",
+    "objective_ru": "Повторение блока и письмо: вы пишете отзыв (8–12 предложений) о концерте, спектакле, выставке, фильме или книге — где и кем, что понравилось, что нет, и стоит ли идти.",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "[The concert] was held at [the university hall] on [Friday]",
+        "slot_values": [
+          "The concert",
+          "The exhibition",
+          "The play",
+          "the university hall",
+          "the city museum",
+          "Friday",
+          "last weekend"
+        ],
+        "semantic_note": "Review of lesson 2 (passive)."
+      },
+      {
+        "chunk_en": "It was [performed] by [a young group from Taraz]",
+        "slot_values": [
+          "performed",
+          "written",
+          "directed",
+          "a young group from Taraz",
+          "students",
+          "a local artist"
+        ]
+      },
+      {
+        "chunk_en": "The highlight was [the aitys at the end]",
+        "slot_values": [
+          "the aitys at the end",
+          "the last song",
+          "the lighting",
+          "the ending"
+        ]
+      },
+      {
+        "chunk_en": "The only thing I didn't like was [the sound]",
+        "slot_values": [
+          "the sound",
+          "the length",
+          "the seats",
+          "the ending"
+        ]
+      },
+      {
+        "chunk_en": "It's well worth [seeing]",
+        "slot_values": [
+          "seeing",
+          "reading",
+          "a visit",
+          "the money"
+        ],
+        "l1_interference": {
+          "ru": "'It's worth to see' — worth + -ING / noun."
+        }
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "a review"
+      },
+      {
+        "chunk_en": "stars out of five"
+      },
+      {
+        "chunk_en": "Highly recommended"
+      },
+      {
+        "chunk_en": "a must-see"
+      },
+      {
+        "chunk_en": "a critic"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "interests",
+        "city"
+      ],
+      "fallback": {
+        "interests": "Sam's review of Madina's concert",
+        "city": "an event in the student's town"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "Writing lesson: the student writes a review (8–12 sentences) of a concert, play, exhibition, film or book they saw or read (real or invented): where and when, who performed / wrote it, what it's about (without spoilers), the highlight, one weakness, a recommendation and stars out of five. Assel reads it as a blog reader, asks one question, gives at most 3 corrections; the student writes the final version. No quoting of real lyrics or long passages. Art and facts: never invent facts about real artists, poets, singers, works or museums (dates, prices, records); use only widely known facts or say 'I'm not sure'. Never quote lyrics of real songs or long passages of real poems — describe them instead. Places, museums and events in the story are invented unless widely known. Art about religion or politics: neutral, no judgement. Every taste is fine — never call the student's favourite art 'bad'."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Sam's blog: «Dombra Night — ★★★★☆»",
+        "The concert was held at the university hall on Friday.",
+        "It was performed by students from the music club, and my friend Madina played two solos.",
+        "The highlight was the aitys at the end — the audience couldn't stop laughing.",
+        "The only thing I didn't like was the sound at the back of the hall.",
+        "It's well worth seeing — next time, sit at the front!"
+      ],
+      "context_ru": "Сэм пишет отзыв о концерте Мадины для своего блога.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "a dombra night at a university",
+      "an aitys that made the audience laugh",
+      "a four-star blog review"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "There's [an exhibition] on at [the museum] this week",
+        "from_lesson": "UIL_IN_07_01"
+      },
+      {
+        "chunk_en": "This [carpet] was [made] by hand",
+        "from_lesson": "UIL_IN_07_02"
+      },
+      {
+        "chunk_en": "Tickets must be [booked] [online]",
+        "from_lesson": "UIL_IN_07_03"
+      },
+      {
+        "chunk_en": "I had my [dombra] [repaired]",
+        "from_lesson": "UIL_IN_07_04"
+      },
+      {
+        "chunk_en": "I went [to the exhibition] by myself",
+        "from_lesson": "UIL_IN_07_05"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use the student's top weak areas from this block.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "Блок «Искусство вокруг нас» закончен! Дальше — «Сообщения»: косвенная речь и «He asked where I lived».",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 18,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "Review and writing lesson: no new grammar. INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Art and facts: never invent facts about real artists, poets, singers, works or museums (dates, prices, records); use only widely known facts or say 'I'm not sure'. Never quote lyrics of real songs or long passages of real poems — describe them instead. Places, museums and events in the story are invented unless widely known. Art about religion or politics: neutral, no judgement. Every taste is fine — never call the student's favourite art 'bad'. Collect 2–3 repeated errors for closing_memory."
+    },
+    "lso_course": "intermediate",
+    "lso_module_title": {
+      "ru": "Искусство вокруг нас",
+      "kk": "Айналадағы өнер"
     }
   }
 ],
