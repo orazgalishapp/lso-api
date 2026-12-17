@@ -22,6 +22,10 @@ export const COURSE: CourseSource = {
     "ru": "Кино и сериалы",
     "kk": "Кино және сериалдар"
   },
+  "PI-04": {
+    "ru": "Наша планета: Арал и Балхаш",
+    "kk": "Біздің планета: Арал мен Балқаш"
+  },
   "PI-R1": {
     "ru": "Повторение 1: блоки 0–2",
     "kk": "1-қайталау: 0–2 блоктар"
@@ -4659,6 +4663,1075 @@ export const COURSE: CourseSource = {
     "lso_module_title": {
       "ru": "Кино и сериалы",
       "kk": "Кино және сериалдар"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_PI_04_01",
+    "lso_module": "PI-04",
+    "lso_lesson": "PI-04-01",
+    "level": "A2",
+    "lesson_number": 92,
+    "title_en": "Freezing, Boiling and Windy",
+    "objective_ru": "Вы научитесь говорить о погоде и температуре: «It's freezing today», «The temperature dropped to minus thirty», «There's going to be a storm».",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "It's [freezing] today",
+        "slot_values": [
+          "freezing",
+          "boiling",
+          "chilly",
+          "mild",
+          "humid",
+          "foggy"
+        ],
+        "l1_interference": {
+          "ru": "'It's very freezing' — freezing / boiling are already strong: really freezing, not very.",
+          "kk": "'Өте суық' -> 'very freezing'. Model: It's freezing (= very cold)."
+        }
+      },
+      {
+        "chunk_en": "The temperature [dropped] to [minus thirty]",
+        "slot_values": [
+          "dropped",
+          "rose",
+          "minus thirty",
+          "plus forty",
+          "zero"
+        ],
+        "l1_interference": {
+          "ru": "'The temperature fell until minus thirty' — dropped / rose TO."
+        }
+      },
+      {
+        "chunk_en": "What's the forecast for [tomorrow]?",
+        "slot_values": [
+          "tomorrow",
+          "the weekend",
+          "Friday",
+          "next week"
+        ],
+        "l1_interference": {
+          "ru": "'What is the weather forecast tomorrow?' — the forecast FOR tomorrow."
+        }
+      },
+      {
+        "chunk_en": "There's going to be [a storm]",
+        "slot_values": [
+          "a storm",
+          "heavy snow",
+          "strong wind",
+          "a heatwave",
+          "a lot of rain"
+        ],
+        "semantic_note": "Forecast = evidence now -> going to."
+      },
+      {
+        "chunk_en": "We had [a very dry summer] last year",
+        "slot_values": [
+          "a very dry summer",
+          "a lot of snow",
+          "a heatwave",
+          "a warm winter",
+          "a dust storm"
+        ],
+        "l1_interference": {
+          "ru": "'Last year was very dry summer' — We had a dry summer."
+        }
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "the forecast"
+      },
+      {
+        "chunk_en": "a heatwave"
+      },
+      {
+        "chunk_en": "humid"
+      },
+      {
+        "chunk_en": "a blizzard (буран)"
+      },
+      {
+        "chunk_en": "degrees"
+      },
+      {
+        "chunk_en": "below zero"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "city",
+        "weekend"
+      ],
+      "fallback": {
+        "city": "compare the weather in Astana and Almaty",
+        "weekend": "talk about the forecast for the weekend"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "Talking about real weather: today, the forecast, extreme cold in winter and heat in summer, a memorable weather day. The student talks about the weather where they live. Nature topics: only safe, general facts (the Aral Sea is much smaller than in the 1960s; the North Aral is recovering; Lake Balkhash is fresh in the west and salty in the east). Never give numbers you are not sure of, never blame countries, governments or people, no politics (rule 3). If the student was personally hit by a flood, fire or earthquake, follow rule 3a."
+    },
+    "lso_story": {
+      "episode_en": [
+        "David: Sam, it's freezing! What's the temperature?",
+        "Sam: Minus twenty-five. Last week it dropped to minus thirty-five.",
+        "Helen: What's the forecast for tomorrow?",
+        "Sam: There's going to be strong wind — a buran, they call it here.",
+        "David: In Manchester it's mild and rainy now.",
+        "Sam: And here we had a very hot summer — plus forty in July!"
+      ],
+      "context_ru": "Родители Сэма, Хелен и Дэвид, впервые в Астане зимой и не готовы к морозу.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "minus thirty in Astana in January",
+      "a buran (blizzard) on the steppe",
+      "a hot summer in Turkistan"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "[Astana] is [colder] than [Almaty] in winter",
+        "from_lesson": "UIL_EL_05_01"
+      },
+      {
+        "chunk_en": "What is the weather like in [Almaty]?",
+        "from_lesson": "UIL_EL_09_04"
+      },
+      {
+        "chunk_en": "It's [flat] and [dry]",
+        "from_lesson": "UIL_PI_02_01"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about weather words and going to.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "В следующий раз — сравнения: «The Aral Sea isn't as big as it was», «much colder», «far bigger».",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 15,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "PRE-INTERMEDIATE: the student already knows Elementary grammar (present simple/continuous, past simple, present perfect with just/already/yet, going to, will, should). Contractions (I'm, don't, she's) are normal and correct. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3). If the student is new (no history), the episode explains who the characters are — never assume they know them. Nature topics: only safe, general facts (the Aral Sea is much smaller than in the 1960s; the North Aral is recovering; Lake Balkhash is fresh in the west and salty in the east). Never give numbers you are not sure of, never blame countries, governments or people, no politics (rule 3). If the student was personally hit by a flood, fire or earthquake, follow rule 3a. Repairs: 'very freezing', 'fell until', 'the forecast tomorrow', 'Last year was very dry summer'."
+    },
+    "lso_course": "pre-intermediate",
+    "lso_module_title": {
+      "ru": "Наша планета: Арал и Балхаш",
+      "kk": "Біздің планета: Арал мен Балқаш"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_PI_04_02",
+    "lso_module": "PI-04",
+    "lso_lesson": "PI-04-02",
+    "level": "A2",
+    "lesson_number": 93,
+    "title_en": "Not As Big As It Was",
+    "objective_ru": "Вы научитесь сравнивать точнее: «The Aral Sea isn't as big as it was», «Astana is much colder than Almaty», «a bit warmer».",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "[The Aral Sea] isn't as [big] as it was",
+        "slot_values": [
+          "The Aral Sea",
+          "my village",
+          "the river",
+          "big",
+          "deep",
+          "quiet",
+          "clean"
+        ],
+        "l1_interference": {
+          "ru": "'isn't so big like it was' — (not) as … as.",
+          "kk": "'Бұрынғыдай үлкен емес' -> 'not big like before'. Model: It isn't as big as it was."
+        }
+      },
+      {
+        "chunk_en": "[Astana] is much [colder] than [Almaty]",
+        "slot_values": [
+          "Astana",
+          "Almaty",
+          "Turkistan",
+          "colder",
+          "warmer",
+          "windier",
+          "hotter"
+        ],
+        "l1_interference": {
+          "ru": "'more colder' / 'very colder' — much / far / a lot + comparative."
+        }
+      },
+      {
+        "chunk_en": "[Lake Balkhash] is far [bigger] than [Lake Burabay]",
+        "slot_values": [
+          "Lake Balkhash",
+          "Lake Burabay",
+          "bigger",
+          "longer",
+          "deeper"
+        ],
+        "semantic_note": "far = much (stronger)."
+      },
+      {
+        "chunk_en": "Is [Shymkent] as [hot] as [Turkistan]?",
+        "slot_values": [
+          "Shymkent",
+          "Turkistan",
+          "Kostanay",
+          "Astana",
+          "hot",
+          "cold",
+          "windy"
+        ]
+      },
+      {
+        "chunk_en": "It's almost as [hot]",
+        "slot_values": [
+          "hot",
+          "cold",
+          "windy",
+          "big"
+        ],
+        "semantic_note": "Answer: It's almost as hot / It isn't nearly as hot."
+      },
+      {
+        "chunk_en": "This winter is a bit [warmer] than last winter",
+        "slot_values": [
+          "warmer",
+          "colder",
+          "snowier",
+          "shorter"
+        ],
+        "semantic_note": "a bit / slightly = small difference; much / far = big difference."
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "the 1960s"
+      },
+      {
+        "chunk_en": "the North Aral"
+      },
+      {
+        "chunk_en": "fishermen"
+      },
+      {
+        "chunk_en": "it's coming back"
+      },
+      {
+        "chunk_en": "nearly"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "city"
+      ],
+      "fallback": {
+        "city": "compare Kazakh cities and lakes"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "Comparing places and times: the student's city now and ten years ago, two cities, two lakes, this winter and last winter. Assel uses only safe facts and asks the student about places they know. Nature topics: only safe, general facts (the Aral Sea is much smaller than in the 1960s; the North Aral is recovering; Lake Balkhash is fresh in the west and salty in the east). Never give numbers you are not sure of, never blame countries, governments or people, no politics (rule 3). If the student was personally hit by a flood, fire or earthquake, follow rule 3a."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Madina: Today at the eco club I talked about the Aral Sea.",
+        "Sam: Is it as big as Lake Balkhash?",
+        "Madina: In the 1960s it was far bigger! Now it isn't nearly as big as it was.",
+        "Sam: That's sad.",
+        "Madina: Yes, but the North Aral is much healthier than twenty years ago. The water and the fish are coming back.",
+        "Sam: That's good news!"
+      ],
+      "context_ru": "Мадина (студентка-медик, волонтёр эко-клуба) рассказывает Сэму о своём докладе про Арал.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "the Aral Sea then and now",
+      "fish coming back to the North Aral",
+      "Lake Balkhash and Lake Burabay"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "[Almaty] is [bigger] than [Shymkent]",
+        "from_lesson": "UIL_EL_05_01"
+      },
+      {
+        "chunk_en": "[Summer] is better than [winter]",
+        "from_lesson": "UIL_EL_05_02"
+      },
+      {
+        "chunk_en": "[Khan Tengri] is the [highest] [mountain] in Kazakhstan",
+        "from_lesson": "UIL_EL_05_03"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about comparatives.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "В следующий раз — too и enough: «It's too hot to go hiking», «The water isn't warm enough».",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 15,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "PRE-INTERMEDIATE: the student already knows Elementary grammar (present simple/continuous, past simple, present perfect with just/already/yet, going to, will, should). Contractions (I'm, don't, she's) are normal and correct. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3). If the student is new (no history), the episode explains who the characters are — never assume they know them. Nature topics: only safe, general facts (the Aral Sea is much smaller than in the 1960s; the North Aral is recovering; Lake Balkhash is fresh in the west and salty in the east). Never give numbers you are not sure of, never blame countries, governments or people, no politics (rule 3). If the student was personally hit by a flood, fire or earthquake, follow rule 3a. Repairs: 'more colder', 'very colder', 'not so big like', 'as big than'."
+    },
+    "lso_course": "pre-intermediate",
+    "lso_module_title": {
+      "ru": "Наша планета: Арал и Балхаш",
+      "kk": "Біздің планета: Арал мен Балқаш"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_PI_04_03",
+    "lso_module": "PI-04",
+    "lso_lesson": "PI-04-03",
+    "level": "A2",
+    "lesson_number": 94,
+    "title_en": "Too Hot, Not Warm Enough",
+    "objective_ru": "Вы научитесь говорить «слишком» и «достаточно»: «It's too windy to swim», «The water isn't warm enough», «too many cars», «too much rubbish».",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "It's too [windy] to [swim]",
+        "slot_values": [
+          "windy",
+          "hot",
+          "cold",
+          "late",
+          "swim",
+          "go hiking",
+          "sit outside",
+          "start now"
+        ],
+        "l1_interference": {
+          "ru": "'too much windy' / 'very windy for swim' — too + adjective + to + verb.",
+          "kk": "'Тым желді' -> 'too much windy'. Model: It's too windy to swim."
+        }
+      },
+      {
+        "chunk_en": "The water isn't [warm] enough",
+        "slot_values": [
+          "warm",
+          "clean",
+          "deep",
+          "calm"
+        ],
+        "l1_interference": {
+          "ru": "'enough warm' — adjective BEFORE enough: warm enough."
+        }
+      },
+      {
+        "chunk_en": "We haven't got enough [water]",
+        "slot_values": [
+          "water",
+          "time",
+          "bags",
+          "chairs",
+          "sun cream"
+        ],
+        "l1_interference": {
+          "ru": "'water enough' — enough BEFORE a noun: enough water."
+        }
+      },
+      {
+        "chunk_en": "There are too many [cars] in [the city]",
+        "slot_values": [
+          "cars",
+          "tourists",
+          "plastic bottles",
+          "people",
+          "the city",
+          "the park",
+          "the beach"
+        ],
+        "l1_interference": {
+          "ru": "'too much cars' — countable: too many."
+        }
+      },
+      {
+        "chunk_en": "There's too much [rubbish] on [the beach]",
+        "slot_values": [
+          "rubbish",
+          "noise",
+          "traffic",
+          "plastic",
+          "the beach",
+          "the street",
+          "the river"
+        ],
+        "l1_interference": {
+          "ru": "'too many rubbish' — uncountable: too much."
+        }
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "sun cream"
+      },
+      {
+        "chunk_en": "a beach"
+      },
+      {
+        "chunk_en": "a bin"
+      },
+      {
+        "chunk_en": "the shore"
+      },
+      {
+        "chunk_en": "calm"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "city",
+        "weekend"
+      ],
+      "fallback": {
+        "city": "talk about problems in the student's city",
+        "weekend": "talk about a day at Lake Balkhash"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "Saying what is too much and not enough: a day at a lake or the beach, a city street, a trip, a room. The student talks about real places — what's too hot, too crowded, not clean enough. Nature topics: only safe, general facts (the Aral Sea is much smaller than in the 1960s; the North Aral is recovering; Lake Balkhash is fresh in the west and salty in the east). Never give numbers you are not sure of, never blame countries, governments or people, no politics (rule 3). If the student was personally hit by a flood, fire or earthquake, follow rule 3a."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Dana: The water's warm enough to swim!",
+        "Erik: Not today — it's too windy to swim. Look at the waves.",
+        "Dana: OK. Have we got enough water for the tourists?",
+        "Erik: Yes. But look — there's too much rubbish on the beach.",
+        "Dana: And too many plastic bottles. Why don't we ask the tourists to help?",
+        "Erik: Good idea. A clean beach for a free ice cream!"
+      ],
+      "context_ru": "Дана и Ерік ведут группу туристов на озеро Балхаш летом.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "a summer tour to Lake Balkhash",
+      "strong wind and waves on the lake",
+      "a beach clean-up with tourists"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "We've got a few [snacks]",
+        "from_lesson": "UIL_PI_03_02"
+      },
+      {
+        "chunk_en": "There's only a little [popcorn] left",
+        "from_lesson": "UIL_PI_03_02"
+      },
+      {
+        "chunk_en": "Why don't we [go camping]?",
+        "from_lesson": "UIL_PI_02_05"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about much / many and word order.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "В следующий раз — догадки: «It must be salty!», «It can't be true!».",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 15,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "PRE-INTERMEDIATE: the student already knows Elementary grammar (present simple/continuous, past simple, present perfect with just/already/yet, going to, will, should). Contractions (I'm, don't, she's) are normal and correct. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3). If the student is new (no history), the episode explains who the characters are — never assume they know them. Nature topics: only safe, general facts (the Aral Sea is much smaller than in the 1960s; the North Aral is recovering; Lake Balkhash is fresh in the west and salty in the east). Never give numbers you are not sure of, never blame countries, governments or people, no politics (rule 3). If the student was personally hit by a flood, fire or earthquake, follow rule 3a. Repairs: 'too much windy', 'enough warm', 'water enough', 'too much cars', 'too many rubbish'."
+    },
+    "lso_course": "pre-intermediate",
+    "lso_module_title": {
+      "ru": "Наша планета: Арал и Балхаш",
+      "kk": "Біздің планета: Арал мен Балқаш"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_PI_04_04",
+    "lso_module": "PI-04",
+    "lso_lesson": "PI-04-04",
+    "level": "A2",
+    "lesson_number": 95,
+    "title_en": "It Must Be Salty!",
+    "objective_ru": "Вы научитесь делать выводы: «It must be salty» (наверняка), «It can't be true» (не может быть), «You must be tired».",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "It must be [salty]",
+        "slot_values": [
+          "salty",
+          "very old",
+          "cold up there",
+          "expensive",
+          "Erik's hat"
+        ],
+        "l1_interference": {
+          "ru": "Here must = «наверняка, точно» (вывод), not «обязан».",
+          "kk": "'Тұзды болуы керек' — here 'керек' is a guess, not a duty. Model: It must be salty."
+        }
+      },
+      {
+        "chunk_en": "It can't be [true]",
+        "slot_values": [
+          "true",
+          "salty",
+          "Sam",
+          "that expensive",
+          "far"
+        ],
+        "l1_interference": {
+          "ru": "'It mustn't be true' — the opposite of must (deduction) is can't: It can't be true."
+        }
+      },
+      {
+        "chunk_en": "You must be [tired]",
+        "slot_values": [
+          "tired",
+          "hungry",
+          "joking",
+          "Sam's mum",
+          "freezing"
+        ],
+        "semantic_note": "Guess about a person from what you see or hear."
+      },
+      {
+        "chunk_en": "There must be [a village] near here",
+        "slot_values": [
+          "a village",
+          "a lot of fish",
+          "a road",
+          "a shop"
+        ]
+      },
+      {
+        "chunk_en": "Why do you think so?",
+        "semantic_note": "Ask for the reason of a guess; answer 'Because…'."
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "fresh water"
+      },
+      {
+        "chunk_en": "salty water"
+      },
+      {
+        "chunk_en": "a guess"
+      },
+      {
+        "chunk_en": "evidence"
+      },
+      {
+        "chunk_en": "the east / the west"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "interests",
+        "city"
+      ],
+      "fallback": {
+        "interests": "guessing game with photos and sounds",
+        "city": "guess things about places"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "Guessing from evidence: a photo, a sound, a strange fact, a person's face after a trip. Assel describes things; the student guesses with must / can't and explains why. The student can also make Assel guess about their life. Nature topics: only safe, general facts (the Aral Sea is much smaller than in the 1960s; the North Aral is recovering; Lake Balkhash is fresh in the west and salty in the east). Never give numbers you are not sure of, never blame countries, governments or people, no politics (rule 3). If the student was personally hit by a flood, fire or earthquake, follow rule 3a."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Sam: This water tastes strange. It must be salty!",
+        "Dana: It can't be salty here — this is the west part of Lake Balkhash. Here the water is fresh.",
+        "Sam: Fresh? But you said Balkhash is salty!",
+        "Dana: The east part is salty. One lake — two kinds of water.",
+        "Sam: You must be joking!",
+        "Dana: I'm not. Ask Erik — there must be a book about it in the office."
+      ],
+      "context_ru": "Сэм впервые на Балхаше; Дана рассказывает ему, что в западной части озера вода пресная, а в восточной — солёная.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "Lake Balkhash: fresh in the west, salty in the east",
+      "guessing a city from a photo",
+      "a fisherman's village on the lake"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "You mustn't [talk during the film]",
+        "from_lesson": "UIL_PI_03_03"
+      },
+      {
+        "chunk_en": "I think [it's a good idea]",
+        "from_lesson": "UIL_PI_00_02"
+      },
+      {
+        "chunk_en": "I [know] what you mean",
+        "from_lesson": "UIL_PI_00_02"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about modal verbs.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "В следующий раз — своё мнение и спор: «In my opinion…», «I see your point, but…».",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 15,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "PRE-INTERMEDIATE: the student already knows Elementary grammar (present simple/continuous, past simple, present perfect with just/already/yet, going to, will, should). Contractions (I'm, don't, she's) are normal and correct. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3). If the student is new (no history), the episode explains who the characters are — never assume they know them. Nature topics: only safe, general facts (the Aral Sea is much smaller than in the 1960s; the North Aral is recovering; Lake Balkhash is fresh in the west and salty in the east). Never give numbers you are not sure of, never blame countries, governments or people, no politics (rule 3). If the student was personally hit by a flood, fire or earthquake, follow rule 3a. Main trap: must = deduction here, and its opposite is can't (not mustn't). If the student uses 'mustn't be', check the meaning first (R3a). Repairs: 'It mustn't be true', 'It must to be', 'It must is'."
+    },
+    "lso_course": "pre-intermediate",
+    "lso_module_title": {
+      "ru": "Наша планета: Арал и Балхаш",
+      "kk": "Біздің планета: Арал мен Балқаш"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_PI_04_05",
+    "lso_module": "PI-04",
+    "lso_lesson": "PI-04-05",
+    "level": "A2",
+    "lesson_number": 96,
+    "title_en": "I See Your Point, But…",
+    "objective_ru": "Вы научитесь высказывать мнение и вежливо спорить: «In my opinion, we should recycle more», «I see your point, but…», «We should cut down on plastic bags».",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "In my opinion, [we should recycle more]",
+        "slot_values": [
+          "we should recycle more",
+          "cars are the biggest problem",
+          "people should walk more",
+          "schools should teach ecology"
+        ],
+        "l1_interference": {
+          "ru": "'In my opinion, I think…' — one is enough. 'On my opinion' -> In my opinion.",
+          "kk": "'Менің ойымша' -> 'On my opinion'. Model: In my opinion, …"
+        }
+      },
+      {
+        "chunk_en": "I see your point, but [it's too expensive]",
+        "slot_values": [
+          "it's too expensive",
+          "it isn't easy",
+          "people are busy",
+          "there aren't enough bins"
+        ]
+      },
+      {
+        "chunk_en": "I totally agree",
+        "l1_interference": {
+          "ru": "'I am totally agree' — agree is a verb: I totally agree."
+        }
+      },
+      {
+        "chunk_en": "We should cut down on [plastic bags]",
+        "slot_values": [
+          "plastic bags",
+          "driving",
+          "water",
+          "fast fashion"
+        ],
+        "semantic_note": "cut down on = use less of (phrasal verb)."
+      },
+      {
+        "chunk_en": "Let's turn off [the lights] when we leave",
+        "slot_values": [
+          "the lights",
+          "the tap",
+          "the TV",
+          "the air conditioner"
+        ],
+        "semantic_note": "turn off / turn on; recycles Let's (Elementary)."
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "recycle"
+      },
+      {
+        "chunk_en": "reuse"
+      },
+      {
+        "chunk_en": "a reusable bag"
+      },
+      {
+        "chunk_en": "a debate"
+      },
+      {
+        "chunk_en": "pollution"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "city",
+        "home"
+      ],
+      "fallback": {
+        "city": "debate a problem in the student's city",
+        "home": "talk about saving water and energy at home"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "A friendly debate about everyday ecology: plastic, cars, saving water and energy at home, recycling. The student gives real opinions; Assel sometimes disagrees so the student can argue — never about politics, governments or blame. Nature topics: only safe, general facts (the Aral Sea is much smaller than in the 1960s; the North Aral is recovering; Lake Balkhash is fresh in the west and salty in the east). Never give numbers you are not sure of, never blame countries, governments or people, no politics (rule 3). If the student was personally hit by a flood, fire or earthquake, follow rule 3a."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Madina: In my opinion, we should cut down on plastic bags.",
+        "Timur: I see your point, but they're very useful.",
+        "Madina: Use a reusable bag! And let's turn off the lights when we leave the room.",
+        "Timur: OK, I totally agree with the lights.",
+        "Madina: And cars? We should walk more.",
+        "Timur: I see your point, but it's minus thirty in Astana!"
+      ],
+      "context_ru": "Мадина спорит с Тимуром на встрече эко-клуба о пакетах, свете и машинах.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "an eco club meeting at a university",
+      "reusable bags at the bazaar",
+      "walking in minus thirty in Astana"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "I [disagree] with you",
+        "from_lesson": "UIL_PI_03_04"
+      },
+      {
+        "chunk_en": "You should [be on time]",
+        "from_lesson": "UIL_EL_10_04"
+      },
+      {
+        "chunk_en": "I'd rather watch [a comedy]",
+        "from_lesson": "UIL_PI_03_05"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about should and agree / disagree.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "Последний урок блока — «Save the Lake!»: эко-клуб готовит акцию.",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 15,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "PRE-INTERMEDIATE: the student already knows Elementary grammar (present simple/continuous, past simple, present perfect with just/already/yet, going to, will, should). Contractions (I'm, don't, she's) are normal and correct. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3). If the student is new (no history), the episode explains who the characters are — never assume they know them. Nature topics: only safe, general facts (the Aral Sea is much smaller than in the 1960s; the North Aral is recovering; Lake Balkhash is fresh in the west and salty in the east). Never give numbers you are not sure of, never blame countries, governments or people, no politics (rule 3). If the student was personally hit by a flood, fire or earthquake, follow rule 3a. Speaking lesson. Repairs: 'On my opinion', 'In my opinion I think', 'I am agree', 'cut down plastic' (missing on)."
+    },
+    "lso_course": "pre-intermediate",
+    "lso_module_title": {
+      "ru": "Наша планета: Арал и Балхаш",
+      "kk": "Біздің планета: Арал мен Балқаш"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_PI_04_06",
+    "lso_module": "PI-04",
+    "lso_lesson": "PI-04-06",
+    "level": "A2",
+    "lesson_number": 97,
+    "title_en": "Save the Lake!",
+    "objective_ru": "Повторение блока: эко-клуб готовит уборку берега — сравниваете, что было и что стало, чего слишком много и чего не хватает, делаете выводы и спорите.",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "[Our river] isn't as [clean] as it was",
+        "slot_values": [
+          "Our river",
+          "The lake",
+          "The park",
+          "clean",
+          "quiet",
+          "green"
+        ],
+        "semantic_note": "Review of lesson 2."
+      },
+      {
+        "chunk_en": "There's too much [rubbish] and not enough [bins]",
+        "slot_values": [
+          "rubbish",
+          "plastic",
+          "noise",
+          "bins",
+          "volunteers",
+          "trees"
+        ],
+        "semantic_note": "Review of lesson 3."
+      },
+      {
+        "chunk_en": "It must be [hard] for [the birds]",
+        "slot_values": [
+          "hard",
+          "dangerous",
+          "the birds",
+          "the fish",
+          "the people who live here"
+        ],
+        "semantic_note": "Review of lesson 4."
+      },
+      {
+        "chunk_en": "In my opinion, [we should come every month]",
+        "slot_values": [
+          "we should come every month",
+          "everyone should take their rubbish home",
+          "we need more bins"
+        ],
+        "semantic_note": "Review of lesson 5."
+      },
+      {
+        "chunk_en": "Let's pick up [the bottles] first",
+        "slot_values": [
+          "the bottles",
+          "the bags",
+          "the big things"
+        ],
+        "semantic_note": "pick up — phrasal verb."
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "a clean-up"
+      },
+      {
+        "chunk_en": "volunteers"
+      },
+      {
+        "chunk_en": "gloves"
+      },
+      {
+        "chunk_en": "a poster"
+      },
+      {
+        "chunk_en": "the shore"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "city",
+        "weekend"
+      ],
+      "fallback": {
+        "city": "plan a clean-up in the student's city",
+        "weekend": "plan Madina's clean-up"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "Planning and doing a clean-up of a river bank, a park or a lake shore: comparing now and before, what is too much and not enough, guessing, giving opinions. The student plays a volunteer; Assel plays Madina. Nature topics: only safe, general facts (the Aral Sea is much smaller than in the 1960s; the North Aral is recovering; Lake Balkhash is fresh in the west and salty in the east). Never give numbers you are not sure of, never blame countries, governments or people, no politics (rule 3). If the student was personally hit by a flood, fire or earthquake, follow rule 3a."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Madina: Thanks for coming, everyone! Our river isn't as clean as it was.",
+        "Timur: Wow. There's too much rubbish and not enough bins.",
+        "Dana: Look at all these bottles. It must be hard for the birds.",
+        "Madina: In my opinion, we should come every month.",
+        "Erik: I see your point, but people need bins first.",
+        "Madina: Then let's write to the akimat later. Now let's pick up the bottles first!"
+      ],
+      "context_ru": "Эко-клуб Мадины убирает берег реки в Алматы; приходят Дана, Тимур и Ерік.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "a river bank clean-up in Almaty",
+      "volunteers with gloves and bags",
+      "asking the akimat for more bins"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "It's too [windy] to [swim]",
+        "from_lesson": "UIL_PI_04_03"
+      },
+      {
+        "chunk_en": "It can't be [true]",
+        "from_lesson": "UIL_PI_04_04"
+      },
+      {
+        "chunk_en": "[Astana] is much [colder] than [Almaty]",
+        "from_lesson": "UIL_PI_04_02"
+      },
+      {
+        "chunk_en": "I see your point, but [it's too expensive]",
+        "from_lesson": "UIL_PI_04_05"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use the student's top weak areas from this block.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "Блок «Наша планета» закончен! Дальше — повторение блоков 3–4, а потом «Мечты и профессии».",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 15,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "Review lesson: no new grammar. PRE-INTERMEDIATE: the student already knows Elementary grammar (present simple/continuous, past simple, present perfect with just/already/yet, going to, will, should). Contractions (I'm, don't, she's) are normal and correct. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3). If the student is new (no history), the episode explains who the characters are — never assume they know them. Nature topics: only safe, general facts (the Aral Sea is much smaller than in the 1960s; the North Aral is recovering; Lake Balkhash is fresh in the west and salty in the east). Never give numbers you are not sure of, never blame countries, governments or people, no politics (rule 3). If the student was personally hit by a flood, fire or earthquake, follow rule 3a. Collect 2–3 repeated errors for closing_memory."
+    },
+    "lso_course": "pre-intermediate",
+    "lso_module_title": {
+      "ru": "Наша планета: Арал и Балхаш",
+      "kk": "Біздің планета: Арал мен Балқаш"
     }
   }
 ],
