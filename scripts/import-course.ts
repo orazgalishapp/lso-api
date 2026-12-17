@@ -83,6 +83,15 @@ const COURSES: Array<{ id: string; dir: string; prefix: string; title: Text; mod
       'IN-R5': { ru: 'Повторение 5: итог уровня', kk: '5-қайталау: деңгей қорытындысы' },
     },
   },
+  {
+    id: 'upper-intermediate',
+    dir: 'Upper-Intermediate',
+    prefix: 'UP',
+    title: { ru: 'Upper-Intermediate (B1+ → B2)', kk: 'Upper-Intermediate (B1+ → B2)' },
+    modules: {
+      'UP-00': { ru: 'Снова вместе', kk: 'Қайта бірге' },
+    },
+  },
 ];
 
 const all: Array<{ lso_lesson: string; lesson_number: number }> = [];
