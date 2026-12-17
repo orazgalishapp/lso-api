@@ -1,0 +1,2 @@
+ALTER TABLE "student_profiles" DROP CONSTRAINT "student_profiles_level_ck";--> statement-breakpoint
+ALTER TABLE "student_profiles" ADD CONSTRAINT "student_profiles_level_ck" CHECK ("student_profiles"."level" is null or "student_profiles"."level" in ('A1','A2','B1','B2','C1'));

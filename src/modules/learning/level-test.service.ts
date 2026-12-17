@@ -49,7 +49,7 @@ export interface LevelTestView {
 }
 
 /**
- * Level test A1–B1 (vault `02 Ученик/Тест уровня`). Adaptive staircase, algorithm v1: start at A2, right answer → one
+ * Level test A1–C1 (vault `02 Ученик/Тест уровня`). Adaptive staircase, algorithm v1: start at A2, right answer → one
  * level up, wrong or "Не знаю" → one down; sections alternate. The next question is worked out from the answers so far,
  * so the test can be left and resumed (24 h) on any device. Result: the highest level with ≥60 % right (≥2 asked).
  */

@@ -1,8 +1,8 @@
 /**
- * Starter level-test bank (A1–B1, vocabulary and grammar). Draft for the methodist to review: the Kazakh explanations
+ * Starter level-test bank (A1–C1, vocabulary and grammar; B2 and C1 added 2026-12-17). Draft for the methodist to review: the Kazakh explanations
  * need a native speaker. Listening questions come when audio is recorded. `a` = index of the right option.
  */
-type Q = { code: string; section: 'vocab' | 'grammar'; level: 'A1' | 'A2' | 'B1'; q: string; o: string[]; a: number; tags?: string[]; kk: string; ru: string };
+type Q = { code: string; section: 'vocab' | 'grammar'; level: 'A1' | 'A2' | 'B1' | 'B2' | 'C1'; q: string; o: string[]; a: number; tags?: string[]; kk: string; ru: string };
 
 export const testQuestionsSeed: Q[] = [
   // A1 vocabulary
@@ -41,4 +41,28 @@ export const testQuestionsSeed: Q[] = [
   { code: 'pl-b1-g-03', section: 'grammar', level: 'B1', q: 'The museum … in 1930.', o: ['built', 'was built', 'has built', 'is building'], a: 1, tags: ['passive'], kk: 'Ырықсыз етіс: was built.', ru: 'Пассив: was built.' },
   { code: 'pl-b1-g-04', section: 'grammar', level: 'B1', q: 'When I arrived, the film … already started.', o: ['has', 'had', 'was', 'did'], a: 1, tags: ['past_perfect'], kk: 'Өткеннен бұрын — had started.', ru: 'Раньше другого прошлого — had started.' },
   { code: 'pl-b1-g-05', section: 'grammar', level: 'B1', q: 'She asked me where … .', o: ['do I live', 'I lived', 'did I live', 'I do live'], a: 1, tags: ['reported_speech'], kk: 'Жанама сұрақта сөз тәртібі тура.', ru: 'В косвенном вопросе прямой порядок слов.' },
+  // B2 vocabulary
+  { code: 'pl-b2-v-01', section: 'vocab', level: 'B2', q: 'The factory had to … off fifty workers.', o: ['lay', 'let', 'put', 'take'], a: 0, kk: 'Жұмыстан қысқарту — lay off.', ru: 'Сократить работников — lay off.' },
+  { code: 'pl-b2-v-02', section: 'vocab', level: 'B2', q: 'I can’t make … my mind about the job offer.', o: ['out', 'up', 'over', 'for'], a: 1, kk: 'Шешім қабылдау — make up my mind.', ru: 'Решиться — make up my mind.' },
+  { code: 'pl-b2-v-03', section: 'vocab', level: 'B2', q: 'He’s very … — he never changes his opinion.', o: ['stubborn', 'flexible', 'sensible', 'sensitive'], a: 0, kk: 'Қырсық — stubborn.', ru: 'Упрямый — stubborn.' },
+  { code: 'pl-b2-v-04', section: 'vocab', level: 'B2', q: 'Let’s … the pros and cons before we decide.', o: ['weigh up', 'look up', 'turn up', 'bring up'], a: 0, kk: 'Жақсы-жаманын салыстыру — weigh up.', ru: 'Взвесить — weigh up the pros and cons.' },
+  { code: 'pl-b2-v-05', section: 'vocab', level: 'B2', q: 'The film was so … that I fell asleep.', o: ['tedious', 'thrilling', 'gripping', 'moving'], a: 0, kk: 'Іш пыстырарлық — tedious.', ru: 'Скучный, нудный — tedious.' },
+  // B2 grammar
+  { code: 'pl-b2-g-01', section: 'grammar', level: 'B2', q: 'By next June, I … here for ten years.', o: ['will work', 'will have been working', 'am working', 'have worked'], a: 1, tags: ['future_perfect'], kk: 'By + болашақ уақыт, ұзақтық → will have been working.', ru: 'By + время в будущем и длительность → will have been working.' },
+  { code: 'pl-b2-g-02', section: 'grammar', level: 'B2', q: 'Never … such a beautiful sunset.', o: ['I have seen', 'have I seen', 'I saw', 'did I saw'], a: 1, tags: ['inversion'], kk: 'Never сөйлем басында → инверсия: have I seen.', ru: 'Never в начале → обратный порядок: have I seen.' },
+  { code: 'pl-b2-g-03', section: 'grammar', level: 'B2', q: 'If I … the bus, I wouldn’t be so late now.', o: ['didn’t miss', 'hadn’t missed', 'haven’t missed', 'wouldn’t miss'], a: 1, tags: ['mixed_conditionals'], kk: 'Өткен себеп + қазіргі нәтиже → If I hadn’t missed.', ru: 'Причина в прошлом, результат сейчас → If I hadn’t missed.' },
+  { code: 'pl-b2-g-04', section: 'grammar', level: 'B2', q: 'He is believed … the country last year.', o: ['to leave', 'to have left', 'leaving', 'having left'], a: 1, tags: ['passive_reporting'], kk: 'Өткен оқиға → to have left.', ru: 'О прошлом → to have left.' },
+  { code: 'pl-b2-g-05', section: 'grammar', level: 'B2', q: 'It was Erik … found the cheap flights.', o: ['which', 'who', 'what', 'whom'], a: 1, tags: ['cleft_sentences'], kk: 'It was + адам + who.', ru: 'It was + человек + who.' },
+  // C1 vocabulary
+  { code: 'pl-c1-v-01', section: 'vocab', level: 'C1', q: 'The plot is a bit … — I couldn’t believe any of it.', o: ['far-fetched', 'far-reaching', 'well-off', 'long-standing'], a: 0, kk: 'Нанымсыз — far-fetched.', ru: 'Неправдоподобный — far-fetched.' },
+  { code: 'pl-c1-v-02', section: 'vocab', level: 'C1', q: 'We had a … argument, but we cleared the air afterwards.', o: ['heated', 'warm', 'hot-headed', 'boiling'], a: 0, kk: 'Қызу дау — a heated argument.', ru: 'Жаркий спор — a heated argument.' },
+  { code: 'pl-c1-v-03', section: 'vocab', level: 'C1', q: 'I’d take that story with a … of salt.', o: ['pinch', 'handful', 'cup', 'slice'], a: 0, kk: 'Күмәнмен қарау — take it with a pinch of salt.', ru: 'Относиться скептически — take it with a pinch of salt.' },
+  { code: 'pl-c1-v-04', section: 'vocab', level: 'C1', q: 'The research is still in its …, so the results aren’t reliable yet.', o: ['infancy', 'childhood', 'youth', 'birth'], a: 0, kk: 'Бастапқы кезеңде — in its infancy.', ru: 'На самой ранней стадии — in its infancy.' },
+  { code: 'pl-c1-v-05', section: 'vocab', level: 'C1', q: 'Mass tourism can have a … effect on small villages.', o: ['detrimental', 'detriment', 'damaged', 'harming'], a: 0, kk: 'Зиянды әсер — a detrimental effect.', ru: 'Пагубное влияние — a detrimental effect.' },
+  // C1 grammar
+  { code: 'pl-c1-g-01', section: 'grammar', level: 'C1', q: '… I known about the traffic, I would have left earlier.', o: ['Had', 'If', 'Should', 'Were'], a: 0, tags: ['inversion_conditionals'], kk: 'If жоқ инверсия: Had I known = If I had known.', ru: 'Без if: Had I known = If I had known.' },
+  { code: 'pl-c1-g-02', section: 'grammar', level: 'C1', q: 'We arrived at nine, by … time the talk had finished.', o: ['which', 'that', 'what', 'whose'], a: 0, tags: ['relative_clauses'], kk: 'Алдыңғы ойға сілтеме — by which time.', ru: 'Ссылка на предыдущее — by which time.' },
+  { code: 'pl-c1-g-03', section: 'grammar', level: 'C1', q: 'Strange … it may seem, I prefer trains to planes.', o: ['as', 'like', 'that', 'so'], a: 0, tags: ['fronting'], kk: 'Сын есім + as + subject — Strange as it may seem.', ru: 'Прилагательное + as + подлежащее — Strange as it may seem.' },
+  { code: 'pl-c1-g-04', section: 'grammar', level: 'C1', q: '… what to say, I just laughed.', o: ['Not knowing', 'Don’t knowing', 'Not knew', 'Not to know'], a: 0, tags: ['participle_clauses'], kk: 'Болымсыз есімше — Not knowing.', ru: 'Отрицательный причастный оборот — Not knowing.' },
+  { code: 'pl-c1-g-05', section: 'grammar', level: 'C1', q: 'The story appears to … made up.', o: ['have been', 'be being', 'had been', 'been'], a: 0, tags: ['passive_reporting'], kk: 'Өткен + ырықсыз → to have been made up.', ru: 'Прошлое + пассив → to have been made up.' },
 ];

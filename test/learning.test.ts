@@ -41,6 +41,14 @@ async function takeTest(s: S, right: (seq: number, level: string) => boolean) {
 }
 
 describe('level test', () => {
+  it('places a student who knows B2 but not C1 at B2, and starts them on Upper-Intermediate', async () => {
+    const s = await student();
+    const done = await takeTest(s, (_seq, level) => level !== 'C1');
+    expect(done.result.level).toBe('B2');
+    const me = await s.get('/v1/course/me');
+    expect(me.body.course.id).toBe('upper-intermediate');
+  });
+
   it('starts at A2, can be left and resumed, refuses old questions, gives a result and sets the profile', async () => {
     const s = await student();
     expect((await s.get('/v1/level-test')).status).toBe(404);
@@ -66,14 +74,14 @@ describe('level test', () => {
     expect(dup.body.error.params.questionId).toBe(r1.body.question.id);
     expect((await s.post(`/v1/level-test/${a.body.id}/answers`, { questionId: r1.body.question.id })).status).toBe(400);
 
-    // Everything right from here → B1.
+    // Everything right from here → C1 (the top of the test).
     const done = await takeTest(s, () => true);
     expect(done.status).toBe('finished');
-    expect(done.progress.answered).toBe(18);
-    expect(done.result.level).toBe('B1');
+    expect(done.progress.answered).toBe(22);
+    expect(done.result.level).toBe('C1');
     expect(done.result.scores.vocab).toBeGreaterThanOrEqual(90);
     const [p] = await t.db.select().from(studentProfiles).where(eq(studentProfiles.userId, s.userId));
-    expect(p).toMatchObject({ level: 'B1', levelSource: 'test' });
+    expect(p).toMatchObject({ level: 'C1', levelSource: 'test' });
     expectContract(await s.get('/v1/level-test'), 'get', '/v1/level-test');
 
     // Once in 30 days.
@@ -181,7 +189,7 @@ describe('progress', () => {
     await takeTest(s, () => true);
     const after = (await s.get('/v1/me/progress')).body;
     expect(after.lessonsCompleted).toBe(1);
-    expect(after.levelHistory.map((l: { level: string }) => l.level)).toEqual(['B1']);
+    expect(after.levelHistory.map((l: { level: string }) => l.level)).toEqual(['C1']);
   });
 });
 

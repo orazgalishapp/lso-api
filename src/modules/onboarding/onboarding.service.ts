@@ -73,6 +73,6 @@ function toApi(p: Profile | undefined) {
     minutesPerDay: p?.minutesPerDay ?? null,
     reminderTime: p?.reminderTime ? p.reminderTime.slice(0, 5) : null, // DB gives "HH:MM:SS"
     pastObstacles: (p?.pastObstacles ?? []) as string[],
-    level: (p?.level ?? null) as 'A1' | 'A2' | 'B1' | null,
+    level: (p?.level ?? null) as 'A1' | 'A2' | 'B1' | 'B2' | 'C1' | null,
   };
 }

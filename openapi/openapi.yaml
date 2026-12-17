@@ -4212,7 +4212,7 @@ components:
 
     Level:
       type: string
-      enum: [A1, A2, B1]
+      enum: [A1, A2, B1, B2, C1]
 
     Limits:
       type: object
@@ -5125,7 +5125,7 @@ components:
       required: [student, course, courses, total, doneCount, next, steps]
       description: |
         The level shown: the one the student chose; otherwise the level of their latest course lesson (the next level
-        once it is all done); otherwise by their level (A1 → elementary, A2 → pre-intermediate, B1 → intermediate). `total`,
+        once it is all done); otherwise by their level (A1 → elementary, A2 → pre-intermediate, B1 → intermediate, B2 → upper-intermediate, C1 → advanced). `total`,
         `doneCount` and `next` are for that level; `steps` are all levels.
       properties:
         student:
@@ -5451,7 +5451,7 @@ components:
           type: [object, 'null']
           required: [level, scores, weakTags, finishedAt, retakeAfter]
           properties:
-            level: { type: string, enum: [A1, A2, B1] }
+            level: { type: string, enum: [A1, A2, B1, B2, C1] }
             scores: { type: object, additionalProperties: { type: integer, minimum: 0, maximum: 100 }, description: Percent right per section }
             weakTags: { type: array, items: { type: string }, description: Up to 3 grammar topics to work on }
             finishedAt: { type: string, format: date-time }

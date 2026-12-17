@@ -162,6 +162,13 @@
       "when": 1797460165674,
       "tag": "0022_student_course",
       "breakpoints": true
+    },
+    {
+      "idx": 23,
+      "version": "7",
+      "when": 1797544952377,
+      "tag": "0023_level_test_b2_c1",
+      "breakpoints": true
     }
   ]
 }

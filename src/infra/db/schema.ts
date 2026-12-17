@@ -123,7 +123,7 @@ export const studentProfiles = pgTable(
   },
   (t) => [
     check('student_profiles_explain_lang_ck', sql`${t.explainLang} in ('kk','ru')`),
-    check('student_profiles_level_ck', sql`${t.level} is null or ${t.level} in ('A1','A2','B1')`),
+    check('student_profiles_level_ck', sql`${t.level} is null or ${t.level} in ('A1','A2','B1','B2','C1')`),
   ],
 );
 

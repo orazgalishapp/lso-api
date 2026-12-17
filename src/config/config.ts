@@ -185,7 +185,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
 
 /** Product rules that the admin will later edit in app_settings. */
 export const RULES = {
-  levelTest: { questions: 18, retakeDays: 30, keepHours: 24, startLevel: 'A2', passPercent: 60, minPerLevel: 2, levels: ['A1', 'A2', 'B1'] as string[] },
+  levelTest: { questions: 22, retakeDays: 30, keepHours: 24, startLevel: 'A2', passPercent: 60, minPerLevel: 2, levels: ['A1', 'A2', 'B1', 'B2', 'C1'] as string[] },
   words: { maxPerUser: 5000, perDay: 200 },
   progress: { maxMinutesPerPing: 30, weeks: 8 },
   ai: {

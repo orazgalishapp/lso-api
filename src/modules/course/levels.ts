@@ -17,4 +17,5 @@ export const COURSE_IDS = COURSE_LEVELS.map((c) => c.id) as [CourseId, ...Course
  * Where a student starts by their level (the level test or what they chose): A1 → Elementary, A2 → Pre-Intermediate, B1 → Intermediate
  * (switched 2026-12-17 once Intermediate blocks 0–2 and review 1 were on the site; decision in the vault's Intermediate map).
  */
-export const START_BY_LEVEL: Record<string, CourseId> = { A1: 'elementary', A2: 'pre-intermediate', B1: 'intermediate' };
+/** Test result → first course. B2 starts with Upper-Intermediate (B1+ → B2) to make the B2 solid; C1 goes to Advanced. */
+export const START_BY_LEVEL: Record<string, CourseId> = { A1: 'elementary', A2: 'pre-intermediate', B1: 'intermediate', B2: 'upper-intermediate', C1: 'advanced' };
