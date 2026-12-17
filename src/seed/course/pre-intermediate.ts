@@ -26,6 +26,10 @@ export const COURSE: CourseSource = {
     "ru": "Наша планета: Арал и Балхаш",
     "kk": "Біздің планета: Арал мен Балқаш"
   },
+  "PI-05": {
+    "ru": "Мечты и профессии",
+    "kk": "Арман және мамандықтар"
+  },
   "PI-R1": {
     "ru": "Повторение 1: блоки 0–2",
     "kk": "1-қайталау: 0–2 блоктар"
@@ -5951,6 +5955,1093 @@ export const COURSE: CourseSource = {
     "lso_module_title": {
       "ru": "Повторение 2: блоки 3–4",
       "kk": "2-қайталау: 3–4 блоктар"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_PI_05_01",
+    "lso_module": "PI-05",
+    "lso_lesson": "PI-05-01",
+    "level": "A2",
+    "lesson_number": 99,
+    "title_en": "A Good Guide Has to Be Patient",
+    "objective_ru": "Вы научитесь говорить о профессиях и качествах: «A good guide has to be patient», «I'm flexible and hard-working», «I'd like to work with people».",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "[A good guide] has to be [patient]",
+        "slot_values": [
+          "A good guide",
+          "A doctor",
+          "A teacher",
+          "A programmer",
+          "A manager",
+          "patient",
+          "flexible",
+          "honest",
+          "creative",
+          "calm",
+          "good with people"
+        ],
+        "l1_interference": {
+          "ru": "'A good guide must patient' / 'has to patient' — has to BE + adjective.",
+          "kk": "'Гид шыдамды болуы керек' -> 'A guide must patient'. Model: A good guide has to be patient."
+        }
+      },
+      {
+        "chunk_en": "I'm [flexible] and [hard-working]",
+        "slot_values": [
+          "flexible",
+          "hard-working",
+          "organised",
+          "reliable",
+          "friendly",
+          "creative"
+        ],
+        "l1_interference": {
+          "ru": "'I'm hard-work' / 'I'm hardworker' — hard-working (adjective) or a hard worker (noun)."
+        }
+      },
+      {
+        "chunk_en": "I'd like to work [with people]",
+        "slot_values": [
+          "with people",
+          "outdoors",
+          "from home",
+          "in a team",
+          "with children",
+          "abroad"
+        ],
+        "l1_interference": {
+          "ru": "'with peoples' — people is already plural."
+        }
+      },
+      {
+        "chunk_en": "What does [a guide] do?",
+        "slot_values": [
+          "a guide",
+          "an engineer",
+          "a nurse",
+          "a designer",
+          "an accountant"
+        ],
+        "l1_interference": {
+          "ru": "'What does a guide does?' — does + do."
+        }
+      },
+      {
+        "chunk_en": "[A guide] [shows tourists around]",
+        "slot_values": [
+          "A guide",
+          "A nurse",
+          "An accountant",
+          "A designer",
+          "shows tourists around",
+          "looks after patients",
+          "works with numbers",
+          "creates logos and websites"
+        ],
+        "semantic_note": "Answer to 'What does … do?': he / she -s."
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "skills"
+      },
+      {
+        "chunk_en": "qualities"
+      },
+      {
+        "chunk_en": "reliable"
+      },
+      {
+        "chunk_en": "a team player"
+      },
+      {
+        "chunk_en": "a job interview"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "work",
+        "profession"
+      ],
+      "fallback": {
+        "work": "talk about the characters' jobs",
+        "profession": "talk about a dream job"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "Talking about jobs and the qualities they need: the student's own job or studies, a dream job, a job in the family. The student describes what people do and what qualities they need — and their own strong points. Work talk: never ask how much the student earns and never judge anyone's job or salary. If the student says they lost their job or are in real distress about money, follow rule 3a."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Dana: Erik, the company needs a new guide for the summer. What qualities does a good guide need?",
+        "Erik: A good guide has to be patient. Tourists ask the same question ten times!",
+        "Dana: And flexible?",
+        "Erik: Yes — plans change every day in the mountains. And honest: if the weather is bad, you say it.",
+        "Dana: What does a guide do in the evening?",
+        "Erik: A guide shows tourists around the camp, cooks, and tells stories. I'd like to work with people — that's why I love it."
+      ],
+      "context_ru": "Туркомпании Даны нужен новый летний гид; Дана расспрашивает Еріка, каким должен быть хороший гид.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "a summer job as a mountain guide",
+      "a job fair at a university in Almaty",
+      "an accountant in a family business"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "I am going to be [a doctor]",
+        "from_lesson": "UIL_EL_10_01"
+      },
+      {
+        "chunk_en": "I am good at [talking to people]",
+        "from_lesson": "UIL_EL_10_05"
+      },
+      {
+        "chunk_en": "He's [friendly] but [a bit chaotic]",
+        "from_lesson": "UIL_PI_00_04"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about have to and adjectives.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "В следующий раз — рабочие сочетания: take a day off, work long hours, well-paid.",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 15,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "PRE-INTERMEDIATE: the student already knows Elementary grammar (present simple/continuous, past simple, present perfect with just/already/yet, going to, will, should). Contractions (I'm, don't, she's) are normal and correct. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3). If the student is new (no history), the episode explains who the characters are — never assume they know them. Work talk: never ask how much the student earns and never judge anyone's job or salary. If the student says they lost their job or are in real distress about money, follow rule 3a. Repairs: 'must patient', 'has to patient', 'hard-work', 'with peoples', 'What does he does'."
+    },
+    "lso_course": "pre-intermediate",
+    "lso_module_title": {
+      "ru": "Мечты и профессии",
+      "kk": "Арман және мамандықтар"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_PI_05_02",
+    "lso_module": "PI-05",
+    "lso_lesson": "PI-05-02",
+    "level": "A2",
+    "lesson_number": 100,
+    "title_en": "Take a Day Off!",
+    "objective_ru": "Вы научитесь говорить о работе как носители: «take a day off», «work long hours», «Is it well-paid?», «I'm looking for a part-time job».",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "I'm going to take [a day off] on Friday",
+        "slot_values": [
+          "a day off",
+          "a week off",
+          "a short break"
+        ],
+        "l1_interference": {
+          "ru": "'make a day off' / 'take a weekend' — take a day off.",
+          "kk": "'Демалыс алу' -> 'take a rest day'. Model: take a day off."
+        }
+      },
+      {
+        "chunk_en": "She works [long hours]",
+        "slot_values": [
+          "long hours",
+          "shifts",
+          "at weekends",
+          "overtime",
+          "nine to five"
+        ],
+        "l1_interference": {
+          "ru": "'She works much hours' — long hours."
+        }
+      },
+      {
+        "chunk_en": "Is it [well-paid]?",
+        "slot_values": [
+          "well-paid",
+          "a full-time job",
+          "interesting",
+          "stressful"
+        ],
+        "semantic_note": "Asking about a job in general — never ask the student's salary."
+      },
+      {
+        "chunk_en": "It's [well-paid], but [it's stressful]",
+        "slot_values": [
+          "well-paid",
+          "interesting",
+          "badly paid",
+          "it's stressful",
+          "the hours are long",
+          "it's far from home"
+        ]
+      },
+      {
+        "chunk_en": "I'm looking for [a part-time job]",
+        "slot_values": [
+          "a part-time job",
+          "a summer job",
+          "an internship",
+          "a job with more free time"
+        ],
+        "l1_interference": {
+          "ru": "'I'm looking a job' / 'I search a job' — look FOR."
+        }
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "a salary"
+      },
+      {
+        "chunk_en": "a promotion"
+      },
+      {
+        "chunk_en": "a deadline"
+      },
+      {
+        "chunk_en": "full-time / part-time"
+      },
+      {
+        "chunk_en": "burnout"
+      },
+      {
+        "chunk_en": "an internship"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "work",
+        "profession"
+      ],
+      "fallback": {
+        "work": "talk about Timur's long hours",
+        "profession": "talk about student jobs"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "Talking about working life: hours, days off, part-time and summer jobs, good and bad sides of a job. The student talks about their real work or study life. Work talk: never ask how much the student earns and never judge anyone's job or salary. If the student says they lost their job or are in real distress about money, follow rule 3a."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Sam: Timur, you look tired.",
+        "Timur: I work long hours this month — the project deadline is next week.",
+        "Sam: Is it well-paid, at least?",
+        "Timur: It's well-paid, but it's stressful.",
+        "Sam: Take a day off! Go hiking.",
+        "Timur: OK. I'm going to take a day off on Friday. And Dana is looking for a part-time job — any ideas?"
+      ],
+      "context_ru": "Сэм видит, что Тимур (тимлид в IT-компании в Астане) устал от переработок.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "long hours before a deadline in an IT company",
+      "student part-time jobs in Almaty",
+      "a summer internship"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "I usually [work in the office]",
+        "from_lesson": "UIL_PI_00_01"
+      },
+      {
+        "chunk_en": "You should [be on time]",
+        "from_lesson": "UIL_EL_10_04"
+      },
+      {
+        "chunk_en": "I don't watch much [TV]",
+        "from_lesson": "UIL_PI_03_02"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about collocations and going to.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "В следующий раз — прогнозы: «I'll probably…», «It's definitely going to…».",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 15,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "PRE-INTERMEDIATE: the student already knows Elementary grammar (present simple/continuous, past simple, present perfect with just/already/yet, going to, will, should). Contractions (I'm, don't, she's) are normal and correct. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3). If the student is new (no history), the episode explains who the characters are — never assume they know them. Work talk: never ask how much the student earns and never judge anyone's job or salary. If the student says they lost their job or are in real distress about money, follow rule 3a. Repairs: 'make a day off', 'much hours', 'looking a job', 'I search a job'."
+    },
+    "lso_course": "pre-intermediate",
+    "lso_module_title": {
+      "ru": "Мечты и профессии",
+      "kk": "Арман және мамандықтар"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_PI_05_03",
+    "lso_module": "PI-05",
+    "lso_lesson": "PI-05-03",
+    "level": "A2",
+    "lesson_number": 101,
+    "title_en": "I'll Probably Stay at Home",
+    "objective_ru": "Вы научитесь делать прогнозы: «I'll probably stay at home», «She definitely won't be late», «Look — it's going to rain», «Do you think she'll get the job?».",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "I'll probably [stay at home]",
+        "slot_values": [
+          "stay at home",
+          "get a new job",
+          "move to Astana",
+          "study abroad",
+          "be late"
+        ],
+        "l1_interference": {
+          "ru": "'I will probably to stay' / 'I probably will stay' — will + probably + verb, no to.",
+          "kk": "'Мүмкін үйде қаламын' -> 'Maybe I will to stay'. Model: I'll probably stay at home."
+        }
+      },
+      {
+        "chunk_en": "[She] definitely won't [be late]",
+        "slot_values": [
+          "She",
+          "He",
+          "Timur",
+          "be late",
+          "forget",
+          "say no"
+        ],
+        "l1_interference": {
+          "ru": "'She won't definitely' — definitely BEFORE won't (but after will: will definitely)."
+        }
+      },
+      {
+        "chunk_en": "Look at the sky — it's going to [rain]",
+        "slot_values": [
+          "rain",
+          "snow",
+          "be a stormy night"
+        ],
+        "semantic_note": "Evidence you can see now -> going to."
+      },
+      {
+        "chunk_en": "Do you think [Dana] will [get the job]?",
+        "slot_values": [
+          "Dana",
+          "Timur",
+          "your team",
+          "get the job",
+          "like Manchester",
+          "win"
+        ],
+        "l1_interference": {
+          "ru": "'Do you think will Dana get…?' — Do you think Dana will…?"
+        }
+      },
+      {
+        "chunk_en": "I don't think [she] will",
+        "slot_values": [
+          "she",
+          "he",
+          "they",
+          "it"
+        ],
+        "l1_interference": {
+          "ru": "'I think she won't' is possible, but more natural: I don't think she will."
+        }
+      },
+      {
+        "chunk_en": "In ten years, [robots] will [do a lot of jobs]",
+        "slot_values": [
+          "robots",
+          "people",
+          "cars",
+          "do a lot of jobs",
+          "work from home more",
+          "drive themselves"
+        ],
+        "semantic_note": "Predictions about the future: will."
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "definitely"
+      },
+      {
+        "chunk_en": "probably"
+      },
+      {
+        "chunk_en": "a prediction"
+      },
+      {
+        "chunk_en": "AI"
+      },
+      {
+        "chunk_en": "in the future"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "work",
+        "interests"
+      ],
+      "fallback": {
+        "work": "predict the characters' futures",
+        "interests": "predict life in ten years"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "Making predictions: the weather, a friend's interview, the student's own next year, jobs and life in ten years. The student predicts with probably / definitely and gives reasons. Work talk: never ask how much the student earns and never judge anyone's job or salary. If the student says they lost their job or are in real distress about money, follow rule 3a."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Dana: Do you think I'll get the internship in Manchester?",
+        "Erik: Definitely! Your English is great.",
+        "Dana: I don't think I will. Fifty students applied.",
+        "Erik: OK — you'll probably get it. And you definitely won't be late for the interview — you're never late!",
+        "Dana: Look at the sky — it's going to rain. Bad sign!",
+        "Erik: In ten years, robots will do a lot of jobs. But not yours — tourists like people!"
+      ],
+      "context_ru": "Дана ждёт ответа о стажировке в Манчестере и делится сомнениями с Еріком.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "waiting for an internship answer",
+      "robots and AI in Kazakh companies",
+      "the weather before an important day"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "I think it will be [great]",
+        "from_lesson": "UIL_EL_10_03"
+      },
+      {
+        "chunk_en": "You will [get the job]",
+        "from_lesson": "UIL_EL_10_03"
+      },
+      {
+        "chunk_en": "There's going to be [a storm]",
+        "from_lesson": "UIL_PI_04_01"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about will and going to.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "В следующий раз — «If I get the job, I'll…»: условие и результат.",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 15,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "PRE-INTERMEDIATE: the student already knows Elementary grammar (present simple/continuous, past simple, present perfect with just/already/yet, going to, will, should). Contractions (I'm, don't, she's) are normal and correct. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3). If the student is new (no history), the episode explains who the characters are — never assume they know them. Repairs: 'will probably to', 'won't definitely', 'Do you think will…', 'I think she won't' (accept; suggest the natural form once)."
+    },
+    "lso_course": "pre-intermediate",
+    "lso_module_title": {
+      "ru": "Мечты и профессии",
+      "kk": "Арман және мамандықтар"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_PI_05_04",
+    "lso_module": "PI-05",
+    "lso_lesson": "PI-05-04",
+    "level": "A2",
+    "lesson_number": 102,
+    "title_en": "If I Get the Job, I'll…",
+    "objective_ru": "Вы научитесь говорить о реальных условиях в будущем: «If I get the job, I'll buy a car», «What will you do if you don't get it?».",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "If I get [the job], I'll [buy a car]",
+        "slot_values": [
+          "the job",
+          "the internship",
+          "the visa",
+          "a bonus",
+          "buy a car",
+          "move to Almaty",
+          "celebrate",
+          "learn to drive"
+        ],
+        "l1_interference": {
+          "ru": "'If I will get the job' — after if: present simple; will only in the other part.",
+          "kk": "'Жұмысқа тұрсам' -> 'If I will get'. Model: If I get the job, I'll…"
+        }
+      },
+      {
+        "chunk_en": "If it rains [tomorrow], we won't [go hiking]",
+        "slot_values": [
+          "tomorrow",
+          "on Saturday",
+          "go hiking",
+          "have a picnic",
+          "drive to the lake"
+        ],
+        "l1_interference": {
+          "ru": "'If it will rain' — present simple after if."
+        }
+      },
+      {
+        "chunk_en": "What will you do if [you don't get it]?",
+        "slot_values": [
+          "you don't get it",
+          "it rains",
+          "the train is late",
+          "they say no"
+        ],
+        "l1_interference": {
+          "ru": "'What you will do if you won't get it?' — What will you do if you don't…?"
+        }
+      },
+      {
+        "chunk_en": "I'll [try again] if [I don't get it]",
+        "slot_values": [
+          "try again",
+          "look for another job",
+          "stay at home",
+          "I don't get it",
+          "it rains",
+          "they say no"
+        ],
+        "semantic_note": "If-part second: no comma."
+      },
+      {
+        "chunk_en": "If you don't [hurry], you'll [miss the bus]",
+        "slot_values": [
+          "hurry",
+          "sleep",
+          "practise",
+          "miss the bus",
+          "be tired",
+          "forget it"
+        ]
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "a condition"
+      },
+      {
+        "chunk_en": "a result"
+      },
+      {
+        "chunk_en": "unless"
+      },
+      {
+        "chunk_en": "a backup plan"
+      },
+      {
+        "chunk_en": "a bonus"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "work",
+        "profession"
+      ],
+      "fallback": {
+        "work": "talk about Dana's plans",
+        "profession": "talk about plans after exams"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "Real plans with conditions: a job, an exam, a visa, the weather for a trip, a backup plan. The student talks about real possible situations in their life and what they will do. Work talk: never ask how much the student earns and never judge anyone's job or salary. If the student says they lost their job or are in real distress about money, follow rule 3a."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Madina: What will you do if you get the internship?",
+        "Dana: If I get it, I'll stay in Manchester for the summer too!",
+        "Madina: And if you don't get it?",
+        "Dana: I'll try again next year if I don't get it. And I'll work for Erik in the Altai.",
+        "Madina: If you go to the Altai, I'll come with you!",
+        "Dana: Deal. But if you don't hurry with your exams, you won't have time!"
+      ],
+      "context_ru": "Мадина и Дана в общежитии обсуждают, что будет, если Дане дадут — или не дадут — стажировку в Манчестере.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "an internship abroad",
+      "a summer job in the Altai",
+      "exams before the summer"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "I'll probably [stay at home]",
+        "from_lesson": "UIL_PI_05_03"
+      },
+      {
+        "chunk_en": "Are you going to [apply for the job]?",
+        "from_lesson": "UIL_EL_10_02"
+      },
+      {
+        "chunk_en": "Why don't we [go camping]?",
+        "from_lesson": "UIL_PI_02_05"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about will and present simple.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "В следующий раз — письмо-заявка: «I'm writing to apply for…», «I look forward to hearing from you».",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 15,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "PRE-INTERMEDIATE: the student already knows Elementary grammar (present simple/continuous, past simple, present perfect with just/already/yet, going to, will, should). Contractions (I'm, don't, she's) are normal and correct. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3). If the student is new (no history), the episode explains who the characters are — never assume they know them. Work talk: never ask how much the student earns and never judge anyone's job or salary. If the student says they lost their job or are in real distress about money, follow rule 3a. Main trap: will after if. Repairs: 'If I will get', 'If it will rain', 'What you will do', a comma when the if-part is second (only mention, don't drill)."
+    },
+    "lso_course": "pre-intermediate",
+    "lso_module_title": {
+      "ru": "Мечты и профессии",
+      "kk": "Арман және мамандықтар"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_PI_05_05",
+    "lso_module": "PI-05",
+    "lso_lesson": "PI-05-05",
+    "level": "A2",
+    "lesson_number": 103,
+    "title_en": "I'm Writing to Apply…",
+    "objective_ru": "Вы научитесь выбирать работу и писать короткое письмо-заявку: «I'm writing to apply for…», «I have experience in…», «I look forward to hearing from you».",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "I'd choose [the job in Almaty] because [it's closer to home]",
+        "slot_values": [
+          "the job in Almaty",
+          "the summer camp",
+          "the part-time job",
+          "it's closer to home",
+          "it's better paid",
+          "I love children"
+        ],
+        "semantic_note": "Choosing between two jobs and giving a reason."
+      },
+      {
+        "chunk_en": "I'm writing to apply for [the job of camp assistant]",
+        "slot_values": [
+          "the job of camp assistant",
+          "the summer internship",
+          "the job of tour guide",
+          "the volunteer programme"
+        ],
+        "l1_interference": {
+          "ru": "'I write to apply' — I'm writing to… (letter opening).",
+          "kk": "'Өтініш жазып отырмын' -> 'I write for apply'. Model: I'm writing to apply for…"
+        }
+      },
+      {
+        "chunk_en": "I have experience in [working with children]",
+        "slot_values": [
+          "working with children",
+          "customer service",
+          "first aid",
+          "working with tourists"
+        ],
+        "l1_interference": {
+          "ru": "'I have experience of work with' — experience in + -ing / noun."
+        }
+      },
+      {
+        "chunk_en": "I'm available [from June]",
+        "slot_values": [
+          "from June",
+          "at weekends",
+          "immediately",
+          "for the whole summer"
+        ]
+      },
+      {
+        "chunk_en": "I look forward to hearing from you",
+        "l1_interference": {
+          "ru": "'I look forward to hear from you' — to + -ing (to is a preposition here)."
+        }
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "Dear Sir or Madam"
+      },
+      {
+        "chunk_en": "Yours faithfully"
+      },
+      {
+        "chunk_en": "a CV"
+      },
+      {
+        "chunk_en": "a reference"
+      },
+      {
+        "chunk_en": "a cover letter"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "work",
+        "profession"
+      ],
+      "fallback": {
+        "work": "help Madina write her letter",
+        "profession": "write a letter for a summer job"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "Choosing between two jobs and writing a short application email (5–6 sentences): who you are, why this job, experience, when you're available, a polite ending. The student writes for a real or dream job; Assel reads it like an employer and gives feedback. No real personal data in the letter: first name only. Work talk: never ask how much the student earns and never judge anyone's job or salary. If the student says they lost their job or are in real distress about money, follow rule 3a."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Madina: There are two summer jobs: a camp near Burabay and a café in Almaty.",
+        "Dana: Which one would you choose?",
+        "Madina: I'd choose the camp because I love children. Can you help with the letter?",
+        "Dana: Sure. Start: 'Dear Sir or Madam, I'm writing to apply for the job of camp assistant.'",
+        "Madina: 'I have experience in working with children — I volunteer at a children's hospital.'",
+        "Dana: Good! 'I'm available from June. I look forward to hearing from you.'"
+      ],
+      "context_ru": "Мадина, будущий детский врач, выбирает летнюю работу и пишет письмо в детский лагерь; Дана помогает.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "a children's summer camp near Burabay",
+      "a café job in Almaty",
+      "an email in English to an international company"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "I would like this job because [I love meeting people]",
+        "from_lesson": "UIL_EL_10_05"
+      },
+      {
+        "chunk_en": "I can start [on Monday]",
+        "from_lesson": "UIL_EL_10_05"
+      },
+      {
+        "chunk_en": "If I get [the job], I'll [buy a car]",
+        "from_lesson": "UIL_PI_05_04"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about letter phrases and prepositions.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "Последний урок блока — «Dreams for the Future»: ваши планы и мечты целиком.",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 15,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "PRE-INTERMEDIATE: the student already knows Elementary grammar (present simple/continuous, past simple, present perfect with just/already/yet, going to, will, should). Contractions (I'm, don't, she's) are normal and correct. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3). If the student is new (no history), the episode explains who the characters are — never assume they know them. Work talk: never ask how much the student earns and never judge anyone's job or salary. If the student says they lost their job or are in real distress about money, follow rule 3a. Writing lesson: the student writes 5–6 sentences in the chat (or says them in voice); Assel gives at most 3 corrections, then the student writes the final version. Personal data: first name only — no phone, address or real employer details (rule 2). Repairs: 'I write to apply', 'experience of work with', 'look forward to hear'."
+    },
+    "lso_course": "pre-intermediate",
+    "lso_module_title": {
+      "ru": "Мечты и профессии",
+      "kk": "Арман және мамандықтар"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_PI_05_06",
+    "lso_module": "PI-05",
+    "lso_lesson": "PI-05-06",
+    "level": "A2",
+    "lesson_number": 104,
+    "title_en": "Dreams for the Future",
+    "objective_ru": "Повторение блока: друзья рассказывают о мечтах и планах — какая работа, какие качества нужны, что будет «если…», и что вы, вероятно, будете делать через пять лет.",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "I'll probably [be a doctor] in [five years]",
+        "slot_values": [
+          "be a doctor",
+          "have my own business",
+          "live abroad",
+          "five years",
+          "ten years"
+        ],
+        "semantic_note": "Review of lesson 3."
+      },
+      {
+        "chunk_en": "If I [pass my exams], I'll [move to Astana]",
+        "slot_values": [
+          "pass my exams",
+          "get the job",
+          "save enough money",
+          "move to Astana",
+          "travel",
+          "buy a flat"
+        ],
+        "semantic_note": "Review of lesson 4."
+      },
+      {
+        "chunk_en": "A good [nurse] has to be [patient]",
+        "slot_values": [
+          "nurse",
+          "manager",
+          "guide",
+          "patient",
+          "organised",
+          "calm"
+        ],
+        "semantic_note": "Review of lesson 1."
+      },
+      {
+        "chunk_en": "I'm going to take [a course] next year",
+        "slot_values": [
+          "a course",
+          "a year off",
+          "an exam"
+        ],
+        "semantic_note": "Review of lesson 2."
+      },
+      {
+        "chunk_en": "I definitely won't [work in an office]",
+        "slot_values": [
+          "work in an office",
+          "stop learning English",
+          "work long hours"
+        ],
+        "semantic_note": "Review of lesson 3."
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "a dream"
+      },
+      {
+        "chunk_en": "a goal"
+      },
+      {
+        "chunk_en": "a five-year plan"
+      },
+      {
+        "chunk_en": "own business"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "work",
+        "profession",
+        "interests"
+      ],
+      "fallback": {
+        "work": "the characters' dreams",
+        "profession": "the student's dream job",
+        "interests": "plans for the next five years"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "A café talk about dreams and plans: what each person will probably do in five years, which job they want and why, what qualities it needs, plans with 'if'. The student talks about their real dreams; Assel plays a friend. Work talk: never ask how much the student earns and never judge anyone's job or salary. If the student says they lost their job or are in real distress about money, follow rule 3a."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Erik: So — five years from now. Madina?",
+        "Madina: I'll probably be a doctor in a children's hospital. A good doctor has to be patient — I'm learning!",
+        "Timur: If I save enough money, I'll have my own IT company.",
+        "Dana: I definitely won't work in an office. If I get the internship, I'll work in tourism abroad for a year.",
+        "Erik: And I'm going to take a course next year — first aid in the mountains.",
+        "Madina: And Sam?",
+        "Sam: I'll probably still be in Kazakhstan — speaking perfect Kazakh!"
+      ],
+      "context_ru": "Друзья сидят в кафе в Алматы и рассказывают, где видят себя через пять лет.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "a café evening in Almaty",
+      "opening your own IT company",
+      "a first aid course for mountain guides"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "I'm looking for [a part-time job]",
+        "from_lesson": "UIL_PI_05_02"
+      },
+      {
+        "chunk_en": "I'm writing to apply for [the job of camp assistant]",
+        "from_lesson": "UIL_PI_05_05"
+      },
+      {
+        "chunk_en": "Do you think [Dana] will [get the job]?",
+        "from_lesson": "UIL_PI_05_03"
+      },
+      {
+        "chunk_en": "I'm thinking about [changing my job]",
+        "from_lesson": "UIL_PI_00_02"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use the student's top weak areas from this block.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "Блок «Мечты и профессии» закончен! Дальше — «Дана в Манчестере»: Present Perfect — «Have you ever been to…?».",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 15,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "Review lesson: no new grammar. PRE-INTERMEDIATE: the student already knows Elementary grammar (present simple/continuous, past simple, present perfect with just/already/yet, going to, will, should). Contractions (I'm, don't, she's) are normal and correct. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3). If the student is new (no history), the episode explains who the characters are — never assume they know them. Work talk: never ask how much the student earns and never judge anyone's job or salary. If the student says they lost their job or are in real distress about money, follow rule 3a. Collect 2–3 repeated errors for closing_memory."
+    },
+    "lso_course": "pre-intermediate",
+    "lso_module_title": {
+      "ru": "Мечты и профессии",
+      "kk": "Арман және мамандықтар"
     }
   }
 ],
