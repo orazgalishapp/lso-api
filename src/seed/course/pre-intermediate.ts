@@ -41,6 +41,10 @@ export const COURSE: CourseSource = {
   "PI-R2": {
     "ru": "Повторение 2: блоки 3–4",
     "kk": "2-қайталау: 3–4 блоктар"
+  },
+  "PI-R3": {
+    "ru": "Повторение 3: блоки 5–6",
+    "kk": "3-қайталау: 5–6 блоктар"
   }
 },
   characters: [
@@ -8063,6 +8067,227 @@ export const COURSE: CourseSource = {
     "lso_module_title": {
       "ru": "Дана в Манчестере",
       "kk": "Дана Манчестерде"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_PI_R3_01",
+    "lso_module": "PI-R3",
+    "lso_lesson": "PI-R3-01",
+    "level": "A2",
+    "lesson_number": 111,
+    "title_en": "Review 3: The Job Interview",
+    "objective_ru": "Повторение блоков 5–6: собеседование на летнюю работу гидом для британских туристов — опыт, что и когда вы делали, ваши качества, «что будете делать, если…», и умение переспросить.",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "I've [worked with tourists] before",
+        "slot_values": [
+          "worked with tourists",
+          "worked with children",
+          "been abroad",
+          "led a group"
+        ],
+        "semantic_note": "Review of block 6 (lesson 106): experience, no time.",
+        "l1_interference": {
+          "ru": "'I worked with tourists before' is possible; for experience without a time: I've worked…",
+          "kk": "'Бұрын туристермен жұмыс істегенмін' -> 'I have work with'. Model: I've worked with tourists before."
+        }
+      },
+      {
+        "chunk_en": "I [worked at a summer camp] [two years ago]",
+        "slot_values": [
+          "worked at a summer camp",
+          "went to England",
+          "volunteered at a festival",
+          "two years ago",
+          "last summer",
+          "in 2024"
+        ],
+        "semantic_note": "Review of block 6 (lesson 108): a finished time -> past simple.",
+        "l1_interference": {
+          "ru": "'I have worked at a camp two years ago' — with ago / last: past simple."
+        }
+      },
+      {
+        "chunk_en": "I think I'm [patient] and [reliable]",
+        "slot_values": [
+          "patient",
+          "reliable",
+          "flexible",
+          "organised",
+          "calm",
+          "good with people"
+        ],
+        "semantic_note": "Review of block 5 (lesson 99)."
+      },
+      {
+        "chunk_en": "If [it rains], I'll [take the group to a museum]",
+        "slot_values": [
+          "it rains",
+          "someone gets lost",
+          "the bus is late",
+          "a tourist feels ill",
+          "take the group to a museum",
+          "call them at once",
+          "tell a funny story",
+          "call the doctor"
+        ],
+        "semantic_note": "Review of block 5 (lesson 102).",
+        "l1_interference": {
+          "ru": "'If it will rain' — present simple after if."
+        }
+      },
+      {
+        "chunk_en": "I'll definitely [be on time] every day",
+        "slot_values": [
+          "be on time",
+          "learn the route",
+          "check the weather"
+        ],
+        "semantic_note": "Review of block 5 (lesson 101).",
+        "l1_interference": {
+          "ru": "'I definitely will' / 'I will definitely to be' — I'll definitely + verb."
+        }
+      },
+      {
+        "chunk_en": "Sorry, what do you mean by [a reference]?",
+        "slot_values": [
+          "a reference",
+          "a trial day",
+          "a split shift",
+          "a briefing"
+        ],
+        "semantic_note": "Review of block 6 (lesson 109): the interviewer uses work words the student may not know.",
+        "l1_interference": {
+          "ru": "'What means a reference?' — What do you mean by…?"
+        }
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "a job interview"
+      },
+      {
+        "chunk_en": "a reference"
+      },
+      {
+        "chunk_en": "a trial day"
+      },
+      {
+        "chunk_en": "Tell me about yourself"
+      },
+      {
+        "chunk_en": "Do you have any questions?"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "work",
+        "profession",
+        "interests"
+      ],
+      "fallback": {
+        "work": "interview for Dana's company as a summer guide",
+        "profession": "a summer job interview",
+        "interests": "what the student likes doing with people"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "A friendly job interview (video call) for a summer job as a guide for British tourists in Kazakhstan, or another summer job the student prefers. Assel plays the interviewer: experience (Have you ever…? When did you…?), qualities, 'What will you do if…?' situations, predictions, and 2–3 work words the student may not know. At the end the student asks the interviewer one question. Never ask about salary or judge the student's real job; the student may invent experience. First name only — no real employers, phones or addresses."
+    },
+    "lso_story": {
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ],
+      "episode_en": [
+        "Erik: Thanks for coming, Aidos. Have you ever worked with tourists?",
+        "Aidos: Yes — I've worked with tourists before. I worked at a summer camp two years ago.",
+        "Erik: What qualities does a good guide need?",
+        "Aidos: A good guide has to be patient. I think I'm patient and reliable.",
+        "Erik: What will you do if it rains on a mountain day?",
+        "Aidos: If it rains, I'll take the group to a museum. And I'll definitely be on time every day!",
+        "Erik: Good. Can you send me a reference?",
+        "Aidos: Sorry, what do you mean by a reference?",
+        "Erik: A letter from your old boss about your work."
+      ],
+      "context_ru": "Дана уже в Манчестере, и Ерік сам ищет летних гидов для британских туристов. На собеседовании — студент Айдос."
+    },
+    "lso_examples_kz": [
+      "a summer job with British tourists in the Altai",
+      "a job interview by video call",
+      "a reference from a summer camp"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "[A good guide] has to be [patient]",
+        "from_lesson": "UIL_PI_05_01"
+      },
+      {
+        "chunk_en": "She works [long hours]",
+        "from_lesson": "UIL_PI_05_02"
+      },
+      {
+        "chunk_en": "Do you think [Dana] will [get the job]?",
+        "from_lesson": "UIL_PI_05_03"
+      },
+      {
+        "chunk_en": "I'm writing to apply for [the job of camp assistant]",
+        "from_lesson": "UIL_PI_05_05"
+      },
+      {
+        "chunk_en": "Have you ever been to [England]?",
+        "from_lesson": "UIL_PI_06_02"
+      },
+      {
+        "chunk_en": "[Dana] has gone to [Manchester]",
+        "from_lesson": "UIL_PI_06_03"
+      },
+      {
+        "chunk_en": "Would you like to [go to Liverpool] on Saturday?",
+        "from_lesson": "UIL_PI_06_05"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 5,
+      "max_items": 3,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "This is a review lesson: the student's top weak areas from blocks 5–6 (jobs and qualities, work collocations, will / going to predictions with probably / definitely, first conditional, application phrases, present perfect for experience, been / gone, present perfect vs past simple, invitations and asking what words mean) come first.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "Дальше — блок «Деньги и покупки»: «If I had more money, I would…», afford, borrow и lend.",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 15,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "Review lesson for blocks 5–6: no new grammar. PRE-INTERMEDIATE: the student already knows Elementary grammar (present simple/continuous, past simple, present perfect with just/already/yet, going to, will, should). Contractions (I'm, don't, she's) are normal and correct. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3). If the student is new (no history), the episode explains who the characters are — never assume they know them. Work mostly in simulation (the interview): Assel plays a friendly interviewer and uses 2–3 work words on purpose so the student asks what they mean; keep the flow (R10) and review at most 4 distinct errors after it (R11 T2) — the most important ones; put the rest into closing_memory, never a longer list. Priority traps: present perfect with a finished time, will after if, been vs gone, 'What means…?'. Never ask about salary; the student may invent experience. Prioritise the student's own repeated errors over the checklist order. Collect 2–3 errors for closing_memory."
+    },
+    "lso_course": "pre-intermediate",
+    "lso_module_title": {
+      "ru": "Повторение 3: блоки 5–6",
+      "kk": "3-қайталау: 5–6 блоктар"
     }
   }
 ],
