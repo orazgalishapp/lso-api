@@ -25,6 +25,10 @@ export const COURSE: CourseSource = {
   "IN-03": {
     "ru": "Тело и здоровье",
     "kk": "Дене және денсаулық"
+  },
+  "IN-04": {
+    "ru": "Свой дом",
+    "kk": "Өз үйің"
   }
 },
   characters: [
@@ -4689,6 +4693,1130 @@ export const COURSE: CourseSource = {
     "lso_module_title": {
       "ru": "Тело и здоровье",
       "kk": "Дене және денсаулық"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_IN_04_01",
+    "lso_module": "IN-04",
+    "lso_lesson": "IN-04-01",
+    "level": "B1",
+    "lesson_number": 157,
+    "title_en": "A Two-Bedroom Flat on the Fifth Floor",
+    "objective_ru": "Вы научитесь описывать жильё: «a two-bedroom flat on the fifth floor», «a detached house», «It's got a balcony overlooking the mountains», «It's a bit cramped but cosy».",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "We live in a [two-bedroom] [flat] on the [fifth] floor",
+        "slot_values": [
+          "two-bedroom",
+          "one-room",
+          "three-bedroom",
+          "flat",
+          "house",
+          "fifth",
+          "ground",
+          "top"
+        ],
+        "l1_interference": {
+          "ru": "'two-bedrooms flat' / 'in the fifth floor' — a two-bedroom flat ON the fifth floor (ground floor = первый этаж).",
+          "kk": "'Бесінші қабатта' -> 'in the fifth floor'. Model: on the fifth floor."
+        }
+      },
+      {
+        "chunk_en": "It's [a detached house] [in the suburbs]",
+        "slot_values": [
+          "a detached house",
+          "a block of flats",
+          "a studio flat",
+          "a dormitory",
+          "in the suburbs",
+          "in the city centre",
+          "in a village"
+        ]
+      },
+      {
+        "chunk_en": "It's got [a balcony] overlooking [the mountains]",
+        "slot_values": [
+          "a balcony",
+          "a big window",
+          "a kitchen",
+          "the mountains",
+          "a park",
+          "the yard"
+        ]
+      },
+      {
+        "chunk_en": "It's a bit [cramped], but [cosy]",
+        "slot_values": [
+          "cramped",
+          "dark",
+          "noisy",
+          "old",
+          "cosy",
+          "bright",
+          "quiet",
+          "convenient"
+        ],
+        "l1_interference": {
+          "ru": "'comfortable' for a home is OK; 'cosy' = уютный (not 'comfy flat' in formal speech)."
+        }
+      },
+      {
+        "chunk_en": "There's [a spare room] where [guests can stay]",
+        "slot_values": [
+          "a spare room",
+          "a small study",
+          "a storage room",
+          "guests can stay",
+          "I work",
+          "we keep the bikes"
+        ]
+      },
+      {
+        "chunk_en": "My favourite room is [the kitchen] because [we all eat together there]",
+        "slot_values": [
+          "the kitchen",
+          "my bedroom",
+          "the living room",
+          "we all eat together there",
+          "it's quiet",
+          "it gets the sun"
+        ]
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "a landing"
+      },
+      {
+        "chunk_en": "a lift"
+      },
+      {
+        "chunk_en": "a hallway"
+      },
+      {
+        "chunk_en": "a utility room"
+      },
+      {
+        "chunk_en": "an attic"
+      },
+      {
+        "chunk_en": "a basement"
+      },
+      {
+        "chunk_en": "a yard"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "home",
+        "lives_with",
+        "city"
+      ],
+      "fallback": {
+        "home": "the flats Dana and Madina are looking at",
+        "lives_with": "who lives in a typical family flat",
+        "city": "homes in the student's city"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "Describing homes: the student describes where they live (or an invented / dream home): type, floor, rooms, view, what it's like, favourite room. Then the student describes a home from a photo or from the story. No exact address. Home and money: no exact home addresses (a city or district is enough). Never ask how much rent the student pays, what they earn or what they owe; the student may invent all details. No legal advice on contracts, deposits, disputes or evictions — suggest asking a lawyer or an official service. Talk about homes neutrally: some students live with parents, in dorms or in small places; never judge. Never suggest lotteries, betting or gambling yourself (use 'if I had more space / time' instead of 'if I won the lottery'). Real danger or trouble at home -> rule 3a."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Madina: Dana, I'm fed up with the dorm. Let's rent a flat together!",
+        "Dana: OK! Look — a two-bedroom flat on the fifth floor, near the university.",
+        "Madina: Has it got a balcony?",
+        "Dana: Yes — it's got a balcony overlooking the mountains! It's a bit cramped, but cosy.",
+        "Madina: And this one: a studio flat in the city centre. Bright, but tiny.",
+        "Dana: Hmm. Ellie lives in a detached house in the suburbs — with a garden!",
+        "Madina: That's England, Dana."
+      ],
+      "context_ru": "Дана и Мадина устали от общежития и ищут квартиру на двоих на последний курс.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "a two-bedroom flat near a university in Almaty",
+      "a balcony with a view of the mountains",
+      "leaving the dormitory"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "Timur's got [a flat] near [a park]. [The flat] is small, but [the park] is beautiful",
+        "from_lesson": "UIL_IN_00_04"
+      },
+      {
+        "chunk_en": "It's a [two-hour] [hike], so [Grandma can't come]",
+        "from_lesson": "UIL_IN_02_05"
+      },
+      {
+        "chunk_en": "I'm used to [getting up early]",
+        "from_lesson": "UIL_IN_01_04"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about prepositions of place and compound adjectives.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "В следующий раз — сравниваем две квартиры: «far cheaper», «not as bright as», «the closer, the better».",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 18,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Home and money: no exact home addresses (a city or district is enough). Never ask how much rent the student pays, what they earn or what they owe; the student may invent all details. No legal advice on contracts, deposits, disputes or evictions — suggest asking a lawyer or an official service. Talk about homes neutrally: some students live with parents, in dorms or in small places; never judge. Never suggest lotteries, betting or gambling yourself (use 'if I had more space / time' instead of 'if I won the lottery'). Real danger or trouble at home -> rule 3a. Repairs: 'in the fifth floor', 'two-bedrooms flat', 'first floor' (UK = one above ground; explain once), 'flat with 2 rooms' (fine)."
+    },
+    "lso_course": "intermediate",
+    "lso_module_title": {
+      "ru": "Свой дом",
+      "kk": "Өз үйің"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_IN_04_02",
+    "lso_module": "IN-04",
+    "lso_lesson": "IN-04-02",
+    "level": "B1",
+    "lesson_number": 158,
+    "title_en": "The Closer, the Better",
+    "objective_ru": "Вы научитесь подробно сравнивать: «far cheaper», «slightly bigger», «not nearly as bright as», «the most convenient by far», «The closer it is, the better».",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "[The first flat] is [far] [cheaper] than [the second one]",
+        "slot_values": [
+          "The first flat",
+          "The studio",
+          "far",
+          "much",
+          "slightly",
+          "a bit",
+          "cheaper",
+          "bigger",
+          "quieter",
+          "more convenient",
+          "the second one",
+          "the dorm"
+        ],
+        "l1_interference": {
+          "ru": "'more cheaper' / 'very cheaper' — cheaper; far / much / a bit + comparative."
+        }
+      },
+      {
+        "chunk_en": "It's not nearly as [bright] as [the other one]",
+        "slot_values": [
+          "bright",
+          "spacious",
+          "modern",
+          "the other one",
+          "our old flat"
+        ]
+      },
+      {
+        "chunk_en": "It's by far the [most convenient] [option]",
+        "slot_values": [
+          "most convenient",
+          "cheapest",
+          "nicest",
+          "option",
+          "flat",
+          "area"
+        ]
+      },
+      {
+        "chunk_en": "The [closer] it is, the [better]",
+        "slot_values": [
+          "closer",
+          "bigger",
+          "older",
+          "better",
+          "more expensive",
+          "more we'll have to pay for heating"
+        ],
+        "semantic_note": "the + comparative…, the + comparative…",
+        "l1_interference": {
+          "ru": "'The more close, the more better' — the closer, the better.",
+          "kk": "'Неғұрлым жақын болса, соғұрлым жақсы' -> 'the more close, the more good'. Model: The closer, the better."
+        }
+      },
+      {
+        "chunk_en": "The more I [think about it], the more I [like the first one]",
+        "slot_values": [
+          "think about it",
+          "look at the photos",
+          "like the first one",
+          "worry about the noise",
+          "want the balcony"
+        ]
+      },
+      {
+        "chunk_en": "It's [getting] [more and more expensive]",
+        "slot_values": [
+          "getting",
+          "becoming",
+          "more and more expensive",
+          "harder and harder",
+          "bigger and bigger"
+        ]
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "spacious"
+      },
+      {
+        "chunk_en": "convenient"
+      },
+      {
+        "chunk_en": "a neighbourhood"
+      },
+      {
+        "chunk_en": "within walking distance"
+      },
+      {
+        "chunk_en": "a commute"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "home",
+        "city"
+      ],
+      "fallback": {
+        "home": "two flats Dana and Madina compare",
+        "city": "two areas of the student's city"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "Comparing two (or three) homes from short descriptions Assel gives — like the speaking exam: size, light, location, transport, noise, price level ('cheaper / more expensive', no real amounts needed). The student compares, chooses and justifies; then compares two areas of their own town. Home and money: no exact home addresses (a city or district is enough). Never ask how much rent the student pays, what they earn or what they owe; the student may invent all details. No legal advice on contracts, deposits, disputes or evictions — suggest asking a lawyer or an official service. Talk about homes neutrally: some students live with parents, in dorms or in small places; never judge. Never suggest lotteries, betting or gambling yourself (use 'if I had more space / time' instead of 'if I won the lottery'). Real danger or trouble at home -> rule 3a."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Dana: OK, two options. The first flat is far cheaper than the second one.",
+        "Madina: But it's not nearly as bright, and it's forty minutes from the hospital.",
+        "Dana: The second one is slightly smaller, but it's by far the most convenient.",
+        "Madina: For me, the closer it is, the better — after a night shift I can't stand buses.",
+        "Dana: True. And rents are getting more and more expensive.",
+        "Madina: The more I think about it, the more I like the second one."
+      ],
+      "context_ru": "Дана и Мадина сравнивают две квартиры: дешёвую подальше и подороже рядом с больницей.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "a flat forty minutes from the hospital",
+      "rents in Almaty going up",
+      "a quiet street near the metro"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "[Astana] is much [colder] than [Almaty]",
+        "from_lesson": "UIL_PI_04_02"
+      },
+      {
+        "chunk_en": "It wasn't as [relaxing] as I'd expected",
+        "from_lesson": "UIL_IN_00_01"
+      },
+      {
+        "chunk_en": "[The cinema] is a good option, but [it's not very social]",
+        "from_lesson": "UIL_IN_02_05"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about comparatives.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "В следующий раз — звоним хозяину квартиры: «Is it still available?» и «worried about the noise».",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 18,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Home and money: no exact home addresses (a city or district is enough). Never ask how much rent the student pays, what they earn or what they owe; the student may invent all details. No legal advice on contracts, deposits, disputes or evictions — suggest asking a lawyer or an official service. Talk about homes neutrally: some students live with parents, in dorms or in small places; never judge. Never suggest lotteries, betting or gambling yourself (use 'if I had more space / time' instead of 'if I won the lottery'). Real danger or trouble at home -> rule 3a. Main point: the + comparative, the + comparative and modifiers (far, much, slightly, not nearly as). Repairs: 'more cheaper', 'the more better', 'very cheaper', 'the most convenient from all'."
+    },
+    "lso_course": "intermediate",
+    "lso_module_title": {
+      "ru": "Свой дом",
+      "kk": "Өз үйің"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_IN_04_03",
+    "lso_module": "IN-04",
+    "lso_lesson": "IN-04-03",
+    "level": "B1",
+    "lesson_number": 159,
+    "title_en": "Is It Still Available?",
+    "objective_ru": "Вы научитесь звонить хозяину квартиры и говорить о чувствах с правильным предлогом: «Is it still available?», «Are bills included?», «We're worried about the noise», «She's fed up with the dorm», «We're keen on the balcony».",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "I'm calling about [the flat on Abay Avenue]",
+        "slot_values": [
+          "the flat on Abay Avenue",
+          "your advert",
+          "the two-bedroom flat"
+        ],
+        "semantic_note": "A street name from an advert is fine; never the student's own address."
+      },
+      {
+        "chunk_en": "Is it still available?",
+        "l1_interference": {
+          "ru": "'Is it still free?' — for a flat: available."
+        }
+      },
+      {
+        "chunk_en": "Are [bills] included?",
+        "slot_values": [
+          "bills",
+          "the internet",
+          "heating",
+          "furniture"
+        ]
+      },
+      {
+        "chunk_en": "We're a bit worried about [the noise]",
+        "slot_values": [
+          "the noise",
+          "the heating",
+          "the stairs",
+          "the neighbours"
+        ],
+        "l1_interference": {
+          "ru": "'worried for the noise' — worried ABOUT.",
+          "kk": "'Шудан алаңдаймыз' -> 'worried from the noise'. Model: worried about the noise."
+        }
+      },
+      {
+        "chunk_en": "[Madina] is fed up with [the dorm]",
+        "slot_values": [
+          "Madina",
+          "I",
+          "My brother",
+          "the dorm",
+          "the long commute",
+          "sharing a room"
+        ],
+        "semantic_note": "Adjective + preposition: fed up with, keen on, proud of, good at, afraid of, interested in, responsible for, tired of.",
+        "l1_interference": {
+          "ru": "'fed up of' (UK informal, OK) / 'tired from' — tired OF."
+        }
+      },
+      {
+        "chunk_en": "When could we come and see it?",
+        "semantic_note": "Also: Would Saturday morning suit you?"
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "a landlord"
+      },
+      {
+        "chunk_en": "a tenant"
+      },
+      {
+        "chunk_en": "a deposit"
+      },
+      {
+        "chunk_en": "a contract"
+      },
+      {
+        "chunk_en": "furnished"
+      },
+      {
+        "chunk_en": "a viewing"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "home",
+        "city"
+      ],
+      "fallback": {
+        "home": "Dana's call to a landlord",
+        "city": "renting in the student's city"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "Role-play phone call: the student calls a landlord (Assel) about an advert — availability, bills, furniture, rules (pets, guests), worries, a viewing time. Then a short chat with adjective + preposition about the student's home life (what they're fed up with, keen on, proud of). Amounts are invented. No legal advice about contracts or deposits. Home and money: no exact home addresses (a city or district is enough). Never ask how much rent the student pays, what they earn or what they owe; the student may invent all details. No legal advice on contracts, deposits, disputes or evictions — suggest asking a lawyer or an official service. Talk about homes neutrally: some students live with parents, in dorms or in small places; never judge. Never suggest lotteries, betting or gambling yourself (use 'if I had more space / time' instead of 'if I won the lottery'). Real danger or trouble at home -> rule 3a."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Dana: Hello, I'm calling about the flat on Abay Avenue. Is it still available?",
+        "Landlord: Yes, it is.",
+        "Dana: Great! Are bills included?",
+        "Landlord: The internet is, but heating isn't.",
+        "Dana: We're a bit worried about the noise — is the street busy?",
+        "Landlord: Not at night. Who's going to live there?",
+        "Dana: Me and my friend — she's a doctor, she's fed up with the dorm! When could we come and see it?",
+        "Landlord: Saturday at ten?"
+      ],
+      "context_ru": "Дана звонит хозяину второй квартиры, чтобы договориться о просмотре.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "a flat on Abay Avenue in Almaty",
+      "heating bills in winter",
+      "a viewing on Saturday morning"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "Could we have [a table by the window]?",
+        "from_lesson": "UIL_IN_02_03"
+      },
+      {
+        "chunk_en": "I see your point, but [it's too expensive]",
+        "from_lesson": "UIL_PI_04_05"
+      },
+      {
+        "chunk_en": "I'm interested in [history]",
+        "from_lesson": "UIL_PI_01_02"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about prepositions and polite questions.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "В следующий раз — «If we had a balcony, we'd…»: мечтаем о доме.",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 18,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Home and money: no exact home addresses (a city or district is enough). Never ask how much rent the student pays, what they earn or what they owe; the student may invent all details. No legal advice on contracts, deposits, disputes or evictions — suggest asking a lawyer or an official service. Talk about homes neutrally: some students live with parents, in dorms or in small places; never judge. Never suggest lotteries, betting or gambling yourself (use 'if I had more space / time' instead of 'if I won the lottery'). Real danger or trouble at home -> rule 3a. Role-play lesson: R10 during the call, then at most 4 errors. If the student asks about a real contract problem or a deposit dispute, Assel says she can't give legal advice and suggests a lawyer or an official service. Repairs: 'Is it free?', 'worried for', 'tired from', 'interested about', 'good in'."
+    },
+    "lso_course": "intermediate",
+    "lso_module_title": {
+      "ru": "Свой дом",
+      "kk": "Өз үйің"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_IN_04_04",
+    "lso_module": "IN-04",
+    "lso_lesson": "IN-04-04",
+    "level": "B1",
+    "lesson_number": 160,
+    "title_en": "If We Had a Balcony",
+    "objective_ru": "Вы научитесь говорить о воображаемом: «If we had a balcony, we'd grow tomatoes», «If I lived closer, I wouldn't need a car», «What would you do if…?» — и не путать с реальными планами (If we find…, we'll…).",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "If we had [a balcony], we'd [grow tomatoes]",
+        "slot_values": [
+          "a balcony",
+          "a garden",
+          "a bigger kitchen",
+          "grow tomatoes",
+          "have dinner outside",
+          "invite everyone"
+        ],
+        "semantic_note": "Second conditional: imaginary present (we don't have a balcony).",
+        "l1_interference": {
+          "ru": "'If we would have a balcony' — If we HAD…, we'd…",
+          "kk": "'Балконымыз болса, қызанақ өсірер едік' -> 'If we will have'. Model: If we had a balcony, we'd grow tomatoes."
+        }
+      },
+      {
+        "chunk_en": "If I lived [closer to work], I wouldn't [need a car]",
+        "slot_values": [
+          "closer to work",
+          "in the city centre",
+          "in a village",
+          "need a car",
+          "spend so long on the bus",
+          "see my friends so often"
+        ]
+      },
+      {
+        "chunk_en": "If I were [you], I'd [take the second flat]",
+        "slot_values": [
+          "you",
+          "Dana",
+          "take the second flat",
+          "ask about the heating",
+          "wait a bit"
+        ],
+        "semantic_note": "Review of Pre-Intermediate: were for advice."
+      },
+      {
+        "chunk_en": "What would you change if you could?",
+        "semantic_note": "Asking about an imaginary situation."
+      },
+      {
+        "chunk_en": "If we find [a flat] by [May], we'll [move in June]",
+        "slot_values": [
+          "a flat",
+          "a flatmate",
+          "May",
+          "the end of the month",
+          "move in June",
+          "have a party"
+        ],
+        "semantic_note": "Contrast: a real possibility -> first conditional.",
+        "l1_interference": {
+          "ru": "Second vs first: real plan — If we find…, we'll…; imaginary — If we found…, we'd…"
+        }
+      },
+      {
+        "chunk_en": "I'd [paint the walls] if I [didn't rent]",
+        "slot_values": [
+          "paint the walls",
+          "knock down a wall",
+          "get a dog",
+          "didn't rent",
+          "owned the flat",
+          "had more time"
+        ]
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "imaginary"
+      },
+      {
+        "chunk_en": "a dream home"
+      },
+      {
+        "chunk_en": "renovate"
+      },
+      {
+        "chunk_en": "decorate"
+      },
+      {
+        "chunk_en": "move in"
+      },
+      {
+        "chunk_en": "a view"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "home",
+        "lives_with",
+        "city"
+      ],
+      "fallback": {
+        "home": "Dana and Madina's dream home",
+        "lives_with": "living with other people",
+        "city": "living somewhere different"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "Real vs imaginary homes: the student imagines changes to their home and life ('If I had…, I'd…', 'If I lived…, I wouldn't…') and talks about real plans with first conditional. Assel asks 'What would you change if you could?' and 'Is that real or a dream?'. No lotteries or money amounts. Home and money: no exact home addresses (a city or district is enough). Never ask how much rent the student pays, what they earn or what they owe; the student may invent all details. No legal advice on contracts, deposits, disputes or evictions — suggest asking a lawyer or an official service. Talk about homes neutrally: some students live with parents, in dorms or in small places; never judge. Never suggest lotteries, betting or gambling yourself (use 'if I had more space / time' instead of 'if I won the lottery'). Real danger or trouble at home -> rule 3a."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Madina: If we had a balcony, we'd grow tomatoes!",
+        "Dana: You'd forget to water them after a night shift.",
+        "Madina: OK — but if I lived closer to the hospital, I wouldn't spend two hours on the bus.",
+        "Dana: So, if you were me, which flat would you take?",
+        "Madina: If I were you, I'd take the second flat.",
+        "Dana: Fine. If the landlord says yes by May, we'll move in June!",
+        "Madina: And I'd paint the walls yellow if we didn't rent…"
+      ],
+      "context_ru": "Дана и Мадина мечтают, какой была бы их квартира, и решают, какую снять.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "growing tomatoes on a balcony",
+      "two hours on the bus after a night shift",
+      "moving in June"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "If I had [more money], I'd [travel more]",
+        "from_lesson": "UIL_PI_07_05"
+      },
+      {
+        "chunk_en": "If I were you, I'd [buy it second-hand]",
+        "from_lesson": "UIL_PI_07_05"
+      },
+      {
+        "chunk_en": "If you don't [rest it], it'll [get worse]",
+        "from_lesson": "UIL_IN_03_02"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about conditionals.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "В следующий раз — «I wish we had more space»: желания и сожаления.",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 18,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Home and money: no exact home addresses (a city or district is enough). Never ask how much rent the student pays, what they earn or what they owe; the student may invent all details. No legal advice on contracts, deposits, disputes or evictions — suggest asking a lawyer or an official service. Talk about homes neutrally: some students live with parents, in dorms or in small places; never judge. Never suggest lotteries, betting or gambling yourself (use 'if I had more space / time' instead of 'if I won the lottery'). Real danger or trouble at home -> rule 3a. Second conditional was introduced in Pre-Intermediate; here: more verbs, negatives, questions and the real vs imaginary contrast. Repairs: 'If we would have', 'If I was you' (accept, show were), 'we will' in the result of an imaginary condition."
+    },
+    "lso_course": "intermediate",
+    "lso_module_title": {
+      "ru": "Свой дом",
+      "kk": "Өз үйің"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_IN_04_05",
+    "lso_module": "IN-04",
+    "lso_lesson": "IN-04-05",
+    "level": "B1",
+    "lesson_number": 161,
+    "title_en": "I Wish We Had More Space",
+    "objective_ru": "Вы научитесь говорить о желаниях и сожалениях: «I wish we had more space», «I wish I could cook», «If only the neighbours were quieter», «I wish I'd taken the other flat».",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "I wish we had [more space]",
+        "slot_values": [
+          "more space",
+          "a washing machine",
+          "a bigger fridge",
+          "a lift"
+        ],
+        "semantic_note": "I wish + past simple = I'd like the present to be different.",
+        "l1_interference": {
+          "ru": "'I wish we have more space' — I wish + PAST: had.",
+          "kk": "'Көбірек орын болғанын қалаймын' -> 'I wish we have'. Model: I wish we had more space."
+        }
+      },
+      {
+        "chunk_en": "I wish I could [cook like my mum]",
+        "slot_values": [
+          "cook like my mum",
+          "fix things",
+          "sleep longer",
+          "play the dombra"
+        ]
+      },
+      {
+        "chunk_en": "If only [the neighbours] were [quieter]!",
+        "slot_values": [
+          "the neighbours",
+          "the walls",
+          "the bus",
+          "quieter",
+          "thicker",
+          "faster"
+        ]
+      },
+      {
+        "chunk_en": "I wish I'd [taken the other flat]",
+        "slot_values": [
+          "taken the other flat",
+          "checked the heating",
+          "brought more clothes",
+          "listened to Mum"
+        ],
+        "semantic_note": "I wish + past perfect = regret about the past.",
+        "l1_interference": {
+          "ru": "'I wish I would have taken' — I wish I'D TAKEN (had + past participle)."
+        }
+      },
+      {
+        "chunk_en": "I wish [Madina] wouldn't [leave her shoes everywhere]",
+        "slot_values": [
+          "Madina",
+          "my flatmate",
+          "the neighbours",
+          "leave her shoes everywhere",
+          "play music so late",
+          "use my mug"
+        ],
+        "semantic_note": "wish + would = an annoying habit of someone else (not yourself)."
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "a regret"
+      },
+      {
+        "chunk_en": "a flatmate"
+      },
+      {
+        "chunk_en": "house rules"
+      },
+      {
+        "chunk_en": "annoying"
+      },
+      {
+        "chunk_en": "share the housework"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "home",
+        "lives_with",
+        "habits"
+      ],
+      "fallback": {
+        "home": "Dana and Madina's first month in the flat",
+        "lives_with": "sharing a home",
+        "habits": "small annoying habits at home"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "One month after moving: wishes and small regrets about the home and flatmates (or family at home). The student talks about real or invented wishes about their home, skills and small regrets. Keep it light — about space, noise, shoes, cooking; never judge the student's real family or flatmates. If a wish is about something serious (illness, loss, conflict), respond warmly and don't push. Home and money: no exact home addresses (a city or district is enough). Never ask how much rent the student pays, what they earn or what they owe; the student may invent all details. No legal advice on contracts, deposits, disputes or evictions — suggest asking a lawyer or an official service. Talk about homes neutrally: some students live with parents, in dorms or in small places; never judge. Never suggest lotteries, betting or gambling yourself (use 'if I had more space / time' instead of 'if I won the lottery'). Real danger or trouble at home -> rule 3a."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Dana (voice message to Ellie): We've been here a month! I love it, but I wish we had more space.",
+        "Dana: I wish I could cook like Mum — we eat pasta every day.",
+        "Dana: If only the neighbours were quieter! They play music until two.",
+        "Dana: And I wish Madina wouldn't leave her shoes everywhere. Don't tell her!",
+        "Madina (from the kitchen): I heard that!",
+        "Dana: Oh no. I wish I'd sent this from the street…"
+      ],
+      "context_ru": "Месяц в новой квартире: Дана записывает голосовое сообщение Элли.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "pasta every day in a student flat",
+      "neighbours with loud music",
+      "a voice message to a friend in Manchester"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "I'll never get used to [the traffic]",
+        "from_lesson": "UIL_IN_01_04"
+      },
+      {
+        "chunk_en": "I didn't mean to [upset you]",
+        "from_lesson": "UIL_IN_01_05"
+      },
+      {
+        "chunk_en": "When I was a teenager, I [wanted to be a singer]",
+        "from_lesson": "UIL_IN_01_01"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about wish and past forms.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "Последний урок блока — письмо подруге: «We've finally moved!».",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 18,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Home and money: no exact home addresses (a city or district is enough). Never ask how much rent the student pays, what they earn or what they owe; the student may invent all details. No legal advice on contracts, deposits, disputes or evictions — suggest asking a lawyer or an official service. Talk about homes neutrally: some students live with parents, in dorms or in small places; never judge. Never suggest lotteries, betting or gambling yourself (use 'if I had more space / time' instead of 'if I won the lottery'). Real danger or trouble at home -> rule 3a. New grammar: I wish / If only + past simple, could, past perfect, would. Write the three meanings once if needed (wish + past = now; wish + had done = past regret; wish + would = someone's annoying habit). Repairs: 'I wish I have', 'I wish I would have taken', 'I wish I would' (about yourself)."
+    },
+    "lso_course": "intermediate",
+    "lso_module_title": {
+      "ru": "Свой дом",
+      "kk": "Өз үйің"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_IN_04_06",
+    "lso_module": "IN-04",
+    "lso_lesson": "IN-04-06",
+    "level": "B1",
+    "lesson_number": 162,
+    "title_en": "We've Finally Moved!",
+    "objective_ru": "Повторение блока и письмо: вы пишете письмо другу о новом (или настоящем) жилье — какое оно, сравнение со старым, что бы вы изменили и о чём жалеете, приглашение в гости.",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "Guess what — we've finally [moved]!",
+        "slot_values": [
+          "moved",
+          "found a flat",
+          "finished the repairs"
+        ],
+        "semantic_note": "Informal letter opening with news."
+      },
+      {
+        "chunk_en": "It's [much] [brighter] than [the dorm]",
+        "slot_values": [
+          "much",
+          "far",
+          "a bit",
+          "brighter",
+          "quieter",
+          "bigger",
+          "the dorm",
+          "our old flat"
+        ],
+        "semantic_note": "Review of lesson 2."
+      },
+      {
+        "chunk_en": "If we had [a bit more money], we'd [buy a sofa]",
+        "slot_values": [
+          "a bit more money",
+          "more time",
+          "a car",
+          "buy a sofa",
+          "repaint the kitchen",
+          "get a cat"
+        ],
+        "semantic_note": "Review of lesson 4."
+      },
+      {
+        "chunk_en": "I only wish [it was closer to the centre]",
+        "slot_values": [
+          "it was closer to the centre",
+          "we had a balcony",
+          "I'd moved sooner"
+        ],
+        "semantic_note": "Review of lesson 5."
+      },
+      {
+        "chunk_en": "You must come and stay — [there's a sofa bed]!",
+        "slot_values": [
+          "there's a sofa bed",
+          "we've got a spare room",
+          "the view is amazing"
+        ]
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "Guess what"
+      },
+      {
+        "chunk_en": "Anyway"
+      },
+      {
+        "chunk_en": "Speaking of"
+      },
+      {
+        "chunk_en": "Write soon"
+      },
+      {
+        "chunk_en": "Hugs"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "home",
+        "city",
+        "lives_with"
+      ],
+      "fallback": {
+        "home": "Dana's letter to Ellie about the new flat",
+        "city": "the student's home town",
+        "lives_with": "the people the student lives with"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "Writing lesson: the student writes an informal letter or long message (8–12 sentences) to a friend about their new or current home: what it's like, a comparison with the old place, what they'd change if they could, one wish or small regret, an invitation. Assel reads it as the friend, replies warmly, then gives at most 3 corrections; the student writes the final version. No address — a city or district is enough. Home and money: no exact home addresses (a city or district is enough). Never ask how much rent the student pays, what they earn or what they owe; the student may invent all details. No legal advice on contracts, deposits, disputes or evictions — suggest asking a lawyer or an official service. Talk about homes neutrally: some students live with parents, in dorms or in small places; never judge. Never suggest lotteries, betting or gambling yourself (use 'if I had more space / time' instead of 'if I won the lottery'). Real danger or trouble at home -> rule 3a."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Dana (email to Ellie): Guess what — we've finally moved!",
+        "It's a two-bedroom flat on the fifth floor, much brighter than the dorm.",
+        "If we had a bit more money, we'd buy a sofa — at the moment we sit on cushions!",
+        "I only wish it was closer to the centre, but it's next to Madina's hospital.",
+        "You must come and stay in the summer — there's a sofa bed (well, there will be)!",
+        "Write soon! Hugs, Dana"
+      ],
+      "context_ru": "Дана пишет Элли в Манчестер о новой квартире — и зовёт её в гости летом (Элли с Томом приедут в блоке 9).",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "moving out of a student dormitory",
+      "a sofa bed for a guest from England",
+      "a flat next to a hospital"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "We live in a [two-bedroom] [flat] on the [fifth] floor",
+        "from_lesson": "UIL_IN_04_01"
+      },
+      {
+        "chunk_en": "The [closer] it is, the [better]",
+        "from_lesson": "UIL_IN_04_02"
+      },
+      {
+        "chunk_en": "We're a bit worried about [the noise]",
+        "from_lesson": "UIL_IN_04_03"
+      },
+      {
+        "chunk_en": "If I lived [closer to work], I wouldn't [need a car]",
+        "from_lesson": "UIL_IN_04_04"
+      },
+      {
+        "chunk_en": "I wish I'd [taken the other flat]",
+        "from_lesson": "UIL_IN_04_05"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use the student's top weak areas from this block.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "Блок «Свой дом» закончен! Дальше — повторение блоков 3–4, а потом «Технологии».",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 18,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "Review and writing lesson: no new grammar. INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Home and money: no exact home addresses (a city or district is enough). Never ask how much rent the student pays, what they earn or what they owe; the student may invent all details. No legal advice on contracts, deposits, disputes or evictions — suggest asking a lawyer or an official service. Talk about homes neutrally: some students live with parents, in dorms or in small places; never judge. Never suggest lotteries, betting or gambling yourself (use 'if I had more space / time' instead of 'if I won the lottery'). Real danger or trouble at home -> rule 3a. Collect 2–3 repeated errors for closing_memory."
+    },
+    "lso_course": "intermediate",
+    "lso_module_title": {
+      "ru": "Свой дом",
+      "kk": "Өз үйің"
     }
   }
 ],
