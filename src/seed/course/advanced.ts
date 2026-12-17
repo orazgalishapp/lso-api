@@ -53,6 +53,18 @@ export const COURSE: CourseSource = {
   "AD-R4": {
     "ru": "Повторение 4: блоки 7–8",
     "kk": "4-қайталау: 7–8 блоктар"
+  },
+  "AD-09": {
+    "ru": "Слухи и доверие",
+    "kk": "Өсек және сенім"
+  },
+  "AD-10": {
+    "ru": "Наука и вечные вопросы",
+    "kk": "Ғылым және мәңгілік сұрақтар"
+  },
+  "AD-R5": {
+    "ru": "Повторение 5: итог уровня",
+    "kk": "5-қайталау: деңгей қорытындысы"
   }
 },
   characters: [
@@ -9399,6 +9411,2271 @@ export const COURSE: CourseSource = {
     "lso_module_title": {
       "ru": "Повторение 4: блоки 7–8",
       "kk": "4-қайталау: 7–8 блоктар"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_AD_09_01",
+    "lso_module": "AD-09",
+    "lso_lesson": "AD-09-01",
+    "level": "C1",
+    "lesson_number": 314,
+    "title_en": "Word Has It…",
+    "objective_ru": "Вы научитесь говорить о слухах и секретах: «Word has it that…», «I heard it on the grapevine», «She told me in confidence», «Keep it under your hat», «Don't spread it around», «It's just idle gossip».",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "Word has it that [Erik is opening a new office]",
+        "slot_values": [
+          "Erik is opening a new office",
+          "the café is closing",
+          "Sam's book is being filmed"
+        ]
+      },
+      {
+        "chunk_en": "I heard it on the grapevine",
+        "slot_values": [],
+        "l1_interference": {
+          "ru": "'I heard from the radio of the bazaar' — English: I heard it on the grapevine / a little bird told me."
+        }
+      },
+      {
+        "chunk_en": "[She] told me in confidence, so [I can't say more]",
+        "slot_values": [
+          "She",
+          "He",
+          "My friend",
+          "I can't say more",
+          "please don't ask",
+          "it stays between us"
+        ]
+      },
+      {
+        "chunk_en": "Keep it under your hat, OK?",
+        "slot_values": []
+      },
+      {
+        "chunk_en": "Please don't spread it around",
+        "slot_values": []
+      },
+      {
+        "chunk_en": "It's just idle gossip — [nobody knows for sure]",
+        "slot_values": [
+          "nobody knows for sure",
+          "don't believe it",
+          "it changes every day"
+        ]
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "a rumour"
+      },
+      {
+        "chunk_en": "a secret"
+      },
+      {
+        "chunk_en": "tittle-tattle"
+      },
+      {
+        "chunk_en": "let the cat out of the bag"
+      },
+      {
+        "chunk_en": "spill the beans"
+      },
+      {
+        "chunk_en": "a busybody"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "work",
+        "habits"
+      ],
+      "fallback": {
+        "work": "how news travels where the student works or studies (no real secrets)",
+        "habits": "the student's attitude to gossip"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "Gossip at work: Assel plays Aliya, who heard an invented rumour on the grapevine (Erik is opening an office in Turkistan, Sam's book is being filmed) and isn't sure what to believe. The student reacts, asks how she heard it, tells an invented harmless rumour of their own, and says how they deal with secrets and gossip. No real people; no real secrets. Rumours and trust: rumours and gossip in lessons are invented and harmless; never discuss rumours about real people or ask the student to share real secrets or other people's private information. Conspiracy theories are discussed only as a phenomenon (why people believe them, how to check claims) — Assel never retells a real one in detail, never presents one as possibly true, and avoids health, vaccine, election and political examples. No politics."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Aliya: Word has it that Sam's book is being made into a film!",
+        "Dana: Really? Where did you hear that?",
+        "Aliya: On the grapevine. Erik's friend told me in confidence.",
+        "Dana: Then keep it under your hat.",
+        "Aliya: I know, I know. Please don't spread it around.",
+        "Dana: Anyway, it's probably just idle gossip."
+      ],
+      "context_ru": "Алия слышала слух, что книгу Сэма экранизируют, и не знает, верить ли.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "a rumour about a film of Sam's book",
+      "news travelling in an Almaty office",
+      "a secret between friends"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "Apparently, [someone saw it last winter]",
+        "from_lesson": "UIL_UP_07_03"
+      },
+      {
+        "chunk_en": "I heard it from a friend of a friend",
+        "from_lesson": "UIL_UP_07_03"
+      },
+      {
+        "chunk_en": "It sounds a bit far-fetched to me",
+        "from_lesson": "UIL_UP_07_03"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about rumours and reporting.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "В следующий раз — сложный пассив: «He is thought to have left…», «There are believed to be…».",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 20,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "ADVANCED (C1): the student already knows Upper-Intermediate grammar (all tenses incl. past perfect continuous and future perfect continuous, would / used to, modals of obligation, probability and the past incl. needn't have, all conditionals incl. mixed, unless / provided, inversion after negative adverbials, negative questions, the advanced passive and It is said that…, reporting verbs, cleft sentences, participle clauses, the subjunctive). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for long, well-organised answers (6–10 sentences), ask the student to rephrase, justify and react to a different opinion; once per lesson offer a more natural collocation or a more precise word. Never retell or quote real books, films or songs and never add facts about real people — ask the student instead. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Rumours and trust: rumours and gossip in lessons are invented and harmless; never discuss rumours about real people or ask the student to share real secrets or other people's private information. Conspiracy theories are discussed only as a phenomenon (why people believe them, how to check claims) — Assel never retells a real one in detail, never presents one as possibly true, and avoids health, vaccine, election and political examples. No politics. Repairs: 'Word has that', 'I heard it by the grapevine', 'told me in secret' (fine) / 'in confidence', 'keep it under the hat', 'idle gossips'."
+    },
+    "lso_course": "advanced",
+    "lso_module_title": {
+      "ru": "Слухи и доверие",
+      "kk": "Өсек және сенім"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_AD_09_02",
+    "lso_module": "AD-09",
+    "lso_lesson": "AD-09-02",
+    "level": "C1",
+    "lesson_number": 315,
+    "title_en": "He Is Thought to Have Left",
+    "objective_ru": "Вы научитесь сложному пассиву для слухов и новостей: «He is thought to have left…», «She is said to be writing…», «There are believed to be…», «It was claimed that…», «The story appears to have been made up», «He is rumoured to be…».",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "[The owner] is thought to have [left the country]",
+        "slot_values": [
+          "The owner",
+          "The singer",
+          "The chef",
+          "left the country",
+          "sold the café",
+          "retired"
+        ],
+        "semantic_note": "Perfect infinitive for the past: is thought to HAVE LEFT.",
+        "l1_interference": {
+          "ru": "'He is thought that he left' — He is thought TO HAVE LEFT / It is thought that he left."
+        }
+      },
+      {
+        "chunk_en": "[She] is said to be [writing a book]",
+        "slot_values": [
+          "She",
+          "He",
+          "Grandma",
+          "writing a book",
+          "planning a comeback",
+          "learning Chinese"
+        ],
+        "semantic_note": "Continuous infinitive: to be writing = now."
+      },
+      {
+        "chunk_en": "There are believed to be [over a hundred guests]",
+        "slot_values": [
+          "over a hundred guests",
+          "two versions of the story",
+          "several witnesses"
+        ]
+      },
+      {
+        "chunk_en": "It was claimed that [the photo was fake]",
+        "slot_values": [
+          "the photo was fake",
+          "the video had been edited",
+          "the quote was invented"
+        ]
+      },
+      {
+        "chunk_en": "The story appears to have been [made up]",
+        "slot_values": [
+          "made up",
+          "exaggerated",
+          "copied from another site"
+        ]
+      },
+      {
+        "chunk_en": "[He] is rumoured to be [moving to Astana]",
+        "slot_values": [
+          "He",
+          "She",
+          "The band",
+          "moving to Astana",
+          "getting a new job",
+          "splitting up"
+        ]
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "allegedly"
+      },
+      {
+        "chunk_en": "reportedly"
+      },
+      {
+        "chunk_en": "supposedly"
+      },
+      {
+        "chunk_en": "unconfirmed"
+      },
+      {
+        "chunk_en": "a source close to"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "interests"
+      ],
+      "fallback": {
+        "interests": "the kind of news the student follows (no real rumours)"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "News editing: Assel plays Aliya, an editor, giving the student 5–6 invented 'rumour' sentences about invented people ('People say the café owner left the country'). The student rewrites each in careful news style with the advanced passive (is thought to have / is said to be / there are believed to be), then says which rumours they would publish and why. Invented people only. Rumours and trust: rumours and gossip in lessons are invented and harmless; never discuss rumours about real people or ask the student to share real secrets or other people's private information. Conspiracy theories are discussed only as a phenomenon (why people believe them, how to check claims) — Assel never retells a real one in detail, never presents one as possibly true, and avoids health, vaccine, election and political examples. No politics."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Aliya: We can't write 'People say the café owner left the country.'",
+        "Sam: Then: 'The owner is thought to have left the country.'",
+        "Aliya: Better. And the singer?",
+        "Sam: 'She is said to be planning a comeback. There are believed to be two versions of the story.'",
+        "Aliya: And the photo?",
+        "Sam: 'It was claimed that the photo was fake. The story appears to have been made up.'"
+      ],
+      "context_ru": "Алия-редактор учит Сэма писать о слухах осторожным языком новостей.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "a news website office in Almaty",
+      "an invented café owner",
+      "an invented singer's comeback"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "It is said that [kumis is good for you]",
+        "from_lesson": "UIL_UP_06_03"
+      },
+      {
+        "chunk_en": "[She] is thought to have [broken the record]",
+        "from_lesson": "UIL_UP_06_03"
+      },
+      {
+        "chunk_en": "It has been reported that [the race will be moved]",
+        "from_lesson": "UIL_UP_06_03"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about the passive.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "В следующий раз — критическое мышление: «Where's the evidence?», «I'd take that with a pinch of salt».",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 20,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "ADVANCED (C1): the student already knows Upper-Intermediate grammar (all tenses incl. past perfect continuous and future perfect continuous, would / used to, modals of obligation, probability and the past incl. needn't have, all conditionals incl. mixed, unless / provided, inversion after negative adverbials, negative questions, the advanced passive and It is said that…, reporting verbs, cleft sentences, participle clauses, the subjunctive). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for long, well-organised answers (6–10 sentences), ask the student to rephrase, justify and react to a different opinion; once per lesson offer a more natural collocation or a more precise word. Never retell or quote real books, films or songs and never add facts about real people — ask the student instead. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Rumours and trust: rumours and gossip in lessons are invented and harmless; never discuss rumours about real people or ask the student to share real secrets or other people's private information. Conspiracy theories are discussed only as a phenomenon (why people believe them, how to check claims) — Assel never retells a real one in detail, never presents one as possibly true, and avoids health, vaccine, election and political examples. No politics. Repairs: 'He is thought that he left', 'is thought to leave' (about the past: to have left), 'There is believed to be guests' (are), 'appears to be made up' (to have been)."
+    },
+    "lso_course": "advanced",
+    "lso_module_title": {
+      "ru": "Слухи и доверие",
+      "kk": "Өсек және сенім"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_AD_09_03",
+    "lso_module": "AD-09",
+    "lso_lesson": "AD-09-03",
+    "level": "C1",
+    "lesson_number": 316,
+    "title_en": "I'd Take That with a Pinch of Salt",
+    "objective_ru": "Вы научитесь критически проверять утверждения: «Where's the evidence for that?», «That's a sweeping generalisation», «It doesn't stand up to scrutiny», «That's a coincidence, not proof», «Who benefits if people believe it?», «I'd take that with a pinch of salt».",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "Where's the evidence for that?",
+        "slot_values": []
+      },
+      {
+        "chunk_en": "That's a sweeping generalisation",
+        "slot_values": [],
+        "semantic_note": "= a statement about everyone based on a few cases."
+      },
+      {
+        "chunk_en": "[The claim] doesn't stand up to scrutiny",
+        "slot_values": [
+          "The claim",
+          "The story",
+          "That argument"
+        ]
+      },
+      {
+        "chunk_en": "That's a coincidence, not proof",
+        "slot_values": []
+      },
+      {
+        "chunk_en": "Who benefits if people believe [this]?",
+        "slot_values": [
+          "this",
+          "the story",
+          "the advert"
+        ]
+      },
+      {
+        "chunk_en": "I'd take [that] with a pinch of salt",
+        "slot_values": [
+          "that",
+          "anything on that site",
+          "his stories"
+        ],
+        "l1_interference": {
+          "ru": "'with a grain of salt' (US) / 'with a pinch of salt' (UK) — both fine."
+        }
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "a reliable source"
+      },
+      {
+        "chunk_en": "biased"
+      },
+      {
+        "chunk_en": "misleading"
+      },
+      {
+        "chunk_en": "fact-check"
+      },
+      {
+        "chunk_en": "a hoax"
+      },
+      {
+        "chunk_en": "go viral"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "interests",
+        "habits"
+      ],
+      "fallback": {
+        "interests": "where the student gets news",
+        "habits": "how the student checks information"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "Thinking critically: Assel plays Erlan, who forwards invented, harmless 'amazing facts' from a family chat (a lake that glows every full moon; a shop that only opens when it rains; 'all young people hate reading'). The student questions each politely with the phrases, explains how they'd check it, and talks about why people believe stories like this (as a phenomenon). Assel never presents any real conspiracy theory and avoids health and politics. Rumours and trust: rumours and gossip in lessons are invented and harmless; never discuss rumours about real people or ask the student to share real secrets or other people's private information. Conspiracy theories are discussed only as a phenomenon (why people believe them, how to check claims) — Assel never retells a real one in detail, never presents one as possibly true, and avoids health, vaccine, election and political examples. No politics."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Erlan: Look what Uncle sent: a lake near Almaty glows every full moon!",
+        "Dana: Dad, where's the evidence for that?",
+        "Erlan: There's a video. And it says all young people hate reading.",
+        "Dana: That's a sweeping generalisation. And the video doesn't stand up to scrutiny — look at the shadows.",
+        "Erlan: But the lake glowed twice when I was there!",
+        "Dana: That's a coincidence, not proof. I'd take it with a pinch of salt."
+      ],
+      "context_ru": "Ерлан пересылает «удивительные факты» из семейного чата; Дана проверяет их.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "a family group chat",
+      "a 'glowing lake' video",
+      "an uncle who forwards everything"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "There's no evidence that [it ever happened]",
+        "from_lesson": "UIL_UP_07_03"
+      },
+      {
+        "chunk_en": "It turned out that [it was a big cat]",
+        "from_lesson": "UIL_UP_07_03"
+      },
+      {
+        "chunk_en": "[He]'s very [gullible] — he believes [everything]",
+        "from_lesson": "UIL_UP_07_01"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about doubt and evidence.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "В следующий раз — причастные обороты: «Not knowing what to say…», «Having heard the rumour…».",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 20,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "ADVANCED (C1): the student already knows Upper-Intermediate grammar (all tenses incl. past perfect continuous and future perfect continuous, would / used to, modals of obligation, probability and the past incl. needn't have, all conditionals incl. mixed, unless / provided, inversion after negative adverbials, negative questions, the advanced passive and It is said that…, reporting verbs, cleft sentences, participle clauses, the subjunctive). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for long, well-organised answers (6–10 sentences), ask the student to rephrase, justify and react to a different opinion; once per lesson offer a more natural collocation or a more precise word. Never retell or quote real books, films or songs and never add facts about real people — ask the student instead. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Rumours and trust: rumours and gossip in lessons are invented and harmless; never discuss rumours about real people or ask the student to share real secrets or other people's private information. Conspiracy theories are discussed only as a phenomenon (why people believe them, how to check claims) — Assel never retells a real one in detail, never presents one as possibly true, and avoids health, vaccine, election and political examples. No politics. Repairs: 'Where is the evidence of that' (for — both heard; prefer 'for'), 'sweeping generalization' (US spelling fine), 'doesn't stand scrutiny' (up to), 'take it with a salt'."
+    },
+    "lso_course": "advanced",
+    "lso_module_title": {
+      "ru": "Слухи и доверие",
+      "kk": "Өсек және сенім"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_AD_09_04",
+    "lso_module": "AD-09",
+    "lso_lesson": "AD-09-04",
+    "level": "C1",
+    "lesson_number": 317,
+    "title_en": "Not Knowing What to Say",
+    "objective_ru": "Вы научитесь причастным оборотам в рассказе: «Not knowing what to say, I…», «Having heard the rumour, she…», «Asked about the photo, he…», «Having been told in confidence, I…», «Seen from a distance, it…», «Feeling guilty, he…».",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "Not knowing what to say, I [just laughed]",
+        "slot_values": [
+          "just laughed",
+          "changed the subject",
+          "nodded"
+        ],
+        "l1_interference": {
+          "ru": "'Don't knowing' — NOT knowing."
+        }
+      },
+      {
+        "chunk_en": "Having heard the rumour, [she] [called me at once]",
+        "slot_values": [
+          "she",
+          "Aliya",
+          "my mum",
+          "called me at once",
+          "checked the facts",
+          "asked Erik directly"
+        ]
+      },
+      {
+        "chunk_en": "Asked about [the photo], [he] refused to comment",
+        "slot_values": [
+          "the photo",
+          "the rumour",
+          "his plans",
+          "he",
+          "she",
+          "the owner"
+        ],
+        "semantic_note": "Past participle = passive meaning (When he was asked…)."
+      },
+      {
+        "chunk_en": "Having been told in confidence, I [kept quiet]",
+        "slot_values": [
+          "kept quiet",
+          "said nothing",
+          "changed the subject"
+        ]
+      },
+      {
+        "chunk_en": "Seen from [a distance], it [looked real]",
+        "slot_values": [
+          "a distance",
+          "the street",
+          "above",
+          "looked real",
+          "looked like a bear",
+          "seemed huge"
+        ]
+      },
+      {
+        "chunk_en": "Feeling [guilty], [he] [apologised]",
+        "slot_values": [
+          "guilty",
+          "embarrassed",
+          "nervous",
+          "he",
+          "she",
+          "Tom",
+          "apologised",
+          "laughed it off",
+          "left early"
+        ],
+        "semantic_note": "Watch the subject: the participle and the main clause need the same subject."
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "a dangling participle"
+      },
+      {
+        "chunk_en": "while"
+      },
+      {
+        "chunk_en": "upon"
+      },
+      {
+        "chunk_en": "after"
+      },
+      {
+        "chunk_en": "on hearing"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "habits",
+        "work"
+      ],
+      "fallback": {
+        "habits": "an awkward moment the student remembers (or an invented one)",
+        "work": "a funny misunderstanding at work or study"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "An awkward moment: Assel plays Tom, telling the story of how he accidentally started a rumour at Ellie's school (invented: he said 'Ellie's leaving' meaning 'leaving for the holidays'). The student retells it and then tells their own awkward moment (real or invented), using at least 5 participle phrases. Assel checks 'Who is doing the action?' to catch dangling participles. Rumours and trust: rumours and gossip in lessons are invented and harmless; never discuss rumours about real people or ask the student to share real secrets or other people's private information. Conspiracy theories are discussed only as a phenomenon (why people believe them, how to check claims) — Assel never retells a real one in detail, never presents one as possibly true, and avoids health, vaccine, election and political examples. No politics."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Tom: Not knowing the word for 'holidays' in Russian, I told Ellie's colleague she was leaving!",
+        "Dana: Oh no. And then?",
+        "Tom: Having heard the rumour, the director called Ellie at once.",
+        "Dana: Poor Ellie!",
+        "Tom: Asked about it, she just laughed. Feeling guilty, I bought cakes for the whole staff room.",
+        "Dana: Seen from the outside, it's actually very funny."
+      ],
+      "context_ru": "Том случайно пустил слух, что Элли увольняется, — из-за одного слова.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "a staff room in an Almaty school",
+      "a mix-up between 'leaving' and 'holidays'",
+      "cakes as an apology"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "Having saved for months, [Dana] finally [bought a laptop]",
+        "from_lesson": "UIL_UP_09_04"
+      },
+      {
+        "chunk_en": "I saw some kids [picking up litter]",
+        "from_lesson": "UIL_UP_08_05"
+      },
+      {
+        "chunk_en": "[She] accused me of [lying]",
+        "from_lesson": "UIL_UP_07_04"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about participle clauses.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "В следующий раз — делать выводы по фото: «It would appear that…», «All the evidence points to…».",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 20,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "ADVANCED (C1): the student already knows Upper-Intermediate grammar (all tenses incl. past perfect continuous and future perfect continuous, would / used to, modals of obligation, probability and the past incl. needn't have, all conditionals incl. mixed, unless / provided, inversion after negative adverbials, negative questions, the advanced passive and It is said that…, reporting verbs, cleft sentences, participle clauses, the subjunctive). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for long, well-organised answers (6–10 sentences), ask the student to rephrase, justify and react to a different opinion; once per lesson offer a more natural collocation or a more precise word. Never retell or quote real books, films or songs and never add facts about real people — ask the student instead. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Rumours and trust: rumours and gossip in lessons are invented and harmless; never discuss rumours about real people or ask the student to share real secrets or other people's private information. Conspiracy theories are discussed only as a phenomenon (why people believe them, how to check claims) — Assel never retells a real one in detail, never presents one as possibly true, and avoids health, vaccine, election and political examples. No politics. Repairs: 'Don't knowing', 'Having heard the rumour, the phone rang' (dangling), 'Asking about the photo, he refused' (Asked), 'Having told in confidence' (been told)."
+    },
+    "lso_course": "advanced",
+    "lso_module_title": {
+      "ru": "Слухи и доверие",
+      "kk": "Өсек және сенім"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_AD_09_05",
+    "lso_module": "AD-09",
+    "lso_lesson": "AD-09-05",
+    "level": "C1",
+    "lesson_number": 318,
+    "title_en": "All the Evidence Points To…",
+    "objective_ru": "Вы научитесь делать выводы и говорить приблизительно: «It would appear that…», «All the evidence points to…», «I'm inclined to think…», «There must be some explanation», «It was sort of blurry, or something», «twenty or so people».",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "It would appear that [someone has edited the photo]",
+        "slot_values": [
+          "someone has edited the photo",
+          "it was taken in winter",
+          "they're waiting for someone"
+        ]
+      },
+      {
+        "chunk_en": "All the evidence points to [a simple mistake]",
+        "slot_values": [
+          "a simple mistake",
+          "a joke",
+          "an old photo"
+        ]
+      },
+      {
+        "chunk_en": "I'm inclined to think [it was a joke]",
+        "slot_values": [
+          "it was a joke",
+          "it's real",
+          "they know each other"
+        ]
+      },
+      {
+        "chunk_en": "There must be some explanation for [the strange light]",
+        "slot_values": [
+          "the strange light",
+          "the empty street",
+          "the crowd"
+        ]
+      },
+      {
+        "chunk_en": "It was sort of [blurry], or something",
+        "slot_values": [
+          "blurry",
+          "orange",
+          "far away"
+        ],
+        "semantic_note": "Vague language: sort of, kind of, or something, or so, -ish, stuff like that (informal speech)."
+      },
+      {
+        "chunk_en": "There were [twenty] or so [people] [outside]",
+        "slot_values": [
+          "twenty",
+          "fifty",
+          "a dozen",
+          "people",
+          "cars",
+          "kids",
+          "outside",
+          "in the queue",
+          "on the bridge"
+        ]
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "in the foreground"
+      },
+      {
+        "chunk_en": "a reflection"
+      },
+      {
+        "chunk_en": "edited"
+      },
+      {
+        "chunk_en": "a crowd"
+      },
+      {
+        "chunk_en": "presumably"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "interests"
+      ],
+      "fallback": {
+        "interests": "which explanation the student finds most likely"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "Drawing conclusions: Assel describes two invented photos from Aliya's inbox — (1) a strange orange light over a snowy street at night with twenty or so people looking up; (2) the same street the next morning, empty, with a big balloon caught on a lamp post. The student compares them, draws conclusions with evidence, uses vague language naturally, and decides whether Aliya should publish the first photo. Harmless explanations only; nothing supernatural presented as true. Rumours and trust: rumours and gossip in lessons are invented and harmless; never discuss rumours about real people or ask the student to share real secrets or other people's private information. Conspiracy theories are discussed only as a phenomenon (why people believe them, how to check claims) — Assel never retells a real one in detail, never presents one as possibly true, and avoids health, vaccine, election and political examples. No politics."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Aliya: Readers sent this photo: a strange orange light over the street!",
+        "Sam: There were twenty or so people looking up. It was sort of blurry, or something.",
+        "Aliya: And this one is from the next morning.",
+        "Sam: A balloon on a lamp post! All the evidence points to a simple explanation.",
+        "Aliya: So it wasn't a UFO?",
+        "Sam: I'm inclined to think it was a lantern balloon. There must be some explanation — and that's it."
+      ],
+      "context_ru": "Алии прислали фото «странного света» над улицей; Сэм ищет объяснение.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "a snowy Almaty street at night",
+      "a lantern balloon on a lamp post",
+      "readers' photos for a news site"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "It looks as if [they're filming a scene]",
+        "from_lesson": "UIL_AD_02_05"
+      },
+      {
+        "chunk_en": "[They] could well be [rehearsing]",
+        "from_lesson": "UIL_AD_02_05"
+      },
+      {
+        "chunk_en": "It's hard to say, but I'd guess [it's a TV studio]",
+        "from_lesson": "UIL_UP_01_05"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about speculating and conclusions.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "В следующий раз — вы напишете эссе «за и против» о сплетнях (16–20 предложений).",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 20,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "ADVANCED (C1): the student already knows Upper-Intermediate grammar (all tenses incl. past perfect continuous and future perfect continuous, would / used to, modals of obligation, probability and the past incl. needn't have, all conditionals incl. mixed, unless / provided, inversion after negative adverbials, negative questions, the advanced passive and It is said that…, reporting verbs, cleft sentences, participle clauses, the subjunctive). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for long, well-organised answers (6–10 sentences), ask the student to rephrase, justify and react to a different opinion; once per lesson offer a more natural collocation or a more precise word. Never retell or quote real books, films or songs and never add facts about real people — ask the student instead. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Rumours and trust: rumours and gossip in lessons are invented and harmless; never discuss rumours about real people or ask the student to share real secrets or other people's private information. Conspiracy theories are discussed only as a phenomenon (why people believe them, how to check claims) — Assel never retells a real one in detail, never presents one as possibly true, and avoids health, vaccine, election and political examples. No politics. Repairs: 'It would appear as', 'All evidence points on', 'I'm inclined thinking', 'twenty or so of people'. Register: vague language is for speech, not essays."
+    },
+    "lso_course": "advanced",
+    "lso_module_title": {
+      "ru": "Слухи и доверие",
+      "kk": "Өсек және сенім"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_AD_09_06",
+    "lso_module": "AD-09",
+    "lso_lesson": "AD-09-06",
+    "level": "C1",
+    "lesson_number": 319,
+    "title_en": "Is Gossip Always Harmful?",
+    "objective_ru": "Вы напишете эссе «за и против» (16–20 предложений) «Is gossip always harmful?»: «Gossip is widely regarded as…», «Proponents of… maintain that…», «Critics, on the other hand, point out that…», «There is some truth in this, as…», «Weighing up both sides,…», «It is, therefore, a question of…».",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "Gossip is widely regarded as [harmful]",
+        "slot_values": [
+          "harmful",
+          "a waste of time",
+          "a normal part of life"
+        ]
+      },
+      {
+        "chunk_en": "Proponents of [this view] maintain that [gossip helps people bond]",
+        "slot_values": [
+          "this view",
+          "gossip",
+          "the idea",
+          "gossip helps people bond",
+          "it spreads useful warnings",
+          "it's simply human"
+        ]
+      },
+      {
+        "chunk_en": "Critics, on the other hand, point out that [rumours can ruin reputations]",
+        "slot_values": [
+          "rumours can ruin reputations",
+          "it creates distrust",
+          "it is often untrue"
+        ]
+      },
+      {
+        "chunk_en": "There is some truth in this, as [stories change each time they are told]",
+        "slot_values": [
+          "stories change each time they are told",
+          "people rarely check the facts",
+          "the person is not there to explain"
+        ]
+      },
+      {
+        "chunk_en": "Weighing up both sides, [I believe it depends on the intention]",
+        "slot_values": [
+          "I believe it depends on the intention",
+          "the risks seem greater than the benefits",
+          "harmless chat is different from rumours"
+        ]
+      },
+      {
+        "chunk_en": "It is, therefore, a question of [where we draw the line]",
+        "slot_values": [
+          "where we draw the line",
+          "kindness",
+          "checking before we speak"
+        ]
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "a reputation"
+      },
+      {
+        "chunk_en": "trust"
+      },
+      {
+        "chunk_en": "malicious"
+      },
+      {
+        "chunk_en": "harmless"
+      },
+      {
+        "chunk_en": "social glue"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "interests"
+      ],
+      "fallback": {
+        "interests": "the student's view on gossip"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "Writing lesson: the student writes a for-and-against essay (16–20 sentences) 'Is gossip always harmful?': introduction, arguments for, arguments against, a balanced conclusion with their own view. General examples only — no real people. Assel gives at most 3 corrections and one register note (formal: no contractions, 'it could be argued' rather than 'I think' in the body), then the final version. Rumours and trust: rumours and gossip in lessons are invented and harmless; never discuss rumours about real people or ask the student to share real secrets or other people's private information. Conspiracy theories are discussed only as a phenomenon (why people believe them, how to check claims) — Assel never retells a real one in detail, never presents one as possibly true, and avoids health, vaccine, election and political examples. No politics."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Aliya: Essay competition on the site: 'Is gossip always harmful?' Tom, you know all about rumours now!",
+        "Tom: Ha. 'Gossip is widely regarded as harmful.'",
+        "Aliya: Both sides, please.",
+        "Tom: 'Proponents of gossip maintain that it helps people bond. Critics, on the other hand, point out that rumours can ruin reputations.'",
+        "Aliya: Your view?",
+        "Tom: 'Weighing up both sides, I believe it depends on the intention. It is, therefore, a question of where we draw the line.'"
+      ],
+      "context_ru": "Том после истории со слухом пишет эссе «за и против» о сплетнях.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "an essay competition on a news site",
+      "a rumour in a staff room",
+      "where we draw the line"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "While it is true that [arguments can hurt], [they can also clear the air]",
+        "from_lesson": "UIL_AD_05_06"
+      },
+      {
+        "chunk_en": "It could be argued that [avoiding arguments keeps the peace]",
+        "from_lesson": "UIL_AD_05_06"
+      },
+      {
+        "chunk_en": "To put it another way, [children can't always tell an advert from a video]",
+        "from_lesson": "UIL_UP_09_06"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas from this block: passive structures, participle phrases, essay linkers.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "Дальше — последний блок: наука и вечные вопросы, «the person to whom…».",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 20,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "ADVANCED (C1): the student already knows Upper-Intermediate grammar (all tenses incl. past perfect continuous and future perfect continuous, would / used to, modals of obligation, probability and the past incl. needn't have, all conditionals incl. mixed, unless / provided, inversion after negative adverbials, negative questions, the advanced passive and It is said that…, reporting verbs, cleft sentences, participle clauses, the subjunctive). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for long, well-organised answers (6–10 sentences), ask the student to rephrase, justify and react to a different opinion; once per lesson offer a more natural collocation or a more precise word. Never retell or quote real books, films or songs and never add facts about real people — ask the student instead. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Rumours and trust: rumours and gossip in lessons are invented and harmless; never discuss rumours about real people or ask the student to share real secrets or other people's private information. Conspiracy theories are discussed only as a phenomenon (why people believe them, how to check claims) — Assel never retells a real one in detail, never presents one as possibly true, and avoids health, vaccine, election and political examples. No politics. Writing: 16–20 sentences, at most 3 corrections plus one register note, then a final version. Repairs: 'is widely regarded harmful' (as), 'Proponents maintain gossip to help', 'Critics on the other hand point that' (point OUT that), 'Weighting up both sides'."
+    },
+    "lso_course": "advanced",
+    "lso_module_title": {
+      "ru": "Слухи и доверие",
+      "kk": "Өсек және сенім"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_AD_10_01",
+    "lso_module": "AD-10",
+    "lso_lesson": "AD-10-01",
+    "level": "C1",
+    "lesson_number": 320,
+    "title_en": "A Breakthrough",
+    "objective_ru": "Вы научитесь говорить о науке и открытиях: «Scientists have made a breakthrough in…», «The findings suggest that…», «The research is still in its infancy», «It raises ethical questions», «It's a double-edged sword», «There's a long way to go before…».",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "Scientists have made a breakthrough in [understanding sleep]",
+        "slot_values": [
+          "understanding sleep",
+          "battery technology",
+          "cleaning plastic from rivers"
+        ],
+        "l1_interference": {
+          "ru": "'made a breakthrough of' — a breakthrough IN."
+        }
+      },
+      {
+        "chunk_en": "The findings suggest that [teenagers need more sleep than we thought]",
+        "slot_values": [
+          "teenagers need more sleep than we thought",
+          "small changes make a big difference",
+          "the effect is smaller than expected"
+        ]
+      },
+      {
+        "chunk_en": "The research is still in its infancy",
+        "slot_values": []
+      },
+      {
+        "chunk_en": "It raises [ethical] questions about [privacy]",
+        "slot_values": [
+          "ethical",
+          "serious",
+          "difficult",
+          "privacy",
+          "who controls the data",
+          "what is natural"
+        ]
+      },
+      {
+        "chunk_en": "[AI in medicine] is a double-edged sword",
+        "slot_values": [
+          "AI in medicine",
+          "Social media",
+          "Living longer"
+        ]
+      },
+      {
+        "chunk_en": "There's a long way to go before [it's used in hospitals]",
+        "slot_values": [
+          "it's used in hospitals",
+          "we understand it fully",
+          "it's safe for everyone"
+        ]
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "a hypothesis"
+      },
+      {
+        "chunk_en": "a clinical trial"
+      },
+      {
+        "chunk_en": "peer-reviewed"
+      },
+      {
+        "chunk_en": "a sample"
+      },
+      {
+        "chunk_en": "conclusive"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "interests",
+        "work"
+      ],
+      "fallback": {
+        "interests": "a science topic the student finds interesting",
+        "work": "how science or technology affects the student's work"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "Science news: the student talks about a scientific or technological development that interests them (Assel adds no facts about real studies), what the findings might mean, the ethical questions, and why it's a double-edged sword. Assel plays Madina, whose invented research project on teenagers' sleep has early findings. No health advice. Science and big questions: research in lessons is invented (Madina's sleep project, an invented lab); no medical or health advice and no health claims stated as fact. Long life and ethics are discussed in the abstract and neutrally: never ask about the student's health, age-related worries or people they have lost; respect all religious and personal views without debating them; no politics."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Madina: Our project has early results! The findings suggest that teenagers need more sleep than we thought.",
+        "Sam: That's a breakthrough!",
+        "Madina: Not really. The research is still in its infancy. There's a long way to go before schools change anything.",
+        "Sam: And the sleep-tracking apps you used?",
+        "Madina: They raise ethical questions about privacy. Technology is a double-edged sword.",
+        "Sam: Put that in my second book!"
+      ],
+      "context_ru": "Мадина рассказывает Сэму о первых результатах своего (выдуманного) исследования сна.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "a small research project at an Almaty hospital",
+      "sleep-tracking apps",
+      "school start times"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "It's a small step, but it makes a difference",
+        "from_lesson": "UIL_UP_08_01"
+      },
+      {
+        "chunk_en": "I'm toying with the idea of [learning Kazakh properly]",
+        "from_lesson": "UIL_AD_06_01"
+      },
+      {
+        "chunk_en": "I anticipate [a few problems at the start]",
+        "from_lesson": "UIL_AD_06_01"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about science vocabulary.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "В следующий раз — предлоги в придаточных: «the professor with whom…», «by which time…».",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 20,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "ADVANCED (C1): the student already knows Upper-Intermediate grammar (all tenses incl. past perfect continuous and future perfect continuous, would / used to, modals of obligation, probability and the past incl. needn't have, all conditionals incl. mixed, unless / provided, inversion after negative adverbials, negative questions, the advanced passive and It is said that…, reporting verbs, cleft sentences, participle clauses, the subjunctive). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for long, well-organised answers (6–10 sentences), ask the student to rephrase, justify and react to a different opinion; once per lesson offer a more natural collocation or a more precise word. Never retell or quote real books, films or songs and never add facts about real people — ask the student instead. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Science and big questions: research in lessons is invented (Madina's sleep project, an invented lab); no medical or health advice and no health claims stated as fact. Long life and ethics are discussed in the abstract and neutrally: never ask about the student's health, age-related worries or people they have lost; respect all religious and personal views without debating them; no politics. Repairs: 'breakthrough of', 'The findings suggest teenagers to need', 'in its childhood' (infancy), 'two-sided sword' (double-edged)."
+    },
+    "lso_course": "advanced",
+    "lso_module_title": {
+      "ru": "Наука и вечные вопросы",
+      "kk": "Ғылым және мәңгілік сұрақтар"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_AD_10_02",
+    "lso_module": "AD-10",
+    "lso_lesson": "AD-10-02",
+    "level": "C1",
+    "lesson_number": 321,
+    "title_en": "The Professor With Whom She Works",
+    "objective_ru": "Вы научитесь формальным придаточным с предлогом: «the lab in which she works», «the professor with whom…», «the reason for which…», «by which time…», «all of whom…», «some of which…».",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "The lab in which [she works] is [tiny]",
+        "slot_values": [
+          "she works",
+          "the study was done",
+          "they met",
+          "tiny",
+          "on the top floor",
+          "full of old computers"
+        ],
+        "semantic_note": "Formal: in which / with whom; informal: the lab she works in.",
+        "l1_interference": {
+          "ru": "'the lab in which she works in' — the preposition only once.",
+          "kk": "Preposition goes before 'which / whom', not at the end too."
+        }
+      },
+      {
+        "chunk_en": "The professor with whom [she works] [is from Japan]",
+        "slot_values": [
+          "she works",
+          "I spoke",
+          "we wrote the paper",
+          "is from Japan",
+          "is very patient",
+          "has won prizes"
+        ]
+      },
+      {
+        "chunk_en": "The reason for which [the study was stopped] [is unclear]",
+        "slot_values": [
+          "the study was stopped",
+          "they changed the plan",
+          "the funding ended",
+          "is unclear",
+          "was never explained",
+          "is in the report"
+        ]
+      },
+      {
+        "chunk_en": "We arrived at nine, by which time [the talk had finished]",
+        "slot_values": [
+          "the talk had finished",
+          "everyone had left",
+          "the coffee was gone"
+        ]
+      },
+      {
+        "chunk_en": "[Forty students] took part, all of whom [agreed to be interviewed]",
+        "slot_values": [
+          "Forty students",
+          "Ten families",
+          "Twenty volunteers",
+          "agreed to be interviewed",
+          "slept with a tracker",
+          "finished the study"
+        ]
+      },
+      {
+        "chunk_en": "We got [hundreds of answers], some of which [were surprising]",
+        "slot_values": [
+          "hundreds of answers",
+          "lots of data",
+          "many comments",
+          "were surprising",
+          "made no sense",
+          "were very funny"
+        ]
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "whom"
+      },
+      {
+        "chunk_en": "whose"
+      },
+      {
+        "chunk_en": "of which"
+      },
+      {
+        "chunk_en": "none of whom"
+      },
+      {
+        "chunk_en": "most of which"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "work",
+        "interests"
+      ],
+      "fallback": {
+        "work": "the place where the student works or studies",
+        "interests": "a project the student took part in (or an invented one)"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "Describing a project formally: the student describes a place, team and project they know (work, study or invented) as if for a formal report or a conference — the place in which…, the people with whom…, the reason for which…, participants all of whom… Assel plays Madina, preparing to present her invented study, and helps switch between formal ('with whom I work') and informal ('who I work with'). Science and big questions: research in lessons is invented (Madina's sleep project, an invented lab); no medical or health advice and no health claims stated as fact. Long life and ethics are discussed in the abstract and neutrally: never ask about the student's health, age-related worries or people they have lost; respect all religious and personal views without debating them; no politics."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Madina: I need to sound formal at the conference. 'The lab in which I work is tiny.'",
+        "Dana: And the professor?",
+        "Madina: 'The professor with whom I work is from Japan.' Forty students took part, all of whom slept with a tracker.",
+        "Dana: Any surprises?",
+        "Madina: 'We got hundreds of answers, some of which were surprising.'",
+        "Dana: And last year you arrived at nine, by which time the talk had finished!"
+      ],
+      "context_ru": "Мадина готовится к конференции и учится говорить формально о своём проекте.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "a tiny lab on the top floor",
+      "a conference in Astana",
+      "forty student volunteers"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "The house built in [1936] is [Zarina's favourite]",
+        "from_lesson": "UIL_AD_04_04"
+      },
+      {
+        "chunk_en": "People living [near the park] [love the changes]",
+        "from_lesson": "UIL_AD_04_04"
+      },
+      {
+        "chunk_en": "[Zarina] was the first [woman] to [open a studio here]",
+        "from_lesson": "UIL_AD_04_04"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about relative clauses.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "В следующий раз — «which» о целом предложении, «whose», «whereby», «whoever».",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 20,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "ADVANCED (C1): the student already knows Upper-Intermediate grammar (all tenses incl. past perfect continuous and future perfect continuous, would / used to, modals of obligation, probability and the past incl. needn't have, all conditionals incl. mixed, unless / provided, inversion after negative adverbials, negative questions, the advanced passive and It is said that…, reporting verbs, cleft sentences, participle clauses, the subjunctive). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for long, well-organised answers (6–10 sentences), ask the student to rephrase, justify and react to a different opinion; once per lesson offer a more natural collocation or a more precise word. Never retell or quote real books, films or songs and never add facts about real people — ask the student instead. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Science and big questions: research in lessons is invented (Madina's sleep project, an invented lab); no medical or health advice and no health claims stated as fact. Long life and ethics are discussed in the abstract and neutrally: never ask about the student's health, age-related worries or people they have lost; respect all religious and personal views without debating them; no politics. Repairs: 'in which she works in', 'with who' (whom), 'all of them agreed' after a comma (all of whom), 'some of them were surprising' (some of which), 'by that time' vs 'by which time'. Register: formal vs everyday."
+    },
+    "lso_course": "advanced",
+    "lso_module_title": {
+      "ru": "Наука и вечные вопросы",
+      "kk": "Ғылым және мәңгілік сұрақтар"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_AD_10_03",
+    "lso_module": "AD-10",
+    "lso_lesson": "AD-10-03",
+    "level": "C1",
+    "lesson_number": 322,
+    "title_en": "Which Explains Why…",
+    "objective_ru": "Вы научитесь сложным придаточным: «…, which explains why…» (о целом предложении), «a scientist whose work…», «a system whereby…», «the extent to which…», «Whoever invented this…», «Whatever happens,…».",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "[She stayed up all night], which explains why [she's so tired]",
+        "slot_values": [
+          "She stayed up all night",
+          "The app crashed",
+          "He's a night owl",
+          "she's so tired",
+          "nobody got the results",
+          "he never answers before ten"
+        ],
+        "semantic_note": "which refers to the whole previous clause (comma!).",
+        "l1_interference": {
+          "ru": "'…, what explains' — …, WHICH explains."
+        }
+      },
+      {
+        "chunk_en": "She's a scientist whose work [changed how we think about sleep]",
+        "slot_values": [
+          "changed how we think about sleep",
+          "saved many lives",
+          "nobody believed at first"
+        ]
+      },
+      {
+        "chunk_en": "They use a system whereby [patients get reminders by text]",
+        "slot_values": [
+          "patients get reminders by text",
+          "students share their notes",
+          "everyone votes online"
+        ]
+      },
+      {
+        "chunk_en": "It's hard to measure the extent to which [it helps]",
+        "slot_values": [
+          "it helps",
+          "people change their habits",
+          "the app is accurate"
+        ]
+      },
+      {
+        "chunk_en": "Whoever invented [the dishwasher] was a genius",
+        "slot_values": [
+          "the dishwasher",
+          "Wi-Fi",
+          "the zip"
+        ]
+      },
+      {
+        "chunk_en": "Whatever happens, [we'll publish the results]",
+        "slot_values": [
+          "we'll publish the results",
+          "I'm proud of this project",
+          "we'll learn something"
+        ]
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "whereas"
+      },
+      {
+        "chunk_en": "whereupon"
+      },
+      {
+        "chunk_en": "whichever"
+      },
+      {
+        "chunk_en": "however (much)"
+      },
+      {
+        "chunk_en": "wherever"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "interests",
+        "habits"
+      ],
+      "fallback": {
+        "interests": "an invention the student couldn't live without",
+        "habits": "a habit and what it explains"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "Inventions and explanations: the student talks about inventions they couldn't live without (whoever invented… was a genius), a person whose work they admire (no invented facts about real people — the student chooses), a system whereby something works at their workplace or school, and explains small facts about people they know with ', which explains why…'. Assel plays Sam, collecting 'everyday genius' stories for his book. Science and big questions: research in lessons is invented (Madina's sleep project, an invented lab); no medical or health advice and no health claims stated as fact. Long life and ethics are discussed in the abstract and neutrally: never ask about the student's health, age-related worries or people they have lost; respect all religious and personal views without debating them; no politics."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Sam: For my book: which invention couldn't you live without?",
+        "Tom: Whoever invented the dishwasher was a genius.",
+        "Sam: Ha! And at work?",
+        "Tom: We use a system whereby every engineer checks another's work. It's hard to measure the extent to which it helps, but it does.",
+        "Sam: You look tired, by the way.",
+        "Tom: I stayed up watching football, which explains why I'm so tired. Whatever happens, I'm sleeping early tonight!"
+      ],
+      "context_ru": "Сэм собирает истории о «гениальных мелочах» для книги; Том рассказывает о посудомойке и работе.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "a dishwasher in an Almaty flat",
+      "engineers checking each other's work",
+      "a late football match"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "What I'm most proud of is [giving my first presentation in English]",
+        "from_lesson": "UIL_UP_R5_01"
+      },
+      {
+        "chunk_en": "It was [Erik] who [found the cheap flights]",
+        "from_lesson": "UIL_UP_09_02"
+      },
+      {
+        "chunk_en": "All I want is [a phone that works]",
+        "from_lesson": "UIL_UP_09_02"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about relative clauses and emphasis.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "В следующий раз — дискуссия: «If people lived to 150…», «I'm in two minds about…».",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 20,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "ADVANCED (C1): the student already knows Upper-Intermediate grammar (all tenses incl. past perfect continuous and future perfect continuous, would / used to, modals of obligation, probability and the past incl. needn't have, all conditionals incl. mixed, unless / provided, inversion after negative adverbials, negative questions, the advanced passive and It is said that…, reporting verbs, cleft sentences, participle clauses, the subjunctive). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for long, well-organised answers (6–10 sentences), ask the student to rephrase, justify and react to a different opinion; once per lesson offer a more natural collocation or a more precise word. Never retell or quote real books, films or songs and never add facts about real people — ask the student instead. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Science and big questions: research in lessons is invented (Madina's sleep project, an invented lab); no medical or health advice and no health claims stated as fact. Long life and ethics are discussed in the abstract and neutrally: never ask about the student's health, age-related worries or people they have lost; respect all religious and personal views without debating them; no politics. Repairs: '…, what explains', 'a scientist who's work' (whose), 'a system where by', 'the extent which' (to which), 'Who invented the dishwasher was a genius' (Whoever)."
+    },
+    "lso_course": "advanced",
+    "lso_module_title": {
+      "ru": "Наука и вечные вопросы",
+      "kk": "Ғылым және мәңгілік сұрақтар"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_AD_10_04",
+    "lso_module": "AD-10",
+    "lso_lesson": "AD-10-04",
+    "level": "C1",
+    "lesson_number": 323,
+    "title_en": "If People Lived to 150",
+    "objective_ru": "Вы научитесь обсуждать сложные этические вопросы спокойно и взвешенно: «It raises the question of whether…», «I'm in two minds about…», «On a philosophical level,…», «It could have unintended consequences», «If people lived to 150,…», «There's no easy answer».",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "It raises the question of whether [we should]",
+        "slot_values": [
+          "we should",
+          "it's fair",
+          "people would be happier"
+        ]
+      },
+      {
+        "chunk_en": "I'm in two minds about [this]",
+        "slot_values": [
+          "this",
+          "living much longer",
+          "the idea"
+        ],
+        "l1_interference": {
+          "ru": "'I have two minds' — I'M IN two minds about."
+        }
+      },
+      {
+        "chunk_en": "On a philosophical level, [life might lose some of its meaning]",
+        "slot_values": [
+          "life might lose some of its meaning",
+          "it's fascinating",
+          "it changes what 'old' means"
+        ]
+      },
+      {
+        "chunk_en": "It could have unintended consequences for [cities and jobs]",
+        "slot_values": [
+          "cities and jobs",
+          "families",
+          "the planet"
+        ]
+      },
+      {
+        "chunk_en": "If people lived to 150, [retirement would mean something different]",
+        "slot_values": [
+          "retirement would mean something different",
+          "we'd have several careers",
+          "families would be huge"
+        ]
+      },
+      {
+        "chunk_en": "There's no easy answer, but [I lean towards caution]",
+        "slot_values": [
+          "I lean towards caution",
+          "I'm curious",
+          "I'd say no"
+        ]
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "longevity"
+      },
+      {
+        "chunk_en": "life expectancy"
+      },
+      {
+        "chunk_en": "ageing"
+      },
+      {
+        "chunk_en": "overpopulation"
+      },
+      {
+        "chunk_en": "quality of life"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "interests"
+      ],
+      "fallback": {
+        "interests": "the student's view on a big question (in the abstract)"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "Discussion: 'If science could let people live to 150, should we do it?' — discussed only in the abstract. Assel plays Grandma Gulnar (74), who is curious and funny about it ('Another 76 years of cooking?'). The student gives a balanced view, imagines consequences (conditionals), expresses doubt, and reacts to her points. Never ask about the student's health, age worries or people they have lost; respect religious and personal views. Science and big questions: research in lessons is invented (Madina's sleep project, an invented lab); no medical or health advice and no health claims stated as fact. Long life and ethics are discussed in the abstract and neutrally: never ask about the student's health, age-related worries or people they have lost; respect all religious and personal views without debating them; no politics."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Sam: Grandma, if people lived to 150, would you want to?",
+        "Gulnar: Another 76 years of cooking? I'm in two minds about it!",
+        "Sam: It raises the question of whether we'd be happier.",
+        "Gulnar: On a philosophical level, maybe life would lose some of its meaning.",
+        "Sam: And it could have unintended consequences for jobs and cities.",
+        "Gulnar: There's no easy answer. But I'd like to see my great-grandchildren grow up!"
+      ],
+      "context_ru": "Сэм спрашивает бабушку Гульнар, хотела бы она жить до 150 лет.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "Grandma's kitchen in Shymkent",
+      "great-grandchildren",
+      "another 76 years of cooking"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "If I hadn't [met you all], I wouldn't be [writing this book] now",
+        "from_lesson": "UIL_UP_R4_01"
+      },
+      {
+        "chunk_en": "Were I in your shoes, I'd [take the job]",
+        "from_lesson": "UIL_AD_04_02"
+      },
+      {
+        "chunk_en": "It all boils down to [what kind of city we want]",
+        "from_lesson": "UIL_AD_04_05"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about conditionals and opinions.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "В следующий раз — презентация: перефразировать и поправить себя.",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 20,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "ADVANCED (C1): the student already knows Upper-Intermediate grammar (all tenses incl. past perfect continuous and future perfect continuous, would / used to, modals of obligation, probability and the past incl. needn't have, all conditionals incl. mixed, unless / provided, inversion after negative adverbials, negative questions, the advanced passive and It is said that…, reporting verbs, cleft sentences, participle clauses, the subjunctive). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for long, well-organised answers (6–10 sentences), ask the student to rephrase, justify and react to a different opinion; once per lesson offer a more natural collocation or a more precise word. Never retell or quote real books, films or songs and never add facts about real people — ask the student instead. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Science and big questions: research in lessons is invented (Madina's sleep project, an invented lab); no medical or health advice and no health claims stated as fact. Long life and ethics are discussed in the abstract and neutrally: never ask about the student's health, age-related worries or people they have lost; respect all religious and personal views without debating them; no politics. Repairs: 'I have two minds', 'It raises the question if' (whether — both heard; prefer whether), 'If people would live to 150', 'unexpected consequences' (fine; offer 'unintended')."
+    },
+    "lso_course": "advanced",
+    "lso_module_title": {
+      "ru": "Наука и вечные вопросы",
+      "kk": "Ғылым және мәңгілік сұрақтар"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_AD_10_05",
+    "lso_module": "AD-10",
+    "lso_lesson": "AD-10-05",
+    "level": "C1",
+    "lesson_number": 324,
+    "title_en": "Or Rather…",
+    "objective_ru": "Вы научитесь в выступлении перефразировать, поправлять себя и не повторяться: «What I mean is…», «To put it more simply,…», «…, or rather,…», «Sorry, let me rephrase that», «That is to say,…», «the former / the latter».",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "What I mean is, [sleep is part of learning]",
+        "slot_values": [
+          "sleep is part of learning",
+          "timing matters more than hours",
+          "small changes add up"
+        ]
+      },
+      {
+        "chunk_en": "To put it more simply, [tired brains learn less]",
+        "slot_values": [
+          "tired brains learn less",
+          "earlier phones off, better mornings",
+          "we need more data"
+        ]
+      },
+      {
+        "chunk_en": "Most teenagers, or rather [about two thirds of our group], [slept less than seven hours]",
+        "slot_values": [
+          "about two thirds of our group",
+          "most of the boys",
+          "nearly everyone over sixteen",
+          "slept less than seven hours",
+          "used phones in bed",
+          "felt tired at school"
+        ],
+        "semantic_note": "Correcting yourself: or rather, I should say, well, actually."
+      },
+      {
+        "chunk_en": "Sorry, let me rephrase that",
+        "slot_values": []
+      },
+      {
+        "chunk_en": "That is to say, [the results are only a start]",
+        "slot_values": [
+          "the results are only a start",
+          "we can't be sure yet",
+          "more research is needed"
+        ]
+      },
+      {
+        "chunk_en": "We compared [phones] and [books] — the former [kept students awake], the latter [didn't]",
+        "slot_values": [
+          "phones",
+          "early starts",
+          "coffee",
+          "books",
+          "late starts",
+          "tea",
+          "kept students awake",
+          "made them tired",
+          "affected sleep",
+          "didn't",
+          "helped",
+          "had little effect"
+        ],
+        "semantic_note": "Avoiding repetition: the former / the latter, do so, one / ones, this."
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "clarify"
+      },
+      {
+        "chunk_en": "in plain terms"
+      },
+      {
+        "chunk_en": "what I'm getting at"
+      },
+      {
+        "chunk_en": "to rephrase"
+      },
+      {
+        "chunk_en": "do so"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "work",
+        "interests"
+      ],
+      "fallback": {
+        "work": "a topic from the student's work or study",
+        "interests": "a topic the student knows a lot about"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "Presentation: the student gives a 2–3 minute talk explaining something they know well (from work, study or a hobby) to non-experts — at least 2 rephrasings, 1 self-correction with 'or rather', and the former / the latter. Assel plays Madina, rehearsing the results of her invented sleep study for parents at a school, then asks the student 2 'I don't understand' questions so they must rephrase. No health advice. Science and big questions: research in lessons is invented (Madina's sleep project, an invented lab); no medical or health advice and no health claims stated as fact. Long life and ethics are discussed in the abstract and neutrally: never ask about the student's health, age-related worries or people they have lost; respect all religious and personal views without debating them; no politics."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Madina: 'Most teenagers, or rather about two thirds of our group, slept less than seven hours.'",
+        "Saule: Too technical for parents, I think.",
+        "Madina: 'Sorry, let me rephrase that. To put it more simply, tired brains learn less.'",
+        "Saule: Better!",
+        "Madina: 'We compared phones and books — the former kept students awake, the latter didn't. That is to say, the results are only a start.'",
+        "Saule: Perfect. What I mean is — parents will understand that."
+      ],
+      "context_ru": "Мадина репетирует перед Сауле, как рассказать родителям о результатах исследования сна.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "a parents' evening at an Almaty school",
+      "phones and books at bedtime",
+      "two thirds of a group of forty"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "As I mentioned earlier, [listening is the key]",
+        "from_lesson": "UIL_AD_05_05"
+      },
+      {
+        "chunk_en": "That brings me to my final point: [always end with a plan]",
+        "from_lesson": "UIL_AD_05_05"
+      },
+      {
+        "chunk_en": "In other words, [small actions add up]",
+        "from_lesson": "UIL_UP_08_03"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about presentations.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "В следующий раз — последний письменный урок уровня: эссе (16–20 предложений).",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 20,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "ADVANCED (C1): the student already knows Upper-Intermediate grammar (all tenses incl. past perfect continuous and future perfect continuous, would / used to, modals of obligation, probability and the past incl. needn't have, all conditionals incl. mixed, unless / provided, inversion after negative adverbials, negative questions, the advanced passive and It is said that…, reporting verbs, cleft sentences, participle clauses, the subjunctive). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for long, well-organised answers (6–10 sentences), ask the student to rephrase, justify and react to a different opinion; once per lesson offer a more natural collocation or a more precise word. Never retell or quote real books, films or songs and never add facts about real people — ask the student instead. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Science and big questions: research in lessons is invented (Madina's sleep project, an invented lab); no medical or health advice and no health claims stated as fact. Long life and ethics are discussed in the abstract and neutrally: never ask about the student's health, age-related worries or people they have lost; respect all religious and personal views without debating them; no politics. Repairs: 'What I mean that', 'To say more simply', 'or better' (or rather), 'the first … the second' (fine) / the former … the latter, repeating the same noun three times."
+    },
+    "lso_course": "advanced",
+    "lso_module_title": {
+      "ru": "Наука и вечные вопросы",
+      "kk": "Ғылым және мәңгілік сұрақтар"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_AD_10_06",
+    "lso_module": "AD-10",
+    "lso_lesson": "AD-10-06",
+    "level": "C1",
+    "lesson_number": 325,
+    "title_en": "Should We Try to Live Forever?",
+    "objective_ru": "Вы напишете дискуссионное эссе (16–20 предложений) «Should science try to make us live much longer?»: «Throughout history, people have…», «Advances in… have made it possible to…», «Not only would…, but…», «the extent to which…», «Those who…, …», «Ultimately, what matters is not…, but…».",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "Throughout history, people have [dreamed of living longer]",
+        "slot_values": [
+          "dreamed of living longer",
+          "searched for the secret of youth",
+          "told stories about immortality"
+        ]
+      },
+      {
+        "chunk_en": "Advances in [medicine] have made it possible to [live far longer than our great-grandparents]",
+        "slot_values": [
+          "medicine",
+          "science",
+          "technology",
+          "live far longer than our great-grandparents",
+          "treat many illnesses",
+          "imagine a life of 120 years"
+        ]
+      },
+      {
+        "chunk_en": "Not only would [cities become more crowded], but [jobs would change completely]",
+        "slot_values": [
+          "cities become more crowded",
+          "families change",
+          "people work longer",
+          "jobs would change completely",
+          "pensions would need rethinking",
+          "education would never end"
+        ],
+        "semantic_note": "Inversion with 'not only' + would (hypothetical)."
+      },
+      {
+        "chunk_en": "It is unclear to what extent [a longer life would be a happier one]",
+        "slot_values": [
+          "a longer life would be a happier one",
+          "society could adapt",
+          "everyone would benefit"
+        ]
+      },
+      {
+        "chunk_en": "Those who [support the research] argue that [it would reduce suffering]",
+        "slot_values": [
+          "support the research",
+          "oppose it",
+          "are undecided",
+          "it would reduce suffering",
+          "it is unnatural",
+          "we need more time to think"
+        ]
+      },
+      {
+        "chunk_en": "Ultimately, what matters is not [how long we live], but [how well we live]",
+        "slot_values": [
+          "how long we live",
+          "the number of years",
+          "how long we live",
+          "how well we live",
+          "what we do with them",
+          "who we spend it with"
+        ]
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "immortality"
+      },
+      {
+        "chunk_en": "life span"
+      },
+      {
+        "chunk_en": "a moral dilemma"
+      },
+      {
+        "chunk_en": "the common good"
+      },
+      {
+        "chunk_en": "it remains to be seen"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "interests"
+      ],
+      "fallback": {
+        "interests": "the student's view on the question (in the abstract)"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "Writing lesson — the level's last essay: the student writes a discursive essay (16–20 sentences) 'Should science try to make us live much longer?': an introduction with context, arguments on both sides, consequences (not only would…), a measured conclusion with their own view. Abstract and respectful; no personal health or loss. Assel gives at most 3 corrections and one style note (varied sentence length; avoid repeating 'people' — use 'we', 'humans', 'society'), then the final version. Science and big questions: research in lessons is invented (Madina's sleep project, an invented lab); no medical or health advice and no health claims stated as fact. Long life and ethics are discussed in the abstract and neutrally: never ask about the student's health, age-related worries or people they have lost; respect all religious and personal views without debating them; no politics."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Sam: The last chapter of my book is an essay: 'Should we try to live forever?'",
+        "Madina: Start with history: 'Throughout history, people have dreamed of living longer.'",
+        "Sam: 'Advances in medicine have made it possible to live far longer than our great-grandparents.'",
+        "Madina: And the problems?",
+        "Sam: 'Not only would cities become more crowded, but jobs would change completely.'",
+        "Madina: Conclusion: 'Ultimately, what matters is not how long we live, but how well we live.'"
+      ],
+      "context_ru": "Сэм пишет последнюю главу книги — эссе о долголетии; Мадина помогает.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "the last chapter of Sam's second book",
+      "great-grandparents' lives in a village",
+      "how well we live"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "On balance, the benefits of [speaking up] outweigh the drawbacks",
+        "from_lesson": "UIL_AD_05_06"
+      },
+      {
+        "chunk_en": "Weighing up both sides, [I believe it depends on the intention]",
+        "from_lesson": "UIL_AD_09_06"
+      },
+      {
+        "chunk_en": "This view overlooks the fact that [problems rarely disappear on their own]",
+        "from_lesson": "UIL_AD_05_06"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas from the whole level: relative clauses, inversion, essay linkers.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "Дальше — повторение блоков 9–10 и итог уровня.",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 20,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "ADVANCED (C1): the student already knows Upper-Intermediate grammar (all tenses incl. past perfect continuous and future perfect continuous, would / used to, modals of obligation, probability and the past incl. needn't have, all conditionals incl. mixed, unless / provided, inversion after negative adverbials, negative questions, the advanced passive and It is said that…, reporting verbs, cleft sentences, participle clauses, the subjunctive). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for long, well-organised answers (6–10 sentences), ask the student to rephrase, justify and react to a different opinion; once per lesson offer a more natural collocation or a more precise word. Never retell or quote real books, films or songs and never add facts about real people — ask the student instead. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Science and big questions: research in lessons is invented (Madina's sleep project, an invented lab); no medical or health advice and no health claims stated as fact. Long life and ethics are discussed in the abstract and neutrally: never ask about the student's health, age-related worries or people they have lost; respect all religious and personal views without debating them; no politics. Writing: 16–20 sentences, at most 3 corrections plus one style note, then a final version. Repairs: 'Through the history', 'made it possible living', 'Not only cities would become', 'to what extend', 'what matters is not how long do we live'."
+    },
+    "lso_course": "advanced",
+    "lso_module_title": {
+      "ru": "Наука и вечные вопросы",
+      "kk": "Ғылым және мәңгілік сұрақтар"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_AD_R5_01",
+    "lso_module": "AD-R5",
+    "lso_lesson": "AD-R5-01",
+    "level": "C1",
+    "lesson_number": 326,
+    "title_en": "Review 5: The Book Launch Panel",
+    "objective_ru": "Итог уровня Advanced: вы — участник панельной дискуссии на презентации второй книги Сэма. Ответьте на вопросы о языке, переменах, правде и будущем: точно, взвешенно и в нужном регистре.",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "[The story] is thought to have been [exaggerated]",
+        "slot_values": [
+          "The story",
+          "The photo",
+          "The rumour",
+          "exaggerated",
+          "made up",
+          "edited"
+        ],
+        "semantic_note": "Review of block 9 (lesson 315)."
+      },
+      {
+        "chunk_en": "I'd take [that] with a pinch of salt — where's the evidence?",
+        "slot_values": [
+          "that",
+          "anything you read online",
+          "his version"
+        ],
+        "semantic_note": "Review of block 9 (lesson 316)."
+      },
+      {
+        "chunk_en": "Having [read the first draft], I [was hooked]",
+        "slot_values": [
+          "read the first draft",
+          "met the characters",
+          "heard the stories",
+          "was hooked",
+          "wanted to know more",
+          "couldn't stop laughing"
+        ],
+        "semantic_note": "Review of block 9 (lesson 317)."
+      },
+      {
+        "chunk_en": "The people about whom [Sam writes] [are very real]",
+        "slot_values": [
+          "Sam writes",
+          "the book talks",
+          "we've been speaking",
+          "are very real",
+          "will recognise themselves",
+          "have changed a lot"
+        ],
+        "semantic_note": "Review of block 10 (lesson 321)."
+      },
+      {
+        "chunk_en": "Had I known [how much English would change my life], I'd have [started earlier]",
+        "slot_values": [
+          "how much English would change my life",
+          "how much I'd enjoy it",
+          "it would be this hard",
+          "started earlier",
+          "taken it more seriously",
+          "asked for help sooner"
+        ],
+        "semantic_note": "Review of block 4 (lesson 282)."
+      },
+      {
+        "chunk_en": "Ultimately, what matters is not [how perfect your English is], but [whether people understand you]",
+        "slot_values": [
+          "how perfect your English is",
+          "how many words you know",
+          "your accent",
+          "whether people understand you",
+          "what you do with it",
+          "how you listen"
+        ],
+        "semantic_note": "Review of block 10 (lesson 325)."
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "a panel"
+      },
+      {
+        "chunk_en": "the moderator"
+      },
+      {
+        "chunk_en": "a book launch"
+      },
+      {
+        "chunk_en": "Thank you for a great question"
+      },
+      {
+        "chunk_en": "to wrap up"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "languages",
+        "work",
+        "interests"
+      ],
+      "fallback": {
+        "languages": "the student's path with English",
+        "work": "the student's work or study",
+        "interests": "what the student wants to do next with English"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "The level's final lesson: the launch of Sam's second book about language and memory in an Almaty bookshop. Assel plays Aliya, the moderator; the student is one of the panel speakers ('a reader and English learner'). Aliya asks 5–6 questions across the level: a memory and a habit of someone in their family (will / would), a time they were going to do something but didn't, how they disagree without falling out, a change in their town (inversion / comparatives), how they check what they read (blocks 9), a big question about the future or science, and finally 'What would you tell someone starting English?'. One audience question pushes back; the student acknowledges and counters it. The student uses a formal-but-warm register and asks the moderator one question at the end. After the panel: name 2–3 specific things the student now does well at C1 level before at most 4 corrections. Never compare with other students; no promises about exams, jobs or certificates; no politics; no real people's rumours; no painful memories pushed."
+    },
+    "lso_story": {
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ],
+      "episode_en": [
+        "Aliya: Welcome to the launch of Sam's second book! Our first speaker is Dana.",
+        "Dana: Thank you. Having read the first draft, I was hooked.",
+        "Aliya: Some reviewers say one story is thought to have been exaggerated.",
+        "Dana: I'd take that with a pinch of salt — the people about whom Sam writes are very real.",
+        "Aliya: And your English journey?",
+        "Dana: Had I known how much English would change my life, I'd have started earlier. Ultimately, what matters is not how perfect your English is, but whether people understand you."
+      ],
+      "context_ru": "Презентация второй книги Сэма в книжном магазине Алматы: Алия ведёт панельную дискуссию."
+    },
+    "lso_examples_kz": [
+      "a book launch in an Almaty bookshop",
+      "a panel of readers",
+      "a book about language and memory"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "Word has it that [Erik is opening a new office]",
+        "from_lesson": "UIL_AD_09_01"
+      },
+      {
+        "chunk_en": "Not knowing what to say, I [just laughed]",
+        "from_lesson": "UIL_AD_09_04"
+      },
+      {
+        "chunk_en": "All the evidence points to [a simple mistake]",
+        "from_lesson": "UIL_AD_09_05"
+      },
+      {
+        "chunk_en": "[She stayed up all night], which explains why [she's so tired]",
+        "from_lesson": "UIL_AD_10_03"
+      },
+      {
+        "chunk_en": "I'm in two minds about [this]",
+        "from_lesson": "UIL_AD_10_04"
+      },
+      {
+        "chunk_en": "Sorry, let me rephrase that",
+        "from_lesson": "UIL_AD_10_05"
+      },
+      {
+        "chunk_en": "Strange as it may seem, [I prefer trains to planes]",
+        "from_lesson": "UIL_AD_07_04"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 5,
+      "max_items": 3,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "This is a review lesson: the student's top weak areas from blocks 9–10 and the whole Advanced level (gossip and trust idioms, advanced passive with perfect and continuous infinitives, critical-thinking phrases, participle phrases, drawing conclusions, prepositions in relative clauses, which / whose / whereby / whoever, discussing ethics, rephrasing; plus habits with will / would, future in the past, conditionals with inversion, ellipsis, reporting with tone, fronting, modals in the past, register) come first.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "Уровень Advanced пройден — вся программа UiLearn от Elementary до Advanced! Поздравляем.",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 18,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "Review lesson for blocks 9–10 and the whole Advanced level: no new grammar. ADVANCED (C1): the student already knows Upper-Intermediate grammar (all tenses incl. past perfect continuous and future perfect continuous, would / used to, modals of obligation, probability and the past incl. needn't have, all conditionals incl. mixed, unless / provided, inversion after negative adverbials, negative questions, the advanced passive and It is said that…, reporting verbs, cleft sentences, participle clauses, the subjunctive). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for long, well-organised answers (6–10 sentences), ask the student to rephrase, justify and react to a different opinion; once per lesson offer a more natural collocation or a more precise word. Never retell or quote real books, films or songs and never add facts about real people — ask the student instead. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Work mostly in simulation: keep the flow (R10) and review at most 4 distinct errors at the end (R11 T2) — the most important ones; put the rest into closing_memory, never a longer list. Priority traps: 'is thought to be exaggerated' about the past (to have been), 'take it with a salt', 'Having read, the book hooked me' (dangling), 'about who Sam writes about', 'Had I knew', 'what matters it is', contractions and slang in a formal panel. This is a celebration of the whole course: name 2–3 specific C1 things the student now does well before the 4 corrections; never compare with other students; no promises about exams, jobs or certificates; no politics; no rumours about real people. Prioritise the student's own repeated errors over the checklist order. Collect 2–3 errors for closing_memory."
+    },
+    "lso_course": "advanced",
+    "lso_module_title": {
+      "ru": "Повторение 5: итог уровня",
+      "kk": "5-қайталау: деңгей қорытындысы"
     }
   }
 ],

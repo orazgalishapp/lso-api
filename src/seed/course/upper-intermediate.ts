@@ -12026,7 +12026,7 @@ export const COURSE: CourseSource = {
       "relevance_rule": "This is a review lesson: the student's top weak areas from the whole Upper-Intermediate level (past perfect continuous, would / used to, comparisons, I'd rather, modals of obligation and probability, needn't have, future perfect continuous, time clauses, inversion, negative questions, quantifiers, the advanced passive, reporting verbs, mixed conditionals, cleft sentences, participle clauses, register) come first.",
       "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
     },
-    "preview_next_ru": "Уровень Upper-Intermediate пройден! Поздравляем. Следующий уровень готовится.",
+    "preview_next_ru": "Уровень Upper-Intermediate пройден! Поздравляем. Дальше — Advanced: «Память и истоки».",
     "preview_next_kk": null,
     "metadata": {
       "duration_min": 18,
