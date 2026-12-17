@@ -197,7 +197,7 @@ describe('platform course', () => {
     expect(back.body.course).toEqual({ id: 'elementary', chosen: true });
     expect(back.body.next).toBeNull();
     expect((await c.put('/v1/course/me/course', { course: null })).body.course).toEqual({ id: 'pre-intermediate', chosen: false });
-    expect((await c.put('/v1/course/me/course', { course: 'advanced' })).status).toBe(400);
+    expect((await c.put('/v1/course/me/course', { course: 'proficiency' })).status).toBe(400);
     expect((await c.put('/v1/course/me/course', {})).status).toBe(400);
   });
 
