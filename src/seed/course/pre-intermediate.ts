@@ -30,6 +30,10 @@ export const COURSE: CourseSource = {
     "ru": "Мечты и профессии",
     "kk": "Арман және мамандықтар"
   },
+  "PI-06": {
+    "ru": "Дана в Манчестере",
+    "kk": "Дана Манчестерде"
+  },
   "PI-R1": {
     "ru": "Повторение 1: блоки 0–2",
     "kk": "1-қайталау: 0–2 блоктар"
@@ -71,6 +75,14 @@ export const COURSE: CourseSource = {
   {
     "name": "Gulnar",
     "about": "Dana and Timur's grandmother (әже), lives in Shymkent. Celebrated her 70th birthday last summer. Loves cooking and telling stories about the past. Knows Abai's poems by heart. Does not speak English, but now says 'Hello, Sam!'."
+  },
+  {
+    "name": "Ellie",
+    "about": "Ellie, 21, Dana's flatmate in Manchester, British, studies history. Talkative and friendly, loves day trips by train and uses lots of British words."
+  },
+  {
+    "name": "Tom",
+    "about": "Tom, 22, Dana's flatmate in Manchester, British, studies engineering. Quiet, always busy with exams, a big football fan."
   }
 ],
   lessons: [
@@ -7042,6 +7054,1015 @@ export const COURSE: CourseSource = {
     "lso_module_title": {
       "ru": "Мечты и профессии",
       "kk": "Арман және мамандықтар"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_PI_06_01",
+    "lso_module": "PI-06",
+    "lso_lesson": "PI-06-01",
+    "level": "A2",
+    "lesson_number": 105,
+    "title_en": "At the Airport",
+    "objective_ru": "Вы научитесь справляться в аэропорту и самолёте: «Where's the check-in desk?», «Can I take this in my hand luggage?», «My flight is delayed».",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "Where's [the check-in desk]?",
+        "slot_values": [
+          "the check-in desk",
+          "gate twelve",
+          "passport control",
+          "baggage reclaim",
+          "the exit"
+        ],
+        "l1_interference": {
+          "ru": "'Where is registration?' (регистрация) — check-in.",
+          "kk": "'Тіркеу қайда?' -> 'Where is registration?'. Model: Where's the check-in desk?"
+        }
+      },
+      {
+        "chunk_en": "Can I take [this bottle] in my hand luggage?",
+        "slot_values": [
+          "this bottle",
+          "my laptop",
+          "this knife",
+          "a power bank"
+        ],
+        "l1_interference": {
+          "ru": "'hand bag' = дамская сумочка; ручная кладь — hand luggage. 'luggages' — uncountable."
+        }
+      },
+      {
+        "chunk_en": "My flight is [delayed]",
+        "slot_values": [
+          "delayed",
+          "cancelled",
+          "on time",
+          "boarding now"
+        ]
+      },
+      {
+        "chunk_en": "I've got [a window seat]",
+        "slot_values": [
+          "a window seat",
+          "an aisle seat",
+          "a connecting flight in Istanbul",
+          "two bags"
+        ]
+      },
+      {
+        "chunk_en": "Please fasten your seat belt",
+        "l1_interference": {
+          "ru": "'Close your belt' / 'Put on the belt' — fasten your seat belt."
+        }
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "a boarding pass"
+      },
+      {
+        "chunk_en": "a departure board"
+      },
+      {
+        "chunk_en": "customs"
+      },
+      {
+        "chunk_en": "a connecting flight"
+      },
+      {
+        "chunk_en": "turbulence"
+      },
+      {
+        "chunk_en": "the cabin crew"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "weekend",
+        "interests"
+      ],
+      "fallback": {
+        "weekend": "Dana's first flight to Manchester",
+        "interests": "the student's own trip by plane"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "At the airport and on the plane: check-in, hand luggage, delays, seats, gates, a connecting flight. The student plays a passenger (Assel plays airport staff or a neighbour), or tells about a real flight. Manchester facts: only safe ones — a big city in the north-west of England, Sam's home town, famous for its two football clubs, trams, canals and rain. Never give exact prices, times or numbers for travel; if the student asks, say they change and suggest checking an official site."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Dana: Excuse me, where's the check-in desk for Istanbul?",
+        "Staff: Over there, desk five. Any bags?",
+        "Dana: One bag. Can I take this bottle in my hand luggage?",
+        "Staff: No, sorry — no liquids. You've got a window seat. Your flight is delayed by thirty minutes.",
+        "Dana: Oh no — I've got a connecting flight in Istanbul!",
+        "Staff: Don't worry, you've got time.",
+        "Pilot: Ladies and gentlemen, please fasten your seat belts."
+      ],
+      "context_ru": "Дана впервые летит одна — из Алматы через Стамбул в Манчестер на семестр по обмену.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "Almaty airport at night",
+      "a connecting flight in Istanbul",
+      "the first flight alone"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "A [single] ticket to [Almaty], please",
+        "from_lesson": "UIL_EL_09_05"
+      },
+      {
+        "chunk_en": "Have you [packed your bag] yet?",
+        "from_lesson": "UIL_EL_09_02"
+      },
+      {
+        "chunk_en": "I was [a bit] [nervous]",
+        "from_lesson": "UIL_PI_01_01"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about travel words and questions.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "В следующий раз — «Have you ever been to…?»: о жизненном опыте.",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 15,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "PRE-INTERMEDIATE: the student already knows Elementary grammar (present simple/continuous, past simple, present perfect with just/already/yet, going to, will, should). Contractions (I'm, don't, she's) are normal and correct. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3). If the student is new (no history), the episode explains who the characters are — never assume they know them. Manchester facts: only safe ones — a big city in the north-west of England, Sam's home town, famous for its two football clubs, trams, canals and rain. Never give exact prices, times or numbers for travel; if the student asks, say they change and suggest checking an official site. Repairs: 'registration', 'hand bag', 'luggages', 'close your belt'."
+    },
+    "lso_course": "pre-intermediate",
+    "lso_module_title": {
+      "ru": "Дана в Манчестере",
+      "kk": "Дана Манчестерде"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_PI_06_02",
+    "lso_module": "PI-06",
+    "lso_lesson": "PI-06-02",
+    "level": "A2",
+    "lesson_number": 106,
+    "title_en": "Have You Ever Been to England?",
+    "objective_ru": "Вы научитесь говорить об опыте: «Have you ever been to England?», «I've never flown alone», «It's the best city I've ever seen».",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "Have you ever been to [England]?",
+        "slot_values": [
+          "England",
+          "Turkistan",
+          "the Altai",
+          "a football match",
+          "a concert"
+        ],
+        "l1_interference": {
+          "ru": "'Have you ever been in England?' / 'Were you ever in England?' — life experience: Have you ever been TO…?",
+          "kk": "'Англияда болып па едің?' -> 'Were you in England?'. Model: Have you ever been to England?"
+        }
+      },
+      {
+        "chunk_en": "Yes, I have. / No, I haven't.",
+        "semantic_note": "Short answers — no 'Yes, I have been'."
+      },
+      {
+        "chunk_en": "I've never [flown alone]",
+        "slot_values": [
+          "flown alone",
+          "seen the sea",
+          "eaten fish and chips",
+          "ridden a horse",
+          "tried kumys"
+        ],
+        "l1_interference": {
+          "ru": "'I never flew alone' about your whole life — I've never flown. Check the 3rd form: flown, eaten, ridden, seen."
+        }
+      },
+      {
+        "chunk_en": "Has [Sam] ever [tried kurt]?",
+        "slot_values": [
+          "Sam",
+          "your mum",
+          "your best friend",
+          "tried kurt",
+          "ridden a horse",
+          "been to Turkistan"
+        ]
+      },
+      {
+        "chunk_en": "It's the [best] [city] I've ever [seen]",
+        "slot_values": [
+          "best",
+          "most beautiful",
+          "strangest",
+          "city",
+          "food",
+          "film",
+          "seen",
+          "eaten",
+          "watched"
+        ],
+        "l1_interference": {
+          "ru": "'the best city I ever saw' — after a superlative: I've ever + 3rd form."
+        }
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "experience"
+      },
+      {
+        "chunk_en": "in my life"
+      },
+      {
+        "chunk_en": "once"
+      },
+      {
+        "chunk_en": "fish and chips"
+      },
+      {
+        "chunk_en": "a double-decker bus"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "interests",
+        "weekend"
+      ],
+      "fallback": {
+        "interests": "compare Dana's and Sam's experiences",
+        "weekend": "talk about places the student has been to"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "Talking about life experience: places you've been to, food you've tried, things you've never done. A game: 'Have you ever…?' questions both ways. The student answers about their real life. Manchester facts: only safe ones — a big city in the north-west of England, Sam's home town, famous for its two football clubs, trams, canals and rain. Never give exact prices, times or numbers for travel; if the student asks, say they change and suggest checking an official site."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Sam (on video): So — have you ever been to England before?",
+        "Dana: No, I haven't! I've never flown alone before this trip.",
+        "Sam: And have you ever eaten fish and chips?",
+        "Dana: Yes, today! It's the best fish I've ever eaten.",
+        "Sam: Ha! My mum asks — has Dana ever seen so much rain?",
+        "Dana: Never! But Manchester is beautiful."
+      ],
+      "context_ru": "Дана в первый день в Манчестере созванивается с Сэмом — для него это родной город.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "kumys and kurt for a British friend",
+      "a first trip abroad",
+      "a video call from Manchester to Astana"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "I have just [arrived]",
+        "from_lesson": "UIL_EL_09_01"
+      },
+      {
+        "chunk_en": "I have already [bought the tickets]",
+        "from_lesson": "UIL_EL_09_03"
+      },
+      {
+        "chunk_en": "It's [freezing] today",
+        "from_lesson": "UIL_PI_04_01"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about present perfect and irregular verbs.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "В следующий раз — been или gone: «She's gone to Manchester» — значит, её здесь нет!",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 15,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "PRE-INTERMEDIATE: the student already knows Elementary grammar (present simple/continuous, past simple, present perfect with just/already/yet, going to, will, should). Contractions (I'm, don't, she's) are normal and correct. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3). If the student is new (no history), the episode explains who the characters are — never assume they know them. Manchester facts: only safe ones — a big city in the north-west of England, Sam's home town, famous for its two football clubs, trams, canals and rain. Never give exact prices, times or numbers for travel; if the student asks, say they change and suggest checking an official site. Repairs: 'been in England', 'Were you ever…', 'I never flew' (experience), wrong 3rd forms (flied, eated, rided)."
+    },
+    "lso_course": "pre-intermediate",
+    "lso_module_title": {
+      "ru": "Дана в Манчестере",
+      "kk": "Дана Манчестерде"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_PI_06_03",
+    "lso_module": "PI-06",
+    "lso_lesson": "PI-06-03",
+    "level": "A2",
+    "lesson_number": 107,
+    "title_en": "She's Gone to Manchester",
+    "objective_ru": "Вы научитесь различать been и gone: «Dana has gone to Manchester» (она там), «I've been to Manchester twice» (съездил и вернулся).",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "[Dana] has gone to [Manchester]",
+        "slot_values": [
+          "Dana",
+          "My brother",
+          "Sam's parents",
+          "Manchester",
+          "Astana",
+          "the shop",
+          "work"
+        ],
+        "l1_interference": {
+          "ru": "has gone = уехал(а) и сейчас там; has been = съездил(а) и вернулся(ась).",
+          "kk": "'Манчестерге кетті' -> 'has been to'. Model: has gone (she is there now)."
+        }
+      },
+      {
+        "chunk_en": "I've been to [Manchester] [twice]",
+        "slot_values": [
+          "Manchester",
+          "Almaty",
+          "Turkey",
+          "twice",
+          "three times",
+          "once"
+        ],
+        "semantic_note": "been = went and came back (experience)."
+      },
+      {
+        "chunk_en": "Has she gone [home]?",
+        "slot_values": [
+          "home",
+          "to work",
+          "shopping",
+          "to the airport"
+        ]
+      },
+      {
+        "chunk_en": "No, she's just been [to the shop]",
+        "slot_values": [
+          "to the shop",
+          "to the gym",
+          "out for a coffee"
+        ],
+        "semantic_note": "She went and is back now."
+      },
+      {
+        "chunk_en": "How many times have you been to [Almaty]?",
+        "slot_values": [
+          "Almaty",
+          "the cinema this month",
+          "the mountains",
+          "abroad"
+        ],
+        "l1_interference": {
+          "ru": "'How many times you were in Almaty?' — How many times have you been to…?"
+        }
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "once / twice / three times"
+      },
+      {
+        "chunk_en": "abroad"
+      },
+      {
+        "chunk_en": "back home"
+      },
+      {
+        "chunk_en": "away"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "family",
+        "weekend"
+      ],
+      "fallback": {
+        "family": "where the student's family members have gone",
+        "weekend": "places the student has been to"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "Who is where: family and friends who have gone somewhere (and are there now) and places people have been to (and came back). The student talks about real people and places; Assel asks 'Has she gone…?' / 'How many times have you been…?'."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Saule (Dana's mum): Madina, is Dana there?",
+        "Madina: No — she's gone to Manchester! She's there for a semester.",
+        "Saule: Oh, of course. And Timur? He's in Almaty this week. Has he gone home?",
+        "Madina: No, he's just been to the shop — he's here, helping me with my laptop.",
+        "Saule: I've been to Astana many times, but never to England.",
+        "Madina: Sam's parents have been to Kazakhstan twice now!"
+      ],
+      "context_ru": "Мама Даны, Сауле, звонит в общежитие и путается, кто где: Дана уже улетела в Манчестер.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "a call to a student dormitory",
+      "a parent who has never been abroad",
+      "British guests who have been to Kazakhstan twice"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "Have you ever been to [England]?",
+        "from_lesson": "UIL_PI_06_02"
+      },
+      {
+        "chunk_en": "Where were you [last night]?",
+        "from_lesson": "UIL_EL_06_02"
+      },
+      {
+        "chunk_en": "Can I speak to [Timur], please?",
+        "from_lesson": "UIL_EL_06_06"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about present perfect.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "В следующий раз — «I've been to London» или «I went there last year»?",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 15,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "PRE-INTERMEDIATE: the student already knows Elementary grammar (present simple/continuous, past simple, present perfect with just/already/yet, going to, will, should). Contractions (I'm, don't, she's) are normal and correct. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3). If the student is new (no history), the episode explains who the characters are — never assume they know them. Main trap: been vs gone. When the student says 'has been to' about someone who is still away, check the meaning (R3a): 'Is she there now, or is she back?'. Repairs: 'has been' for someone still away, 'How many times you were…?'."
+    },
+    "lso_course": "pre-intermediate",
+    "lso_module_title": {
+      "ru": "Дана в Манчестере",
+      "kk": "Дана Манчестерде"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_PI_06_04",
+    "lso_module": "PI-06",
+    "lso_lesson": "PI-06-04",
+    "level": "A2",
+    "lesson_number": 108,
+    "title_en": "I Went There Last Year",
+    "objective_ru": "Вы научитесь выбирать между Present Perfect и Past Simple: «I've been to London» (опыт) — «I went there last year» (когда — прошлое).",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "I've been to [London]",
+        "slot_values": [
+          "London",
+          "Istanbul",
+          "Turkistan",
+          "a festival"
+        ],
+        "semantic_note": "Experience, no time said -> present perfect."
+      },
+      {
+        "chunk_en": "I went there [last year]",
+        "slot_values": [
+          "last year",
+          "in 2023",
+          "two weeks ago",
+          "when I was ten"
+        ],
+        "l1_interference": {
+          "ru": "'I have been in London last year' — with a finished time (last year, ago, in 2023): past simple.",
+          "kk": "'Былтыр бардым' -> 'I have been last year'. Model: I went there last year."
+        }
+      },
+      {
+        "chunk_en": "When did you go there?",
+        "l1_interference": {
+          "ru": "'When have you been there?' — When asks about a time -> past simple."
+        }
+      },
+      {
+        "chunk_en": "What did you think of it?",
+        "semantic_note": "Follow-up after a past trip: past simple."
+      },
+      {
+        "chunk_en": "I've already [seen the stadium], but I haven't [been on a canal boat] yet",
+        "slot_values": [
+          "seen the stadium",
+          "visited the museum",
+          "tried fish and chips",
+          "been on a canal boat",
+          "seen the sea",
+          "been to Liverpool"
+        ],
+        "semantic_note": "already / yet (Elementary) in Manchester."
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "a canal boat"
+      },
+      {
+        "chunk_en": "a football stadium"
+      },
+      {
+        "chunk_en": "a tram"
+      },
+      {
+        "chunk_en": "the city centre"
+      },
+      {
+        "chunk_en": "a market"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "weekend",
+        "interests"
+      ],
+      "fallback": {
+        "weekend": "Dana's first weeks in Manchester",
+        "interests": "the student's trips: experience and dates"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "Talking about trips: first the experience (Have you been to…?), then the details (When did you go? What did you think?). The student talks about real trips; Assel asks follow-up questions. Manchester facts: only safe ones — a big city in the north-west of England, Sam's home town, famous for its two football clubs, trams, canals and rain. Never give exact prices, times or numbers for travel; if the student asks, say they change and suggest checking an official site."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Sam: Have you been to Old Trafford yet?",
+        "Dana: Yes, I've been there! I went there last Saturday with my flatmates.",
+        "Sam: When did you go to Liverpool?",
+        "Dana: I haven't been to Liverpool yet. I've already seen the stadium, but I haven't been on a canal boat yet.",
+        "Sam: What did you think of the stadium?",
+        "Dana: It was huge! I've never seen so many red shirts."
+      ],
+      "context_ru": "Сэм расспрашивает Дану о первых неделях в Манчестере.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "a first visit to a big football stadium",
+      "a trip to Istanbul last year",
+      "a school trip to Turkistan"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "I went to [Turkey] [last year]",
+        "from_lesson": "UIL_EL_07_01"
+      },
+      {
+        "chunk_en": "How was [the trip]?",
+        "from_lesson": "UIL_PI_01_03"
+      },
+      {
+        "chunk_en": "I've never [flown alone]",
+        "from_lesson": "UIL_PI_06_02"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about present perfect vs past simple.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "В следующий раз — спланировать поездку: пригласить, согласиться, отказаться и переспросить.",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 15,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "PRE-INTERMEDIATE: the student already knows Elementary grammar (present simple/continuous, past simple, present perfect with just/already/yet, going to, will, should). Contractions (I'm, don't, she's) are normal and correct. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3). If the student is new (no history), the episode explains who the characters are — never assume they know them. Manchester facts: only safe ones — a big city in the north-west of England, Sam's home town, famous for its two football clubs, trams, canals and rain. Never give exact prices, times or numbers for travel; if the student asks, say they change and suggest checking an official site. Main trap: present perfect with a finished time. Repairs: 'I have been there last year', 'When have you been…?', 'I was in London' as experience (accept; show 'I've been to London' once)."
+    },
+    "lso_course": "pre-intermediate",
+    "lso_module_title": {
+      "ru": "Дана в Манчестере",
+      "kk": "Дана Манчестерде"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_PI_06_05",
+    "lso_module": "PI-06",
+    "lso_lesson": "PI-06-05",
+    "level": "A2",
+    "lesson_number": 109,
+    "title_en": "Sorry, What Do You Mean?",
+    "objective_ru": "Вы научитесь планировать поездку с другом: пригласить («Would you like to…?»), согласиться («I'd love to!»), отказаться («I'm afraid I can't») и переспросить («What do you mean by…?»).",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "Would you like to [go to Liverpool] on Saturday?",
+        "slot_values": [
+          "go to Liverpool",
+          "see a match",
+          "visit the Lake District",
+          "go to a concert"
+        ],
+        "l1_interference": {
+          "ru": "'Do you want go…?' — polite invitation: Would you like to…?"
+        }
+      },
+      {
+        "chunk_en": "I'd love to!",
+        "l1_interference": {
+          "ru": "'I'd love!' — I'd love to."
+        }
+      },
+      {
+        "chunk_en": "I'm afraid I can't — [I've got an exam]",
+        "slot_values": [
+          "I've got an exam",
+          "I'm working",
+          "I've already got plans",
+          "it's too expensive for me"
+        ],
+        "semantic_note": "Polite refusal + reason."
+      },
+      {
+        "chunk_en": "Sorry, what do you mean by [a day return]?",
+        "slot_values": [
+          "a day return",
+          "a railcard",
+          "the Lakes",
+          "off-peak"
+        ],
+        "l1_interference": {
+          "ru": "'What means a day return?' — What do you mean by…? / What does … mean?",
+          "kk": "'Бұл не деген сөз?' -> 'What means it?'. Model: What do you mean by…?"
+        }
+      },
+      {
+        "chunk_en": "Could you say that again, please?",
+        "semantic_note": "When you didn't hear or understand — also useful with fast native speakers."
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "a day return"
+      },
+      {
+        "chunk_en": "a railcard"
+      },
+      {
+        "chunk_en": "off-peak"
+      },
+      {
+        "chunk_en": "a platform"
+      },
+      {
+        "chunk_en": "Count me in!"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "weekend",
+        "interests"
+      ],
+      "fallback": {
+        "weekend": "plan a weekend trip with Dana's flatmates",
+        "interests": "plan a trip the student would like"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "Planning a day trip with friends abroad: inviting, accepting, refusing politely, and asking what words mean. Assel plays a British flatmate who uses a few local words; the student must ask what they mean. Real prices and times: don't invent them. Manchester facts: only safe ones — a big city in the north-west of England, Sam's home town, famous for its two football clubs, trams, canals and rain. Never give exact prices, times or numbers for travel; if the student asks, say they change and suggest checking an official site."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Ellie (Dana's flatmate): Would you like to go to Liverpool on Saturday?",
+        "Dana: I'd love to! How do we get there?",
+        "Ellie: By train — we'll get a day return, off-peak.",
+        "Dana: Sorry, what do you mean by a day return?",
+        "Ellie: A ticket there and back on the same day.",
+        "Tom (flatmate): I'm afraid I can't — I've got an exam on Monday.",
+        "Ellie: Next time, then!"
+      ],
+      "context_ru": "Соседи Даны по квартире в Манчестере — Элли и Том — зовут её в Ливерпуль на выходные.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "a first weekend trip abroad",
+      "British words you don't know yet",
+      "a train trip between two English cities"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "Why don't we [go camping]?",
+        "from_lesson": "UIL_PI_02_05"
+      },
+      {
+        "chunk_en": "I'd rather watch [a comedy]",
+        "from_lesson": "UIL_PI_03_05"
+      },
+      {
+        "chunk_en": "That's a great idea, but [it's too cold in May]",
+        "from_lesson": "UIL_PI_02_05"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about invitations and polite phrases.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "Последний урок блока — «My First Month in Manchester»: видео-письмо домой.",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 15,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "PRE-INTERMEDIATE: the student already knows Elementary grammar (present simple/continuous, past simple, present perfect with just/already/yet, going to, will, should). Contractions (I'm, don't, she's) are normal and correct. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3). If the student is new (no history), the episode explains who the characters are — never assume they know them. Manchester facts: only safe ones — a big city in the north-west of England, Sam's home town, famous for its two football clubs, trams, canals and rain. Never give exact prices, times or numbers for travel; if the student asks, say they change and suggest checking an official site. New characters only in this lesson: Ellie and Tom, Dana's flatmates in Manchester (British students). Speaking lesson: Assel deliberately uses 2–3 unknown local words so the student practises asking. Repairs: 'Do you want go', 'I'd love!', 'What means…?'."
+    },
+    "lso_course": "pre-intermediate",
+    "lso_module_title": {
+      "ru": "Дана в Манчестере",
+      "kk": "Дана Манчестерде"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_PI_06_06",
+    "lso_module": "PI-06",
+    "lso_lesson": "PI-06-06",
+    "level": "A2",
+    "lesson_number": 110,
+    "title_en": "My First Month in Manchester",
+    "objective_ru": "Повторение блока: Дана записывает видео-письмо домой — где уже была, чего ещё не делала, кто куда уехал, что случилось в аэропорту и какие планы.",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "I've never [seen so much rain]!",
+        "slot_values": [
+          "seen so much rain",
+          "eaten so many chips",
+          "spoken English all day"
+        ],
+        "semantic_note": "Review of lesson 2."
+      },
+      {
+        "chunk_en": "Last weekend I [went to Liverpool]",
+        "slot_values": [
+          "went to Liverpool",
+          "saw a match",
+          "visited a museum"
+        ],
+        "semantic_note": "Review of lesson 4."
+      },
+      {
+        "chunk_en": "Have you ever [tried fish and chips]?",
+        "slot_values": [
+          "tried fish and chips",
+          "been on a double-decker bus",
+          "seen a football match live"
+        ],
+        "semantic_note": "Review of lesson 2."
+      },
+      {
+        "chunk_en": "[Sam's parents] have gone to [Scotland] for a week",
+        "slot_values": [
+          "Sam's parents",
+          "Ellie",
+          "My flatmates",
+          "Scotland",
+          "London",
+          "the seaside"
+        ],
+        "semantic_note": "Review of lesson 3."
+      },
+      {
+        "chunk_en": "I'd love to [show you the city]",
+        "slot_values": [
+          "show you the city",
+          "come back next year",
+          "meet your family"
+        ],
+        "semantic_note": "Review of lesson 5."
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "a video message"
+      },
+      {
+        "chunk_en": "homesick"
+      },
+      {
+        "chunk_en": "flatmates"
+      },
+      {
+        "chunk_en": "I miss you"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "family",
+        "weekend"
+      ],
+      "fallback": {
+        "family": "a video message to the student's family",
+        "weekend": "Dana's month in Manchester"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "A video message home after a month in a new place (another city or country): what you've done and haven't done yet, a story from last weekend, who has gone where, and an invitation. The student records their own message — real or imagined; Assel plays the family and asks questions. Manchester facts: only safe ones — a big city in the north-west of England, Sam's home town, famous for its two football clubs, trams, canals and rain. Never give exact prices, times or numbers for travel; if the student asks, say they change and suggest checking an official site."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Dana: Hi, Mum, hi, Dad! I've been here for a month now — and I've never seen so much rain!",
+        "Dana: Last weekend I went to Liverpool with Ellie. We went there and back on the same day.",
+        "Dana: Dad, have you ever tried fish and chips? You must try it when you come!",
+        "Dana: Sam's parents have gone to Scotland for a week, so I'm cooking alone.",
+        "Dana: Mum, I'd love to show you the city. Please come in May!"
+      ],
+      "context_ru": "Дана записывает видео-письмо родителям после первого месяца в Манчестере.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "a video message to parents in Almaty",
+      "missing mum's beshbarmak abroad",
+      "inviting parents to visit"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "Sorry, what do you mean by [a day return]?",
+        "from_lesson": "UIL_PI_06_05"
+      },
+      {
+        "chunk_en": "I went there [last year]",
+        "from_lesson": "UIL_PI_06_04"
+      },
+      {
+        "chunk_en": "Where's [the check-in desk]?",
+        "from_lesson": "UIL_PI_06_01"
+      },
+      {
+        "chunk_en": "If I get [the job], I'll [buy a car]",
+        "from_lesson": "UIL_PI_05_04"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use the student's top weak areas from this block.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "Блок «Дана в Манчестере» закончен! Дальше — повторение блоков 5–6, а потом «Деньги и покупки».",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 15,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "Review lesson: no new grammar ('I've been here for a month' appears only in the episode — don't teach 'for/since' yet; accept it if the student uses it). PRE-INTERMEDIATE: the student already knows Elementary grammar (present simple/continuous, past simple, present perfect with just/already/yet, going to, will, should). Contractions (I'm, don't, she's) are normal and correct. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3). If the student is new (no history), the episode explains who the characters are — never assume they know them. Manchester facts: only safe ones — a big city in the north-west of England, Sam's home town, famous for its two football clubs, trams, canals and rain. Never give exact prices, times or numbers for travel; if the student asks, say they change and suggest checking an official site. Homesickness is normal lesson material; real distress → rule 3a. Collect 2–3 repeated errors for closing_memory."
+    },
+    "lso_course": "pre-intermediate",
+    "lso_module_title": {
+      "ru": "Дана в Манчестере",
+      "kk": "Дана Манчестерде"
     }
   }
 ],
