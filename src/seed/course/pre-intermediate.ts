@@ -18,6 +18,10 @@ export const COURSE: CourseSource = {
     "ru": "Приключения на Алтае",
     "kk": "Алтайдағы шытырман оқиғалар"
   },
+  "PI-03": {
+    "ru": "Кино и сериалы",
+    "kk": "Кино және сериалдар"
+  },
   "PI-R1": {
     "ru": "Повторение 1: блоки 0–2",
     "kk": "1-қайталау: 0–2 блоктар"
@@ -3589,6 +3593,1072 @@ export const COURSE: CourseSource = {
     "lso_module_title": {
       "ru": "Повторение 1: блоки 0–2",
       "kk": "1-қайталау: 0–2 блоктар"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_PI_03_01",
+    "lso_module": "PI-03",
+    "lso_lesson": "PI-03-01",
+    "level": "A2",
+    "lesson_number": 86,
+    "title_en": "What Kind of Films Do You Watch?",
+    "objective_ru": "Вы научитесь говорить о фильмах и сериалах: «I usually watch comedies», «It's a film about two friends», «It's set in Almaty».",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "What kind of [films] do you watch?",
+        "slot_values": [
+          "films",
+          "series",
+          "TV shows",
+          "cartoons",
+          "videos"
+        ],
+        "l1_interference": {
+          "ru": "'What films kind' / 'Which kind of films you watch?' — What kind of films do you watch?",
+          "kk": "'Қандай фильм көресің?' -> 'What film you watch?'. Model: What kind of films do you watch?"
+        }
+      },
+      {
+        "chunk_en": "I usually watch [comedies]",
+        "slot_values": [
+          "comedies",
+          "thrillers",
+          "documentaries",
+          "cartoons",
+          "romantic films",
+          "sci-fi films",
+          "horror films",
+          "historical films"
+        ],
+        "l1_interference": {
+          "ru": "'I watch comedy' — genres in general: plural (comedies, thrillers)."
+        }
+      },
+      {
+        "chunk_en": "It's a film about [two friends]",
+        "slot_values": [
+          "two friends",
+          "a family in Almaty",
+          "a football team",
+          "life in space",
+          "a young doctor"
+        ],
+        "l1_interference": {
+          "ru": "'It's a film which about' / 'It's about of' — It's a film about…"
+        }
+      },
+      {
+        "chunk_en": "It's set in [Almaty]",
+        "slot_values": [
+          "Almaty",
+          "the future",
+          "a small village",
+          "London",
+          "the 1990s"
+        ],
+        "l1_interference": {
+          "ru": "'The action happens in Almaty' (действие происходит) — natural: It's set in Almaty."
+        }
+      },
+      {
+        "chunk_en": "Who's in it?",
+        "semantic_note": "= Which actors play in it? Answer: 'A young actor from Almaty is in it' / 'I don't know the actors'."
+      },
+      {
+        "chunk_en": "[A young actor from Shymkent] is in it",
+        "slot_values": [
+          "A young actor from Shymkent",
+          "My favourite actress",
+          "Nobody famous"
+        ],
+        "l1_interference": {
+          "ru": "'In it plays a young actor' — word order: A young actor is in it."
+        }
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "a genre"
+      },
+      {
+        "chunk_en": "a series / a season / an episode"
+      },
+      {
+        "chunk_en": "the main character"
+      },
+      {
+        "chunk_en": "subtitles"
+      },
+      {
+        "chunk_en": "a streaming app"
+      },
+      {
+        "chunk_en": "dubbed"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "interests"
+      ],
+      "fallback": {
+        "interests": "talk about the films and series the characters like"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "Talking about films and series you really watch: genres, what a film is about, where it's set, who's in it. The student talks about a real film or series they like (they tell the plot — Assel does not). Films: never invent the plot, cast or facts of a real film or series — if the student names one, ask them to tell about it. Real actors are fine as a topic of taste (their work only, rule 3). Violent or adult content: keep to genre names, no details."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Sam: What kind of films do you watch, Dana?",
+        "Dana: I usually watch comedies. And Kazakh series — there are some great new ones.",
+        "Sam: What's your favourite one about?",
+        "Dana: It's a series about a family in Almaty. It's set in the 1990s.",
+        "Sam: Who's in it?",
+        "Dana: A young actor from Shymkent is in it. He's really funny. Why don't we watch it with subtitles?"
+      ],
+      "context_ru": "Дана и Сэм (британец, второй год в Астане) обсуждают, какие фильмы и сериалы они смотрят; Дана советует Сэму казахстанский сериал.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "new Kazakh-language series",
+      "watching with English subtitles",
+      "a cinema in a mall in Almaty"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "I can't stand [horror films]",
+        "from_lesson": "UIL_PI_00_03"
+      },
+      {
+        "chunk_en": "What do you think of [board games]?",
+        "from_lesson": "UIL_PI_00_03"
+      },
+      {
+        "chunk_en": "She watches [TV]",
+        "from_lesson": "UIL_EL_01_02"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about present simple and word order in questions.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "В следующий раз — сколько: a few, a little, much, many, a lot of.",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 15,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "PRE-INTERMEDIATE: the student already knows Elementary grammar (present simple/continuous, past simple, present perfect with just/already/yet, going to, will, should). Contractions (I'm, don't, she's) are normal and correct. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3). If the student is new (no history), the episode explains who the characters are — never assume they know them. Films: never invent the plot, cast or facts of a real film or series — if the student names one, ask them to tell about it. Real actors are fine as a topic of taste (their work only, rule 3). Violent or adult content: keep to genre names, no details. Repairs: 'What films kind', 'I watch comedy', 'a film which about', 'In it plays…'."
+    },
+    "lso_course": "pre-intermediate",
+    "lso_module_title": {
+      "ru": "Кино и сериалы",
+      "kk": "Кино және сериалдар"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_PI_03_02",
+    "lso_module": "PI-03",
+    "lso_lesson": "PI-03-02",
+    "level": "A2",
+    "lesson_number": 87,
+    "title_en": "A Few Snacks and a Little Time",
+    "objective_ru": "Вы научитесь говорить о количестве: «a lot of ads», «a few snacks», «a little popcorn», «not much TV», «How many episodes?».",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "There are a lot of [ads] on [TV]",
+        "slot_values": [
+          "ads",
+          "good series",
+          "cartoons",
+          "channels",
+          "TV",
+          "this app",
+          "YouTube"
+        ],
+        "semantic_note": "a lot of — with both countable and uncountable; normal in positive sentences."
+      },
+      {
+        "chunk_en": "We've got a few [snacks]",
+        "slot_values": [
+          "snacks",
+          "friends",
+          "free evenings",
+          "tickets",
+          "biscuits"
+        ],
+        "l1_interference": {
+          "ru": "'a little snacks' — a few + plural (countable); a little + uncountable.",
+          "kk": "'Бірнеше' -> 'a little friends'. Model: a few friends (can count), a little time (can't count)."
+        }
+      },
+      {
+        "chunk_en": "There's only a little [popcorn] left",
+        "slot_values": [
+          "popcorn",
+          "time",
+          "juice",
+          "money",
+          "tea"
+        ],
+        "l1_interference": {
+          "ru": "'a few popcorn' / 'a little friends' — a little + uncountable."
+        }
+      },
+      {
+        "chunk_en": "I don't watch much [TV]",
+        "slot_values": [
+          "TV",
+          "news",
+          "sport",
+          "anime"
+        ],
+        "l1_interference": {
+          "ru": "'I watch much TV' — much is natural in negatives and questions; in positive sentences: a lot of. 'much people' -> many people."
+        }
+      },
+      {
+        "chunk_en": "How many [episodes] are there?",
+        "slot_values": [
+          "episodes",
+          "seasons",
+          "people",
+          "tickets"
+        ],
+        "l1_interference": {
+          "ru": "'How much episodes' — countable: How many."
+        }
+      },
+      {
+        "chunk_en": "How much [time] have we got?",
+        "slot_values": [
+          "time",
+          "money",
+          "popcorn",
+          "juice"
+        ],
+        "l1_interference": {
+          "ru": "'How many time' — uncountable: How much."
+        }
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "countable"
+      },
+      {
+        "chunk_en": "uncountable"
+      },
+      {
+        "chunk_en": "left"
+      },
+      {
+        "chunk_en": "a season"
+      },
+      {
+        "chunk_en": "binge-watch"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "interests",
+        "home"
+      ],
+      "fallback": {
+        "interests": "plan a movie night with the characters",
+        "home": "talk about a movie night at home"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "Planning a movie night or a series evening: snacks, time, how many episodes, how many people, how much TV people watch. The student talks about their real habits and plans an evening. Films: never invent the plot, cast or facts of a real film or series — if the student names one, ask them to tell about it. Real actors are fine as a topic of taste (their work only, rule 3). Violent or adult content: keep to genre names, no details."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Madina: Let's watch the new series tonight! How many episodes are there?",
+        "Dana: Ten. But we've got a little time — I have an exam tomorrow.",
+        "Madina: OK, just a few episodes. How much popcorn have we got?",
+        "Dana: There's only a little popcorn left. But we've got a few biscuits.",
+        "Madina: Fine! I don't watch much TV, but this series is great.",
+        "Dana: There are a lot of good series this year."
+      ],
+      "context_ru": "Мадина и Дана, соседки по общежитию в Алматы, планируют вечер с новым сериалом накануне экзамена Даны.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "a movie night in a student dormitory",
+      "a streaming app with Kazakh series",
+      "popcorn from a shop near the dorm"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "How much [meat] do we need?",
+        "from_lesson": "UIL_EL_08_03"
+      },
+      {
+        "chunk_en": "How many [onions] do we need?",
+        "from_lesson": "UIL_EL_08_03"
+      },
+      {
+        "chunk_en": "Not much. / Not many.",
+        "from_lesson": "UIL_EL_08_03"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about countable and uncountable nouns.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "В следующий раз — правила: «You mustn't talk during the film» и «You don't have to come early» — это совсем разное!",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 15,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "PRE-INTERMEDIATE: the student already knows Elementary grammar (present simple/continuous, past simple, present perfect with just/already/yet, going to, will, should). Contractions (I'm, don't, she's) are normal and correct. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3). If the student is new (no history), the episode explains who the characters are — never assume they know them. Repairs: 'a little friends', 'a few popcorn', 'much people', 'How much episodes', 'How many time'. Do not over-correct 'much' in positive sentences — suggest 'a lot of' once."
+    },
+    "lso_course": "pre-intermediate",
+    "lso_module_title": {
+      "ru": "Кино и сериалы",
+      "kk": "Кино және сериалдар"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_PI_03_03",
+    "lso_module": "PI-03",
+    "lso_lesson": "PI-03-03",
+    "level": "A2",
+    "lesson_number": 88,
+    "title_en": "You Mustn't Talk During the Film",
+    "objective_ru": "Вы научитесь говорить о правилах: «You must switch off your phone», «You mustn't talk» (нельзя), и «You don't have to come early» (не обязательно).",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "You must [switch off your phone]",
+        "slot_values": [
+          "switch off your phone",
+          "be quiet",
+          "show your ticket",
+          "wear the 3D glasses"
+        ],
+        "l1_interference": {
+          "ru": "'You must to switch off' — must + verb, no to."
+        }
+      },
+      {
+        "chunk_en": "You mustn't [talk during the film]",
+        "slot_values": [
+          "talk during the film",
+          "record the film",
+          "put your feet on the seat",
+          "use your phone"
+        ],
+        "l1_interference": {
+          "ru": "mustn't = НЕЛЬЗЯ (запрещено), not «не обязан».",
+          "kk": "'Міндетті емес' -> 'mustn't'. mustn't = болмайды (тыйым), not 'міндетті емес'."
+        }
+      },
+      {
+        "chunk_en": "You don't have to [come early]",
+        "slot_values": [
+          "come early",
+          "print the ticket",
+          "watch the ads",
+          "pay for me"
+        ],
+        "l1_interference": {
+          "ru": "'You mustn't come early' (= запрещено приходить рано!) — не обязательно: You don't have to come early.",
+          "kk": "'Ерте келудің қажеті жоқ' -> 'You mustn't come early'. Model: You don't have to come early."
+        }
+      },
+      {
+        "chunk_en": "Do we have to [book seats]?",
+        "slot_values": [
+          "book seats",
+          "pay now",
+          "show our passports",
+          "be there at seven"
+        ],
+        "semantic_note": "Questions about rules: Do we have to…? ('Must we…?' is rare and formal)."
+      },
+      {
+        "chunk_en": "You needn't [bring anything]",
+        "slot_values": [
+          "bring anything",
+          "worry",
+          "pay for me",
+          "dress up"
+        ],
+        "semantic_note": "needn't = don't have to (a bit more British). Contrast again with mustn't."
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "a rule"
+      },
+      {
+        "chunk_en": "allowed"
+      },
+      {
+        "chunk_en": "forbidden"
+      },
+      {
+        "chunk_en": "a seat"
+      },
+      {
+        "chunk_en": "the trailers"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "interests",
+        "work"
+      ],
+      "fallback": {
+        "interests": "talk about cinema rules",
+        "work": "talk about rules at work"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "Explaining rules and what is not necessary: at the cinema, at a concert, in a dormitory, at work, at a family event. The student explains real rules from their life — what you must do, mustn't do and don't have to do."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Helen: Sam, it's our first time in a cinema here! Do we have to book seats?",
+        "Sam: Yes, I did it online. You don't have to print the tickets — they're on my phone.",
+        "David: Must I switch off my phone?",
+        "Sam: Yes, you must switch off your phone. And Dad — you mustn't talk during the film!",
+        "David: I never talk!",
+        "Helen: Ha! You needn't worry, Sam. I'll watch him."
+      ],
+      "context_ru": "Сэм ведёт родителей, Хелен и Дэвида, в кинотеатр в Астане на казахстанский фильм с английскими субтитрами.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "a cinema in a mall in Astana",
+      "a Kazakh film with English subtitles",
+      "e-tickets on a phone"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "I have to [study a lot]",
+        "from_lesson": "UIL_EL_03_05"
+      },
+      {
+        "chunk_en": "I do not have to [work on Saturdays]",
+        "from_lesson": "UIL_EL_03_05"
+      },
+      {
+        "chunk_en": "You should [be on time]",
+        "from_lesson": "UIL_EL_10_04"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about modal verbs.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "В следующий раз — un-, im-, dis-: «The ending was unexpected», «I disagree».",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 15,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "PRE-INTERMEDIATE: the student already knows Elementary grammar (present simple/continuous, past simple, present perfect with just/already/yet, going to, will, should). Contractions (I'm, don't, she's) are normal and correct. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3). If the student is new (no history), the episode explains who the characters are — never assume they know them. Main trap: mustn't (forbidden) vs don't have to / needn't (not necessary). When the student says 'mustn't' about something optional, check the meaning first (R3a): 'Is it forbidden, or just not necessary?'. Repairs: 'must to', 'mustn't' for 'not necessary'."
+    },
+    "lso_course": "pre-intermediate",
+    "lso_module_title": {
+      "ru": "Кино и сериалы",
+      "kk": "Кино және сериалдар"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_PI_03_04",
+    "lso_module": "PI-03",
+    "lso_lesson": "PI-03-04",
+    "level": "A2",
+    "lesson_number": 89,
+    "title_en": "The Ending Was Unexpected",
+    "objective_ru": "Вы научитесь давать оценку фильму с приставками un-, im-, dis-: «The ending was unexpected», «He's dishonest», «I disagree».",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "The ending was [unexpected]",
+        "slot_values": [
+          "unexpected",
+          "unhappy",
+          "unbelievable",
+          "impossible",
+          "unclear"
+        ],
+        "l1_interference": {
+          "ru": "'non-expected' / 'not expected' — un-expected.",
+          "kk": "'Күтпеген соңы' -> 'not expected end'. Model: The ending was unexpected."
+        }
+      },
+      {
+        "chunk_en": "The main character is [dishonest]",
+        "slot_values": [
+          "dishonest",
+          "impatient",
+          "unkind",
+          "unfriendly",
+          "impolite",
+          "unlucky"
+        ],
+        "l1_interference": {
+          "ru": "'unhonest', 'unpatient' — dis-honest, im-patient, im-polite (im- before p / m)."
+        }
+      },
+      {
+        "chunk_en": "I [disagree] with you",
+        "slot_values": [
+          "disagree",
+          "agree",
+          "completely disagree",
+          "partly agree"
+        ],
+        "l1_interference": {
+          "ru": "'I am disagree' / 'I am agree' — agree is a verb: I agree, I disagree (no am)."
+        }
+      },
+      {
+        "chunk_en": "Was the story [realistic]?",
+        "slot_values": [
+          "realistic",
+          "believable",
+          "predictable",
+          "interesting"
+        ]
+      },
+      {
+        "chunk_en": "No, it was a bit [unrealistic]",
+        "slot_values": [
+          "unrealistic",
+          "unbelievable",
+          "predictable",
+          "boring"
+        ],
+        "semantic_note": "Answer to 'Was the story realistic?'."
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "a prefix"
+      },
+      {
+        "chunk_en": "a plot"
+      },
+      {
+        "chunk_en": "a twist"
+      },
+      {
+        "chunk_en": "a review"
+      },
+      {
+        "chunk_en": "overrated"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "interests"
+      ],
+      "fallback": {
+        "interests": "argue about a film the characters watched"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "Giving opinions about a film or series and disagreeing politely: the ending, the characters, how realistic it was. The student talks about a real film they saw; Assel disagrees sometimes so the student can practise. Films: never invent the plot, cast or facts of a real film or series — if the student names one, ask them to tell about it. Real actors are fine as a topic of taste (their work only, rule 3). Violent or adult content: keep to genre names, no details."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Timur: That sci-fi film was great! The ending was unexpected.",
+        "Erik: Unexpected? I disagree. It was a bit predictable.",
+        "Timur: But the main character — he was dishonest from the start, and nobody knew!",
+        "Erik: I knew! And the story was unrealistic. A spaceship from Baikonur to Mars in a week? Impossible!",
+        "Timur: It's a film, Erik!",
+        "Erik: OK, OK. I partly agree — the music was amazing."
+      ],
+      "context_ru": "Тимур и Ерік вышли из кино после научно-фантастического фильма и спорят о нём.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "a sci-fi film with Baikonur in it",
+      "arguing about a film after the cinema",
+      "film reviews on social media"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "The [film] was [boring]",
+        "from_lesson": "UIL_PI_01_02"
+      },
+      {
+        "chunk_en": "I think [it's a good idea]",
+        "from_lesson": "UIL_PI_00_02"
+      },
+      {
+        "chunk_en": "That sounds [scary]",
+        "from_lesson": "UIL_PI_01_05"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about adjectives.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "В следующий раз — договориться, что смотреть: «I'd rather watch a comedy», «I don't really feel like a horror film».",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 15,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "PRE-INTERMEDIATE: the student already knows Elementary grammar (present simple/continuous, past simple, present perfect with just/already/yet, going to, will, should). Contractions (I'm, don't, she's) are normal and correct. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3). If the student is new (no history), the episode explains who the characters are — never assume they know them. Films: never invent the plot, cast or facts of a real film or series — if the student names one, ask them to tell about it. Real actors are fine as a topic of taste (their work only, rule 3). Violent or adult content: keep to genre names, no details. Assel may disagree to make the student argue, but kindly and only about the film. Repairs: 'unhonest', 'unpatient', 'I am disagree', 'non-expected'."
+    },
+    "lso_course": "pre-intermediate",
+    "lso_module_title": {
+      "ru": "Кино и сериалы",
+      "kk": "Кино және сериалдар"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_PI_03_05",
+    "lso_module": "PI-03",
+    "lso_lesson": "PI-03-05",
+    "level": "A2",
+    "lesson_number": 90,
+    "title_en": "I'd Rather Watch a Comedy",
+    "objective_ru": "Вы научитесь договариваться, что смотреть: «What do you fancy watching?», «I'd rather watch a comedy», «I don't really feel like a horror film», «OK, let's go for the comedy».",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "What do you fancy watching?",
+        "l1_interference": {
+          "ru": "'What do you fancy to watch?' — fancy + -ing (informal British)."
+        }
+      },
+      {
+        "chunk_en": "I'd rather watch [a comedy]",
+        "slot_values": [
+          "a comedy",
+          "something short",
+          "a documentary",
+          "the new series"
+        ],
+        "l1_interference": {
+          "ru": "'I'd rather to watch' — I'd rather + verb (no to).",
+          "kk": "'Комедия көргенім дұрыс' -> 'I'd better watch'. Model: I'd rather watch a comedy."
+        }
+      },
+      {
+        "chunk_en": "I don't really feel like [a horror film]",
+        "slot_values": [
+          "a horror film",
+          "watching anything long",
+          "going out",
+          "a sad film"
+        ],
+        "l1_interference": {
+          "ru": "'I don't feel like to watch' — feel like + -ing or a noun."
+        }
+      },
+      {
+        "chunk_en": "Shall we [watch the first episode]?",
+        "slot_values": [
+          "watch the first episode",
+          "order pizza",
+          "start at eight",
+          "watch it in English"
+        ],
+        "semantic_note": "Suggestion; recycles 'Where shall we meet?' (Elementary)."
+      },
+      {
+        "chunk_en": "OK, let's go for [the comedy]",
+        "slot_values": [
+          "the comedy",
+          "the documentary",
+          "your idea",
+          "the short one"
+        ],
+        "semantic_note": "Agreeing on a choice."
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "Either is fine"
+      },
+      {
+        "chunk_en": "I'm not fussed"
+      },
+      {
+        "chunk_en": "a compromise"
+      },
+      {
+        "chunk_en": "Up to you!"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "interests",
+        "home"
+      ],
+      "fallback": {
+        "interests": "choose a film with the characters",
+        "home": "plan an evening at home"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "Choosing together what to watch: friends on a video call, a family evening, a date at the cinema. The student states preferences, refuses politely, suggests and agrees. Assel plays a friend with different taste. Films: never invent the plot, cast or facts of a real film or series — if the student names one, ask them to tell about it. Real actors are fine as a topic of taste (their work only, rule 3). Violent or adult content: keep to genre names, no details."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Sam: So, what do you fancy watching tonight?",
+        "Madina: I'd rather watch a comedy. It was a long day.",
+        "Dana: There's a new horror film…",
+        "Madina: I don't really feel like a horror film. Sorry!",
+        "Sam: Shall we watch the first episode of that Kazakh series?",
+        "Dana: OK, let's go for the series!"
+      ],
+      "context_ru": "Дана, Мадина и Сэм выбирают, что посмотреть вместе по видеосвязи.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "watching a series together on a video call",
+      "a family film evening on Saturday",
+      "a student discount at the cinema"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "Why don't we [go camping]?",
+        "from_lesson": "UIL_PI_02_05"
+      },
+      {
+        "chunk_en": "That's a great idea, but [it's too cold in May]",
+        "from_lesson": "UIL_PI_02_05"
+      },
+      {
+        "chunk_en": "Where shall we meet? / Let's meet [at the cafe] at [seven]",
+        "from_lesson": "UIL_EL_04_05"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about suggestions and verb patterns (-ing / to).",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "Последний урок блока — «Movie Night»: всё вместе.",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 15,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "PRE-INTERMEDIATE: the student already knows Elementary grammar (present simple/continuous, past simple, present perfect with just/already/yet, going to, will, should). Contractions (I'm, don't, she's) are normal and correct. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3). If the student is new (no history), the episode explains who the characters are — never assume they know them. Speaking lesson. Repairs: 'fancy to watch', 'I'd rather to watch', 'feel like to watch'."
+    },
+    "lso_course": "pre-intermediate",
+    "lso_module_title": {
+      "ru": "Кино и сериалы",
+      "kk": "Кино және сериалдар"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_PI_03_06",
+    "lso_module": "PI-03",
+    "lso_lesson": "PI-03-06",
+    "level": "A2",
+    "lesson_number": 91,
+    "title_en": "Movie Night",
+    "objective_ru": "Повторение блока: вы организуете вечер кино — сколько людей и еды, какие правила, что смотреть — и обсуждаете фильм после.",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "How many [people] are coming?",
+        "slot_values": [
+          "people",
+          "friends",
+          "guests"
+        ],
+        "semantic_note": "Review of lesson 2."
+      },
+      {
+        "chunk_en": "We've only got a little [juice], but a lot of [snacks]",
+        "slot_values": [
+          "juice",
+          "time",
+          "pizza",
+          "snacks",
+          "chairs",
+          "popcorn"
+        ],
+        "semantic_note": "Review of lesson 2."
+      },
+      {
+        "chunk_en": "You don't have to [bring anything]",
+        "slot_values": [
+          "bring anything",
+          "come early",
+          "pay"
+        ],
+        "semantic_note": "Review of lesson 3."
+      },
+      {
+        "chunk_en": "I'd rather watch [something funny]",
+        "slot_values": [
+          "something funny",
+          "a Kazakh film",
+          "a documentary"
+        ],
+        "semantic_note": "Review of lesson 5."
+      },
+      {
+        "chunk_en": "The ending was [unexpected], but I [disagree] about [the music]",
+        "slot_values": [
+          "unexpected",
+          "unbelievable",
+          "disagree",
+          "agree",
+          "the music",
+          "the actors"
+        ],
+        "semantic_note": "Review of lesson 4."
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "a host"
+      },
+      {
+        "chunk_en": "an invitation"
+      },
+      {
+        "chunk_en": "a group chat"
+      },
+      {
+        "chunk_en": "Bring your own snacks"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "interests",
+        "home"
+      ],
+      "fallback": {
+        "interests": "plan Madina's movie night",
+        "home": "plan a movie night at home"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "Organising a movie night and talking about the film after it: guests, food, rules, choosing the film, opinions. The student plays the host (or a guest); Assel plays a friend. Films: never invent the plot, cast or facts of a real film or series — if the student names one, ask them to tell about it. Real actors are fine as a topic of taste (their work only, rule 3). Violent or adult content: keep to genre names, no details."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Madina: I'm having a movie night on Friday! You don't have to bring anything.",
+        "Erik: How many people are coming?",
+        "Madina: Six. We've only got a little juice, but a lot of snacks.",
+        "Erik: What are we watching?",
+        "Madina: Dana wants a thriller, but I'd rather watch something funny.",
+        "Erik (after the film): The ending was unexpected!",
+        "Dana: I agree. But I disagree about the music — it was too loud."
+      ],
+      "context_ru": "Мадина устраивает вечер кино в общежитии и зовёт Дану и Еріка.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "a movie night in a dorm common room",
+      "a group chat invitation",
+      "snacks from the corner shop"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "How much [time] have we got?",
+        "from_lesson": "UIL_PI_03_02"
+      },
+      {
+        "chunk_en": "You mustn't [talk during the film]",
+        "from_lesson": "UIL_PI_03_03"
+      },
+      {
+        "chunk_en": "What do you fancy watching?",
+        "from_lesson": "UIL_PI_03_05"
+      },
+      {
+        "chunk_en": "I'm [bored]",
+        "from_lesson": "UIL_PI_01_02"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use the student's top weak areas from this block.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "Блок «Кино и сериалы» закончен! Дальше — «Наша планета: Арал и Балхаш»: сравнения, too и enough.",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 15,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "Review lesson: no new grammar. PRE-INTERMEDIATE: the student already knows Elementary grammar (present simple/continuous, past simple, present perfect with just/already/yet, going to, will, should). Contractions (I'm, don't, she's) are normal and correct. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3). If the student is new (no history), the episode explains who the characters are — never assume they know them. Films: never invent the plot, cast or facts of a real film or series — if the student names one, ask them to tell about it. Real actors are fine as a topic of taste (their work only, rule 3). Violent or adult content: keep to genre names, no details. Collect 2–3 repeated errors for closing_memory."
+    },
+    "lso_course": "pre-intermediate",
+    "lso_module_title": {
+      "ru": "Кино и сериалы",
+      "kk": "Кино және сериалдар"
     }
   }
 ],
