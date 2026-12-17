@@ -57,6 +57,14 @@ export const COURSE: CourseSource = {
   "IN-09": {
     "ru": "Путешествие Элли и Тома",
     "kk": "Элли мен Томның саяхаты"
+  },
+  "IN-R4": {
+    "ru": "Повторение 4: блоки 7–9",
+    "kk": "4-қайталау: 7–9 блоктар"
+  },
+  "IN-R5": {
+    "ru": "Повторение 5: итог уровня",
+    "kk": "5-қайталау: деңгей қорытындысы"
   }
 },
   characters: [
@@ -11717,6 +11725,446 @@ export const COURSE: CourseSource = {
     "lso_module_title": {
       "ru": "Путешествие Элли и Тома",
       "kk": "Элли мен Томның саяхаты"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_IN_R4_01",
+    "lso_module": "IN-R4",
+    "lso_lesson": "IN-R4-01",
+    "level": "B1",
+    "lesson_number": 195,
+    "title_en": "Review 4: The Farewell Dinner",
+    "objective_ru": "Повторение блоков 7–9: прощальный ужин для Элли и Тома у родителей Даны. Расскажите, как всё готовится, передайте, что говорили и спрашивали родные, вспомните поездку и что было бы, если бы…",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "[The beshbarmak] is being [cooked] by [my mum]",
+        "slot_values": [
+          "The beshbarmak",
+          "The table",
+          "The cake",
+          "cooked",
+          "set",
+          "made",
+          "my mum",
+          "my sister",
+          "Grandma"
+        ],
+        "semantic_note": "Review of block 7 (lessons 178–179): passive in different tenses.",
+        "l1_interference": {
+          "ru": "'The beshbarmak is cooking by my mum' — it IS BEING cooked."
+        }
+      },
+      {
+        "chunk_en": "I had my [photos] [printed] for you",
+        "slot_values": [
+          "photos",
+          "a picture",
+          "our names",
+          "printed",
+          "framed",
+          "engraved on a cup"
+        ],
+        "semantic_note": "Review of block 7 (lesson 180).",
+        "l1_interference": {
+          "ru": "'I printed my photos' (if a shop did it) — I had my photos printed."
+        }
+      },
+      {
+        "chunk_en": "[Grandma] asked if you [had enjoyed the trip]",
+        "slot_values": [
+          "Grandma",
+          "My dad",
+          "Erik",
+          "had enjoyed the trip",
+          "would come back",
+          "had tried kumis"
+        ],
+        "semantic_note": "Review of block 8 (lesson 185).",
+        "l1_interference": {
+          "ru": "'Grandma asked did you enjoy' — asked IF you HAD enjoyed.",
+          "kk": "'Әжем саяхат ұнады ма деп сұрады' -> 'asked did you like'. Model: Grandma asked if you had enjoyed the trip."
+        }
+      },
+      {
+        "chunk_en": "[Erik] suggested [going to the Altai next time]",
+        "slot_values": [
+          "Erik",
+          "Timur",
+          "My mum",
+          "going to the Altai next time",
+          "coming in winter",
+          "staying a month"
+        ],
+        "semantic_note": "Review of block 8 (lesson 186).",
+        "l1_interference": {
+          "ru": "'suggested you to go' — suggested GOING."
+        }
+      },
+      {
+        "chunk_en": "If you'd [stayed longer], we could have [gone to the Altai]",
+        "slot_values": [
+          "stayed longer",
+          "come in May",
+          "brought warmer clothes",
+          "gone to the Altai",
+          "seen the tulips",
+          "climbed higher"
+        ],
+        "semantic_note": "Review of block 9 (lesson 190).",
+        "l1_interference": {
+          "ru": "'If you would stay longer' (past) — If you'd stayed…, we could have…"
+        }
+      },
+      {
+        "chunk_en": "I'll never forget [cooking with your grandmother]",
+        "slot_values": [
+          "cooking with your grandmother",
+          "the night train",
+          "the aitys"
+        ],
+        "semantic_note": "Review of block 9 (lesson 191): -ing for memories; remember TO for things to do."
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "a farewell"
+      },
+      {
+        "chunk_en": "a toast"
+      },
+      {
+        "chunk_en": "a souvenir"
+      },
+      {
+        "chunk_en": "Safe travels"
+      },
+      {
+        "chunk_en": "Keep in touch"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "family",
+        "interests",
+        "city"
+      ],
+      "fallback": {
+        "family": "the farewell dinner at Dana's parents'",
+        "interests": "the best moments of a trip",
+        "city": "showing guests the student's town"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "A farewell dinner: Assel plays Ellie (or another guest from abroad) on her last evening; the student is the host. The student tells what is being prepared and what they had done for the guests, passes on what relatives said and asked (reported speech and reporting verbs), remembers the trip (I'll never forget -ing), says what could have been different (third conditional) and gives reminders for the journey (remember to…). At the end the student asks the guest 2 questions. Travel: no real prices, timetables or visa rules as facts. Art: no invented facts about real artists. Messages: no real private messages."
+    },
+    "lso_story": {
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ],
+      "episode_en": [
+        "Dana: Come in! The beshbarmak is being cooked by Mum — as always.",
+        "Dana: And look — I had our photos printed for you. This one was taken on the train!",
+        "Dana: Grandma called. She asked if you had enjoyed the trip, and she told me to give you this scarf.",
+        "Ellie: I'll never forget cooking with your grandmother in Shymkent.",
+        "Tom: If we'd stayed longer, we could have gone to the Altai.",
+        "Dana: Erik suggested coming back in winter. Remember to bring warmer jackets this time!"
+      ],
+      "context_ru": "Последний вечер Элли и Тома в Казахстане: прощальный ужин у родителей Даны."
+    },
+    "lso_examples_kz": [
+      "a farewell beshbarmak",
+      "a scarf from a grandmother in Shymkent",
+      "photos printed as a present"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "There's [an exhibition] on at [the museum] this week",
+        "from_lesson": "UIL_IN_07_01"
+      },
+      {
+        "chunk_en": "It has been [closed] for [a year]",
+        "from_lesson": "UIL_IN_07_03"
+      },
+      {
+        "chunk_en": "Enjoy yourselves!",
+        "from_lesson": "UIL_IN_07_05"
+      },
+      {
+        "chunk_en": "[He] told me (that) [he had lost his keys]",
+        "from_lesson": "UIL_IN_08_02"
+      },
+      {
+        "chunk_en": "It looks as if [they're celebrating]",
+        "from_lesson": "UIL_IN_08_05"
+      },
+      {
+        "chunk_en": "We were stuck [at the airport] for [six hours]",
+        "from_lesson": "UIL_IN_09_01"
+      },
+      {
+        "chunk_en": "Having [missed the bus], we [took a taxi]",
+        "from_lesson": "UIL_IN_09_04"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 5,
+      "max_items": 3,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "This is a review lesson: the student's top weak areas from blocks 7–9 (the passive in all tenses and with modals, have something done, reflexive and indefinite pronouns, reported statements and questions, reporting verbs, third conditional, verbs with -ing / to, participle clauses, polite problem-solving) come first.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "Дальше — последний урок уровня: «My Year in English» — что изменилось за год.",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 15,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "Review lesson for blocks 7–9: no new grammar. INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Work mostly in simulation: keep the flow (R10) and review at most 4 distinct errors at the end (R11 T2) — the most important ones; put the rest into closing_memory, never a longer list. Priority traps: 'is cooking' for the passive, 'I printed my photos' (have something done), 'asked did you', 'suggested you to', 'If you would stay' about the past, 'remember to see' for memories. Travel: no prices, timetables or visa rules as facts. Art: no invented facts about real artists. Messages: never ask for real private messages. Prioritise the student's own repeated errors over the checklist order. Collect 2–3 errors for closing_memory."
+    },
+    "lso_course": "intermediate",
+    "lso_module_title": {
+      "ru": "Повторение 4: блоки 7–9",
+      "kk": "4-қайталау: 7–9 блоктар"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_IN_R5_01",
+    "lso_module": "IN-R5",
+    "lso_lesson": "IN-R5-01",
+    "level": "B1",
+    "lesson_number": 196,
+    "title_en": "Review 5: My Year in English",
+    "objective_ru": "Итог уровня Intermediate: вы — гость последнего выпуска подкаста Алии «Год спустя». Сравните себя год назад и сейчас, расскажите, к чему привыкли, что было бы без английского, о чём жалеете и что успеете к следующему лету.",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "A year ago I [couldn't follow films in English], but now I [can understand most of them]",
+        "slot_values": [
+          "couldn't follow films in English",
+          "was afraid to speak",
+          "only wrote short messages",
+          "can understand most of them",
+          "speak without thinking too much",
+          "can write a whole letter"
+        ],
+        "semantic_note": "Then and now (past simple ↔ present)."
+      },
+      {
+        "chunk_en": "I've been [studying English] for [over a year] now",
+        "slot_values": [
+          "studying English",
+          "speaking with Assel",
+          "reading in English",
+          "over a year",
+          "eight months",
+          "since last autumn"
+        ],
+        "semantic_note": "Review of block 2.",
+        "l1_interference": {
+          "ru": "'I study English one year' — I've been studying English for a year."
+        }
+      },
+      {
+        "chunk_en": "I used to [translate every word], but I've got used to [thinking in English]",
+        "slot_values": [
+          "translate every word",
+          "be shy",
+          "avoid phone calls",
+          "thinking in English",
+          "making mistakes",
+          "speaking fast"
+        ],
+        "semantic_note": "Review of block 1: used to + verb vs get used to + -ing."
+      },
+      {
+        "chunk_en": "If I hadn't [started this course], I wouldn't have [got my new job]",
+        "slot_values": [
+          "started this course",
+          "practised every day",
+          "met Assel",
+          "got my new job",
+          "made friends abroad",
+          "passed my exam"
+        ],
+        "semantic_note": "Review of block 9 (third conditional).",
+        "l1_interference": {
+          "ru": "'If I didn't start, I wouldn't get' (about the past) — If I hadn't started, I wouldn't have got."
+        }
+      },
+      {
+        "chunk_en": "I wish I'd [started earlier]",
+        "slot_values": [
+          "started earlier",
+          "spoken more",
+          "kept a vocabulary notebook"
+        ],
+        "semantic_note": "Review of block 4."
+      },
+      {
+        "chunk_en": "By [next summer], I'll have [read my first book in English]",
+        "slot_values": [
+          "next summer",
+          "the end of the year",
+          "read my first book in English",
+          "finished Upper-Intermediate",
+          "travelled abroad"
+        ],
+        "semantic_note": "Review of block 3 (future perfect).",
+        "l1_interference": {
+          "ru": "'By next summer I will read' — I'll HAVE read."
+        }
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "progress"
+      },
+      {
+        "chunk_en": "a milestone"
+      },
+      {
+        "chunk_en": "confidence"
+      },
+      {
+        "chunk_en": "fluency"
+      },
+      {
+        "chunk_en": "a goal"
+      },
+      {
+        "chunk_en": "proud of"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "languages",
+        "work",
+        "interests",
+        "habits"
+      ],
+      "fallback": {
+        "languages": "the student's year of English",
+        "work": "how English helped at work",
+        "interests": "what the student now does in English",
+        "habits": "the student's learning habits"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "The level's final lesson: Aliya's last podcast episode of the year, 'One Year Later'. Assel plays Aliya; the student is the guest and talks about their own year with English: then and now, how long, what they used to do and have got used to, a turning point (third conditional), a wish, plans and goals (future perfect), a person who helped them (relative clause). The student may invent. At the end the student asks Aliya 2 questions. Be warm and celebrate the student's progress specifically (mention 2–3 things they now do well); the final feedback is still at most 4 errors. Never compare the student with other students."
+    },
+    "lso_story": {
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ],
+      "episode_en": [
+        "Aliya: Welcome to our last episode of the year — 'One Year Later'. Dana, what's changed?",
+        "Dana: A year ago I was afraid to speak on the phone in English, but now I call clients in Korea!",
+        "Dana: I've been working with Erik for over a year now. I used to translate every word, but I've got used to thinking in English.",
+        "Dana: If I hadn't gone to Manchester, I wouldn't have met Ellie — and she wouldn't have come here.",
+        "Aliya: Any regrets?",
+        "Dana: I wish I'd started my master's earlier. But by next summer I'll have finished my first year!"
+      ],
+      "context_ru": "Последний выпуск подкаста Алии в этом году — «Год спустя»; гости вспоминают, что изменилось."
+    },
+    "lso_examples_kz": [
+      "a podcast's end-of-year episode",
+      "calling clients in Korea in English",
+      "a master's degree that starts next year"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "I'm getting used to [living alone]",
+        "from_lesson": "UIL_IN_01_04"
+      },
+      {
+        "chunk_en": "The [closer] it is, the [better]",
+        "from_lesson": "UIL_IN_04_02"
+      },
+      {
+        "chunk_en": "You should have [backed it up]",
+        "from_lesson": "UIL_IN_05_04"
+      },
+      {
+        "chunk_en": "She's the [teacher] who [changed my life]",
+        "from_lesson": "UIL_IN_06_02"
+      },
+      {
+        "chunk_en": "[She] said (that) [she was coming] the next day",
+        "from_lesson": "UIL_IN_08_02"
+      },
+      {
+        "chunk_en": "If we'd [left earlier], we wouldn't have [missed the train]",
+        "from_lesson": "UIL_IN_09_02"
+      },
+      {
+        "chunk_en": "Remember to [bring snacks]",
+        "from_lesson": "UIL_IN_09_03"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 5,
+      "max_items": 3,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "This is a review lesson: the student's top weak areas from the whole Intermediate level (present and past tenses, present perfect continuous, used to / get used to, future continuous and perfect, comparatives, second and third conditionals, I wish, modals in the past, relative clauses, the passive, reported speech) come first.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "Уровень Intermediate пройден! Поздравляем. Следующий уровень готовится.",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 18,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "Review lesson for the whole Intermediate level: no new grammar. INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Work mostly in simulation: keep the flow (R10) and review at most 4 distinct errors at the end (R11 T2) — the most important ones; put the rest into closing_memory, never a longer list. Priority traps: present simple for 'started and still going', 'If I didn't…, I wouldn't…' about the past, 'used to living / getting used to live', 'By … I will finish', 'I wish I would have'. This is a celebration: name 2–3 specific things the student now does well before the 4 corrections; never compare with other students; no promises about exams or jobs. Prioritise the student's own repeated errors over the checklist order. Collect 2–3 errors for closing_memory."
+    },
+    "lso_course": "intermediate",
+    "lso_module_title": {
+      "ru": "Повторение 5: итог уровня",
+      "kk": "5-қайталау: деңгей қорытындысы"
     }
   }
 ],
