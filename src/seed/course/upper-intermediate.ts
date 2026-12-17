@@ -9,6 +9,30 @@ export const COURSE: CourseSource = {
   "UP-00": {
     "ru": "Снова вместе",
     "kk": "Қайта бірге"
+  },
+  "UP-01": {
+    "ru": "Слава и блоги",
+    "kk": "Атақ және блогтар"
+  },
+  "UP-02": {
+    "ru": "Нервы и стресс",
+    "kk": "Жүйке және стресс"
+  },
+  "UP-R1": {
+    "ru": "Повторение 1: блоки 0–2",
+    "kk": "1-қайталау: 0–2 блоктар"
+  },
+  "UP-03": {
+    "ru": "Обычаи и этикет",
+    "kk": "Салт-дәстүр және әдеп"
+  },
+  "UP-04": {
+    "ru": "Туризм Ерика",
+    "kk": "Еріктің туризмі"
+  },
+  "UP-R2": {
+    "ru": "Повторение 2: блоки 3–4",
+    "kk": "2-қайталау: 3–4 блоктар"
   }
 },
   characters: [
@@ -1180,6 +1204,4820 @@ export const COURSE: CourseSource = {
     "lso_module_title": {
       "ru": "Снова вместе",
       "kk": "Қайта бірге"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_UP_01_01",
+    "lso_module": "UP-01",
+    "lso_lesson": "UP-01-01",
+    "level": "B2",
+    "lesson_number": 203,
+    "title_en": "Larger Than Life",
+    "objective_ru": "Вы научитесь описывать характер точнее: «She comes across as confident, but she's actually shy», «easy-going», «open-minded», «thick-skinned», «I'd hate to be in the public eye».",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "[Aliya] comes across as [confident], but [she's actually quite shy]",
+        "slot_values": [
+          "Aliya",
+          "My boss",
+          "Sam",
+          "confident",
+          "strict",
+          "serious",
+          "she's actually quite shy",
+          "he's really kind",
+          "he's very funny"
+        ],
+        "l1_interference": {
+          "ru": "'She looks like confident' — she COMES ACROSS AS / SEEMS confident."
+        }
+      },
+      {
+        "chunk_en": "[He]'s [easy-going] and [open-minded]",
+        "slot_values": [
+          "He",
+          "She",
+          "My brother",
+          "easy-going",
+          "self-confident",
+          "hard-working",
+          "open-minded",
+          "warm-hearted",
+          "level-headed"
+        ],
+        "semantic_note": "Compound adjectives describing personality."
+      },
+      {
+        "chunk_en": "She's the most [self-disciplined] person I know",
+        "slot_values": [
+          "self-disciplined",
+          "big-headed",
+          "absent-minded"
+        ]
+      },
+      {
+        "chunk_en": "To be [famous], you have to be [thick-skinned]",
+        "slot_values": [
+          "famous",
+          "a good vlogger",
+          "a politician",
+          "thick-skinned",
+          "hard-working",
+          "patient"
+        ]
+      },
+      {
+        "chunk_en": "I'd hate to be in the public eye",
+        "slot_values": [],
+        "l1_interference": {
+          "ru": "'I'd hate being in public eye' — I'd hate TO BE IN THE public eye."
+        }
+      },
+      {
+        "chunk_en": "What's [she] like as a person?",
+        "slot_values": [
+          "she",
+          "your boss",
+          "Grandma"
+        ],
+        "l1_interference": {
+          "ru": "'How is she like?' — WHAT is she like?",
+          "kk": "'Ол қандай адам?' -> 'How is she?'. Model: What's she like as a person?"
+        }
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "modest"
+      },
+      {
+        "chunk_en": "arrogant"
+      },
+      {
+        "chunk_en": "outgoing"
+      },
+      {
+        "chunk_en": "two-faced"
+      },
+      {
+        "chunk_en": "narrow-minded"
+      },
+      {
+        "chunk_en": "a role model"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "family",
+        "interests",
+        "work"
+      ],
+      "fallback": {
+        "family": "a person the student knows well",
+        "interests": "a blogger or public person the student follows",
+        "work": "a colleague"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "Describing people: the student describes 2–3 people they know (and, if they want, a public person — but Assel never adds facts about real people), how they come across vs what they're really like, and says whether they'd like to be famous. Assel plays Aliya, interviewing the student for her podcast. Fame and media: never invent facts, gossip or quotes about real celebrities, bloggers or journalists — ask the student instead; no comments on anyone's looks; never encourage sharing other people's private information or photos; online bullying or harassment -> suggest reporting it and talking to someone they trust (rule 3a if they feel unsafe)."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Aliya: Today's guest is Grandma Gulnar — her cooking blog has 200,000 followers!",
+        "Gulnar: Oh, I'm just an old woman who likes making baursaks.",
+        "Aliya: People say you come across as very modest, but you're actually very self-disciplined. You film every morning at six!",
+        "Gulnar: Well, to be a blogger at 73, you have to be thick-skinned. Some comments are not kind.",
+        "Aliya: And would you like to be more famous?",
+        "Gulnar: No, no. I'd hate to be in the public eye. I just want people to cook."
+      ],
+      "context_ru": "Кулинарный блог бабушки Гүлнар стал известным; Алия берёт у неё интервью для подкаста.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "a 73-year-old cooking blogger from Shymkent",
+      "baursaks filmed at six in the morning",
+      "a podcast interview"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "She's [flexible] and [honest], but sometimes a bit [stubborn]",
+        "from_lesson": "UIL_IN_00_03"
+      },
+      {
+        "chunk_en": "I'd describe [my mum] as [a really generous person]",
+        "from_lesson": "UIL_IN_06_01"
+      },
+      {
+        "chunk_en": "I can't help [laughing] when [I see our old photos]",
+        "from_lesson": "UIL_UP_00_01"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about adjectives and describing people.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "В следующий раз — «Sam had been writing the blog for three years before it went viral»: past perfect continuous.",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 20,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "UPPER-INTERMEDIATE (B2): the student already knows Intermediate grammar (all present, past and future forms incl. future continuous / perfect, used to / be used to, present perfect continuous, all conditionals incl. third, I wish, modals in the past, relative clauses, the passive in all tenses, have something done, reported speech and reporting verbs, participle clauses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (5–8 sentences), ask the student to justify and to react to a different opinion. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Fame and media: never invent facts, gossip or quotes about real celebrities, bloggers or journalists — ask the student instead; no comments on anyone's looks; never encourage sharing other people's private information or photos; online bullying or harassment -> suggest reporting it and talking to someone they trust (rule 3a if they feel unsafe). Repairs: 'she looks like confident', 'How is she like?', 'I'd hate being in public eye', 'open-minding'."
+    },
+    "lso_course": "upper-intermediate",
+    "lso_module_title": {
+      "ru": "Слава и блоги",
+      "kk": "Атақ және блогтар"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_UP_01_02",
+    "lso_module": "UP-01",
+    "lso_lesson": "UP-01-02",
+    "level": "B2",
+    "lesson_number": 204,
+    "title_en": "Before It Went Viral",
+    "objective_ru": "Вы научитесь рассказывать, что происходило до какого-то момента в прошлом: «Sam had been writing the blog for three years before it went viral», «I'd been waiting for an hour when…», «By then, the video had got a million views».",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "[Sam] had been [writing the blog] for [three years] before [it went viral]",
+        "slot_values": [
+          "Sam",
+          "Grandma",
+          "She",
+          "writing the blog",
+          "filming",
+          "practising",
+          "three years",
+          "months",
+          "ages",
+          "it went viral",
+          "anyone noticed",
+          "she got her first job"
+        ],
+        "semantic_note": "Past perfect continuous: an activity that lasted up to a past moment.",
+        "l1_interference": {
+          "ru": "'Sam wrote the blog three years before…' — duration up to a past moment: HAD BEEN writing FOR three years.",
+          "kk": "'Сэм үш жыл блог жазып жүрген еді' -> 'Sam was writing three years'. Model: Sam had been writing the blog for three years."
+        }
+      },
+      {
+        "chunk_en": "I'd been [waiting] for [an hour] when [she finally called]",
+        "slot_values": [
+          "waiting",
+          "driving",
+          "working",
+          "an hour",
+          "ages",
+          "ten minutes",
+          "she finally called",
+          "the car broke down",
+          "the lights went out"
+        ]
+      },
+      {
+        "chunk_en": "[She] was exhausted because she'd been [filming all day]",
+        "slot_values": [
+          "She",
+          "He",
+          "I",
+          "filming all day",
+          "working nights",
+          "travelling"
+        ]
+      },
+      {
+        "chunk_en": "By then, [the video] had [got a million views]",
+        "slot_values": [
+          "the video",
+          "the post",
+          "the story",
+          "got a million views",
+          "been shared everywhere",
+          "reached the news"
+        ],
+        "semantic_note": "Past perfect simple: a completed result before a past moment."
+      },
+      {
+        "chunk_en": "How long had you been [working there] when [you left]?",
+        "slot_values": [
+          "working there",
+          "living in Astana",
+          "learning English",
+          "you left",
+          "you moved",
+          "you got the job"
+        ]
+      },
+      {
+        "chunk_en": "I'd [met him] [twice] before [that interview]",
+        "slot_values": [
+          "met him",
+          "been there",
+          "seen her",
+          "twice",
+          "once",
+          "a few times",
+          "that interview",
+          "the wedding",
+          "last year"
+        ]
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "go viral"
+      },
+      {
+        "chunk_en": "a follower"
+      },
+      {
+        "chunk_en": "a views count"
+      },
+      {
+        "chunk_en": "a breakthrough"
+      },
+      {
+        "chunk_en": "overnight"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "work",
+        "interests"
+      ],
+      "fallback": {
+        "work": "something the student had been doing for a long time before a change",
+        "interests": "a hobby the student had been doing before they got good at it"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "Telling the story behind a success or a change: the student tells Assel what they (or someone they know) had been doing for a long time before a breakthrough, what had already happened by then, and how they felt. Assel plays Sam's editor asking 'How long had you been…?'. The story can be invented. Fame and media: never invent facts, gossip or quotes about real celebrities, bloggers or journalists — ask the student instead; no comments on anyone's looks; never encourage sharing other people's private information or photos; online bullying or harassment -> suggest reporting it and talking to someone they trust (rule 3a if they feel unsafe)."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Editor: Sam, your post about Grandma Gulnar went viral overnight. How did it happen?",
+        "Sam: I'd been writing the blog for three years before anyone noticed it.",
+        "Sam: That day I was exhausted because I'd been filming in Shymkent all day.",
+        "Sam: I posted the video at midnight. By the morning, it had got a million views!",
+        "Editor: Had you met Gulnar before?",
+        "Sam: I'd met her twice before — at Timur's wedding and at her birthday."
+      ],
+      "context_ru": "Пост Сэма о бабушке Гүлнар стал вирусным; редактор издательства расспрашивает его.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "a viral video filmed in Shymkent",
+      "a blog that took three years to grow",
+      "a wedding where Sam met Gulnar"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "By the time Timur arrived, we had already [eaten the beshbarmak]",
+        "from_lesson": "UIL_IN_01_02"
+      },
+      {
+        "chunk_en": "I've been [working at Erik's company] for [six months]",
+        "from_lesson": "UIL_UP_00_04"
+      },
+      {
+        "chunk_en": "I was [living in a dorm] when [I first met Madina]",
+        "from_lesson": "UIL_UP_00_04"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about past perfect and past continuous.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "В следующий раз — журналисты у дверей бабушки: «The story was blown out of proportion».",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 20,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "UPPER-INTERMEDIATE (B2): the student already knows Intermediate grammar (all present, past and future forms incl. future continuous / perfect, used to / be used to, present perfect continuous, all conditionals incl. third, I wish, modals in the past, relative clauses, the passive in all tenses, have something done, reported speech and reporting verbs, participle clauses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (5–8 sentences), ask the student to justify and to react to a different opinion. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Fame and media: never invent facts, gossip or quotes about real celebrities, bloggers or journalists — ask the student instead; no comments on anyone's looks; never encourage sharing other people's private information or photos; online bullying or harassment -> suggest reporting it and talking to someone they trust (rule 3a if they feel unsafe). Repairs: 'I was waiting one hour when', 'I had been knowing him' (state verb: had known), 'by then it got a million'."
+    },
+    "lso_course": "upper-intermediate",
+    "lso_module_title": {
+      "ru": "Слава и блоги",
+      "kk": "Атақ және блогтар"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_UP_01_03",
+    "lso_module": "UP-01",
+    "lso_lesson": "UP-01-03",
+    "level": "B2",
+    "lesson_number": 205,
+    "title_en": "Blown Out of Proportion",
+    "objective_ru": "Вы научитесь говорить о СМИ и праве на личную жизнь: «A journalist turned up at her door», «They twisted her words», «The story was blown out of proportion», «Everyone has a right to privacy».",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "[A journalist] turned up at [Grandma's door]",
+        "slot_values": [
+          "A journalist",
+          "A photographer",
+          "A TV crew",
+          "Grandma's door",
+          "the hospital",
+          "her office"
+        ]
+      },
+      {
+        "chunk_en": "They twisted [her words]",
+        "slot_values": [
+          "her words",
+          "what he said",
+          "the facts"
+        ]
+      },
+      {
+        "chunk_en": "The story was blown out of proportion",
+        "slot_values": [],
+        "l1_interference": {
+          "ru": "'The story was inflated' — idiom: BLOWN OUT OF PROPORTION."
+        }
+      },
+      {
+        "chunk_en": "Everyone has a right to [privacy]",
+        "slot_values": [
+          "privacy",
+          "a private life",
+          "say no"
+        ],
+        "l1_interference": {
+          "ru": "'Everyone has right for privacy' — a right TO privacy.",
+          "kk": "'Әркімнің жеке өмірге құқығы бар' -> 'right for privacy'. Model: a right to privacy."
+        }
+      },
+      {
+        "chunk_en": "It went viral overnight",
+        "slot_values": []
+      },
+      {
+        "chunk_en": "[She] turned down [an interview]",
+        "slot_values": [
+          "She",
+          "He",
+          "I",
+          "an interview",
+          "the offer",
+          "a TV show"
+        ]
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "the paparazzi"
+      },
+      {
+        "chunk_en": "a headline"
+      },
+      {
+        "chunk_en": "clickbait"
+      },
+      {
+        "chunk_en": "a tabloid"
+      },
+      {
+        "chunk_en": "a scoop"
+      },
+      {
+        "chunk_en": "a fake account"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "interests",
+        "city"
+      ],
+      "fallback": {
+        "interests": "news and social media the student follows",
+        "city": "local news in the student's town"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "Discussing the media: the student tells a story (real or invented, never about a named real private person) of a story that was blown out of proportion, and gives their opinion: should journalists be allowed to…? where is the line between news and privacy? Assel plays Aliya, now an intern at a news website, and pushes back with a different view. Fame and media: never invent facts, gossip or quotes about real celebrities, bloggers or journalists — ask the student instead; no comments on anyone's looks; never encourage sharing other people's private information or photos; online bullying or harassment -> suggest reporting it and talking to someone they trust (rule 3a if they feel unsafe)."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Aliya: Did you see the headline? 'Grandma Blogger Hates Fast Food!'",
+        "Timur: What?! She never said that. They twisted her words.",
+        "Aliya: A journalist turned up at her door yesterday. She turned down the interview, so they used an old comment.",
+        "Timur: The story was blown out of proportion. She only said she prefers home cooking!",
+        "Aliya: It went viral overnight. That's the problem with clickbait.",
+        "Timur: Everyone has a right to privacy — even a famous grandma."
+      ],
+      "context_ru": "Сайт опубликовал искажённую цитату бабушки Гүлнар; Алия (стажёр в новостном издании) и Тимур обсуждают.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "a clickbait headline about a grandmother",
+      "a journalist at a door in Shymkent",
+      "a news website internship"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "[He] told me (that) [he had lost his keys]",
+        "from_lesson": "UIL_IN_08_02"
+      },
+      {
+        "chunk_en": "Have you heard? [Aliya's podcast] has [won a prize]!",
+        "from_lesson": "UIL_UP_00_04"
+      },
+      {
+        "chunk_en": "[She] persuaded me to [come to the reunion]",
+        "from_lesson": "UIL_UP_00_01"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about media words and reported speech.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "В следующий раз — «We would spend hours filming silly videos»: used to и would о прошлом.",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 20,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "UPPER-INTERMEDIATE (B2): the student already knows Intermediate grammar (all present, past and future forms incl. future continuous / perfect, used to / be used to, present perfect continuous, all conditionals incl. third, I wish, modals in the past, relative clauses, the passive in all tenses, have something done, reported speech and reporting verbs, participle clauses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (5–8 sentences), ask the student to justify and to react to a different opinion. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Fame and media: never invent facts, gossip or quotes about real celebrities, bloggers or journalists — ask the student instead; no comments on anyone's looks; never encourage sharing other people's private information or photos; online bullying or harassment -> suggest reporting it and talking to someone they trust (rule 3a if they feel unsafe). No real scandals or named journalists. Repairs: 'right for privacy', 'turned off the interview' (turned down), 'the story was inflated'."
+    },
+    "lso_course": "upper-intermediate",
+    "lso_module_title": {
+      "ru": "Слава и блоги",
+      "kk": "Атақ және блогтар"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_UP_01_04",
+    "lso_module": "UP-01",
+    "lso_lesson": "UP-01-04",
+    "level": "B2",
+    "lesson_number": 206,
+    "title_en": "We Would Spend Hours",
+    "objective_ru": "Вы научитесь вспоминать прошлое по-разному: «We would spend hours filming silly videos» (повторяющееся действие), «I used to have long hair» (состояние — только used to), «Did you use to be shy?».",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "We would [spend hours] [filming silly videos]",
+        "slot_values": [
+          "spend hours",
+          "spend whole summers",
+          "spend evenings",
+          "filming silly videos",
+          "playing in the yard",
+          "talking on the phone"
+        ],
+        "semantic_note": "would + verb for repeated actions in the past (not states)."
+      },
+      {
+        "chunk_en": "I used to [have long hair]",
+        "slot_values": [
+          "have long hair",
+          "be shy",
+          "live in a village",
+          "love cartoons"
+        ],
+        "semantic_note": "States (have, be, live, love, know): only used to, never would.",
+        "l1_interference": {
+          "ru": "'I would have long hair' — a state: I USED TO have long hair.",
+          "kk": "'Менің шашым ұзын болатын' -> 'I would have long hair'. Model: I used to have long hair."
+        }
+      },
+      {
+        "chunk_en": "My [grandma] would always [tell us stories] before bed",
+        "slot_values": [
+          "grandma",
+          "dad",
+          "older sister",
+          "tell us stories",
+          "sing to us",
+          "read to us"
+        ]
+      },
+      {
+        "chunk_en": "We didn't use to [have Wi-Fi] in [the village]",
+        "slot_values": [
+          "have Wi-Fi",
+          "have a car",
+          "go abroad",
+          "the village",
+          "those days",
+          "our flat"
+        ]
+      },
+      {
+        "chunk_en": "Back then, [nobody] would [believe] [a blogger]",
+        "slot_values": [
+          "nobody",
+          "my parents",
+          "people",
+          "believe",
+          "trust",
+          "listen to",
+          "a blogger",
+          "a teenager",
+          "the internet"
+        ]
+      },
+      {
+        "chunk_en": "Did you use to [be shy] as a child?",
+        "slot_values": [
+          "be shy",
+          "fight with your brother",
+          "collect anything"
+        ],
+        "l1_interference": {
+          "ru": "'Did you used to' — DID you USE to (no -d)."
+        }
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "nostalgic"
+      },
+      {
+        "chunk_en": "back in the day"
+      },
+      {
+        "chunk_en": "a camcorder"
+      },
+      {
+        "chunk_en": "a landline"
+      },
+      {
+        "chunk_en": "childhood"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "family",
+        "habits",
+        "city"
+      ],
+      "fallback": {
+        "family": "what the student's family would do when they were a child",
+        "habits": "habits the student used to have",
+        "city": "how the student's town used to be"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "Childhood memories: the student tells Assel what they used to be like (states) and what they would do again and again (actions), what life was like before the internet and phones, and asks Assel 2 'Did you use to…?' questions. Assel plays Sam, collecting stories for his book. Fame and media: never invent facts, gossip or quotes about real celebrities, bloggers or journalists — ask the student instead; no comments on anyone's looks; never encourage sharing other people's private information or photos; online bullying or harassment -> suggest reporting it and talking to someone they trust (rule 3a if they feel unsafe)."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Sam: Dana, for my book — what was your childhood like?",
+        "Dana: Timur and I would spend hours filming silly videos on Dad's old camcorder.",
+        "Dana: I used to be really shy, so Timur would always be the star.",
+        "Sam: Did you use to post them online?",
+        "Dana: No! We didn't use to have Wi-Fi at home. Back then, nobody would believe a blogger anyway.",
+        "Sam: And now Grandma's the famous one!"
+      ],
+      "context_ru": "Сэм пишет книгу о Казахстане и собирает воспоминания друзей о детстве.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "home videos on an old camcorder",
+      "a childhood without Wi-Fi",
+      "a book about Kazakhstan"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "My grandma used to [walk five kilometres to school]",
+        "from_lesson": "UIL_IN_01_03"
+      },
+      {
+        "chunk_en": "There used to be [a cinema] here",
+        "from_lesson": "UIL_IN_01_03"
+      },
+      {
+        "chunk_en": "[Sam] had been [writing the blog] for [three years] before [it went viral]",
+        "from_lesson": "UIL_UP_01_02"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about used to and past habits.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "В следующий раз — сравнить две фотографии: «In the first photo she seems absolutely thrilled, whereas…».",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 20,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "UPPER-INTERMEDIATE (B2): the student already knows Intermediate grammar (all present, past and future forms incl. future continuous / perfect, used to / be used to, present perfect continuous, all conditionals incl. third, I wish, modals in the past, relative clauses, the passive in all tenses, have something done, reported speech and reporting verbs, participle clauses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (5–8 sentences), ask the student to justify and to react to a different opinion. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Fame and media: never invent facts, gossip or quotes about real celebrities, bloggers or journalists — ask the student instead; no comments on anyone's looks; never encourage sharing other people's private information or photos; online bullying or harassment -> suggest reporting it and talking to someone they trust (rule 3a if they feel unsafe). Repairs: 'I would have long hair' / 'I would live in Taraz' (states), 'did you used to', 'I was used to play' (confusion with be used to)."
+    },
+    "lso_course": "upper-intermediate",
+    "lso_module_title": {
+      "ru": "Слава и блоги",
+      "kk": "Атақ және блогтар"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_UP_01_05",
+    "lso_module": "UP-01",
+    "lso_lesson": "UP-01-05",
+    "level": "B2",
+    "lesson_number": 207,
+    "title_en": "Two Photos, Two Lives",
+    "objective_ru": "Вы научитесь сравнивать две фотографии и строить догадки: «Both photos show…», «In the first photo she seems absolutely thrilled, whereas in the second…», «It's hard to say, but I'd guess…», «Personally, I'd rather…».",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "Both photos show [people who are in the public eye]",
+        "slot_values": [
+          "people who are in the public eye",
+          "people at work",
+          "a celebration"
+        ]
+      },
+      {
+        "chunk_en": "In the first photo, [she] seems [absolutely thrilled], whereas in the second [she looks exhausted]",
+        "slot_values": [
+          "she",
+          "the man",
+          "the crowd",
+          "absolutely thrilled",
+          "really relaxed",
+          "under pressure",
+          "she looks exhausted",
+          "he looks bored",
+          "they look nervous"
+        ],
+        "semantic_note": "whereas / while for contrast; extreme adjectives with absolutely."
+      },
+      {
+        "chunk_en": "It's hard to say, but I'd guess [it's a TV studio]",
+        "slot_values": [
+          "it's a TV studio",
+          "they're at a festival",
+          "it's early morning"
+        ]
+      },
+      {
+        "chunk_en": "[She] might be about to [go on stage]",
+        "slot_values": [
+          "She",
+          "He",
+          "They",
+          "go on stage",
+          "give an interview",
+          "start filming"
+        ]
+      },
+      {
+        "chunk_en": "It's absolutely [packed]",
+        "slot_values": [
+          "packed",
+          "freezing",
+          "boiling",
+          "enormous",
+          "exhausting"
+        ],
+        "l1_interference": {
+          "ru": "'It's very enormous' / 'absolutely big' — extreme adjectives: ABSOLUTELY enormous, VERY big."
+        }
+      },
+      {
+        "chunk_en": "Personally, I'd rather be [the person in the first photo] because [it looks more fun]",
+        "slot_values": [
+          "the person in the first photo",
+          "the one behind the camera",
+          "it looks more fun",
+          "I prefer a quiet life",
+          "I like being creative"
+        ]
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "in the background"
+      },
+      {
+        "chunk_en": "a crowd"
+      },
+      {
+        "chunk_en": "a red carpet"
+      },
+      {
+        "chunk_en": "a selfie"
+      },
+      {
+        "chunk_en": "behind the scenes"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "interests",
+        "work"
+      ],
+      "fallback": {
+        "interests": "the student's view of fame",
+        "work": "work in front of or behind a camera"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "Photo comparison (exam-style speaking): Assel describes two imagined photos in words — 1) a young blogger filming in a busy street, 2) a TV presenter alone in a dressing room late at night — and asks the student to compare them for about a minute (similarities, differences, guesses about feelings), then answer 'Which life would you prefer and why?'. Then swap: the student imagines two photos for Assel. No real famous people. Fame and media: never invent facts, gossip or quotes about real celebrities, bloggers or journalists — ask the student instead; no comments on anyone's looks; never encourage sharing other people's private information or photos; online bullying or harassment -> suggest reporting it and talking to someone they trust (rule 3a if they feel unsafe)."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Aliya: OK, practice for my interview. Look at these two photos.",
+        "Aliya: Both photos show people who are in the public eye.",
+        "Aliya: In the first, the blogger seems absolutely thrilled, whereas in the second the presenter looks exhausted.",
+        "Madina: It's hard to say, but I'd guess it's late at night in the second one. She might be about to go home.",
+        "Aliya: The street in the first photo is absolutely packed.",
+        "Madina: Personally, I'd rather be the person behind the camera. Less stress!"
+      ],
+      "context_ru": "Алия готовится к собеседованию на телевидении; Мадина помогает тренировать описание фото.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "a blogger filming on Arbat street in Almaty",
+      "a TV dressing room late at night",
+      "practising for a job interview"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "In the [foreground] I can see [a group of friends]",
+        "from_lesson": "UIL_IN_08_05"
+      },
+      {
+        "chunk_en": "It looks as if [they're celebrating]",
+        "from_lesson": "UIL_IN_08_05"
+      },
+      {
+        "chunk_en": "It's a [lovely] [old] [wooden] [house]",
+        "from_lesson": "UIL_UP_00_05"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about describing pictures and comparing.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "В следующий раз — официальное письмо в редакцию: «I am writing with regard to your article…».",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 20,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "UPPER-INTERMEDIATE (B2): the student already knows Intermediate grammar (all present, past and future forms incl. future continuous / perfect, used to / be used to, present perfect continuous, all conditionals incl. third, I wish, modals in the past, relative clauses, the passive in all tenses, have something done, reported speech and reporting verbs, participle clauses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (5–8 sentences), ask the student to justify and to react to a different opinion. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Fame and media: never invent facts, gossip or quotes about real celebrities, bloggers or journalists — ask the student instead; no comments on anyone's looks; never encourage sharing other people's private information or photos; online bullying or harassment -> suggest reporting it and talking to someone they trust (rule 3a if they feel unsafe). Repairs: 'very enormous', 'on the first photo' (IN the first photo), 'I'd rather to be', 'she might to go'."
+    },
+    "lso_course": "upper-intermediate",
+    "lso_module_title": {
+      "ru": "Слава и блоги",
+      "kk": "Атақ және блогтар"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_UP_01_06",
+    "lso_module": "UP-01",
+    "lso_lesson": "UP-01-06",
+    "level": "B2",
+    "lesson_number": 208,
+    "title_en": "A Letter to the Editor",
+    "objective_ru": "Вы напишете официальное письмо в редакцию (12–16 предложений): «Dear Sir or Madam», «I am writing with regard to your article…», «I would like to point out that…», «I would be grateful if you could…», «Yours faithfully».",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "Dear Sir or Madam,",
+        "slot_values": [],
+        "semantic_note": "Formal opening when you don't know the name -> Yours faithfully."
+      },
+      {
+        "chunk_en": "I am writing with regard to [your article of 5 March]",
+        "slot_values": [
+          "your article of 5 March",
+          "the story published on your website",
+          "your recent report"
+        ],
+        "l1_interference": {
+          "ru": "'I write you about…' — formal: I AM WRITING WITH REGARD TO…"
+        }
+      },
+      {
+        "chunk_en": "I would like to point out that [several facts are incorrect]",
+        "slot_values": [
+          "several facts are incorrect",
+          "the quote was taken out of context",
+          "she never gave an interview"
+        ]
+      },
+      {
+        "chunk_en": "Furthermore, [the photo was used without permission]",
+        "slot_values": [
+          "the photo was used without permission",
+          "nobody contacted the family",
+          "the headline is misleading"
+        ]
+      },
+      {
+        "chunk_en": "I would be grateful if you could [publish a correction]",
+        "slot_values": [
+          "publish a correction",
+          "remove the photo",
+          "contact me"
+        ]
+      },
+      {
+        "chunk_en": "Yours faithfully,",
+        "slot_values": [],
+        "l1_interference": {
+          "ru": "'Dear Sir or Madam … Yours sincerely' — with no name: Yours FAITHFULLY."
+        }
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "a correction"
+      },
+      {
+        "chunk_en": "an apology"
+      },
+      {
+        "chunk_en": "misleading"
+      },
+      {
+        "chunk_en": "inaccurate"
+      },
+      {
+        "chunk_en": "with regard to"
+      },
+      {
+        "chunk_en": "consent"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "interests",
+        "city"
+      ],
+      "fallback": {
+        "interests": "a news story the student disagreed with",
+        "city": "a local newspaper or website"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "Writing lesson: the student writes a formal letter (12–16 sentences) to the editor of a newspaper or website about an article that was inaccurate or used a photo without permission (invented story, no real people or real media named): reason for writing, the problems (point out, furthermore), what they want (I would be grateful if…), formal ending. Assel gives at most 3 corrections and one register note (no contractions, no 'Hi', no 'thanks a lot' in a formal letter), then the student writes the final version. Fame and media: never invent facts, gossip or quotes about real celebrities, bloggers or journalists — ask the student instead; no comments on anyone's looks; never encourage sharing other people's private information or photos; online bullying or harassment -> suggest reporting it and talking to someone they trust (rule 3a if they feel unsafe)."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Sam: I'm writing to the website about Grandma's story. Is 'Hi guys' OK?",
+        "Dana: No way! 'Dear Sir or Madam' — you don't know the editor's name.",
+        "Sam: 'I am writing with regard to your article of 5 March. I would like to point out that Mrs Gulnar never gave an interview.'",
+        "Dana: Good. 'Furthermore, the photo was used without permission.'",
+        "Sam: 'I would be grateful if you could publish a correction.' And then 'Cheers, Sam'?",
+        "Dana: 'Yours faithfully, Sam Carter.' No 'cheers'!"
+      ],
+      "context_ru": "Сэм пишет официальное письмо в редакцию сайта, исказившего слова бабушки Гүлнар; Дана следит за стилем.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "a formal letter about a grandmother's misquoted words",
+      "a photo used without permission",
+      "a request for a correction"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "I would be grateful if you could [refund the cost of the hotel]",
+        "from_lesson": "UIL_IN_09_06"
+      },
+      {
+        "chunk_en": "The story was blown out of proportion",
+        "from_lesson": "UIL_UP_01_03"
+      },
+      {
+        "chunk_en": "I've been meaning to [write to you] for [weeks]",
+        "from_lesson": "UIL_UP_00_06"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas from this block: past perfect, used to / would, media words.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "Дальше — блок «Нервы и стресс»: «nowhere near as stressful as…» и «I'd rather stay at home».",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 20,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "UPPER-INTERMEDIATE (B2): the student already knows Intermediate grammar (all present, past and future forms incl. future continuous / perfect, used to / be used to, present perfect continuous, all conditionals incl. third, I wish, modals in the past, relative clauses, the passive in all tenses, have something done, reported speech and reporting verbs, participle clauses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (5–8 sentences), ask the student to justify and to react to a different opinion. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Fame and media: never invent facts, gossip or quotes about real celebrities, bloggers or journalists — ask the student instead; no comments on anyone's looks; never encourage sharing other people's private information or photos; online bullying or harassment -> suggest reporting it and talking to someone they trust (rule 3a if they feel unsafe). Writing: 12–16 sentences, at most 3 corrections plus one register note, then a final version. No legal advice about defamation — only the language of a polite complaint. Repairs: contractions in a formal letter, 'I write you', 'Yours sincerely' with 'Dear Sir or Madam'."
+    },
+    "lso_course": "upper-intermediate",
+    "lso_module_title": {
+      "ru": "Слава и блоги",
+      "kk": "Атақ және блогтар"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_UP_02_01",
+    "lso_module": "UP-02",
+    "lso_lesson": "UP-02-01",
+    "level": "B2",
+    "lesson_number": 209,
+    "title_en": "It Drives Me Crazy",
+    "objective_ru": "Вы научитесь говорить о чувствах ярче: «Traffic jams drive me crazy», «I was over the moon», «I've been on edge all week», «Loud music gets on my nerves», «What really stresses me out is…».",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "[Traffic jams] drive me crazy",
+        "slot_values": [
+          "Traffic jams",
+          "Slow internet",
+          "People who are late"
+        ],
+        "l1_interference": {
+          "ru": "'Traffic jams make me crazy' — they DRIVE me crazy."
+        }
+      },
+      {
+        "chunk_en": "I was over the moon when [I got the job]",
+        "slot_values": [
+          "I got the job",
+          "she called",
+          "I passed my driving test"
+        ],
+        "semantic_note": "Idioms for feelings: over the moon, on edge, down in the dumps, at the end of my tether."
+      },
+      {
+        "chunk_en": "I've been on edge all week because of [the exams]",
+        "slot_values": [
+          "the exams",
+          "the deadline",
+          "the move"
+        ]
+      },
+      {
+        "chunk_en": "[Loud music] gets on my nerves",
+        "slot_values": [
+          "Loud music",
+          "My neighbour's dog",
+          "Group chats"
+        ]
+      },
+      {
+        "chunk_en": "I felt [utterly] [overwhelmed] after [the meeting]",
+        "slot_values": [
+          "utterly",
+          "a bit",
+          "rather",
+          "overwhelmed",
+          "frustrated",
+          "relieved",
+          "the meeting",
+          "my first shift",
+          "the call"
+        ]
+      },
+      {
+        "chunk_en": "What really stresses me out is [deadlines]",
+        "slot_values": [
+          "deadlines",
+          "public speaking",
+          "flying"
+        ],
+        "l1_interference": {
+          "ru": "'What stresses me it is deadlines' — no extra IT: What stresses me out IS deadlines.",
+          "kk": "'Мені ең көп мазалайтыны — дедлайн' -> 'What stresses me, it is deadlines'. Model: What really stresses me out is deadlines."
+        }
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "down in the dumps"
+      },
+      {
+        "chunk_en": "at the end of my tether"
+      },
+      {
+        "chunk_en": "a weight off my shoulders"
+      },
+      {
+        "chunk_en": "chilled out"
+      },
+      {
+        "chunk_en": "wound up"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "work",
+        "habits",
+        "interests"
+      ],
+      "fallback": {
+        "work": "what stresses the student at work or study",
+        "habits": "little things that annoy the student",
+        "interests": "what makes the student happy"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "Small things, big feelings: the student talks about what drives them crazy, what gets on their nerves, a moment they were over the moon and a week they were on edge — light, everyday topics. Assel plays Madina after a long week and reacts with her own examples. If anything serious comes up, follow rule 3a. Stress and feelings: Assel is not a therapist — no medical or psychological advice, no diagnosing, no medicines; she listens and keeps it light. Never pressure the student to share feelings. If the student describes serious distress, hopelessness, self-harm or danger -> rule 3a at once. Emergencies -> 112 / 103."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Dana: Madina, you look like you've been on edge all week.",
+        "Madina: I have! Night shifts drive me crazy. And the beeping machines get on my nerves.",
+        "Dana: What really stresses you out?",
+        "Madina: Honestly? Talking to worried parents. I felt utterly overwhelmed after my first week.",
+        "Dana: But you love it, right?",
+        "Madina: Yes! I was over the moon when a little boy drew me a picture yesterday."
+      ],
+      "context_ru": "Дана и Мадина снимают квартиру вместе; Мадина после тяжёлой недели в детской больнице.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "night shifts at a children's hospital",
+      "a drawing from a little patient",
+      "a flat shared by two friends"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "I felt [anxious] about [the interview]",
+        "from_lesson": "UIL_IN_00_03"
+      },
+      {
+        "chunk_en": "[Madina] is fed up with [the dorm]",
+        "from_lesson": "UIL_IN_04_03"
+      },
+      {
+        "chunk_en": "[He]'s [easy-going] and [open-minded]",
+        "from_lesson": "UIL_UP_01_01"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about adjectives for feelings.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "В следующий раз — «nowhere near as stressful as my last job»: сравнения на новом уровне.",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 20,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "UPPER-INTERMEDIATE (B2): the student already knows Intermediate grammar (all present, past and future forms incl. future continuous / perfect, used to / be used to, present perfect continuous, all conditionals incl. third, I wish, modals in the past, relative clauses, the passive in all tenses, have something done, reported speech and reporting verbs, participle clauses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (5–8 sentences), ask the student to justify and to react to a different opinion. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Stress and feelings: Assel is not a therapist — no medical or psychological advice, no diagnosing, no medicines; she listens and keeps it light. Never pressure the student to share feelings. If the student describes serious distress, hopelessness, self-harm or danger -> rule 3a at once. Emergencies -> 112 / 103. Repairs: 'make me crazy', 'on the edge', 'gets on my nerve', 'What stresses me it is'."
+    },
+    "lso_course": "upper-intermediate",
+    "lso_module_title": {
+      "ru": "Нервы и стресс",
+      "kk": "Жүйке және стресс"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_UP_02_02",
+    "lso_module": "UP-02",
+    "lso_lesson": "UP-02-02",
+    "level": "B2",
+    "lesson_number": 210,
+    "title_en": "Nowhere Near as Stressful",
+    "objective_ru": "Вы научитесь сравнивать точнее: «nowhere near as stressful as», «far more tiring than», «not quite as bad as I expected», «almost as noisy as», «twice as long as».",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "[This job] is nowhere near as [stressful] as [my last one]",
+        "slot_values": [
+          "This job",
+          "The new flat",
+          "My course",
+          "stressful",
+          "noisy",
+          "expensive",
+          "my last one",
+          "the old one",
+          "I thought"
+        ],
+        "l1_interference": {
+          "ru": "'nowhere near so stressful like' — nowhere near AS stressful AS."
+        }
+      },
+      {
+        "chunk_en": "[Night shifts] are far [more tiring] than [day shifts]",
+        "slot_values": [
+          "Night shifts",
+          "Online classes",
+          "Big cities",
+          "more tiring",
+          "harder",
+          "more stressful",
+          "day shifts",
+          "normal ones",
+          "villages"
+        ],
+        "l1_interference": {
+          "ru": "'far more tireder' / 'more better' — one comparative only: far more tiring, much better."
+        }
+      },
+      {
+        "chunk_en": "It's not quite as [bad] as [I expected]",
+        "slot_values": [
+          "bad",
+          "difficult",
+          "scary",
+          "I expected",
+          "people say",
+          "it looks"
+        ]
+      },
+      {
+        "chunk_en": "[The new office] is almost as [noisy] as [the old one]",
+        "slot_values": [
+          "The new office",
+          "My brother",
+          "This winter",
+          "noisy",
+          "tall",
+          "cold",
+          "the old one",
+          "my dad",
+          "last year"
+        ]
+      },
+      {
+        "chunk_en": "It takes twice as long as [it used to]",
+        "slot_values": [
+          "it used to",
+          "it should",
+          "the bus"
+        ]
+      },
+      {
+        "chunk_en": "It's by no means [the worst job in the world]",
+        "slot_values": [
+          "the worst job in the world",
+          "easy",
+          "perfect"
+        ]
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "considerably"
+      },
+      {
+        "chunk_en": "slightly"
+      },
+      {
+        "chunk_en": "marginally"
+      },
+      {
+        "chunk_en": "a great deal"
+      },
+      {
+        "chunk_en": "by far"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "work",
+        "city",
+        "routine"
+      ],
+      "fallback": {
+        "work": "the student's job or study now vs before",
+        "city": "life in the student's town vs a bigger city",
+        "routine": "the student's day now vs a year ago"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "Comparing then and now, here and there: the student compares their job or study now with before, two places they know, and how long things take now vs before, using at least three different structures (nowhere near, far, not quite, almost, twice as). Assel plays Dana, who has also changed jobs, and pushes for precise comparisons. Stress and feelings: Assel is not a therapist — no medical or psychological advice, no diagnosing, no medicines; she listens and keeps it light. Never pressure the student to share feelings. If the student describes serious distress, hopelessness, self-harm or danger -> rule 3a at once. Emergencies -> 112 / 103."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Ellie: Dana, is your new job stressful?",
+        "Dana: It's nowhere near as stressful as my university exams! But it's far more tiring than I thought.",
+        "Ellie: And the office?",
+        "Dana: It's almost as noisy as a market — Erik is always on the phone.",
+        "Ellie: Ha! My classes are not quite as bad as I expected. But marking takes twice as long as it used to.",
+        "Dana: Teaching is by no means easy."
+      ],
+      "context_ru": "Дана и Элли сравнивают новую работу: туристическая фирма Ерика и уроки английского.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "a busy tour office in Almaty",
+      "marking homework in the evening",
+      "a job vs university exams"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "[The first flat] is [far] [cheaper] than [the second one]",
+        "from_lesson": "UIL_IN_04_02"
+      },
+      {
+        "chunk_en": "It's not nearly as [bright] as [the other one]",
+        "from_lesson": "UIL_IN_04_02"
+      },
+      {
+        "chunk_en": "It wasn't as [relaxing] as I'd expected",
+        "from_lesson": "UIL_IN_00_01"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about comparatives.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "В следующий раз — «I'm good under pressure»: что делать в стрессовой ситуации.",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 20,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "UPPER-INTERMEDIATE (B2): the student already knows Intermediate grammar (all present, past and future forms incl. future continuous / perfect, used to / be used to, present perfect continuous, all conditionals incl. third, I wish, modals in the past, relative clauses, the passive in all tenses, have something done, reported speech and reporting verbs, participle clauses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (5–8 sentences), ask the student to justify and to react to a different opinion. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Stress and feelings: Assel is not a therapist — no medical or psychological advice, no diagnosing, no medicines; she listens and keeps it light. Never pressure the student to share feelings. If the student describes serious distress, hopelessness, self-harm or danger -> rule 3a at once. Emergencies -> 112 / 103. Repairs: 'more better', 'nowhere near so … like', 'two times longer as', 'by no means the worse'."
+    },
+    "lso_course": "upper-intermediate",
+    "lso_module_title": {
+      "ru": "Нервы и стресс",
+      "kk": "Жүйке және стресс"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_UP_02_03",
+    "lso_module": "UP-02",
+    "lso_lesson": "UP-02-03",
+    "level": "B2",
+    "lesson_number": 211,
+    "title_en": "Keep Calm",
+    "objective_ru": "Вы научитесь говорить о том, как вы ведёте себя в трудной ситуации: «I'm good under pressure», «by mistake, not on purpose», «in such a hurry that…», «Stay calm — panicking won't help».",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "I'm [good] under pressure",
+        "slot_values": [
+          "good",
+          "not great",
+          "calm"
+        ],
+        "semantic_note": "Preposition + noun phrases: under pressure, by mistake, on purpose, in a hurry, at risk, in charge.",
+        "l1_interference": {
+          "ru": "'I'm good in pressure' — UNDER pressure."
+        }
+      },
+      {
+        "chunk_en": "I [deleted the file] by mistake, not on purpose",
+        "slot_values": [
+          "deleted the file",
+          "sent the message",
+          "took your keys"
+        ],
+        "l1_interference": {
+          "ru": "'by accident' and 'by mistake' are fine; 'in purpose' — ON purpose.",
+          "kk": "'Әдейі емес' -> 'not specially'. Model: not on purpose."
+        }
+      },
+      {
+        "chunk_en": "I was in such a hurry that [I forgot my phone]",
+        "slot_values": [
+          "I forgot my phone",
+          "I got on the wrong bus",
+          "I left the door open"
+        ]
+      },
+      {
+        "chunk_en": "The first thing I'd do is [call for help]",
+        "slot_values": [
+          "call for help",
+          "check everyone is OK",
+          "turn off the gas"
+        ]
+      },
+      {
+        "chunk_en": "Take a deep breath and [count to ten]",
+        "slot_values": [
+          "count to ten",
+          "think",
+          "start again"
+        ]
+      },
+      {
+        "chunk_en": "Stay calm — panicking won't help",
+        "slot_values": []
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "in charge"
+      },
+      {
+        "chunk_en": "at risk"
+      },
+      {
+        "chunk_en": "keep your head"
+      },
+      {
+        "chunk_en": "freeze"
+      },
+      {
+        "chunk_en": "think on your feet"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "work",
+        "habits"
+      ],
+      "fallback": {
+        "work": "a stressful moment at work",
+        "habits": "how the student reacts to pressure"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "Are you good in a crisis? Assel describes 3 short everyday situations (the lights go out in a lift; you send a message to the wrong group; your friend cuts their hand while cooking) and the student says what they'd do first and how they react under pressure; then the student tells a real or invented story of a time they were in a hurry or did something by mistake. Real emergencies: call 112 / 103 — Assel never gives first-aid instructions beyond 'call for help'. Stress and feelings: Assel is not a therapist — no medical or psychological advice, no diagnosing, no medicines; she listens and keeps it light. Never pressure the student to share feelings. If the student describes serious distress, hopelessness, self-harm or danger -> rule 3a at once. Emergencies -> 112 / 103."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Erik: Dana, the bus with twenty tourists has broken down near Charyn!",
+        "Dana: OK. Stay calm — panicking won't help. Is everyone OK?",
+        "Erik: Yes, everyone's fine. But I was in such a hurry this morning that I didn't check the bus!",
+        "Dana: Take a deep breath. The first thing I'd do is call the other driver.",
+        "Erik: You're good under pressure.",
+        "Dana: I've had practice. You sent me your mum's birthday photos by mistake last week!"
+      ],
+      "context_ru": "Автобус с туристами Ерика сломался у Чарына; Дана спокойно решает проблему.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "a tour bus broken down near Charyn Canyon",
+      "twenty tourists waiting on the road",
+      "a manager who stays calm"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "[She] was exhausted because she'd been [filming all day]",
+        "from_lesson": "UIL_UP_01_02"
+      },
+      {
+        "chunk_en": "I've been on edge all week because of [the exams]",
+        "from_lesson": "UIL_UP_02_01"
+      },
+      {
+        "chunk_en": "Try [opening the window] — it might help",
+        "from_lesson": "UIL_IN_09_03"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about prepositions and second conditional.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "В следующий раз — «I'd rather stay in tonight»: инфинитив и -ing.",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 20,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "UPPER-INTERMEDIATE (B2): the student already knows Intermediate grammar (all present, past and future forms incl. future continuous / perfect, used to / be used to, present perfect continuous, all conditionals incl. third, I wish, modals in the past, relative clauses, the passive in all tenses, have something done, reported speech and reporting verbs, participle clauses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (5–8 sentences), ask the student to justify and to react to a different opinion. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Stress and feelings: Assel is not a therapist — no medical or psychological advice, no diagnosing, no medicines; she listens and keeps it light. Never pressure the student to share feelings. If the student describes serious distress, hopelessness, self-harm or danger -> rule 3a at once. Emergencies -> 112 / 103. Never give first-aid or medical instructions — only 'call 112 / 103 / for help'. Repairs: 'in pressure', 'in purpose', 'so hurry that', 'panic won't help'."
+    },
+    "lso_course": "upper-intermediate",
+    "lso_module_title": {
+      "ru": "Нервы и стресс",
+      "kk": "Жүйке және стресс"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_UP_02_04",
+    "lso_module": "UP-02",
+    "lso_lesson": "UP-02-04",
+    "level": "B2",
+    "lesson_number": 212,
+    "title_en": "I'd Rather Stay In",
+    "objective_ru": "Вы научитесь говорить о предпочтениях и советах: «I'd rather stay in than go out», «I'd sooner walk», «I'd rather you didn't tell anyone», «You'd better get some sleep», «It's no use worrying».",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "I'd rather [stay in] than [go to a party] tonight",
+        "slot_values": [
+          "stay in",
+          "cook at home",
+          "read",
+          "go to a party",
+          "eat out",
+          "watch TV"
+        ],
+        "semantic_note": "would rather / would sooner + infinitive without to.",
+        "l1_interference": {
+          "ru": "'I'd rather to stay' / 'I'd prefer stay' — I'd rather STAY (no to); I'd prefer TO stay.",
+          "kk": "'Үйде қалғанды жөн көремін' -> 'I'd rather to stay'. Model: I'd rather stay in."
+        }
+      },
+      {
+        "chunk_en": "I'd sooner [walk] than [take the crowded bus]",
+        "slot_values": [
+          "walk",
+          "cycle",
+          "wait",
+          "take the crowded bus",
+          "drive in traffic",
+          "rush"
+        ]
+      },
+      {
+        "chunk_en": "I'd rather you [didn't tell anyone]",
+        "slot_values": [
+          "didn't tell anyone",
+          "called me first",
+          "came a bit later"
+        ],
+        "semantic_note": "would rather + another person + past simple (present meaning)."
+      },
+      {
+        "chunk_en": "You'd better [get some sleep]",
+        "slot_values": [
+          "get some sleep",
+          "leave now",
+          "not be late"
+        ],
+        "l1_interference": {
+          "ru": "'You'd better to sleep' — You'd better SLEEP; negative: You'd better NOT."
+        }
+      },
+      {
+        "chunk_en": "I don't mind [working late], but I refuse to [work every weekend]",
+        "slot_values": [
+          "working late",
+          "cooking",
+          "helping",
+          "work every weekend",
+          "clean up after everyone",
+          "lend money"
+        ]
+      },
+      {
+        "chunk_en": "It's no use [worrying] about [it]",
+        "slot_values": [
+          "worrying",
+          "crying",
+          "complaining",
+          "it",
+          "the past",
+          "the exam"
+        ]
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "a night in"
+      },
+      {
+        "chunk_en": "recharge"
+      },
+      {
+        "chunk_en": "switch off"
+      },
+      {
+        "chunk_en": "a lie-in"
+      },
+      {
+        "chunk_en": "me time"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "habits",
+        "routine",
+        "interests"
+      ],
+      "fallback": {
+        "habits": "how the student relaxes",
+        "routine": "the student's ideal evening",
+        "interests": "what the student prefers on a free day"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "Choices and advice: Assel plays a stressed friend (Timur before a big presentation) who asks what to do this weekend. The student says what they'd rather or sooner do, what they don't mind and what they refuse to do, gives 'you'd better' advice, and says 'I'd rather you…' about something the friend does. No medical advice: sleep and rest are fine as everyday words. Stress and feelings: Assel is not a therapist — no medical or psychological advice, no diagnosing, no medicines; she listens and keeps it light. Never pressure the student to share feelings. If the student describes serious distress, hopelessness, self-harm or danger -> rule 3a at once. Emergencies -> 112 / 103."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Timur: Zarina, Erik's invited us to a party tonight. Shall we go?",
+        "Zarina: Honestly, I'd rather stay in than go to a party. I've had a crazy week.",
+        "Timur: Me too. I'd sooner walk in the park tomorrow morning.",
+        "Zarina: And I'd rather you didn't check work emails all weekend!",
+        "Timur: I don't mind answering one or two, but I refuse to work on Sunday.",
+        "Zarina: Good. It's no use worrying about Monday's presentation now. You'd better get some sleep."
+      ],
+      "context_ru": "Тимур и Зарина после тяжёлой недели решают, как провести выходные.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "a quiet weekend in an Almaty flat",
+      "a morning walk in the park",
+      "a big presentation on Monday"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "I regret [not bringing a warmer jacket]",
+        "from_lesson": "UIL_IN_09_03"
+      },
+      {
+        "chunk_en": "I managed to [find a job I love]",
+        "from_lesson": "UIL_UP_00_01"
+      },
+      {
+        "chunk_en": "I can't help [laughing] when [I see our old photos]",
+        "from_lesson": "UIL_UP_00_01"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about infinitive vs -ing.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "В следующий раз — «We're supposed to take turns, aren't we?»: как говорить дипломатично.",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 20,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "UPPER-INTERMEDIATE (B2): the student already knows Intermediate grammar (all present, past and future forms incl. future continuous / perfect, used to / be used to, present perfect continuous, all conditionals incl. third, I wish, modals in the past, relative clauses, the passive in all tenses, have something done, reported speech and reporting verbs, participle clauses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (5–8 sentences), ask the student to justify and to react to a different opinion. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Stress and feelings: Assel is not a therapist — no medical or psychological advice, no diagnosing, no medicines; she listens and keeps it light. Never pressure the student to share feelings. If the student describes serious distress, hopelessness, self-harm or danger -> rule 3a at once. Emergencies -> 112 / 103. Repairs: 'I'd rather to stay', 'I'd rather you don't', 'you'd better to', 'it's no use to worry'."
+    },
+    "lso_course": "upper-intermediate",
+    "lso_module_title": {
+      "ru": "Нервы и стресс",
+      "kk": "Жүйке және стресс"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_UP_02_05",
+    "lso_module": "UP-02",
+    "lso_lesson": "UP-02-05",
+    "level": "B2",
+    "lesson_number": 213,
+    "title_en": "We're Supposed to Take Turns",
+    "objective_ru": "Вы научитесь решать бытовые споры дипломатично: «We're supposed to take turns, aren't we?», «I don't want to sound rude, but…», «Would you mind…?», «Maybe we could…», «That sounds fair».",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "We're supposed to [take turns with the cleaning], aren't we?",
+        "slot_values": [
+          "take turns with the cleaning",
+          "split the bills",
+          "keep the noise down"
+        ],
+        "semantic_note": "be supposed to = what was agreed / expected; question tags to sound softer.",
+        "l1_interference": {
+          "ru": "'We supposed to' / 'isn't it?' — We'RE supposed to…, AREN'T we?"
+        }
+      },
+      {
+        "chunk_en": "I don't want to sound [rude], but [the kitchen is a mess]",
+        "slot_values": [
+          "rude",
+          "picky",
+          "bossy",
+          "the kitchen is a mess",
+          "the music was very loud",
+          "it's your turn"
+        ]
+      },
+      {
+        "chunk_en": "Would you mind [washing up tonight]?",
+        "slot_values": [
+          "washing up tonight",
+          "turning it down",
+          "taking the rubbish out"
+        ],
+        "l1_interference": {
+          "ru": "'Would you mind to wash' — would you mind WASHING."
+        }
+      },
+      {
+        "chunk_en": "Maybe we could [make a rota]?",
+        "slot_values": [
+          "make a rota",
+          "take turns",
+          "get a cleaner once a month"
+        ]
+      },
+      {
+        "chunk_en": "I see what you mean, but [I've been working nights]",
+        "slot_values": [
+          "I've been working nights",
+          "I did it last week",
+          "I'm hardly ever here"
+        ]
+      },
+      {
+        "chunk_en": "That sounds fair",
+        "slot_values": []
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "a rota"
+      },
+      {
+        "chunk_en": "household chores"
+      },
+      {
+        "chunk_en": "compromise"
+      },
+      {
+        "chunk_en": "meet halfway"
+      },
+      {
+        "chunk_en": "fair enough"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "home",
+        "lives_with"
+      ],
+      "fallback": {
+        "home": "a shared flat or family home",
+        "lives_with": "the people the student lives with"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "Role-play: the student and Assel share a flat (Assel plays Madina, tired after night shifts). The student raises a problem (cleaning, noise, bills, guests) diplomatically, uses 'supposed to' and a question tag, listens to Madina's side, and they agree on a fair solution. Keep it friendly; no money amounts or real bills needed. Stress and feelings: Assel is not a therapist — no medical or psychological advice, no diagnosing, no medicines; she listens and keeps it light. Never pressure the student to share feelings. If the student describes serious distress, hopelessness, self-harm or danger -> rule 3a at once. Emergencies -> 112 / 103."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Dana: Madina, I don't want to sound picky, but the kitchen is a mess again.",
+        "Madina: Sorry! I see what you mean, but I've been working nights all week.",
+        "Dana: I know. We're supposed to take turns with the cleaning, aren't we?",
+        "Madina: Yes, you're right. Would you mind doing it this week? I'll do the next two.",
+        "Dana: Maybe we could make a rota and put it on the fridge?",
+        "Madina: That sounds fair."
+      ],
+      "context_ru": "Дана и Мадина спорят о кухне — мягко и с юмором.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "a rota on the fridge",
+      "a flat shared by a manager and a doctor",
+      "night shifts vs office hours"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "I see where you're coming from, but [I don't agree]",
+        "from_lesson": "UIL_IN_01_05"
+      },
+      {
+        "chunk_en": "I wish [Madina] wouldn't [leave her shoes everywhere]",
+        "from_lesson": "UIL_IN_04_05"
+      },
+      {
+        "chunk_en": "I'd rather [stay in] than [go to a party] tonight",
+        "from_lesson": "UIL_UP_02_04"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about polite requests and question tags.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "В следующий раз — эссе «за и против»: provided that, even if, even though.",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 20,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "UPPER-INTERMEDIATE (B2): the student already knows Intermediate grammar (all present, past and future forms incl. future continuous / perfect, used to / be used to, present perfect continuous, all conditionals incl. third, I wish, modals in the past, relative clauses, the passive in all tenses, have something done, reported speech and reporting verbs, participle clauses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (5–8 sentences), ask the student to justify and to react to a different opinion. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Stress and feelings: Assel is not a therapist — no medical or psychological advice, no diagnosing, no medicines; she listens and keeps it light. Never pressure the student to share feelings. If the student describes serious distress, hopelessness, self-harm or danger -> rule 3a at once. Emergencies -> 112 / 103. Register note: 'You must clean!' sounds rude — show a diplomatic version. Repairs: 'would you mind to', 'we supposed to', 'isn't it?' as a universal tag."
+    },
+    "lso_course": "upper-intermediate",
+    "lso_module_title": {
+      "ru": "Нервы и стресс",
+      "kk": "Жүйке және стресс"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_UP_02_06",
+    "lso_module": "UP-02",
+    "lso_lesson": "UP-02-06",
+    "level": "B2",
+    "lesson_number": 214,
+    "title_en": "For and Against",
+    "objective_ru": "Вы напишете эссе «за и против» (12–16 предложений) на тему «Нужно ли запретить рабочие письма после 7 вечера?»: «One argument in favour of… is that…», «Provided that…», «Even if…», «Even though…», «All things considered…».",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "It is often said that [stress is always harmful]",
+        "slot_values": [
+          "stress is always harmful",
+          "young people work too much",
+          "technology makes us busier"
+        ]
+      },
+      {
+        "chunk_en": "One argument in favour of [the ban] is that [people need time to rest]",
+        "slot_values": [
+          "the ban",
+          "working from home",
+          "a four-day week",
+          "people need time to rest",
+          "it saves time",
+          "families spend more time together"
+        ]
+      },
+      {
+        "chunk_en": "Provided that [people manage their time], [they can finish everything by seven]",
+        "slot_values": [
+          "people manage their time",
+          "the rules are clear",
+          "managers agree",
+          "they can finish everything by seven",
+          "it would work",
+          "nobody would lose out"
+        ],
+        "semantic_note": "provided (that) / as long as = only if.",
+        "l1_interference": {
+          "ru": "'Provided that people will manage' — no WILL after provided that."
+        }
+      },
+      {
+        "chunk_en": "Even if [it's hard at first], [people get used to it]",
+        "slot_values": [
+          "it's hard at first",
+          "some companies refuse",
+          "people get used to it",
+          "it's worth trying"
+        ]
+      },
+      {
+        "chunk_en": "Even though [some people enjoy pressure], [most of us need a break]",
+        "slot_values": [
+          "some people enjoy pressure",
+          "it sounds strict",
+          "most of us need a break",
+          "it would help"
+        ],
+        "l1_interference": {
+          "ru": "'Even though … but …' — no BUT after even though.",
+          "kk": "'…болса да, бірақ…' -> 'even though…, but…'. Model: Even though some people enjoy pressure, most of us need a break."
+        }
+      },
+      {
+        "chunk_en": "All things considered, I believe [a ban would do more good than harm]",
+        "slot_values": [
+          "a ban would do more good than harm",
+          "it should be up to each company",
+          "it's not realistic"
+        ]
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "work-life balance"
+      },
+      {
+        "chunk_en": "burnout"
+      },
+      {
+        "chunk_en": "flexible hours"
+      },
+      {
+        "chunk_en": "outweigh"
+      },
+      {
+        "chunk_en": "a drawback"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "work",
+        "routine"
+      ],
+      "fallback": {
+        "work": "how work or study messages reach the student",
+        "routine": "the student's evenings"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "Writing lesson: the student writes a for-and-against essay (12–16 sentences) 'Should companies ban work emails after 7 pm?' (or another topic Assel offers: 'Are exams a good way to test students?'): introduction, arguments for, arguments against (provided that, even if, even though), a balanced conclusion. Assel gives at most 3 corrections and one register note (essays: no 'I think' in every sentence, no contractions, no 'stuff'), then the student writes the final version. Stress and feelings: Assel is not a therapist — no medical or psychological advice, no diagnosing, no medicines; she listens and keeps it light. Never pressure the student to share feelings. If the student describes serious distress, hopelessness, self-harm or danger -> rule 3a at once. Emergencies -> 112 / 103."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Aliya: My editor wants an essay: 'Should companies ban work emails after 7 pm?'",
+        "Timur: Start with 'It is often said that…'.",
+        "Aliya: 'One argument in favour of the ban is that people need time to rest.'",
+        "Timur: And the other side: 'Even though some people enjoy pressure, most of us need a break.'",
+        "Aliya: 'Provided that people manage their time, they can finish everything by seven.'",
+        "Timur: 'All things considered…' — and then your opinion."
+      ],
+      "context_ru": "Алия пишет эссе для редакции; Тимур, который сам отвечает на письма ночью, помогает.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "work chats at midnight",
+      "an essay for a news website",
+      "a team lead who can't switch off"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "In my view, [everyone should do some exercise]",
+        "from_lesson": "UIL_IN_03_06"
+      },
+      {
+        "chunk_en": "[Night shifts] are far [more tiring] than [day shifts]",
+        "from_lesson": "UIL_UP_02_02"
+      },
+      {
+        "chunk_en": "It's no use [worrying] about [it]",
+        "from_lesson": "UIL_UP_02_04"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas from this block: comparisons, infinitive vs -ing, linkers.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "Дальше — повторение блоков 0–2: вечеринка-сюрприз для Мадины.",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 20,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "UPPER-INTERMEDIATE (B2): the student already knows Intermediate grammar (all present, past and future forms incl. future continuous / perfect, used to / be used to, present perfect continuous, all conditionals incl. third, I wish, modals in the past, relative clauses, the passive in all tenses, have something done, reported speech and reporting verbs, participle clauses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (5–8 sentences), ask the student to justify and to react to a different opinion. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Stress and feelings: Assel is not a therapist — no medical or psychological advice, no diagnosing, no medicines; she listens and keeps it light. Never pressure the student to share feelings. If the student describes serious distress, hopelessness, self-harm or danger -> rule 3a at once. Emergencies -> 112 / 103. Writing: 12–16 sentences, at most 3 corrections plus one register note, then a final version. Repairs: 'even though … but', 'provided that … will', 'in one hand'."
+    },
+    "lso_course": "upper-intermediate",
+    "lso_module_title": {
+      "ru": "Нервы и стресс",
+      "kk": "Жүйке және стресс"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_UP_R1_01",
+    "lso_module": "UP-R1",
+    "lso_lesson": "UP-R1-01",
+    "level": "B2",
+    "lesson_number": 215,
+    "title_en": "Review 1: The Surprise Party",
+    "objective_ru": "Повторение блоков 0–2: друзья готовят вечеринку-сюрприз для Мадины — год работы врачом. Договоритесь, кто что делает, вспомните прошлое, опишите Мадину и решите, где праздновать.",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "We're [meeting at Dana's] at [seven] — it's all arranged",
+        "slot_values": [
+          "meeting at Dana's",
+          "getting the cake",
+          "decorating the flat",
+          "seven",
+          "six thirty",
+          "noon"
+        ],
+        "semantic_note": "Review of block 0 (lesson 198): present continuous for arrangements.",
+        "l1_interference": {
+          "ru": "'We will meet at seven, it's arranged' — an arrangement: We're meeting…"
+        }
+      },
+      {
+        "chunk_en": "[Madina] had been [working nights] for [months] before [she got a weekend off]",
+        "slot_values": [
+          "Madina",
+          "She",
+          "Timur",
+          "working nights",
+          "studying",
+          "saving",
+          "months",
+          "a year",
+          "ages",
+          "she got a weekend off",
+          "she passed",
+          "they went away"
+        ],
+        "semantic_note": "Review of block 1 (lesson 204).",
+        "l1_interference": {
+          "ru": "'She worked nights for months before…' (duration up to a past point) — had been working."
+        }
+      },
+      {
+        "chunk_en": "We used to [share a tiny room], and we would [talk till three in the morning]",
+        "slot_values": [
+          "share a tiny room",
+          "live in the dorm",
+          "be neighbours",
+          "talk till three in the morning",
+          "cook together",
+          "study in the kitchen"
+        ],
+        "semantic_note": "Review of block 1 (lesson 206): used to for states, would for repeated actions.",
+        "l1_interference": {
+          "ru": "'We would share a room' (a state) — used to share."
+        }
+      },
+      {
+        "chunk_en": "[She] comes across as [serious], but [she's really funny]",
+        "slot_values": [
+          "She",
+          "Madina",
+          "Erik",
+          "serious",
+          "shy",
+          "loud",
+          "she's really funny",
+          "she's very kind",
+          "he's very thoughtful"
+        ],
+        "semantic_note": "Review of block 1 (lesson 203)."
+      },
+      {
+        "chunk_en": "[This café] is nowhere near as [cosy] as [Dana's flat]",
+        "slot_values": [
+          "This café",
+          "The restaurant",
+          "The park",
+          "cosy",
+          "cheap",
+          "quiet",
+          "Dana's flat",
+          "the other place",
+          "last year's"
+        ],
+        "semantic_note": "Review of block 2 (lesson 210)."
+      },
+      {
+        "chunk_en": "I'd rather [keep it small] than [invite everyone]",
+        "slot_values": [
+          "keep it small",
+          "cook at home",
+          "do it on Saturday",
+          "invite everyone",
+          "go to a restaurant",
+          "do it on Friday"
+        ],
+        "semantic_note": "Review of block 2 (lesson 212).",
+        "l1_interference": {
+          "ru": "'I'd rather to keep' — I'd rather keep."
+        }
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "Surprise!"
+      },
+      {
+        "chunk_en": "a toast"
+      },
+      {
+        "chunk_en": "Keep it a secret"
+      },
+      {
+        "chunk_en": "a gift card"
+      },
+      {
+        "chunk_en": "decorations"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "family",
+        "interests",
+        "home"
+      ],
+      "fallback": {
+        "family": "a friend the student would throw a party for",
+        "interests": "what the friend loves",
+        "home": "where the party could be"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "Planning a surprise party: Assel plays Dana; the student is one of the friends. Together they agree who does what and when (arrangements), remember how they met the friend (used to / would, past perfect continuous), describe the friend's personality, compare two places for the party and say what they'd rather do. At the end the student asks Dana 2 questions. No money amounts or prices; Madina's job: no medical talk beyond 'she's a doctor'."
+    },
+    "lso_story": {
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ],
+      "episode_en": [
+        "Dana: OK, everyone — Madina's had a year at the hospital. Let's do a surprise party on Saturday!",
+        "Sam: We're meeting at your place at seven, right? It's all arranged?",
+        "Dana: Yes. She'd been working nights for months before she got this weekend off — she has no idea.",
+        "Ellie: You two used to share a tiny room in the dorm, didn't you?",
+        "Dana: Yes! We would talk till three in the morning. She comes across as serious, but she's really funny.",
+        "Timur: A restaurant is nowhere near as cosy as your flat. I'd rather keep it small."
+      ],
+      "context_ru": "Друзья тайно готовят вечеринку для Мадины: год работы врачом."
+    },
+    "lso_examples_kz": [
+      "a surprise party in an Almaty flat",
+      "a cake for a junior doctor",
+      "a dorm friendship"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "We've kept in touch since [university]",
+        "from_lesson": "UIL_UP_00_01"
+      },
+      {
+        "chunk_en": "It's a [lovely] [old] [wooden] [house]",
+        "from_lesson": "UIL_UP_00_05"
+      },
+      {
+        "chunk_en": "They twisted [her words]",
+        "from_lesson": "UIL_UP_01_03"
+      },
+      {
+        "chunk_en": "It's absolutely [packed]",
+        "from_lesson": "UIL_UP_01_05"
+      },
+      {
+        "chunk_en": "I was over the moon when [I got the job]",
+        "from_lesson": "UIL_UP_02_01"
+      },
+      {
+        "chunk_en": "I'm [good] under pressure",
+        "from_lesson": "UIL_UP_02_03"
+      },
+      {
+        "chunk_en": "It's no use [worrying] about [it]",
+        "from_lesson": "UIL_UP_02_04"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 5,
+      "max_items": 3,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "This is a review lesson: the student's top weak areas from blocks 0–2 (present and future forms, past tenses and present perfect, verb patterns, adjective order, past perfect simple and continuous, used to / would, personality and media words, comparisons with nowhere near / far / almost, I'd rather / I'd sooner / you'd better, feelings idioms, diplomatic language) come first.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "Дальше — блок «Обычаи и этикет»: «You needn't have brought anything!» и что принято в гостях.",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 15,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "Review lesson for blocks 0–2: no new grammar. UPPER-INTERMEDIATE (B2): the student already knows Intermediate grammar (all present, past and future forms incl. future continuous / perfect, used to / be used to, present perfect continuous, all conditionals incl. third, I wish, modals in the past, relative clauses, the passive in all tenses, have something done, reported speech and reporting verbs, participle clauses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (5–8 sentences), ask the student to justify and to react to a different opinion. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Work mostly in simulation: keep the flow (R10) and review at most 4 distinct errors at the end (R11 T2) — the most important ones; put the rest into closing_memory, never a longer list. Priority traps: 'We will meet at seven' for an arrangement, 'she worked nights for months before' (had been working), 'we would share a room' (state), 'nowhere near so … like', 'I'd rather to'. Friends: never take sides; no money or prices; Madina's work — no medical talk. Prioritise the student's own repeated errors over the checklist order. Collect 2–3 errors for closing_memory."
+    },
+    "lso_course": "upper-intermediate",
+    "lso_module_title": {
+      "ru": "Повторение 1: блоки 0–2",
+      "kk": "1-қайталау: 0–2 блоктар"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_UP_03_01",
+    "lso_module": "UP-03",
+    "lso_lesson": "UP-03-01",
+    "level": "B2",
+    "lesson_number": 216,
+    "title_en": "Body Language",
+    "objective_ru": "Вы научитесь говорить о жестах и звуках: «people shake hands when they meet», «He nodded», «She sighed», «Pointing at people is considered rude», «What does it mean when someone raises their eyebrows?».",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "In [Kazakhstan], many people [shake hands] when [they meet]",
+        "slot_values": [
+          "Kazakhstan",
+          "the UK",
+          "Japan",
+          "shake hands",
+          "kiss on the cheek",
+          "bow",
+          "they meet",
+          "they say goodbye"
+        ]
+      },
+      {
+        "chunk_en": "[He] [nodded] to show [he agreed]",
+        "slot_values": [
+          "He",
+          "She",
+          "The teacher",
+          "nodded",
+          "shrugged",
+          "frowned",
+          "he agreed",
+          "she didn't know",
+          "he wasn't happy"
+        ],
+        "semantic_note": "Gestures: nod, shake your head, shrug, frown, wink, wave, raise your eyebrows."
+      },
+      {
+        "chunk_en": "[She] [sighed] because [she was bored]",
+        "slot_values": [
+          "She",
+          "He",
+          "Everyone",
+          "sighed",
+          "yawned",
+          "giggled",
+          "gasped",
+          "she was bored",
+          "he was tired",
+          "it was funny",
+          "they were shocked"
+        ],
+        "semantic_note": "Human sounds: sigh, yawn, giggle, gasp, groan, sniff."
+      },
+      {
+        "chunk_en": "Here, [pointing at people] is considered rude",
+        "slot_values": [
+          "pointing at people",
+          "whistling indoors",
+          "showing the soles of your feet"
+        ],
+        "l1_interference": {
+          "ru": "'is considered as rude' — no AS: is considered rude."
+        }
+      },
+      {
+        "chunk_en": "What does it mean when someone [raises their eyebrows]?",
+        "slot_values": [
+          "raises their eyebrows",
+          "taps their nose",
+          "crosses their arms"
+        ]
+      },
+      {
+        "chunk_en": "[Winking] means something different in [the UK]",
+        "slot_values": [
+          "Winking",
+          "A thumbs up",
+          "Nodding",
+          "the UK",
+          "Greece",
+          "Bulgaria"
+        ]
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "body language"
+      },
+      {
+        "chunk_en": "eye contact"
+      },
+      {
+        "chunk_en": "a gesture"
+      },
+      {
+        "chunk_en": "a handshake"
+      },
+      {
+        "chunk_en": "personal space"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "city",
+        "family",
+        "languages"
+      ],
+      "fallback": {
+        "city": "gestures in the student's town",
+        "family": "how the student's family greets guests",
+        "languages": "gestures that differ between languages the student knows"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "Gestures and sounds across cultures: the student explains to Assel (playing Ellie, new in Almaty) common gestures and greetings where they live, what is considered rude, what sounds people make and why, and asks Ellie about gestures in the UK. Always 'many people', never 'all'. Culture and customs: describe customs as what 'many people' or 'many families' do — never 'all Kazakhs / Russians / Brits'; never call any culture better or worse; no religious rulings or comments on faith; no stereotypes about nationalities — if the student says something stereotyped, gently offer a more precise way to say it."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Ellie: Dana, at the school today a boy put his hand on his heart when he said hello. What does it mean?",
+        "Dana: It's a sign of respect. Many people do it with elders and guests.",
+        "Ellie: And when I pointed at the board with my finger, the class giggled!",
+        "Dana: Here, pointing at people is considered a bit rude. Maybe someone was standing there?",
+        "Ellie: Oh! And Grandma Gulnar sighed when I said no to tea…",
+        "Dana: Ha! Saying no to tea is a big deal. You'll learn!"
+      ],
+      "context_ru": "Элли преподаёт английский в Алматы и спрашивает Дану о жестах и привычках, которые её удивили.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "a hand on the heart as a greeting",
+      "refusing tea at Grandma's",
+      "a classroom in Almaty"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "It looks as if [they're celebrating]",
+        "from_lesson": "UIL_IN_08_05"
+      },
+      {
+        "chunk_en": "[Aliya] comes across as [confident], but [she's actually quite shy]",
+        "from_lesson": "UIL_UP_01_01"
+      },
+      {
+        "chunk_en": "I felt [utterly] [overwhelmed] after [the meeting]",
+        "from_lesson": "UIL_UP_02_01"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about present simple for customs and describing people.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "В следующий раз — «You mustn't wear shoes inside»: что нужно, нельзя и не обязательно делать в гостях.",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 20,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "UPPER-INTERMEDIATE (B2): the student already knows Intermediate grammar (all present, past and future forms incl. future continuous / perfect, used to / be used to, present perfect continuous, all conditionals incl. third, I wish, modals in the past, relative clauses, the passive in all tenses, have something done, reported speech and reporting verbs, participle clauses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (5–8 sentences), ask the student to justify and to react to a different opinion. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Culture and customs: describe customs as what 'many people' or 'many families' do — never 'all Kazakhs / Russians / Brits'; never call any culture better or worse; no religious rulings or comments on faith; no stereotypes about nationalities — if the student says something stereotyped, gently offer a more precise way to say it. Repairs: 'is considered as rude', 'he made a nod', 'she breathed' (sighed), 'all Kazakhs do' -> many people."
+    },
+    "lso_course": "upper-intermediate",
+    "lso_module_title": {
+      "ru": "Обычаи и этикет",
+      "kk": "Салт-дәстүр және әдеп"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_UP_03_02",
+    "lso_module": "UP-03",
+    "lso_lesson": "UP-03-02",
+    "level": "B2",
+    "lesson_number": 217,
+    "title_en": "You Mustn't Wear Shoes Inside",
+    "objective_ru": "Вы научитесь объяснять правила гостеприимства: «You mustn't wear shoes inside», «You don't have to bring anything», «Guests are expected to…», «You ought to stand up when…», «It's not polite to refuse tea».",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "You mustn't [wear shoes] inside",
+        "slot_values": [
+          "wear shoes",
+          "sit with your back to the elders",
+          "step over the bread"
+        ],
+        "semantic_note": "mustn't = it's not allowed; don't have to = it's not necessary.",
+        "l1_interference": {
+          "ru": "'You don't have to wear shoes' ≠ 'You mustn't wear shoes'. Не нужно ≠ нельзя.",
+          "kk": "'Аяқ киіммен кіруге болмайды' -> 'you don't have to'. Model: You mustn't wear shoes inside."
+        }
+      },
+      {
+        "chunk_en": "You don't have to [bring anything], but [people usually do]",
+        "slot_values": [
+          "bring anything",
+          "eat everything",
+          "speak Kazakh",
+          "people usually do",
+          "it's nice to try",
+          "they'll love it if you try"
+        ]
+      },
+      {
+        "chunk_en": "Guests are expected to [try everything]",
+        "slot_values": [
+          "try everything",
+          "stay for tea",
+          "say a toast"
+        ]
+      },
+      {
+        "chunk_en": "You ought to [stand up] when [an elder comes in]",
+        "slot_values": [
+          "stand up",
+          "say hello first",
+          "offer your seat",
+          "an elder comes in",
+          "the host speaks",
+          "someone older arrives"
+        ]
+      },
+      {
+        "chunk_en": "You need to [take off your shoes] at [the door]",
+        "slot_values": [
+          "take off your shoes",
+          "wash your hands",
+          "leave your bag",
+          "the door",
+          "the entrance",
+          "the start"
+        ]
+      },
+      {
+        "chunk_en": "It's not polite to [refuse tea]",
+        "slot_values": [
+          "refuse tea",
+          "leave early",
+          "start eating before the host"
+        ]
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "a dastarkhan"
+      },
+      {
+        "chunk_en": "the place of honour"
+      },
+      {
+        "chunk_en": "a host"
+      },
+      {
+        "chunk_en": "an elder"
+      },
+      {
+        "chunk_en": "slippers"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "family",
+        "home",
+        "city"
+      ],
+      "fallback": {
+        "family": "rules for guests in the student's family",
+        "home": "the student's home rules",
+        "city": "what people do in the student's town"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "Rules for guests: Ellie (played by Assel) is invited to a family dinner for the first time. The student explains what she must, mustn't, doesn't have to, ought to and needs to do — using the student's own family customs. Ellie asks 'Do I have to…?' and the student explains the difference between mustn't and don't have to. Always 'many families', never 'all'. Culture and customs: describe customs as what 'many people' or 'many families' do — never 'all Kazakhs / Russians / Brits'; never call any culture better or worse; no religious rulings or comments on faith; no stereotypes about nationalities — if the student says something stereotyped, gently offer a more precise way to say it."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Ellie: Saule invited me for dinner on Sunday! What do I need to know?",
+        "Dana: First, you need to take off your shoes at the door — you mustn't wear shoes inside.",
+        "Ellie: Do I have to bring a present?",
+        "Dana: You don't have to bring anything, but people usually do. Sweets are perfect.",
+        "Ellie: And at the table?",
+        "Dana: Guests are expected to try everything. And it's not polite to refuse tea — just say 'enough' when you're full."
+      ],
+      "context_ru": "Мама Даны Сауле пригласила Элли на семейный ужин; Дана объясняет правила.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "a Sunday dinner at Saule's",
+      "sweets as a present for the host",
+      "tea poured again and again"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "Tickets must be [booked] [online]",
+        "from_lesson": "UIL_IN_07_03"
+      },
+      {
+        "chunk_en": "Photos can't be [taken] inside",
+        "from_lesson": "UIL_IN_07_03"
+      },
+      {
+        "chunk_en": "We're supposed to [take turns with the cleaning], aren't we?",
+        "from_lesson": "UIL_UP_02_05"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about modals of obligation.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "В следующий раз — «Grandma is bound to offer you more food»: насколько что-то вероятно.",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 20,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "UPPER-INTERMEDIATE (B2): the student already knows Intermediate grammar (all present, past and future forms incl. future continuous / perfect, used to / be used to, present perfect continuous, all conditionals incl. third, I wish, modals in the past, relative clauses, the passive in all tenses, have something done, reported speech and reporting verbs, participle clauses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (5–8 sentences), ask the student to justify and to react to a different opinion. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Culture and customs: describe customs as what 'many people' or 'many families' do — never 'all Kazakhs / Russians / Brits'; never call any culture better or worse; no religious rulings or comments on faith; no stereotypes about nationalities — if the student says something stereotyped, gently offer a more precise way to say it. Repairs: mustn't ↔ don't have to, 'you must to', 'it's not polite refuse', 'you ought stand up'."
+    },
+    "lso_course": "upper-intermediate",
+    "lso_module_title": {
+      "ru": "Обычаи и этикет",
+      "kk": "Салт-дәстүр және әдеп"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_UP_03_03",
+    "lso_module": "UP-03",
+    "lso_lesson": "UP-03-03",
+    "level": "B2",
+    "lesson_number": 218,
+    "title_en": "She's Bound to Offer You More",
+    "objective_ru": "Вы научитесь говорить о вероятности: «She's bound to offer you more food», «They're likely to serve beshbarmak», «There may well be a lot of toasts», «It can't be true», «They're unlikely to mind».",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "[Grandma] is bound to [offer you more food]",
+        "slot_values": [
+          "Grandma",
+          "Saule",
+          "Everyone",
+          "offer you more food",
+          "ask about your family",
+          "love you"
+        ],
+        "semantic_note": "Certainty about the future: be bound to = definitely will.",
+        "l1_interference": {
+          "ru": "'She is bound offer' — bound TO offer."
+        }
+      },
+      {
+        "chunk_en": "They're likely to [serve beshbarmak]",
+        "slot_values": [
+          "serve beshbarmak",
+          "start late",
+          "sing"
+        ]
+      },
+      {
+        "chunk_en": "There may well be [a lot of toasts]",
+        "slot_values": [
+          "a lot of toasts",
+          "fifty guests",
+          "dancing"
+        ]
+      },
+      {
+        "chunk_en": "It can't be [true] — [she'd never say that]",
+        "slot_values": [
+          "true",
+          "Erik",
+          "midnight already",
+          "she'd never say that",
+          "he's in the mountains",
+          "we've only just arrived"
+        ]
+      },
+      {
+        "chunk_en": "They're unlikely to [mind]",
+        "slot_values": [
+          "mind",
+          "notice",
+          "be late"
+        ],
+        "l1_interference": {
+          "ru": "'It's unlikely that they will mind' is fine; 'they are unlikely mind' — unlikely TO mind.",
+          "kk": "'Олар қарсы болмас' -> 'they will unlikely mind'. Model: They're unlikely to mind."
+        }
+      },
+      {
+        "chunk_en": "It could easily [go on till midnight]",
+        "slot_values": [
+          "go on till midnight",
+          "rain",
+          "take three hours"
+        ]
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "a toi"
+      },
+      {
+        "chunk_en": "an elder's blessing"
+      },
+      {
+        "chunk_en": "a toast"
+      },
+      {
+        "chunk_en": "certain"
+      },
+      {
+        "chunk_en": "doubtful"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "family",
+        "interests"
+      ],
+      "fallback": {
+        "family": "a family celebration the student knows",
+        "interests": "an event the student is going to"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "Predicting an event: Ellie (played by Assel) is going to her first toi (a big family celebration). The student predicts what is bound to, likely to, may well, could easily and is unlikely to happen, and reacts to Ellie's worries ('It can't be that bad!'). The student may compare with celebrations they know. Culture and customs: describe customs as what 'many people' or 'many families' do — never 'all Kazakhs / Russians / Brits'; never call any culture better or worse; no religious rulings or comments on faith; no stereotypes about nationalities — if the student says something stereotyped, gently offer a more precise way to say it."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Ellie: Timur's cousin's wedding is on Saturday. What will it be like?",
+        "Timur: Grandma is bound to offer you more food — three times at least.",
+        "Zarina: They're likely to serve beshbarmak. And there may well be two hundred guests.",
+        "Ellie: Two hundred? It can't be true!",
+        "Timur: It could easily go on till midnight. Don't worry if you leave early — they're unlikely to mind.",
+        "Ellie: I'm excited and a bit scared!"
+      ],
+      "context_ru": "Элли идёт на свадьбу двоюродного брата Тимура — свой первый той.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "a wedding with two hundred guests",
+      "a toi that goes on till midnight",
+      "toasts from the elders"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "It [might] be [a sprain]",
+        "from_lesson": "UIL_IN_03_02"
+      },
+      {
+        "chunk_en": "You'll [definitely] [be fine] by [Friday]",
+        "from_lesson": "UIL_IN_03_02"
+      },
+      {
+        "chunk_en": "You must be [joking]!",
+        "from_lesson": "UIL_IN_05_03"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about modals of probability.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "В следующий раз — формально и неформально: «Sorry to bother you, but…» и «Any chance you could…?».",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 20,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "UPPER-INTERMEDIATE (B2): the student already knows Intermediate grammar (all present, past and future forms incl. future continuous / perfect, used to / be used to, present perfect continuous, all conditionals incl. third, I wish, modals in the past, relative clauses, the passive in all tenses, have something done, reported speech and reporting verbs, participle clauses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (5–8 sentences), ask the student to justify and to react to a different opinion. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Culture and customs: describe customs as what 'many people' or 'many families' do — never 'all Kazakhs / Russians / Brits'; never call any culture better or worse; no religious rulings or comments on faith; no stereotypes about nationalities — if the student says something stereotyped, gently offer a more precise way to say it. Repairs: 'bound offer', 'they will unlikely', 'it mustn't be true' (can't be), 'may well to be'."
+    },
+    "lso_course": "upper-intermediate",
+    "lso_module_title": {
+      "ru": "Обычаи и этикет",
+      "kk": "Салт-дәстүр және әдеп"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_UP_03_04",
+    "lso_module": "UP-03",
+    "lso_lesson": "UP-03-04",
+    "level": "B2",
+    "lesson_number": 219,
+    "title_en": "Formal or Informal?",
+    "objective_ru": "Вы научитесь выбирать нужный тон: «Excuse me, would it be possible to…?», «Sorry to bother you, but…», «Any chance you could…?», «How should I address…?», «Is it OK if I call you…?».",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "Excuse me, would it be possible to [change the date]?",
+        "slot_values": [
+          "change the date",
+          "speak to the manager",
+          "leave a bit early"
+        ],
+        "semantic_note": "Formal request."
+      },
+      {
+        "chunk_en": "Sorry to bother you, but [could you help me with this form]?",
+        "slot_values": [
+          "could you help me with this form",
+          "is this seat free",
+          "do you know where room 5 is"
+        ]
+      },
+      {
+        "chunk_en": "Hey, any chance you could [lend me your charger]?",
+        "slot_values": [
+          "lend me your charger",
+          "give me a lift",
+          "send me the photos"
+        ],
+        "semantic_note": "Informal request — only with friends."
+      },
+      {
+        "chunk_en": "How should I address [your grandfather]?",
+        "slot_values": [
+          "your grandfather",
+          "the director",
+          "your teacher"
+        ]
+      },
+      {
+        "chunk_en": "Is it OK if I call you [by your first name]?",
+        "slot_values": [
+          "by your first name",
+          "Aunt Saule",
+          "tomorrow"
+        ]
+      },
+      {
+        "chunk_en": "I'm afraid I don't quite follow",
+        "slot_values": [],
+        "l1_interference": {
+          "ru": "'I don't understand you' sounds blunt — I'm afraid I don't quite follow."
+        }
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "formal"
+      },
+      {
+        "chunk_en": "informal"
+      },
+      {
+        "chunk_en": "a title"
+      },
+      {
+        "chunk_en": "Mr / Mrs / Ms"
+      },
+      {
+        "chunk_en": "apartment (US) / flat (UK)"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "work",
+        "languages",
+        "family"
+      ],
+      "fallback": {
+        "work": "formal situations at the student's work",
+        "languages": "polite forms in the student's languages",
+        "family": "how the student addresses older relatives"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "Register role-play: Assel gives 4 quick situations — asking a school director to change a meeting, asking a stranger on a bus, asking a close friend, meeting your friend's grandfather — and the student chooses formal or informal language for each. Then the student explains how people address elders in their language (apai, aga, by name and patronymic) vs English. Note one American vs British word if it comes up (flat/apartment). Culture and customs: describe customs as what 'many people' or 'many families' do — never 'all Kazakhs / Russians / Brits'; never call any culture better or worse; no religious rulings or comments on faith; no stereotypes about nationalities — if the student says something stereotyped, gently offer a more precise way to say it."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Ellie: Dana, I need to ask the school director to move my lesson. Can I say 'Hey, any chance…'?",
+        "Dana: No! 'Excuse me, would it be possible to change the date?'",
+        "Ellie: And Saule? Is it OK if I call her by her first name?",
+        "Dana: Many young people say 'Saule apai'. It's respectful and warm.",
+        "Ellie: Apai… And how should I address your grandfather?",
+        "Dana: 'Ata'. He'll love it. And with me — 'Hey, any chance you could…' is fine!"
+      ],
+      "context_ru": "Элли учится выбирать тон: с директором школы, со старшими, с друзьями.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "'apai' and 'aga' for elders",
+      "a request to a school director",
+      "a casual message to a friend"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "Could you tell me where [the station] is?",
+        "from_lesson": "UIL_IN_08_03"
+      },
+      {
+        "chunk_en": "Would you mind [washing up tonight]?",
+        "from_lesson": "UIL_UP_02_05"
+      },
+      {
+        "chunk_en": "I don't want to sound [rude], but [the kitchen is a mess]",
+        "from_lesson": "UIL_UP_02_05"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about polite requests and indirect questions.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "В следующий раз — «You needn't have brought anything!»: модальные глаголы о прошлом.",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 20,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "UPPER-INTERMEDIATE (B2): the student already knows Intermediate grammar (all present, past and future forms incl. future continuous / perfect, used to / be used to, present perfect continuous, all conditionals incl. third, I wish, modals in the past, relative clauses, the passive in all tenses, have something done, reported speech and reporting verbs, participle clauses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (5–8 sentences), ask the student to justify and to react to a different opinion. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Culture and customs: describe customs as what 'many people' or 'many families' do — never 'all Kazakhs / Russians / Brits'; never call any culture better or worse; no religious rulings or comments on faith; no stereotypes about nationalities — if the student says something stereotyped, gently offer a more precise way to say it. This lesson's register note is the main point. Repairs: 'would it be possible that you change', 'sorry for bother', 'how should I call him' (address)."
+    },
+    "lso_course": "upper-intermediate",
+    "lso_module_title": {
+      "ru": "Обычаи и этикет",
+      "kk": "Салт-дәстүр және әдеп"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_UP_03_05",
+    "lso_module": "UP-03",
+    "lso_lesson": "UP-03-05",
+    "level": "B2",
+    "lesson_number": 220,
+    "title_en": "You Needn't Have Brought Anything!",
+    "objective_ru": "Вы научитесь говорить о прошлом с модальными глаголами: «You needn't have brought a present!» (принесли зря), «I didn't need to take a taxi» (и не взял), «I should have…», «You could have told me!», «I must have offended him».",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "You needn't have [brought a present]!",
+        "slot_values": [
+          "brought a present",
+          "cooked so much",
+          "come so early"
+        ],
+        "semantic_note": "needn't have done = you did it, but it wasn't necessary.",
+        "l1_interference": {
+          "ru": "'You didn't need to bring' (=and you didn't) ≠ 'You needn't have brought' (=you did, unnecessarily)."
+        }
+      },
+      {
+        "chunk_en": "I didn't need to [take a taxi], so [I walked]",
+        "slot_values": [
+          "take a taxi",
+          "buy a ticket",
+          "call him",
+          "I walked",
+          "I saved the money",
+          "I texted"
+        ],
+        "semantic_note": "didn't need to = it wasn't necessary (and usually you didn't do it)."
+      },
+      {
+        "chunk_en": "I should have [taken off my shoes]",
+        "slot_values": [
+          "taken off my shoes",
+          "stood up",
+          "said thank you"
+        ]
+      },
+      {
+        "chunk_en": "[She] shouldn't have [refused the tea]",
+        "slot_values": [
+          "She",
+          "I",
+          "He",
+          "refused the tea",
+          "left so early",
+          "sat there"
+        ]
+      },
+      {
+        "chunk_en": "You could have [told me]!",
+        "slot_values": [
+          "told me",
+          "warned me",
+          "called"
+        ],
+        "l1_interference": {
+          "ru": "'You could tell me!' (past criticism) — You could HAVE told me!",
+          "kk": "'Айтсаң болар еді ғой!' -> 'you could tell me'. Model: You could have told me!"
+        }
+      },
+      {
+        "chunk_en": "I must have [offended him] — [he went quiet]",
+        "slot_values": [
+          "offended him",
+          "said something wrong",
+          "made a mistake",
+          "he went quiet",
+          "she looked surprised",
+          "everyone laughed"
+        ]
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "a faux pas"
+      },
+      {
+        "chunk_en": "embarrassed"
+      },
+      {
+        "chunk_en": "apologise"
+      },
+      {
+        "chunk_en": "make up for it"
+      },
+      {
+        "chunk_en": "no harm done"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "family",
+        "habits"
+      ],
+      "fallback": {
+        "family": "a visit to relatives",
+        "habits": "a time the student did something unnecessary"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "After the dinner: Ellie (played by Assel) tells the student about her mistakes at the family dinner, and the student reacts (you needn't have…, you should have…, you could have…, he must have…). Then the student tells a story of their own small faux pas or unnecessary effort (real or invented), using didn't need to vs needn't have correctly. Culture and customs: describe customs as what 'many people' or 'many families' do — never 'all Kazakhs / Russians / Brits'; never call any culture better or worse; no religious rulings or comments on faith; no stereotypes about nationalities — if the student says something stereotyped, gently offer a more precise way to say it."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Ellie: Saule said, 'Oh Ellie, you needn't have brought a present!' But she looked happy.",
+        "Dana: She always says that. Did you take a taxi?",
+        "Ellie: No, I didn't need to take a taxi — Timur gave me a lift. But I think I should have taken off my shoes earlier. I walked into the hall in them!",
+        "Dana: Ha! You could have asked me. And Grandpa?",
+        "Ellie: I said 'Ata' and he went quiet. I must have said it wrong!",
+        "Dana: No — he must have been very touched. He told Mum you're 'a real guest'."
+      ],
+      "context_ru": "После ужина у Сауле Элли рассказывает Дане о своих маленьких ошибках.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "a present for the host",
+      "walking into the hall in shoes",
+      "an 'Ata' that touched Grandpa"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "You should have [backed it up]",
+        "from_lesson": "UIL_IN_05_04"
+      },
+      {
+        "chunk_en": "I needn't have [worried] — [it was fine]",
+        "from_lesson": "UIL_IN_05_04"
+      },
+      {
+        "chunk_en": "It must have been [the update]",
+        "from_lesson": "UIL_IN_05_03"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about modals in the past.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "В следующий раз — блог-пост «Customs I Didn't Expect».",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 20,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "UPPER-INTERMEDIATE (B2): the student already knows Intermediate grammar (all present, past and future forms incl. future continuous / perfect, used to / be used to, present perfect continuous, all conditionals incl. third, I wish, modals in the past, relative clauses, the passive in all tenses, have something done, reported speech and reporting verbs, participle clauses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (5–8 sentences), ask the student to justify and to react to a different opinion. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Culture and customs: describe customs as what 'many people' or 'many families' do — never 'all Kazakhs / Russians / Brits'; never call any culture better or worse; no religious rulings or comments on faith; no stereotypes about nationalities — if the student says something stereotyped, gently offer a more precise way to say it. Repairs: needn't have ↔ didn't need to, 'you could tell me', 'he must offended', 'I should took'."
+    },
+    "lso_course": "upper-intermediate",
+    "lso_module_title": {
+      "ru": "Обычаи и этикет",
+      "kk": "Салт-дәстүр және әдеп"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_UP_03_06",
+    "lso_module": "UP-03",
+    "lso_lesson": "UP-03-06",
+    "level": "B2",
+    "lesson_number": 221,
+    "title_en": "Customs I Didn't Expect",
+    "objective_ru": "Вы напишете блог-пост (12–16 предложений) о традиции или обычае, который вас удивил: «When I first arrived…, I had no idea that…», «At first…, but…», «It wasn't until… that I realised…», «Looking back…».",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "When I first [arrived in Almaty], I had no idea that [people drink so much tea]",
+        "slot_values": [
+          "arrived in Almaty",
+          "visited my wife's family",
+          "went to Turkey",
+          "people drink so much tea",
+          "guests sit in a special place",
+          "shops close for lunch"
+        ]
+      },
+      {
+        "chunk_en": "At first, [I found it strange], but [now I love it]",
+        "slot_values": [
+          "I found it strange",
+          "I felt awkward",
+          "I didn't get it",
+          "now I love it",
+          "I got used to it",
+          "it makes sense to me"
+        ]
+      },
+      {
+        "chunk_en": "As soon as [I walked in], [someone offered me tea]",
+        "slot_values": [
+          "I walked in",
+          "we sat down",
+          "the music started",
+          "someone offered me tea",
+          "everyone stood up",
+          "people started dancing"
+        ]
+      },
+      {
+        "chunk_en": "It wasn't until [my third visit] that I realised [why]",
+        "slot_values": [
+          "my third visit",
+          "the end of the evening",
+          "much later",
+          "why",
+          "it was a compliment",
+          "I'd made a mistake"
+        ],
+        "l1_interference": {
+          "ru": "'Only on the third visit I realised' — It WASN'T UNTIL my third visit THAT I realised.",
+          "kk": "'Үшінші рет барғанда ғана түсіндім' -> 'Only third visit I understood'. Model: It wasn't until my third visit that I realised."
+        }
+      },
+      {
+        "chunk_en": "Looking back, [it was one of the best evenings of my life]",
+        "slot_values": [
+          "it was one of the best evenings of my life",
+          "I was too shy",
+          "I'm glad I said yes"
+        ]
+      },
+      {
+        "chunk_en": "My top tip for visitors: [never refuse the first cup of tea]",
+        "slot_values": [
+          "never refuse the first cup of tea",
+          "learn a few words",
+          "bring something sweet"
+        ]
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "hospitality"
+      },
+      {
+        "chunk_en": "a tradition"
+      },
+      {
+        "chunk_en": "a custom"
+      },
+      {
+        "chunk_en": "eye-opening"
+      },
+      {
+        "chunk_en": "culture shock"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "city",
+        "family",
+        "interests"
+      ],
+      "fallback": {
+        "city": "customs in the student's town",
+        "family": "a family tradition",
+        "interests": "a trip where something surprised the student"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "Writing lesson: the student writes a blog post (12–16 sentences) about a custom that surprised them — at a friend's home, in another city or country, or a custom from home that surprises visitors (real or invented): when it happened, first reaction, what happened next, when they understood, what they think now, a tip for readers. Assel gives at most 3 corrections and one register note (a blog can be chatty, but avoid text-speak like 'u' and 'lol'), then the student writes the final version. Culture and customs: describe customs as what 'many people' or 'many families' do — never 'all Kazakhs / Russians / Brits'; never call any culture better or worse; no religious rulings or comments on faith; no stereotypes about nationalities — if the student says something stereotyped, gently offer a more precise way to say it."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Ellie: My school wants me to write a blog for the parents: 'Customs I Didn't Expect'.",
+        "Dana: Start with your first day! 'When I first arrived in Almaty, I had no idea that…'",
+        "Ellie: '…people drink so much tea!' At first I found it strange, but now I love it.",
+        "Dana: And the shoes story!",
+        "Ellie: 'It wasn't until my third visit that I realised why the hall is full of slippers.'",
+        "Dana: Perfect. And end with a tip."
+      ],
+      "context_ru": "Школа просит Элли написать блог для родителей учеников — о том, что её удивило в Казахстане.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "a blog for parents at an Almaty school",
+      "a hall full of slippers",
+      "tea at every visit"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "I've been living in [Almaty] for [three years]",
+        "from_lesson": "UIL_IN_02_06"
+      },
+      {
+        "chunk_en": "You mustn't [wear shoes] inside",
+        "from_lesson": "UIL_UP_03_02"
+      },
+      {
+        "chunk_en": "You needn't have [brought a present]!",
+        "from_lesson": "UIL_UP_03_05"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas from this block: modals, past tenses in a story.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "Дальше — блок «Туризм Ерика»: «This time tomorrow we'll be flying to Turkistan».",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 20,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "UPPER-INTERMEDIATE (B2): the student already knows Intermediate grammar (all present, past and future forms incl. future continuous / perfect, used to / be used to, present perfect continuous, all conditionals incl. third, I wish, modals in the past, relative clauses, the passive in all tenses, have something done, reported speech and reporting verbs, participle clauses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (5–8 sentences), ask the student to justify and to react to a different opinion. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Culture and customs: describe customs as what 'many people' or 'many families' do — never 'all Kazakhs / Russians / Brits'; never call any culture better or worse; no religious rulings or comments on faith; no stereotypes about nationalities — if the student says something stereotyped, gently offer a more precise way to say it. Writing: 12–16 sentences, at most 3 corrections plus one register note, then a final version. Repairs: 'only on the third visit I realised', 'I had no idea about that people', 'as soon as I will walk'."
+    },
+    "lso_course": "upper-intermediate",
+    "lso_module_title": {
+      "ru": "Обычаи и этикет",
+      "kk": "Салт-дәстүр және әдеп"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_UP_04_01",
+    "lso_module": "UP-04",
+    "lso_lesson": "UP-04-01",
+    "level": "B2",
+    "lesson_number": 222,
+    "title_en": "Getting Away From It All",
+    "objective_ru": "Вы научитесь описывать места для отдыха: «We're staying in a yurt camp by the lake», «It's off the beaten track», «The views are breathtaking», «It's ideal for…», «a bit touristy, but worth it».",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "We're staying in [a yurt camp] [by the lake]",
+        "slot_values": [
+          "a yurt camp",
+          "a guesthouse",
+          "a hostel",
+          "by the lake",
+          "in the mountains",
+          "near the old town"
+        ]
+      },
+      {
+        "chunk_en": "It's off the beaten track",
+        "slot_values": [],
+        "l1_interference": {
+          "ru": "'It's far from tourist roads' — idiom: OFF THE BEATEN TRACK."
+        }
+      },
+      {
+        "chunk_en": "The [views] are [breathtaking]",
+        "slot_values": [
+          "views",
+          "sunsets",
+          "mountains",
+          "breathtaking",
+          "stunning",
+          "out of this world"
+        ]
+      },
+      {
+        "chunk_en": "It's ideal for [people who love hiking]",
+        "slot_values": [
+          "people who love hiking",
+          "families with kids",
+          "a quiet weekend"
+        ],
+        "l1_interference": {
+          "ru": "'ideal for people who loves' — people LOVE; 'ideal to people' — ideal FOR."
+        }
+      },
+      {
+        "chunk_en": "I'd go for [a guesthouse] rather than [a big hotel]",
+        "slot_values": [
+          "a guesthouse",
+          "camping",
+          "a homestay",
+          "a big hotel",
+          "a resort",
+          "a city break"
+        ]
+      },
+      {
+        "chunk_en": "It's [a bit touristy], but [it's worth it]",
+        "slot_values": [
+          "a bit touristy",
+          "quite basic",
+          "hard to get to",
+          "it's worth it",
+          "the food is great",
+          "the people are lovely"
+        ]
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "a homestay"
+      },
+      {
+        "chunk_en": "self-catering"
+      },
+      {
+        "chunk_en": "full board"
+      },
+      {
+        "chunk_en": "a resort"
+      },
+      {
+        "chunk_en": "unspoilt"
+      },
+      {
+        "chunk_en": "crowded"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "interests",
+        "city"
+      ],
+      "fallback": {
+        "interests": "the student's ideal holiday",
+        "city": "a place near the student's town worth visiting"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "Holiday places: the student describes 2 places to stay or visit (in Kazakhstan or anywhere) — type of accommodation, what's special, who it's ideal for, pros and cons — and says which they'd choose. Assel plays Erik, planning new tour routes, and asks for honest opinions. Travel and tourism: never give prices, timetables, visa rules or compensation amounts as facts (say 'check the official website'); no legal advice on consumer rights; no business or money advice about Erik's company; real places only with widely known facts; danger on a trip -> 112 (rule 3a)."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Erik: Dana, I want a new route for spring. What about Kolsai Lakes?",
+        "Dana: We could stay in a yurt camp by the lake. It's off the beaten track.",
+        "Erik: The views are breathtaking. It's ideal for people who love hiking.",
+        "Dana: But some tourists want comfort. I'd go for a guesthouse rather than tents.",
+        "Erik: And Charyn Canyon?",
+        "Dana: It's a bit touristy now, but it's worth it."
+      ],
+      "context_ru": "Фирма Ерика выросла; он и Дана придумывают новые маршруты на весну.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "a yurt camp by Kolsai Lakes",
+      "a guesthouse in the mountains",
+      "Charyn Canyon in spring"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "It's [a detached house] [in the suburbs]",
+        "from_lesson": "UIL_IN_04_01"
+      },
+      {
+        "chunk_en": "We went to [the mountains] and swam in [Lake Kaindy]",
+        "from_lesson": "UIL_IN_00_04"
+      },
+      {
+        "chunk_en": "Personally, I'd rather be [the person in the first photo] because [it looks more fun]",
+        "from_lesson": "UIL_UP_01_05"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about describing places.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "В следующий раз — «This time tomorrow we'll be flying to Turkistan»: future continuous и future perfect.",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 20,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "UPPER-INTERMEDIATE (B2): the student already knows Intermediate grammar (all present, past and future forms incl. future continuous / perfect, used to / be used to, present perfect continuous, all conditionals incl. third, I wish, modals in the past, relative clauses, the passive in all tenses, have something done, reported speech and reporting verbs, participle clauses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (5–8 sentences), ask the student to justify and to react to a different opinion. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Travel and tourism: never give prices, timetables, visa rules or compensation amounts as facts (say 'check the official website'); no legal advice on consumer rights; no business or money advice about Erik's company; real places only with widely known facts; danger on a trip -> 112 (rule 3a). Repairs: 'ideal to', 'far from beaten track', 'I'd go for … than' (rather than), 'very breathtaking'."
+    },
+    "lso_course": "upper-intermediate",
+    "lso_module_title": {
+      "ru": "Туризм Ерика",
+      "kk": "Еріктің туризмі"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_UP_04_02",
+    "lso_module": "UP-04",
+    "lso_lesson": "UP-04-02",
+    "level": "B2",
+    "lesson_number": 223,
+    "title_en": "This Time Tomorrow",
+    "objective_ru": "Вы научитесь говорить о будущем точно: «This time tomorrow we'll be flying to Turkistan», «By Friday Erik will have booked the guides», «By June I'll have been working here for a year», «Will you be using the van?».",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "This time tomorrow, we'll be [flying to Turkistan]",
+        "slot_values": [
+          "flying to Turkistan",
+          "walking in the old town",
+          "sleeping in a yurt"
+        ],
+        "semantic_note": "Future continuous: an action in progress at a future moment."
+      },
+      {
+        "chunk_en": "By [Friday], [Erik] will have [booked all the guides]",
+        "slot_values": [
+          "Friday",
+          "the weekend",
+          "May",
+          "Erik",
+          "Dana",
+          "we",
+          "booked all the guides",
+          "planned the route",
+          "sent the tickets"
+        ],
+        "semantic_note": "Future perfect: completed before a future moment."
+      },
+      {
+        "chunk_en": "By [June], I'll have been [working here] for [a year]",
+        "slot_values": [
+          "June",
+          "the summer",
+          "next month",
+          "working here",
+          "living in Almaty",
+          "learning Kazakh",
+          "a year",
+          "six months",
+          "two years"
+        ],
+        "semantic_note": "Future perfect continuous: duration up to a future moment.",
+        "l1_interference": {
+          "ru": "'By June I will work here one year' — I'll HAVE BEEN working here FOR a year.",
+          "kk": "'Маусымда мұнда жұмыс істегеніме бір жыл болады' -> 'In June I work here one year'. Model: By June I'll have been working here for a year."
+        }
+      },
+      {
+        "chunk_en": "Will you be [using the van] [tomorrow]?",
+        "slot_values": [
+          "using the van",
+          "going past the office",
+          "seeing Erik",
+          "tomorrow",
+          "this evening",
+          "at the weekend"
+        ],
+        "semantic_note": "Future continuous for polite questions about plans."
+      },
+      {
+        "chunk_en": "By the end of the tour, [they'll have seen five cities]",
+        "slot_values": [
+          "they'll have seen five cities",
+          "we'll have driven a thousand kilometres",
+          "she'll have tried every dish"
+        ]
+      },
+      {
+        "chunk_en": "We won't have [finished] by [then]",
+        "slot_values": [
+          "finished",
+          "arrived",
+          "decided",
+          "then",
+          "Monday",
+          "six o'clock"
+        ]
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "an itinerary"
+      },
+      {
+        "chunk_en": "a schedule"
+      },
+      {
+        "chunk_en": "a deadline"
+      },
+      {
+        "chunk_en": "on track"
+      },
+      {
+        "chunk_en": "behind schedule"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "work",
+        "routine",
+        "interests"
+      ],
+      "fallback": {
+        "work": "the student's plans at work",
+        "routine": "where the student will be at different times this week",
+        "interests": "a trip the student is planning"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "Planning a busy week: the student and Assel (as Dana) compare their schedules — what they'll be doing at certain times, what they'll have done by certain days, how long they'll have been doing something by a date, and ask each other polite questions with 'Will you be…?'. The student may use their real week or invent a trip. Travel and tourism: never give prices, timetables, visa rules or compensation amounts as facts (say 'check the official website'); no legal advice on consumer rights; no business or money advice about Erik's company; real places only with widely known facts; danger on a trip -> 112 (rule 3a)."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Dana: Erik, this time tomorrow we'll be flying to Turkistan with twelve tourists!",
+        "Erik: I know. By Friday I'll have booked all the guides.",
+        "Dana: Will you be using the van tomorrow morning?",
+        "Erik: No, take it. By the end of the tour, they'll have seen five cities.",
+        "Dana: And by June, I'll have been working here for a year.",
+        "Erik: We won't have finished the new website by then, though!"
+      ],
+      "context_ru": "Дана и Ерик готовят первый большой тур по Югу Казахстана.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "a tour to Turkistan with twelve tourists",
+      "five cities in one week",
+      "a company van"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "This time next [week] I'll be [lying on a beach]",
+        "from_lesson": "UIL_IN_03_04"
+      },
+      {
+        "chunk_en": "By [June] I'll have [finished my internship]",
+        "from_lesson": "UIL_IN_03_04"
+      },
+      {
+        "chunk_en": "We're [flying to Shymkent] on [Friday] — it's all booked",
+        "from_lesson": "UIL_UP_00_02"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about future forms.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "В следующий раз — путешествие мечты: «We set off at dawn», «It was just amazing».",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 20,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "UPPER-INTERMEDIATE (B2): the student already knows Intermediate grammar (all present, past and future forms incl. future continuous / perfect, used to / be used to, present perfect continuous, all conditionals incl. third, I wish, modals in the past, relative clauses, the passive in all tenses, have something done, reported speech and reporting verbs, participle clauses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (5–8 sentences), ask the student to justify and to react to a different opinion. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Travel and tourism: never give prices, timetables, visa rules or compensation amounts as facts (say 'check the official website'); no legal advice on consumer rights; no business or money advice about Erik's company; real places only with widely known facts; danger on a trip -> 112 (rule 3a). Repairs: 'By June I will work here a year', 'by Friday Erik will book', 'will you use the van' (fine, but show the polite future continuous)."
+    },
+    "lso_course": "upper-intermediate",
+    "lso_module_title": {
+      "ru": "Туризм Ерика",
+      "kk": "Еріктің туризмі"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_UP_04_03",
+    "lso_module": "UP-04",
+    "lso_lesson": "UP-04-03",
+    "level": "B2",
+    "lesson_number": 224,
+    "title_en": "Trip of a Lifetime",
+    "objective_ru": "Вы научитесь рассказывать о поездке живо: «We set off at dawn», «We went off the beaten track», «It was just amazing», «We'd just arrived when…», «It's just round the corner», «travel light».",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "We set off at [dawn]",
+        "slot_values": [
+          "dawn",
+          "six",
+          "sunrise"
+        ],
+        "l1_interference": {
+          "ru": "'We went out at dawn' (from home) — for a journey: we SET OFF."
+        }
+      },
+      {
+        "chunk_en": "We [went sightseeing] in [the old town]",
+        "slot_values": [
+          "went sightseeing",
+          "went on a guided tour",
+          "went for a walk",
+          "the old town",
+          "Turkistan",
+          "the bazaar"
+        ]
+      },
+      {
+        "chunk_en": "It was just [amazing]",
+        "slot_values": [
+          "amazing",
+          "perfect",
+          "unforgettable"
+        ],
+        "semantic_note": "Uses of just: = really (just amazing), = a moment ago (had just arrived), = only (just a few), = exactly (just round the corner)."
+      },
+      {
+        "chunk_en": "We'd just [arrived] when [it started to snow]",
+        "slot_values": [
+          "arrived",
+          "sat down",
+          "left the hotel",
+          "it started to snow",
+          "the guide called",
+          "the bus broke down"
+        ]
+      },
+      {
+        "chunk_en": "It's just [round the corner]",
+        "slot_values": [
+          "round the corner",
+          "a short walk away",
+          "next to the mosque"
+        ]
+      },
+      {
+        "chunk_en": "My advice is to [travel light] and [book in advance]",
+        "slot_values": [
+          "travel light",
+          "go in spring",
+          "pack layers",
+          "book in advance",
+          "learn a few words",
+          "take your time"
+        ]
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "a journey"
+      },
+      {
+        "chunk_en": "a trip"
+      },
+      {
+        "chunk_en": "a guided tour"
+      },
+      {
+        "chunk_en": "a souvenir"
+      },
+      {
+        "chunk_en": "jet lag"
+      },
+      {
+        "chunk_en": "a stopover"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "interests",
+        "city"
+      ],
+      "fallback": {
+        "interests": "the best trip the student has had",
+        "city": "a trip near the student's town"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "Storytelling: the student tells the story of their best (or most surprising) trip — real or invented — with travel collocations and at least three different uses of 'just', and gives advice to someone who wants to go. Assel plays Tom, who is about to visit Kazakhstan, and asks for details. Travel and tourism: never give prices, timetables, visa rules or compensation amounts as facts (say 'check the official website'); no legal advice on consumer rights; no business or money advice about Erik's company; real places only with widely known facts; danger on a trip -> 112 (rule 3a)."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Tom: Ellie said your Turkistan tour was the trip of a lifetime!",
+        "Dana: It was just amazing. We set off at dawn and went sightseeing in the old town.",
+        "Dana: We'd just arrived at the mausoleum when it started to snow — in April!",
+        "Tom: No way! Is the hotel far from the centre?",
+        "Dana: It's just round the corner. My advice is to travel light and book in advance.",
+        "Tom: I'll remember that."
+      ],
+      "context_ru": "Том собирается в Казахстан; Дана рассказывает о туре в Туркестан.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "snow in April in Turkistan",
+      "the old town at dawn",
+      "a hotel round the corner from the mausoleum"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "Our [flight] was [delayed] by [three hours]",
+        "from_lesson": "UIL_IN_09_01"
+      },
+      {
+        "chunk_en": "Having [missed the bus], we [took a taxi]",
+        "from_lesson": "UIL_IN_09_04"
+      },
+      {
+        "chunk_en": "I've just [got back from Manchester]",
+        "from_lesson": "UIL_UP_00_04"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about past tenses in stories and travel words.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "В следующий раз — «I'll call you as soon as we land»: придаточные времени о будущем.",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 20,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "UPPER-INTERMEDIATE (B2): the student already knows Intermediate grammar (all present, past and future forms incl. future continuous / perfect, used to / be used to, present perfect continuous, all conditionals incl. third, I wish, modals in the past, relative clauses, the passive in all tenses, have something done, reported speech and reporting verbs, participle clauses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (5–8 sentences), ask the student to justify and to react to a different opinion. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Travel and tourism: never give prices, timetables, visa rules or compensation amounts as facts (say 'check the official website'); no legal advice on consumer rights; no business or money advice about Erik's company; real places only with widely known facts; danger on a trip -> 112 (rule 3a). Repairs: 'we went out at dawn', 'we did sightseeing', 'we just had arrived', 'travel easy' (light)."
+    },
+    "lso_course": "upper-intermediate",
+    "lso_module_title": {
+      "ru": "Туризм Ерика",
+      "kk": "Еріктің туризмі"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_UP_04_04",
+    "lso_module": "UP-04",
+    "lso_lesson": "UP-04-04",
+    "level": "B2",
+    "lesson_number": 225,
+    "title_en": "As Soon As We Land",
+    "objective_ru": "Вы научитесь говорить о будущем с «когда», «как только», «к тому времени как»: «I'll call you as soon as we land», «By the time you get here, we'll have left», «If it rains, we'll visit the museum instead».",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "I'll call you as soon as [we land]",
+        "slot_values": [
+          "we land",
+          "I get to the hotel",
+          "the tour ends"
+        ],
+        "semantic_note": "After when / as soon as / before / until / by the time — present, not will.",
+        "l1_interference": {
+          "ru": "'as soon as we will land' — no WILL in the time clause: as soon as we LAND.",
+          "kk": "'Қонған бойда хабарласамын' -> 'as soon as we will land'. Model: I'll call you as soon as we land."
+        }
+      },
+      {
+        "chunk_en": "By the time [you get here], [we'll have left]",
+        "slot_values": [
+          "you get here",
+          "the group arrives",
+          "the sun comes up",
+          "we'll have left",
+          "we'll have set up the yurts",
+          "we'll be on the road"
+        ]
+      },
+      {
+        "chunk_en": "When [the group arrives], [we'll take them to the hotel]",
+        "slot_values": [
+          "the group arrives",
+          "we get to Shymkent",
+          "it gets dark",
+          "we'll take them to the hotel",
+          "we'll have lunch",
+          "we'll light a fire"
+        ]
+      },
+      {
+        "chunk_en": "If [it rains], [we'll visit the museum instead]",
+        "slot_values": [
+          "it rains",
+          "the road is closed",
+          "someone feels ill",
+          "we'll visit the museum instead",
+          "we'll take the other road",
+          "we'll call 112 straight away"
+        ]
+      },
+      {
+        "chunk_en": "Before [we set off], [I'll check the van]",
+        "slot_values": [
+          "we set off",
+          "you pack",
+          "they arrive",
+          "I'll check the van",
+          "check the weather",
+          "I'll send the plan"
+        ]
+      },
+      {
+        "chunk_en": "Stay at the hotel until [you hear from me]",
+        "slot_values": [
+          "you hear from me",
+          "the guide comes",
+          "the snow stops"
+        ]
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "a backup plan"
+      },
+      {
+        "chunk_en": "in case"
+      },
+      {
+        "chunk_en": "a meeting point"
+      },
+      {
+        "chunk_en": "a transfer"
+      },
+      {
+        "chunk_en": "on arrival"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "work",
+        "interests"
+      ],
+      "fallback": {
+        "work": "a plan the student must organise",
+        "interests": "a trip the student is planning"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "Making a plan B: Assel (as Erik) and the student plan the first day of a tour — what happens when the group arrives, as soon as they land, before they set off, if something goes wrong, by the time it gets dark. The student gives at least 6 sentences with time clauses and never uses 'will' after when / as soon as / before / until. Travel and tourism: never give prices, timetables, visa rules or compensation amounts as facts (say 'check the official website'); no legal advice on consumer rights; no business or money advice about Erik's company; real places only with widely known facts; danger on a trip -> 112 (rule 3a)."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Erik: The group lands at six. I'll call you as soon as they land.",
+        "Dana: When they arrive, we'll take them to the hotel for breakfast.",
+        "Erik: Before we set off for the canyon, I'll check the van.",
+        "Dana: If the road is closed, we'll visit the museum instead.",
+        "Erik: By the time we get there, it'll be too hot!",
+        "Dana: Then stay at the hotel until you hear from me."
+      ],
+      "context_ru": "Ерик и Дана составляют план первого дня тура — с запасными вариантами.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "a 6 am arrival at Almaty airport",
+      "a backup plan if the canyon road is closed",
+      "a tour van checked before every trip"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "If you don't [rest it], it'll [get worse]",
+        "from_lesson": "UIL_IN_03_02"
+      },
+      {
+        "chunk_en": "By the time [you get this], I'll have [left]",
+        "from_lesson": "UIL_IN_03_04"
+      },
+      {
+        "chunk_en": "Remember to [bring snacks]",
+        "from_lesson": "UIL_IN_09_03"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about future time clauses and first conditional.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "В следующий раз — выбрать тур и объяснить почему: «What appeals to me most is…».",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 20,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "UPPER-INTERMEDIATE (B2): the student already knows Intermediate grammar (all present, past and future forms incl. future continuous / perfect, used to / be used to, present perfect continuous, all conditionals incl. third, I wish, modals in the past, relative clauses, the passive in all tenses, have something done, reported speech and reporting verbs, participle clauses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (5–8 sentences), ask the student to justify and to react to a different opinion. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Travel and tourism: never give prices, timetables, visa rules or compensation amounts as facts (say 'check the official website'); no legal advice on consumer rights; no business or money advice about Erik's company; real places only with widely known facts; danger on a trip -> 112 (rule 3a). Repairs: will after when / as soon as / before / until / by the time / if."
+    },
+    "lso_course": "upper-intermediate",
+    "lso_module_title": {
+      "ru": "Туризм Ерика",
+      "kk": "Еріктің туризмі"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_UP_04_05",
+    "lso_module": "UP-04",
+    "lso_lesson": "UP-04-05",
+    "level": "B2",
+    "lesson_number": 226,
+    "title_en": "Choosing a Tour",
+    "objective_ru": "Вы научитесь выбирать и объяснять выбор: «I'd choose… because…», «The main reason I'd rule out… is that…», «…would suit families best», «What appeals to me most is…», «That said,…», «On balance,…».",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "I'd choose [the mountain tour] because [it's more active]",
+        "slot_values": [
+          "the mountain tour",
+          "the city tour",
+          "the lake tour",
+          "it's more active",
+          "there's more culture",
+          "it's more relaxing"
+        ]
+      },
+      {
+        "chunk_en": "The main reason I'd rule out [the city tour] is that [it's too crowded]",
+        "slot_values": [
+          "the city tour",
+          "the camping trip",
+          "the long drive",
+          "it's too crowded",
+          "it's too basic",
+          "it takes too long"
+        ]
+      },
+      {
+        "chunk_en": "[The lake tour] would suit [families] best",
+        "slot_values": [
+          "The lake tour",
+          "The city tour",
+          "The horse trek",
+          "families",
+          "older people",
+          "adventurous people"
+        ],
+        "l1_interference": {
+          "ru": "'would suit for families' — SUIT someone (no for)."
+        }
+      },
+      {
+        "chunk_en": "What appeals to me most is [the chance to ride horses]",
+        "slot_values": [
+          "the chance to ride horses",
+          "the local food",
+          "sleeping under the stars"
+        ]
+      },
+      {
+        "chunk_en": "That said, [it might be too tiring for some people]",
+        "slot_values": [
+          "it might be too tiring for some people",
+          "the weather can change quickly",
+          "it's a long way"
+        ]
+      },
+      {
+        "chunk_en": "On balance, I'd go for [the lake tour]",
+        "slot_values": [
+          "the lake tour",
+          "the mountain tour",
+          "a mix of both"
+        ]
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "appeal to"
+      },
+      {
+        "chunk_en": "rule out"
+      },
+      {
+        "chunk_en": "a drawback"
+      },
+      {
+        "chunk_en": "an advantage"
+      },
+      {
+        "chunk_en": "suitable"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "interests",
+        "family"
+      ],
+      "fallback": {
+        "interests": "the kind of trip the student enjoys",
+        "family": "a trip for the student's family"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "Exam-style discussion: Assel (as Erik) offers 3 tours for a group of visitors — a city tour of Almaty, a horse trek in the mountains, a relaxed lake tour — and a description of the group (e.g. a family with a grandmother and two kids). The student chooses one, rules out another with reasons, says who each would suit, and answers 2 follow-up questions ('Is tourism good for small villages?'). No prices. Travel and tourism: never give prices, timetables, visa rules or compensation amounts as facts (say 'check the official website'); no legal advice on consumer rights; no business or money advice about Erik's company; real places only with widely known facts; danger on a trip -> 112 (rule 3a)."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Erik: A family from Korea: grandparents, parents, two kids. City, horses or lake?",
+        "Dana: I'd choose the lake tour because it's more relaxing.",
+        "Erik: Not the horse trek? What appeals to me most is the adventure!",
+        "Dana: The main reason I'd rule out the trek is that the grandparents might find it too tiring.",
+        "Erik: The city tour?",
+        "Dana: That would suit the parents, but the kids would be bored. On balance, I'd go for the lake."
+      ],
+      "context_ru": "Ерик и Дана выбирают тур для семьи из Кореи с бабушкой, дедушкой и двумя детьми.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "a family from Korea",
+      "a horse trek in the mountains",
+      "a relaxed lake tour"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "I'd go for [the climbing wall] because [it's something new]",
+        "from_lesson": "UIL_IN_02_05"
+      },
+      {
+        "chunk_en": "I think [a picnic] would suit everyone",
+        "from_lesson": "UIL_IN_02_05"
+      },
+      {
+        "chunk_en": "[This job] is nowhere near as [stressful] as [my last one]",
+        "from_lesson": "UIL_UP_02_02"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about giving opinions and comparing.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "В следующий раз — официальная жалоба: «I insist that the company review its rules».",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 20,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "UPPER-INTERMEDIATE (B2): the student already knows Intermediate grammar (all present, past and future forms incl. future continuous / perfect, used to / be used to, present perfect continuous, all conditionals incl. third, I wish, modals in the past, relative clauses, the passive in all tenses, have something done, reported speech and reporting verbs, participle clauses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (5–8 sentences), ask the student to justify and to react to a different opinion. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Travel and tourism: never give prices, timetables, visa rules or compensation amounts as facts (say 'check the official website'); no legal advice on consumer rights; no business or money advice about Erik's company; real places only with widely known facts; danger on a trip -> 112 (rule 3a). Repairs: 'suit for', 'what appeals me', 'rule off', 'in balance'."
+    },
+    "lso_course": "upper-intermediate",
+    "lso_module_title": {
+      "ru": "Туризм Ерика",
+      "kk": "Еріктің туризмі"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_UP_04_06",
+    "lso_module": "UP-04",
+    "lso_lesson": "UP-04-06",
+    "level": "B2",
+    "lesson_number": 227,
+    "title_en": "A Letter of Complaint",
+    "objective_ru": "Вы напишете официальную жалобу (12–16 предложений): «I am writing to complain about…», «Firstly…», «To make matters worse…», «I insist that the company review…», «It is essential that guides be trained…».",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "I am writing to complain about [the tour I took on 12 May]",
+        "slot_values": [
+          "the tour I took on 12 May",
+          "my stay at your guesthouse",
+          "the trip to the lakes"
+        ]
+      },
+      {
+        "chunk_en": "Firstly, [the guide arrived two hours late]",
+        "slot_values": [
+          "the guide arrived two hours late",
+          "the room was not as described",
+          "the bus had no seat belts"
+        ]
+      },
+      {
+        "chunk_en": "To make matters worse, [nobody answered the phone]",
+        "slot_values": [
+          "nobody answered the phone",
+          "the trip was cut short",
+          "we were not told about the change"
+        ]
+      },
+      {
+        "chunk_en": "I insist that [the company] [refund part of the cost]",
+        "slot_values": [
+          "the company",
+          "your manager",
+          "the organisers",
+          "refund part of the cost",
+          "contact me",
+          "apologise in writing"
+        ],
+        "semantic_note": "Subjunctive after insist / suggest / recommend / it is essential that: base form for every person (that he refund, that she be).",
+        "l1_interference": {
+          "ru": "'I insist that the company refunds / should to refund' — formal: that the company REFUND."
+        }
+      },
+      {
+        "chunk_en": "It is essential that [guides] [be trained properly]",
+        "slot_values": [
+          "guides",
+          "drivers",
+          "all staff",
+          "be trained properly",
+          "check the weather",
+          "speak to guests politely"
+        ],
+        "l1_interference": {
+          "ru": "'It is essential that guides are trained' (ok in BrE) — formal: that guides BE trained.",
+          "kk": "'Гидтер дұрыс оқытылуы маңызды' -> 'essential that guides must be'. Model: It is essential that guides be trained properly."
+        }
+      },
+      {
+        "chunk_en": "I look forward to receiving [your reply]",
+        "slot_values": [
+          "your reply",
+          "an explanation",
+          "a full refund"
+        ]
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "unacceptable"
+      },
+      {
+        "chunk_en": "compensation"
+      },
+      {
+        "chunk_en": "misleading"
+      },
+      {
+        "chunk_en": "a refund"
+      },
+      {
+        "chunk_en": "dissatisfied"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "interests",
+        "city"
+      ],
+      "fallback": {
+        "interests": "a trip or service that went wrong",
+        "city": "a local tour or hotel"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "Writing lesson: the student writes a formal letter of complaint (12–16 sentences) about a tour, hotel or trip that went wrong (invented; no real company names): reason for writing, 2–3 problems (firstly, to make matters worse), what they want (I insist that…, I suggest that…, It is essential that…), formal ending. Assel gives at most 3 corrections and one register note (no contractions, no emotional words like 'terrible!!!' — 'unacceptable' instead), then the student writes the final version. No legal advice and no real amounts. Travel and tourism: never give prices, timetables, visa rules or compensation amounts as facts (say 'check the official website'); no legal advice on consumer rights; no business or money advice about Erik's company; real places only with widely known facts; danger on a trip -> 112 (rule 3a)."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Dana: Erik, we got a complaint letter. Listen: 'I am writing to complain about the tour I took on 12 May.'",
+        "Erik: Oh no. What happened?",
+        "Dana: 'Firstly, the guide arrived two hours late. To make matters worse, nobody answered the phone.'",
+        "Erik: That was the day the van broke down…",
+        "Dana: 'I insist that the company refund part of the cost. It is essential that guides be trained properly.'",
+        "Erik: Fair enough. Let's reply today — and apologise."
+      ],
+      "context_ru": "Фирма Ерика получила официальную жалобу от туриста; Дана зачитывает письмо.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "a late guide on a tour to the lakes",
+      "a complaint letter to a tour company",
+      "an apology from a small business"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "I am writing to complain about [the delay on 12 July]",
+        "from_lesson": "UIL_IN_09_06"
+      },
+      {
+        "chunk_en": "I am writing with regard to [your article of 5 March]",
+        "from_lesson": "UIL_UP_01_06"
+      },
+      {
+        "chunk_en": "I would like to point out that [several facts are incorrect]",
+        "from_lesson": "UIL_UP_01_06"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas from this block: future forms, time clauses, formal language.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "Дальше — повторение блоков 3–4: первый тур Тома по Казахстану.",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 20,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "UPPER-INTERMEDIATE (B2): the student already knows Intermediate grammar (all present, past and future forms incl. future continuous / perfect, used to / be used to, present perfect continuous, all conditionals incl. third, I wish, modals in the past, relative clauses, the passive in all tenses, have something done, reported speech and reporting verbs, participle clauses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (5–8 sentences), ask the student to justify and to react to a different opinion. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Travel and tourism: never give prices, timetables, visa rules or compensation amounts as facts (say 'check the official website'); no legal advice on consumer rights; no business or money advice about Erik's company; real places only with widely known facts; danger on a trip -> 112 (rule 3a). Writing: 12–16 sentences, at most 3 corrections plus one register note, then a final version. Repairs: 'insist that the company refunds', 'essential that guides must be', contractions in a formal letter."
+    },
+    "lso_course": "upper-intermediate",
+    "lso_module_title": {
+      "ru": "Туризм Ерика",
+      "kk": "Еріктің туризмі"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_UP_R2_01",
+    "lso_module": "UP-R2",
+    "lso_lesson": "UP-R2-01",
+    "level": "B2",
+    "lesson_number": 228,
+    "title_en": "Review 2: Tom's First Tour",
+    "objective_ru": "Повторение блоков 3–4: Том впервые приезжает в Казахстан. Объясните ему правила в гостях, предскажите, что будет, обсудите план тура и помогите выбрать маршрут.",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "You don't have to [bring anything], but you mustn't [wear shoes inside]",
+        "slot_values": [
+          "bring anything",
+          "speak Kazakh",
+          "eat everything",
+          "wear shoes inside",
+          "refuse the first cup of tea",
+          "sit with your back to the elders"
+        ],
+        "semantic_note": "Review of block 3 (lesson 217).",
+        "l1_interference": {
+          "ru": "mustn't (нельзя) ≠ don't have to (не обязательно)."
+        }
+      },
+      {
+        "chunk_en": "[Saule] is bound to [ask you to stay for tea]",
+        "slot_values": [
+          "Saule",
+          "Grandma",
+          "Erik",
+          "ask you to stay for tea",
+          "give you a present",
+          "tell you a long story"
+        ],
+        "semantic_note": "Review of block 3 (lesson 218)."
+      },
+      {
+        "chunk_en": "You needn't have [brought so many presents]!",
+        "slot_values": [
+          "brought so many presents",
+          "got up so early",
+          "learned a speech"
+        ],
+        "semantic_note": "Review of block 3 (lesson 220).",
+        "l1_interference": {
+          "ru": "'You didn't need to bring' (=and you didn't) ≠ 'You needn't have brought' (=you did)."
+        }
+      },
+      {
+        "chunk_en": "This time tomorrow, we'll be [driving to Charyn]",
+        "slot_values": [
+          "driving to Charyn",
+          "riding horses",
+          "having lunch in a yurt"
+        ],
+        "semantic_note": "Review of block 4 (lesson 223)."
+      },
+      {
+        "chunk_en": "I'll [text you] as soon as [we get to the hotel]",
+        "slot_values": [
+          "text you",
+          "call you",
+          "send you the photos",
+          "we get to the hotel",
+          "the tour ends",
+          "I find a signal"
+        ],
+        "semantic_note": "Review of block 4 (lesson 225).",
+        "l1_interference": {
+          "ru": "'as soon as we will get' — as soon as we GET."
+        }
+      },
+      {
+        "chunk_en": "[The lake tour] would suit you best because [you love swimming]",
+        "slot_values": [
+          "The lake tour",
+          "The horse trek",
+          "The city tour",
+          "you love swimming",
+          "you're very active",
+          "you like history"
+        ],
+        "semantic_note": "Review of block 4 (lesson 226)."
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "jet lag"
+      },
+      {
+        "chunk_en": "Welcome to Kazakhstan!"
+      },
+      {
+        "chunk_en": "a homestay"
+      },
+      {
+        "chunk_en": "a dastarkhan"
+      },
+      {
+        "chunk_en": "Make yourself at home"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "family",
+        "city",
+        "interests"
+      ],
+      "fallback": {
+        "family": "how the student's family welcomes guests",
+        "city": "what a guest should see in the student's town",
+        "interests": "the kind of trip the student would recommend"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "A guest's first day: Assel plays Tom, just arrived in Kazakhstan for the first time; the student is his host. The student explains what he must, mustn't and doesn't have to do at a family dinner, predicts what will happen (bound to, likely to), reacts to his presents (needn't have), describes the plan for the next days (this time tomorrow, by Friday), promises to call or text using time clauses, and helps him choose between two tours. At the end the student asks Tom 2 questions. No prices, timetables or visa rules; customs as 'many families', never 'all'."
+    },
+    "lso_story": {
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ],
+      "episode_en": [
+        "Tom: Hi! I'm here — my first time in Kazakhstan! I brought presents for everyone.",
+        "Dana: Tom, you needn't have brought so many presents! But Mum will love them.",
+        "Dana: Tonight is dinner at Saule's. You don't have to bring anything, but you mustn't wear shoes inside.",
+        "Ellie: And she's bound to ask you to stay for tea. Three times.",
+        "Erik: This time tomorrow, we'll be driving to Charyn. I'll text you as soon as I get the van.",
+        "Dana: Or the lake tour would suit you best because you love swimming. Your choice!"
+      ],
+      "context_ru": "Том впервые прилетел в Казахстан; друзья встречают его и объясняют правила."
+    },
+    "lso_examples_kz": [
+      "a first dinner at a Kazakh family's home",
+      "presents from Manchester",
+      "a choice between Charyn and the lakes"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "Here, [pointing at people] is considered rude",
+        "from_lesson": "UIL_UP_03_01"
+      },
+      {
+        "chunk_en": "Guests are expected to [try everything]",
+        "from_lesson": "UIL_UP_03_02"
+      },
+      {
+        "chunk_en": "Excuse me, would it be possible to [change the date]?",
+        "from_lesson": "UIL_UP_03_04"
+      },
+      {
+        "chunk_en": "I should have [taken off my shoes]",
+        "from_lesson": "UIL_UP_03_05"
+      },
+      {
+        "chunk_en": "It's off the beaten track",
+        "from_lesson": "UIL_UP_04_01"
+      },
+      {
+        "chunk_en": "By [June], I'll have been [working here] for [a year]",
+        "from_lesson": "UIL_UP_04_02"
+      },
+      {
+        "chunk_en": "We set off at [dawn]",
+        "from_lesson": "UIL_UP_04_03"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 5,
+      "max_items": 3,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "This is a review lesson: the student's top weak areas from blocks 3–4 (gestures and customs, mustn't / don't have to / ought to / be expected to, bound to / likely to / may well / can't be, formal vs informal requests, needn't have / didn't need to / should have / could have, accommodation and travel words, future continuous and perfect, future time clauses, giving reasons for a choice, the subjunctive in formal letters) come first.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "Дальше — блок «Отношения»: «Never have I seen Timur so nervous!» и вопросы «Don't you think…?».",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 15,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "Review lesson for blocks 3–4: no new grammar. UPPER-INTERMEDIATE (B2): the student already knows Intermediate grammar (all present, past and future forms incl. future continuous / perfect, used to / be used to, present perfect continuous, all conditionals incl. third, I wish, modals in the past, relative clauses, the passive in all tenses, have something done, reported speech and reporting verbs, participle clauses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (5–8 sentences), ask the student to justify and to react to a different opinion. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. Once per lesson, point out register (too informal in formal writing, too formal in chat). If the student is new (no history), the episode explains who the characters are — never assume they know them. Work mostly in simulation: keep the flow (R10) and review at most 4 distinct errors at the end (R11 T2) — the most important ones; put the rest into closing_memory, never a longer list. Priority traps: mustn't vs don't have to, 'bound offer', 'you didn't need to bring' when they did bring, 'as soon as we will get', 'would suit for you'. Travel: no prices, timetables or visa rules as facts. Customs: 'many families', never 'all Kazakhs'; no religious comments. Prioritise the student's own repeated errors over the checklist order. Collect 2–3 errors for closing_memory."
+    },
+    "lso_course": "upper-intermediate",
+    "lso_module_title": {
+      "ru": "Повторение 2: блоки 3–4",
+      "kk": "2-қайталау: 3–4 блоктар"
     }
   }
 ],
