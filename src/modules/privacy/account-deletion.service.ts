@@ -8,7 +8,7 @@ import { ApiError } from '../../common/errors.js';
 import { localDate } from '../../common/text.js';
 import { CLOCK, CONFIG, DB, EMAIL_SENDER } from '../../common/tokens.js';
 import type { Db } from '../../infra/db/db.js';
-import { authSessions, bookings, courseSteps, lessonQuizResults, studyPictures, studySetAssignments, studySets, lessonRatings, dailyActivity, dataRequests, notificationSettings, testAttempts, userMistakes, userWords, lessonPlans, tutorAvailabilityRules, tutorTimeOff, otpRequests, studentProfiles, tutorProfiles, userConsents, userRoles, users } from '../../infra/db/schema.js';
+import { authSessions, bookings, courseSteps, lessonTopics, lessonQuizResults, studyPictures, studySetAssignments, studySets, lessonRatings, dailyActivity, dataRequests, notificationSettings, testAttempts, userMistakes, userWords, lessonPlans, tutorAvailabilityRules, tutorTimeOff, otpRequests, studentProfiles, tutorProfiles, userConsents, userRoles, users } from '../../infra/db/schema.js';
 import { type EmailSender, type Lang, texts } from '../../infra/messaging/senders.js';
 import { SessionService } from '../auth/session.service.js';
 import { RecordingsService } from '../bookings/recordings.service.js';
@@ -149,6 +149,8 @@ export class AccountDeletionService {
       await tx.delete(testAttempts).where(eq(testAttempts.userId, userId));
       await tx.delete(dailyActivity).where(eq(dailyActivity.userId, userId));
       await tx.delete(courseSteps).where(eq(courseSteps.studentId, userId));
+      // Lesson topics a tutor set for a student: gone whichever side leaves.
+      await tx.delete(lessonTopics).where(or(eq(lessonTopics.studentId, userId), eq(lessonTopics.tutorId, userId)));
       // Ratings the student gave, and ratings about a tutor who leaves.
       await tx.delete(lessonRatings).where(or(eq(lessonRatings.studentId, userId), eq(lessonRatings.tutorId, userId)));
       await tx.delete(lessonQuizResults).where(eq(lessonQuizResults.studentId, userId));

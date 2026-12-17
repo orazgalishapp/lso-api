@@ -34,6 +34,8 @@ const FULL = {
   minutesPerDay: 20,
   reminderTime: '19:30',
   pastObstacles: ['fear_of_speaking', 'no_time'],
+  interests: ['football', 'music'],
+  interestsOther: 'Formula 1',
 };
 
 describe('onboarding questionnaire', () => {
@@ -42,7 +44,7 @@ describe('onboarding questionnaire', () => {
     const res = await s.c.get(PATH, s.cookie);
     expect(res.status).toBe(200);
     expectContract(res, 'get', PATH);
-    expect(res.body).toEqual({ completed: false, goals: [], minutesPerDay: null, reminderTime: null, pastObstacles: [], level: null });
+    expect(res.body).toEqual({ completed: false, goals: [], minutesPerDay: null, reminderTime: null, pastObstacles: [], interests: [], interestsOther: '', level: null });
     expect((await s.c.get('/v1/me', s.cookie)).body.onboardingCompleted).toBe(false);
   });
 
@@ -87,6 +89,8 @@ describe('onboarding questionnaire', () => {
       minutesPerDay: 60,
       reminderTime: null,
       pastObstacles: [],
+      interests: [],
+      interestsOther: '',
       level: 'A1',
     });
     expect(res.body.next).toEqual({ kind: 'app' });
@@ -100,6 +104,8 @@ describe('onboarding questionnaire', () => {
     [{ reminderTime: '19:32' }, 'reminderTime'],
     [{ pastObstacles: ['lazy'] }, 'pastObstacles.0'],
     [{ startFrom: 'expert' }, 'startFrom'],
+    [{ interests: ['betting'] }, 'interests.0'],
+    [{ interestsOther: 'x'.repeat(101) }, 'interestsOther'],
     [{ extra: 1 }, 'body'],
   ])('rejects %j', async (body, field) => {
     const s = await newStudent();

@@ -133,6 +133,48 @@ describe('platform course', () => {
     expect((await s.post(`/v1/course/students/${a.userId}/steps`, { lessonId: 'EL-00-01', status: 'done' })).status).toBe(404);
   });
 
+  it('lesson topics: a tutor sets a topic for all lessons or one lesson; Асель\'s brief picks the lesson one, then «all», with the interests', async () => {
+    const s = await person();
+    const a = await tutor('Первый Учитель');
+    const other = await tutor('Чужой Учитель');
+    await book(s, a);
+    expect((await s.put('/v1/me/onboarding', { interests: ['football'], interestsOther: 'Formula 1' })).status).toBe(200);
+
+    let brief = await s.get('/v1/course/me/lessons/EL-02-02/brief');
+    expectContract(brief, 'get', '/v1/course/me/lessons/{lessonId}/brief');
+    expect(brief.body).toMatchObject({ lesson: { id: 'EL-02-02' }, interests: ['football'], interestsOther: 'Formula 1', topic: null });
+    expect(brief.body.rule).toContain('You may NOT change');
+
+    let r = await a.put(`/v1/course/students/${s.userId}/topic`, { topic: 'job interviews' });
+    expectContract(r, 'put', '/v1/course/students/{studentId}/topic');
+    expect(r.body.items).toEqual([expect.objectContaining({ lessonId: null, topic: 'job interviews' })]);
+    r = await a.put(`/v1/course/students/${s.userId}/topic`, { lessonId: 'EL-02-02', topic: 'a football club' });
+    expect(r.body.items).toHaveLength(2);
+
+    brief = await s.get('/v1/course/me/lessons/EL-02-02/brief');
+    expect(brief.body.topic).toEqual({ text: 'a football club', scope: 'lesson', by: 'Первый' });
+    expect((await s.get('/v1/course/me/lessons/EL-02-03/brief')).body.topic).toMatchObject({ text: 'job interviews', scope: 'all' });
+
+    // The tutor sees the interests and their topics in the student profile.
+    const prof = await a.get(`/v1/course/students/${s.userId}/profile`);
+    expectContract(prof, 'get', '/v1/course/students/{studentId}/profile');
+    expect(prof.body.student).toMatchObject({ interests: ['football'], interestsOther: 'Formula 1' });
+    expect(prof.body.topics).toHaveLength(2);
+
+    // An empty topic removes it; unknown lesson → 404; a tutor without lessons with the student → 404.
+    r = await a.put(`/v1/course/students/${s.userId}/topic`, { lessonId: 'EL-02-02', topic: '' });
+    expect(r.body.items).toEqual([expect.objectContaining({ lessonId: null })]);
+    expect((await s.get('/v1/course/me/lessons/EL-02-02/brief')).body.topic).toMatchObject({ scope: 'all' });
+    expect((await a.put(`/v1/course/students/${s.userId}/topic`, { lessonId: 'NOPE-1', topic: 'x' })).status).toBe(404);
+    expect((await other.put(`/v1/course/students/${s.userId}/topic`, { topic: 'x' })).status).toBe(404);
+    expect((await other.get(`/v1/course/students/${s.userId}/topics`)).status).toBe(404);
+    const mine = await a.get(`/v1/course/students/${s.userId}/topics`);
+    expectContract(mine, 'get', '/v1/course/students/{studentId}/topics');
+    expect(mine.body.items).toHaveLength(1);
+    expect((await a.put(`/v1/course/students/${s.userId}/topic`, { topic: 'x'.repeat(201) })).status).toBe(400);
+    expect((await s.get('/v1/course/me/lessons/NOPE-1/brief')).status).toBe(404);
+  });
+
   it('self-study: the student marks lessons done alone (once each; unknown ids skipped)', async () => {
     const s = await person();
     const r = await s.post('/v1/course/me/steps', { lessonIds: ['EL-00-01', 'EL-00-02', 'EL-00-01', 'NOPE-1'] });

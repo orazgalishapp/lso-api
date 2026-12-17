@@ -109,6 +109,10 @@ export const studentProfiles = pgTable(
     minutesPerDay: integer('minutes_per_day'),
     reminderTime: time('reminder_time'),
     pastObstacles: text('past_obstacles').array().notNull().default(sql`'{}'::text[]`),
+    /** What the student likes (football, music …): Асель builds lesson examples and role-plays around it. */
+    interests: text('interests').array().notNull().default(sql`'{}'::text[]`),
+    /** Interests in the student's own words, beyond the list. */
+    interestsOther: text('interests_other').notNull().default(''),
     level: text('level'),
     /** test | beginner | tutor | manual */
     levelSource: text('level_source'),
@@ -125,6 +129,27 @@ export const studentProfiles = pgTable(
     check('student_profiles_explain_lang_ck', sql`${t.explainLang} in ('kk','ru')`),
     check('student_profiles_level_ck', sql`${t.level} is null or ${t.level} in ('A1','A2','B1','B2','C1')`),
   ],
+);
+
+/**
+ * A teacher's topic for a student's lessons ("make it about job interviews"): Асель uses it for the examples and the
+ * role-play instead of the lesson's default situation. `lessonId` '' = every lesson; a lesson's own topic wins.
+ */
+export const lessonTopics = pgTable(
+  'lesson_topics',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    studentId: uuid('student_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    tutorId: uuid('tutor_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    lessonId: text('lesson_id').notNull().default(''),
+    topic: text('topic').notNull(),
+    ...timestamps,
+  },
+  (t) => [uniqueIndex('lesson_topics_ux').on(t.studentId, t.tutorId, t.lessonId)],
 );
 
 /** Minimal for now; the tutor module adds the application fields. */

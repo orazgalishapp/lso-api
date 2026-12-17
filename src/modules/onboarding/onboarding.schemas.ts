@@ -4,6 +4,8 @@ import { z } from 'zod';
 export const GOALS = ['career', 'relocation_study', 'travel', 'conversation'] as const;
 export const OBSTACLES = ['fear_of_speaking', 'no_time', 'expensive', 'unclear_explanations', 'boring'] as const;
 export const MINUTES = [10, 20, 30, 60] as const;
+/** What the student likes: Асель builds lesson examples and role-plays around it. */
+export const INTERESTS = ['football', 'sport', 'music', 'films', 'games', 'cooking', 'travel', 'tech', 'business', 'fashion', 'books', 'science'] as const;
 
 const uniqueList = <T extends readonly [string, ...string[]]>(values: T, max: number) =>
   z
@@ -27,6 +29,9 @@ export const onboardingRequest = z
       .optional()
       .default(null),
     pastObstacles: uniqueList(OBSTACLES, OBSTACLES.length).optional().default([]),
+    interests: uniqueList(INTERESTS, INTERESTS.length).optional().default([]),
+    /** Interests in the student's own words ("Formula 1, K-pop"). */
+    interestsOther: z.string().trim().max(100).optional().default(''),
     startFrom: z.enum(['test', 'beginner']).optional().default('test'),
   })
   .strict();

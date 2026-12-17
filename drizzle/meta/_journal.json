@@ -169,6 +169,13 @@
       "when": 1797544952377,
       "tag": "0023_level_test_b2_c1",
       "breakpoints": true
+    },
+    {
+      "idx": 24,
+      "version": "7",
+      "when": 1797547101709,
+      "tag": "0024_interests_and_lesson_topics",
+      "breakpoints": true
     }
   ]
 }

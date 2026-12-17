@@ -145,6 +145,8 @@ export class StudentProfileService {
         firstName: (user?.displayName ?? '').trim().split(/\s+/)[0] ?? '',
         level: test?.level ?? profile?.level ?? null,
         goals: profile?.goals ?? [],
+        interests: profile?.interests ?? [],
+        interestsOther: profile?.interestsOther ?? '',
         sharesMistakes: shares,
       },
       lessons: {
@@ -170,6 +172,7 @@ export class StudentProfileService {
           .map((l) => ({ id: l.id, position: l.position, title: l.title, done: doneSet.has(l.id) })),
       })),
       course: { doneCount: path.doneCount, total: path.total, next: path.next },
+      topics: await this.course.topicList(tutorId, studentId),
     };
   }
 }

@@ -1386,6 +1386,112 @@ paths:
         '404': { $ref: '#/components/responses/NotFound' }
         '422': { $ref: '#/components/responses/Unprocessable' }
         '429': { $ref: '#/components/responses/TooManyRequests' }
+  /v1/course/me/lessons/{lessonId}/brief:
+    parameters:
+      - name: lessonId
+        in: path
+        required: true
+        schema: { type: string, maxLength: 40 }
+    get:
+      tags: [course]
+      operationId: courseLessonBrief
+      summary: Student — Асель's brief before a course lesson; the student's interests, the teacher's topic, and the rule of what may change
+      security:
+        - sessionCookie: []
+      parameters:
+        - $ref: '#/components/parameters/XLsoClient'
+      responses:
+        '200':
+          description: The brief
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required: [lesson, interests, interestsOther, topic, rule]
+                properties:
+                  lesson:
+                    type: object
+                    additionalProperties: false
+                    required: [id, title, level, situation]
+                    properties:
+                      id: { type: string }
+                      title: { type: string }
+                      level: { type: string }
+                      situation: { type: string, description: The lesson's default role-play situation }
+                  interests: { type: array, items: { type: string } }
+                  interestsOther: { type: string }
+                  topic:
+                    oneOf:
+                      - type: 'null'
+                      - type: object
+                        additionalProperties: false
+                        required: [text, scope, by]
+                        properties:
+                          text: { type: string }
+                          scope: { type: string, enum: [lesson, all] }
+                          by: { type: string, description: The teacher's first name }
+                  rule: { type: string, description: 'What Асель may and may not change (English, for the AI instructions)' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+  /v1/course/students/{studentId}/topics:
+    parameters:
+      - name: studentId
+        in: path
+        required: true
+        schema: { type: string }
+    get:
+      tags: [course]
+      operationId: studentLessonTopics
+      summary: Tutor — the topics I set for this student's lessons
+      security:
+        - sessionCookie: []
+      parameters:
+        - $ref: '#/components/parameters/XLsoClient'
+      responses:
+        '200':
+          description: Topics
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: false, required: [items], properties: { items: { type: array, items: { $ref: '#/components/schemas/LessonTopic' } } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+  /v1/course/students/{studentId}/topic:
+    parameters:
+      - name: studentId
+        in: path
+        required: true
+        schema: { type: string }
+    put:
+      tags: [course]
+      operationId: setStudentLessonTopic
+      summary: Tutor — set the topic of a student's lessons (one lesson, or every lesson with lessonId null); an empty topic removes it
+      security:
+        - sessionCookie: []
+      parameters:
+        - $ref: '#/components/parameters/XLsoClient'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [topic]
+              properties:
+                lessonId: { type: [string, 'null'], minLength: 1, maxLength: 40 }
+                topic: { type: string, maxLength: 200 }
+      responses:
+        '200':
+          description: Topics now
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: false, required: [items], properties: { items: { type: array, items: { $ref: '#/components/schemas/LessonTopic' } } } }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '422': { $ref: '#/components/responses/Unprocessable' }
+        '429': { $ref: '#/components/responses/TooManyRequests' }
   /v1/course/me/steps:
     post:
       tags: [course]
@@ -4256,6 +4362,18 @@ components:
       type: string
       description: 'fear_of_speaking = страх говорить; no_time = нет времени; expensive = дорого; unclear_explanations = непонятные объяснения; boring = скучно'
       enum: [fear_of_speaking, no_time, expensive, unclear_explanations, boring]
+    Interest:
+      type: string
+      description: What the student likes; Асель builds lesson examples and role-plays around it
+      enum: [football, sport, music, films, games, cooking, travel, tech, business, fashion, books, science]
+    LessonTopic:
+      type: object
+      additionalProperties: false
+      required: [lessonId, topic, updatedAt]
+      properties:
+        lessonId: { type: [string, 'null'], description: null = every lesson }
+        topic: { type: string }
+        updatedAt: { type: string, format: date-time }
     MinutesPerDay:
       type: integer
       description: '60 means "1 час и больше"'
@@ -4284,6 +4402,12 @@ components:
           maxItems: 5
           uniqueItems: true
           items: { $ref: '#/components/schemas/Obstacle' }
+        interests:
+          type: array
+          maxItems: 12
+          uniqueItems: true
+          items: { $ref: '#/components/schemas/Interest' }
+        interestsOther: { type: string, maxLength: 100, description: Interests in the student's own words }
         startFrom:
           type: string
           enum: [test, beginner]
@@ -4291,7 +4415,7 @@ components:
           description: '`beginner` = "Я новичок — начать с нуля": skip the level test, start at A1'
     Onboarding:
       type: object
-      required: [completed, goals, minutesPerDay, reminderTime, pastObstacles, level]
+      required: [completed, goals, minutesPerDay, reminderTime, pastObstacles, interests, interestsOther, level]
       properties:
         completed: { type: boolean }
         goals:
@@ -4305,6 +4429,10 @@ components:
         pastObstacles:
           type: array
           items: { $ref: '#/components/schemas/Obstacle' }
+        interests:
+          type: array
+          items: { $ref: '#/components/schemas/Interest' }
+        interestsOther: { type: string }
         level:
           oneOf:
             - { $ref: '#/components/schemas/Level' }
@@ -5046,17 +5174,23 @@ components:
     StudentProfile:
       type: object
       additionalProperties: false
-      required: [student, lessons, selfStudy, weakSpots, course]
+      required: [student, lessons, selfStudy, weakSpots, course, topics]
       properties:
+        topics:
+          type: array
+          description: The topics this tutor set for the student's lessons
+          items: { $ref: '#/components/schemas/LessonTopic' }
         student:
           type: object
           additionalProperties: false
-          required: [id, firstName, level, goals, sharesMistakes]
+          required: [id, firstName, level, goals, interests, interestsOther, sharesMistakes]
           properties:
             id: { type: string, format: uuid }
             firstName: { type: string }
             level: { type: [string, 'null'] }
             goals: { type: array, items: { type: string } }
+            interests: { type: array, items: { type: string } }
+            interestsOther: { type: string }
             sharesMistakes: { type: boolean }
         lessons:
           type: object

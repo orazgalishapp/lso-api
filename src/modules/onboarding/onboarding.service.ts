@@ -10,7 +10,7 @@ import type { OnboardingRequest } from './onboarding.schemas.js';
 
 type Profile = typeof studentProfiles.$inferSelect;
 
-/** The questionnaire after sign-up: goals, daily rhythm, reminder time, past obstacles. */
+/** The questionnaire after sign-up: goals, interests, daily rhythm, reminder time, past obstacles. */
 @Injectable()
 export class OnboardingService {
   constructor(
@@ -46,6 +46,8 @@ export class OnboardingService {
           minutesPerDay: input.minutesPerDay,
           reminderTime: input.reminderTime,
           pastObstacles: input.pastObstacles,
+          interests: input.interests,
+          interestsOther: input.interestsOther,
           onboardingCompletedAt: profile!.onboardingCompletedAt ?? now,
           ...(beginner ? { level: 'A1', levelSource: 'beginner' } : {}),
           updatedAt: now,
@@ -73,6 +75,8 @@ function toApi(p: Profile | undefined) {
     minutesPerDay: p?.minutesPerDay ?? null,
     reminderTime: p?.reminderTime ? p.reminderTime.slice(0, 5) : null, // DB gives "HH:MM:SS"
     pastObstacles: (p?.pastObstacles ?? []) as string[],
+    interests: (p?.interests ?? []) as string[],
+    interestsOther: p?.interestsOther ?? '',
     level: (p?.level ?? null) as 'A1' | 'A2' | 'B1' | 'B2' | 'C1' | null,
   };
 }

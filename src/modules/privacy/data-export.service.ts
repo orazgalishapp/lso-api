@@ -136,6 +136,8 @@ export class DataExportService {
           minutesPerDay: profile.minutesPerDay,
           reminderTime: profile.reminderTime,
           pastObstacles: profile.pastObstacles,
+          interests: profile.interests,
+          interestsOther: profile.interestsOther,
           aiStrictness: profile.aiStrictness,
           shareMistakesWithTutor: profile.shareMistakesWithTutor,
           allowLessonRecording: profile.allowLessonRecording,

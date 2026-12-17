@@ -3,7 +3,7 @@ import { Body, Controller, Delete, Get, HttpCode, Inject, Param, Post, Put, Req,
 import type { AppRequest } from '../../common/http.js';
 import { parseBody } from '../../common/validation.js';
 import { SessionGuard } from '../auth/session.guard.js';
-import { CourseService, courseChoiceSchema, courseStepInputSchema } from './course.service.js';
+import { CourseService, courseChoiceSchema, courseStepInputSchema, lessonTopicSchema } from './course.service.js';
 import { StudentProfileService } from './student-profile.service.js';
 
 
@@ -48,6 +48,23 @@ export class CourseController {
   @HttpCode(200)
   markSelf(@Body() body: unknown, @Req() req: AppRequest) {
     return this.course.markSelf(req.auth!.userId, parseBody(selfStepsSchema, body).lessonIds);
+  }
+
+  /** Асель's brief before a course lesson: interests, the teacher's topic and the rule of what may change. */
+  @Get('me/lessons/:id/brief')
+  brief(@Param('id') id: string, @Req() req: AppRequest) {
+    return this.course.brief(req.auth!.userId, id);
+  }
+
+  @Get('students/:id/topics')
+  topics(@Param('id') id: string, @Req() req: AppRequest) {
+    return this.course.topics(req.auth!.userId, id);
+  }
+
+  /** A tutor sets the topic of a student's lessons (one lesson or all); an empty topic removes it. */
+  @Put('students/:id/topic')
+  setTopic(@Param('id') id: string, @Body() body: unknown, @Req() req: AppRequest) {
+    return this.course.setTopic(req.auth!.userId, id, parseBody(lessonTopicSchema, body));
   }
 
   @Get('students/:id')

@@ -7,8 +7,9 @@ import { RateLimitService } from '../../common/rate-limit.service.js';
 import { CLOCK, DB } from '../../common/tokens.js';
 import { RULES } from '../../config/config.js';
 import type { Db } from '../../infra/db/db.js';
-import { bookings, courseLessons, courseSteps, lessonPlans, studentProfiles, userRoles, users } from '../../infra/db/schema.js';
+import { bookings, courseLessons, courseSteps, lessonPlans, lessonTopics, studentProfiles, userRoles, users } from '../../infra/db/schema.js';
 import { type LessonPlanView, planView } from '../bookings/lesson-plans.service.js';
+import { ADAPT_RULE } from './adapt.js';
 import { COURSE_IDS, COURSE_LEVELS, type CourseId, START_BY_LEVEL } from './levels.js';
 import { type CourseLessonBody, lessonToPlan, phrase } from './to-plan.js';
 
@@ -22,6 +23,14 @@ export const courseStepInputSchema = z.strictObject({
   note: z.string().trim().max(500).default(''),
 });
 export type CourseStepInput = z.output<typeof courseStepInputSchema>;
+
+/** A teacher's topic for a student's lessons; `lessonId` null = every lesson, an empty topic removes it. */
+export const lessonTopicSchema = z.strictObject({
+  lessonId: z.string().trim().min(1).max(40).nullable().default(null),
+  topic: z.string().trim().max(200),
+});
+export type LessonTopicInput = z.output<typeof lessonTopicSchema>;
+const MAX_TOPICS = 50;
 
 /** The student picks a level of the course; null goes back to «by my level and progress». */
 export const courseChoiceSchema = z.strictObject({ course: z.enum(COURSE_IDS).nullable() });
@@ -167,6 +176,76 @@ export class CourseService {
     return this.path(userId, userId);
   }
 
+  /** The topics this tutor set for the student's lessons. */
+  async topics(tutorId: string, studentId: string) {
+    await this.mustTeach(tutorId, studentId);
+    return { items: await this.topicList(tutorId, studentId) };
+  }
+
+  async topicList(tutorId: string, studentId: string) {
+    const rows = await this.db
+      .select()
+      .from(lessonTopics)
+      .where(and(eq(lessonTopics.studentId, studentId), eq(lessonTopics.tutorId, tutorId)))
+      .orderBy(asc(lessonTopics.lessonId));
+    return rows.map((r) => ({ lessonId: r.lessonId || null, topic: r.topic, updatedAt: r.updatedAt.toISOString() }));
+  }
+
+  /** A tutor sets (or with an empty topic, removes) the topic of a student's lessons: one lesson or all of them. */
+  async setTopic(tutorId: string, studentId: string, input: LessonTopicInput) {
+    await this.mustTeach(tutorId, studentId);
+    await this.limits.hit([{ key: `course:topic:${tutorId}`, max: 120, windowSec: 3600 }]);
+    const lessonId = input.lessonId ? (await this.find(input.lessonId)).id : '';
+    const where = and(eq(lessonTopics.studentId, studentId), eq(lessonTopics.tutorId, tutorId), eq(lessonTopics.lessonId, lessonId));
+    if (!input.topic) await this.db.delete(lessonTopics).where(where);
+    else {
+      const [{ n } = { n: 0 }] = await this.db
+        .select({ n: count() })
+        .from(lessonTopics)
+        .where(and(eq(lessonTopics.studentId, studentId), eq(lessonTopics.tutorId, tutorId)));
+      const [had] = await this.db.select({ id: lessonTopics.id }).from(lessonTopics).where(where);
+      if (!had && n >= MAX_TOPICS) throw new ApiError(422, 'limit_reached', 'Too many lesson topics', { max: MAX_TOPICS });
+      const now = this.clock.now();
+      await this.db
+        .insert(lessonTopics)
+        .values({ studentId, tutorId, lessonId, topic: input.topic, createdAt: now, updatedAt: now })
+        .onConflictDoUpdate({ target: [lessonTopics.studentId, lessonTopics.tutorId, lessonTopics.lessonId], set: { topic: input.topic, updatedAt: now } });
+    }
+    return { items: await this.topicList(tutorId, studentId) };
+  }
+
+  /**
+   * The brief for Асель before a course lesson: the lesson's default situation, the student's interests, the teacher's
+   * topic (this lesson's first, then «all lessons»; the latest one when several teachers set one) and the shared rule
+   * of what may change. Only the student themself gets it.
+   */
+  async brief(studentId: string, lessonId: string) {
+    const l = await this.find(lessonId);
+    const c = l.content as CourseLessonBody;
+    const [profile] = await this.db
+      .select({ interests: studentProfiles.interests, interestsOther: studentProfiles.interestsOther })
+      .from(studentProfiles)
+      .where(eq(studentProfiles.userId, studentId));
+    const rows = await this.db
+      .select({ lessonId: lessonTopics.lessonId, topic: lessonTopics.topic, tutorId: lessonTopics.tutorId, updatedAt: lessonTopics.updatedAt })
+      .from(lessonTopics)
+      .where(and(eq(lessonTopics.studentId, studentId), inArray(lessonTopics.lessonId, [l.id, ''])))
+      .orderBy(desc(lessonTopics.updatedAt));
+    const pick = rows.find((r) => r.lessonId === l.id) ?? rows.find((r) => r.lessonId === '');
+    let by = '';
+    if (pick) {
+      const [u] = await this.db.select({ n: users.displayName }).from(users).where(eq(users.id, pick.tutorId));
+      by = firstName(u?.n ?? '');
+    }
+    return {
+      lesson: { id: l.id, title: l.title, level: l.level, situation: c.teacher_freedom?.situation_constraint ?? '' },
+      interests: (profile?.interests ?? []) as string[],
+      interestsOther: profile?.interestsOther ?? '',
+      topic: pick ? { text: pick.topic, scope: pick.lessonId ? ('lesson' as const) : ('all' as const), by } : null,
+      rule: ADAPT_RULE,
+    };
+  }
+
   async addStep(tutorId: string, studentId: string, input: CourseStepInput) {
     await this.mustTeach(tutorId, studentId);
     await this.limits.hit([{ key: `course:steps:${tutorId}`, max: 120, windowSec: 3600 }]);
@@ -286,7 +365,7 @@ export class CourseService {
   }
 
   /** A tutor and a student are linked by at least one lesson together (any status). Otherwise 404: never reveal who studies here. */
-  private async mustTeach(tutorId: string, studentId: string) {
+  async mustTeach(tutorId: string, studentId: string) {
     if (!z.uuid().safeParse(studentId).success || tutorId === studentId) throw new ApiError(404, 'not_found', 'Student not found');
     const [b] = await this.db
       .select({ id: bookings.id })
