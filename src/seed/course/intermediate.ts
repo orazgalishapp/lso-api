@@ -49,6 +49,10 @@ export const COURSE: CourseSource = {
   "IN-07": {
     "ru": "Искусство вокруг нас",
     "kk": "Айналадағы өнер"
+  },
+  "IN-08": {
+    "ru": "Сообщения",
+    "kk": "Хабарламалар"
   }
 },
   characters: [
@@ -9569,6 +9573,1090 @@ export const COURSE: CourseSource = {
     "lso_module_title": {
       "ru": "Искусство вокруг нас",
       "kk": "Айналадағы өнер"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_IN_08_01",
+    "lso_module": "IN-08",
+    "lso_lesson": "IN-08-01",
+    "level": "B1",
+    "lesson_number": 183,
+    "title_en": "I Couldn't Get Through",
+    "objective_ru": "Вы научитесь говорить о звонках и сообщениях: «I couldn't get through», «She hung up on me», «Can I call you back?», «We got cut off», «My phone died», «He left me on read».",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "I tried to call, but I couldn't get through",
+        "l1_interference": {
+          "ru": "'I couldn't call to him' — I couldn't get through (to him).",
+          "kk": "'Хабарласа алмадым' -> 'I couldn't connect him'. Model: I couldn't get through."
+        }
+      },
+      {
+        "chunk_en": "[She] hung up on me!",
+        "slot_values": [
+          "She",
+          "He",
+          "The operator"
+        ],
+        "semantic_note": "hang up = end a call; hang up ON someone = rudely."
+      },
+      {
+        "chunk_en": "Can I call you back [in ten minutes]?",
+        "slot_values": [
+          "in ten minutes",
+          "after work",
+          "tonight"
+        ],
+        "l1_interference": {
+          "ru": "'I will call you again back' / 'I'll call back you' — I'll call you back."
+        }
+      },
+      {
+        "chunk_en": "We got cut off [in the tunnel]",
+        "slot_values": [
+          "in the tunnel",
+          "in the lift",
+          "in the mountains"
+        ]
+      },
+      {
+        "chunk_en": "Sorry, my phone [died]",
+        "slot_values": [
+          "died",
+          "was on silent",
+          "was in my bag"
+        ]
+      },
+      {
+        "chunk_en": "[He] left me on read [for two days]",
+        "slot_values": [
+          "He",
+          "She",
+          "My brother",
+          "for two days",
+          "all weekend"
+        ],
+        "semantic_note": "Read the message but didn't reply."
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "a missed call"
+      },
+      {
+        "chunk_en": "a voice message"
+      },
+      {
+        "chunk_en": "a group chat"
+      },
+      {
+        "chunk_en": "mute"
+      },
+      {
+        "chunk_en": "block"
+      },
+      {
+        "chunk_en": "an emoji"
+      },
+      {
+        "chunk_en": "a typo"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "habits",
+        "family",
+        "work"
+      ],
+      "fallback": {
+        "habits": "Erik and Dana's missed calls",
+        "family": "how the student's family keeps in touch",
+        "work": "calls and messages at work"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "Calls and messages: the student talks about how they keep in touch (calls, voice messages, group chats), a time a call went wrong, and annoying message habits. Assel plays a friend who 'couldn't get through' and they sort it out. Invented or retold messages only. Messages and privacy: never ask the student to paste or forward other people's real private messages, screenshots, phone numbers or account names; invented or retold messages are fine. Never ask for passwords or codes. Online bullying or threats: respond with support, suggest blocking and reporting, and talking to someone they trust; danger -> rule 3a. Don't take sides in the student's real arguments with friends or family."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Erik: Dana! I tried to call you five times, but I couldn't get through.",
+        "Dana: Sorry, my phone died. And yesterday we got cut off in the mountains.",
+        "Erik: And then you left me on read for two days!",
+        "Dana: I didn't! I sent a voice message… Oh. It's still in my drafts.",
+        "Erik: The Korean group's guide hung up on me, too. What a week!",
+        "Dana: Can I call you back in ten minutes? I'm on the bus."
+      ],
+      "context_ru": "Ерік не может дозвониться до Даны — а у неё сел телефон и «пропало» голосовое.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "no signal in the Altai mountains",
+      "a voice message stuck in drafts",
+      "a tour company owner who calls five times"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "I'm having trouble with [my internet]",
+        "from_lesson": "UIL_IN_05_05"
+      },
+      {
+        "chunk_en": "Sorry, I didn't catch [the last step]",
+        "from_lesson": "UIL_IN_05_05"
+      },
+      {
+        "chunk_en": "Sorry I couldn't make it to [your birthday]",
+        "from_lesson": "UIL_IN_01_06"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about phrasal verbs and past simple.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "В следующий раз — «She said she'd call the next day»: пересказываем, что сказали.",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 18,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Messages and privacy: never ask the student to paste or forward other people's real private messages, screenshots, phone numbers or account names; invented or retold messages are fine. Never ask for passwords or codes. Online bullying or threats: respond with support, suggest blocking and reporting, and talking to someone they trust; danger -> rule 3a. Don't take sides in the student's real arguments with friends or family. Repairs: 'couldn't call to him', 'call back you', 'my phone sat down' (died), 'he read and didn't answer' (left me on read — informal, fine)."
+    },
+    "lso_course": "intermediate",
+    "lso_module_title": {
+      "ru": "Сообщения",
+      "kk": "Хабарламалар"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_IN_08_02",
+    "lso_module": "IN-08",
+    "lso_lesson": "IN-08-02",
+    "level": "B1",
+    "lesson_number": 184,
+    "title_en": "She Said She'd Call the Next Day",
+    "objective_ru": "Вы научитесь пересказывать чужие слова: «She said she was coming the next day», «He told me he had lost his keys», «They said they would meet us there» — с правильным временем, «there» и «the day before».",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "[She] said (that) [she was coming] the next day",
+        "slot_values": [
+          "She",
+          "He",
+          "Erik",
+          "she was coming",
+          "he would call",
+          "the group was arriving"
+        ],
+        "semantic_note": "tomorrow -> the next day; today -> that day; here -> there; yesterday -> the day before.",
+        "l1_interference": {
+          "ru": "'She said she will come tomorrow' — said + backshift: she WOULD come THE NEXT DAY (if 'tomorrow' has passed).",
+          "kk": "'Ертең келемін деді' -> 'She said I will come tomorrow'. Model: She said she would come the next day."
+        }
+      },
+      {
+        "chunk_en": "[He] told me (that) [he had lost his keys]",
+        "slot_values": [
+          "He",
+          "She",
+          "Timur",
+          "he had lost his keys",
+          "she had already left",
+          "they had missed the bus"
+        ],
+        "l1_interference": {
+          "ru": "'He said me' — said (no person) / told ME."
+        }
+      },
+      {
+        "chunk_en": "They said they would [meet us] there",
+        "slot_values": [
+          "meet us",
+          "wait for us",
+          "call us"
+        ]
+      },
+      {
+        "chunk_en": "[She] said (that) she [couldn't come] [that day]",
+        "slot_values": [
+          "She",
+          "Madina",
+          "couldn't come",
+          "had to work",
+          "wasn't feeling well",
+          "that day",
+          "that evening"
+        ]
+      },
+      {
+        "chunk_en": "He said (that) he'd seen it [the day before]",
+        "slot_values": [
+          "the day before",
+          "the week before",
+          "a year earlier"
+        ]
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "mention"
+      },
+      {
+        "chunk_en": "explain"
+      },
+      {
+        "chunk_en": "admit"
+      },
+      {
+        "chunk_en": "a misunderstanding"
+      },
+      {
+        "chunk_en": "pass on a message"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "work",
+        "family",
+        "habits"
+      ],
+      "fallback": {
+        "work": "messages Dana passes on at Erik's company",
+        "family": "a family message that got mixed up",
+        "habits": "a misunderstanding the student remembers"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "Passing on messages: Assel gives voice messages from different characters ('I'll be there tomorrow', 'I've lost the tickets') and the student reports them to someone else the next day, changing tenses and time words. Then the student reports a real or invented conversation from last week. Messages and privacy: never ask the student to paste or forward other people's real private messages, screenshots, phone numbers or account names; invented or retold messages are fine. Never ask for passwords or codes. Online bullying or threats: respond with support, suggest blocking and reporting, and talking to someone they trust; danger -> rule 3a. Don't take sides in the student's real arguments with friends or family."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Erik (yesterday): \"I'll be in Almaty tomorrow. I've lost my keys, so I'm staying with Timur.\"",
+        "Dana (today, to Madina): Erik said he would be in Almaty the next day — so, today!",
+        "Madina: Where is he staying?",
+        "Dana: He told me he had lost his keys, so he was staying with Timur.",
+        "Madina: And the Korean group?",
+        "Dana: They said they would meet us there — at the office, at ten."
+      ],
+      "context_ru": "Дана пересказывает Мадине вчерашнее голосовое сообщение Ерика.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "a guide who lost his keys",
+      "staying at a friend's flat in Almaty",
+      "a group meeting at the office at ten"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "He said (that) he was [tired]",
+        "from_lesson": "UIL_PI_08_02"
+      },
+      {
+        "chunk_en": "They said they would [call me]",
+        "from_lesson": "UIL_PI_08_02"
+      },
+      {
+        "chunk_en": "This time next [week] I'll be [lying on a beach]",
+        "from_lesson": "UIL_IN_03_04"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about reported speech and past forms.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "В следующий раз — «He asked where I lived»: пересказываем вопросы.",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 18,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Messages and privacy: never ask the student to paste or forward other people's real private messages, screenshots, phone numbers or account names; invented or retold messages are fine. Never ask for passwords or codes. Online bullying or threats: respond with support, suggest blocking and reporting, and talking to someone they trust; danger -> rule 3a. Don't take sides in the student's real arguments with friends or family. Reported statements were introduced in Pre-Intermediate; here the full system: backshift, time and place words. If the reported fact is still true, no backshift is fine ('She said she lives in Taraz'). Repairs: 'said me', 'said she will … tomorrow', 'told that'."
+    },
+    "lso_course": "intermediate",
+    "lso_module_title": {
+      "ru": "Сообщения",
+      "kk": "Хабарламалар"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_IN_08_03",
+    "lso_module": "IN-08",
+    "lso_lesson": "IN-08-03",
+    "level": "B1",
+    "lesson_number": 185,
+    "title_en": "He Asked Where I Lived",
+    "objective_ru": "Вы научитесь пересказывать вопросы: «He asked where I lived», «She asked if I could help», «They wanted to know when we were leaving» — без вопросительного порядка слов.",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "[He] asked where I [lived]",
+        "slot_values": [
+          "He",
+          "The interviewer",
+          "Aliya",
+          "lived",
+          "worked",
+          "had studied"
+        ],
+        "l1_interference": {
+          "ru": "'He asked where do I live' — reported questions: normal word order, no do: where I lived.",
+          "kk": "'Қайда тұратынымды сұрады' -> 'He asked where do I live'. Model: He asked where I lived."
+        }
+      },
+      {
+        "chunk_en": "She asked if I could [help her]",
+        "slot_values": [
+          "help her",
+          "come earlier",
+          "speak Korean"
+        ],
+        "semantic_note": "Yes / no questions: asked if / whether.",
+        "l1_interference": {
+          "ru": "'She asked me can I help' — asked IF I could help."
+        }
+      },
+      {
+        "chunk_en": "They wanted to know when [we were leaving]",
+        "slot_values": [
+          "we were leaving",
+          "the bus would come",
+          "lunch was"
+        ]
+      },
+      {
+        "chunk_en": "[Aliya] asked me why I [had chosen English]",
+        "slot_values": [
+          "Aliya",
+          "My boss",
+          "had chosen English",
+          "was late",
+          "wanted the job"
+        ]
+      },
+      {
+        "chunk_en": "Could you tell me where [the station] is?",
+        "slot_values": [
+          "the station",
+          "the meeting room",
+          "the nearest pharmacy"
+        ],
+        "semantic_note": "Indirect questions (polite): normal word order after Could you tell me / Do you know.",
+        "l1_interference": {
+          "ru": "'Could you tell me where is the station?' — where the station IS."
+        }
+      },
+      {
+        "chunk_en": "Do you know what time [it starts]?",
+        "slot_values": [
+          "it starts",
+          "the shop closes",
+          "they arrive"
+        ]
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "wonder"
+      },
+      {
+        "chunk_en": "enquire"
+      },
+      {
+        "chunk_en": "an interviewer"
+      },
+      {
+        "chunk_en": "a survey question"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "work",
+        "interests"
+      ],
+      "fallback": {
+        "work": "the questions at Dana's master's interview",
+        "interests": "questions the student was asked at an interview"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "After an interview (a job, a master's programme, a visa, Aliya's podcast): the student reports the questions they were asked and their answers. Assel gives a list of questions from 'the interviewer'; the student reports them. Then polite indirect questions in a new town (Could you tell me…?). No real visa or legal advice. Messages and privacy: never ask the student to paste or forward other people's real private messages, screenshots, phone numbers or account names; invented or retold messages are fine. Never ask for passwords or codes. Online bullying or threats: respond with support, suggest blocking and reporting, and talking to someone they trust; danger -> rule 3a. Don't take sides in the student's real arguments with friends or family."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Madina: So, how was the master's interview?",
+        "Dana: Long! First they asked where I lived and why I had chosen tourism.",
+        "Dana: Then one professor asked if I could speak another language.",
+        "Madina: What did you say?",
+        "Dana: I said I could speak Kazakh, Russian and English — and a bit of Korean!",
+        "Dana: They wanted to know when I could start. I asked if they could tell me when I'd know the result.",
+        "Madina: And?",
+        "Dana: In two weeks."
+      ],
+      "context_ru": "Дана была на собеседовании в магистратуру и пересказывает вопросы Мадине.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "a master's interview in tourism",
+      "speaking Kazakh, Russian, English and a bit of Korean",
+      "waiting two weeks for a result"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "I'm calling about [the flat on Abay Avenue]",
+        "from_lesson": "UIL_IN_04_03"
+      },
+      {
+        "chunk_en": "When could we come and see it?",
+        "from_lesson": "UIL_IN_04_03"
+      },
+      {
+        "chunk_en": "I've been [learning English] for [two years]",
+        "from_lesson": "UIL_IN_02_04"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about word order in questions.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "В следующий раз — advise, offer, refuse, suggest: глаголы пересказа.",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 18,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Messages and privacy: never ask the student to paste or forward other people's real private messages, screenshots, phone numbers or account names; invented or retold messages are fine. Never ask for passwords or codes. Online bullying or threats: respond with support, suggest blocking and reporting, and talking to someone they trust; danger -> rule 3a. Don't take sides in the student's real arguments with friends or family. New grammar: reported and indirect questions. Main KZ/RU trap: question word order after 'asked' / 'Could you tell me'. Repairs: 'asked where do I live', 'asked me can I', 'Could you tell me where is…', 'asked that if'."
+    },
+    "lso_course": "intermediate",
+    "lso_module_title": {
+      "ru": "Сообщения",
+      "kk": "Хабарламалар"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_IN_08_04",
+    "lso_module": "IN-08",
+    "lso_lesson": "IN-08-04",
+    "level": "B1",
+    "lesson_number": 186,
+    "title_en": "She Suggested Going",
+    "objective_ru": "Вы научитесь пересказывать советы, предложения и отказы: «She advised me to rest», «He offered to drive», «They refused to wait», «She suggested going together», «He reminded me to bring my passport».",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "[She] advised me to [take a break]",
+        "slot_values": [
+          "She",
+          "My doctor",
+          "My teacher",
+          "take a break",
+          "apply again",
+          "speak more"
+        ],
+        "semantic_note": "advise / remind / warn / ask / tell + person + to do."
+      },
+      {
+        "chunk_en": "[He] offered to [drive us]",
+        "slot_values": [
+          "He",
+          "Timur",
+          "My neighbour",
+          "drive us",
+          "help",
+          "pay for the tickets"
+        ],
+        "l1_interference": {
+          "ru": "'He offered me to drive' — offer TO do (no person); offer someone something."
+        }
+      },
+      {
+        "chunk_en": "They refused to [wait]",
+        "slot_values": [
+          "wait",
+          "pay",
+          "listen",
+          "change the date"
+        ]
+      },
+      {
+        "chunk_en": "[She] suggested [going together]",
+        "slot_values": [
+          "She",
+          "Aliya",
+          "My friend",
+          "going together",
+          "taking a taxi",
+          "starting earlier"
+        ],
+        "l1_interference": {
+          "ru": "'She suggested me to go' — suggest + -ING / suggest that we go.",
+          "kk": "'Бірге баруды ұсынды' -> 'She suggested me to go together'. Model: She suggested going together."
+        }
+      },
+      {
+        "chunk_en": "[He] reminded me to [bring my passport]",
+        "slot_values": [
+          "He",
+          "Mum",
+          "bring my passport",
+          "call Grandma",
+          "charge my phone"
+        ]
+      },
+      {
+        "chunk_en": "She warned us not to [swim there]",
+        "slot_values": [
+          "swim there",
+          "drink the tap water",
+          "leave bags on the bus"
+        ],
+        "l1_interference": {
+          "ru": "'warned us to not' / 'warned not swim' — warned us NOT TO swim."
+        }
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "promise"
+      },
+      {
+        "chunk_en": "agree"
+      },
+      {
+        "chunk_en": "admit"
+      },
+      {
+        "chunk_en": "deny"
+      },
+      {
+        "chunk_en": "insist"
+      },
+      {
+        "chunk_en": "recommend"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "family",
+        "work"
+      ],
+      "fallback": {
+        "family": "everyone's advice before Dana's trip",
+        "work": "advice the student was given at work"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "Reporting what people said with reporting verbs: Assel gives short direct speech ('Why don't we go together?', 'I'll drive you', 'Don't swim there!', 'No, I won't wait') and the student reports it with suggest / offer / refuse / warn / remind / advise. Then the student reports the best and the worst advice they've ever had. No real medical or legal advice is repeated as advice. Messages and privacy: never ask the student to paste or forward other people's real private messages, screenshots, phone numbers or account names; invented or retold messages are fine. Never ask for passwords or codes. Online bullying or threats: respond with support, suggest blocking and reporting, and talking to someone they trust; danger -> rule 3a. Don't take sides in the student's real arguments with friends or family."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Aliya: Your trip to the Altai is on Monday! What did everyone say?",
+        "Dana: Mum reminded me to bring warm clothes — five times.",
+        "Dana: Timur offered to drive us to the airport, and Erik warned us not to swim in the river — it's freezing.",
+        "Aliya: And Madina?",
+        "Dana: She advised me to take a first-aid kit. And Sam suggested going together, so he's coming!",
+        "Aliya: And the bus company?",
+        "Dana: They refused to change the date. Typical!"
+      ],
+      "context_ru": "Дана едет в тур на Алтай и пересказывает Алие советы всей семьи.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "a first-aid kit for the Altai",
+      "a freezing mountain river",
+      "a brother who offers a lift to the airport"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "If I were [you], I'd [take the second flat]",
+        "from_lesson": "UIL_IN_04_04"
+      },
+      {
+        "chunk_en": "I'd go for [the climbing wall] because [it's something new]",
+        "from_lesson": "UIL_IN_02_05"
+      },
+      {
+        "chunk_en": "You should have [backed it up]",
+        "from_lesson": "UIL_IN_05_04"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about verb patterns.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "В следующий раз — описываем фотографию.",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 18,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Messages and privacy: never ask the student to paste or forward other people's real private messages, screenshots, phone numbers or account names; invented or retold messages are fine. Never ask for passwords or codes. Online bullying or threats: respond with support, suggest blocking and reporting, and talking to someone they trust; danger -> rule 3a. Don't take sides in the student's real arguments with friends or family. New grammar: reporting verbs and their patterns. Write the patterns once if needed (offer / refuse / agree / promise TO do; advise / remind / warn / tell SOMEONE to do; suggest -ING / that…). Repairs: 'suggested me to', 'offered me to drive', 'warned to not', 'refused waiting'."
+    },
+    "lso_course": "intermediate",
+    "lso_module_title": {
+      "ru": "Сообщения",
+      "kk": "Хабарламалар"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_IN_08_05",
+    "lso_module": "IN-08",
+    "lso_lesson": "IN-08-05",
+    "level": "B1",
+    "lesson_number": 187,
+    "title_en": "It Looks as If They're Celebrating",
+    "objective_ru": "Вы научитесь описывать фотографию и делать догадки: «In the foreground I can see…», «It looks as if they're celebrating», «It might have been taken in the summer», «I'd guess that…».",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "In the [foreground] I can see [a group of friends]",
+        "slot_values": [
+          "foreground",
+          "background",
+          "middle",
+          "a group of friends",
+          "a woman with a dombra",
+          "some mountains"
+        ]
+      },
+      {
+        "chunk_en": "It looks as if [they're celebrating]",
+        "slot_values": [
+          "they're celebrating",
+          "it's very cold",
+          "they've just won something",
+          "they're waiting for someone"
+        ],
+        "l1_interference": {
+          "ru": "'It looks like they celebrate' — It looks as if / like they're celebrating (continuous for now)."
+        }
+      },
+      {
+        "chunk_en": "It might have been taken [in the summer]",
+        "slot_values": [
+          "in the summer",
+          "at a wedding",
+          "early in the morning",
+          "in the Altai"
+        ],
+        "semantic_note": "Review of block 5 (modals in the past) + passive (block 7)."
+      },
+      {
+        "chunk_en": "[The man on the left] seems [a bit nervous]",
+        "slot_values": [
+          "The man on the left",
+          "The girl in the middle",
+          "Everyone",
+          "a bit nervous",
+          "really happy",
+          "tired"
+        ]
+      },
+      {
+        "chunk_en": "I'd guess that [they're colleagues]",
+        "slot_values": [
+          "they're colleagues",
+          "it's a family",
+          "this is their first trip"
+        ]
+      },
+      {
+        "chunk_en": "It reminds me of [my sister's wedding]",
+        "slot_values": [
+          "my sister's wedding",
+          "a trip I took",
+          "my school days"
+        ]
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "a caption"
+      },
+      {
+        "chunk_en": "a selfie"
+      },
+      {
+        "chunk_en": "a group photo"
+      },
+      {
+        "chunk_en": "posed"
+      },
+      {
+        "chunk_en": "natural"
+      },
+      {
+        "chunk_en": "on the right"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "family",
+        "interests"
+      ],
+      "fallback": {
+        "family": "an old family photo",
+        "interests": "a photo from the student's phone (described, not sent)"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "Like the speaking exam: Assel describes 2 photos in words (the student can't see real images) — e.g. friends on a mountain, a family at a toi, an office party — and the student describes and speculates (who, where, when, feelings, what happened before). Then the student describes a favourite photo of their own in words (no sending real photos, names or faces needed). Messages and privacy: never ask the student to paste or forward other people's real private messages, screenshots, phone numbers or account names; invented or retold messages are fine. Never ask for passwords or codes. Online bullying or threats: respond with support, suggest blocking and reporting, and talking to someone they trust; danger -> rule 3a. Don't take sides in the student's real arguments with friends or family."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Aliya (podcast): Sam, describe this photo for our listeners.",
+        "Sam: In the foreground I can see a group of friends on a mountain. It looks as if they're celebrating.",
+        "Sam: It might have been taken in the summer — nobody's wearing a coat.",
+        "Sam: The man on the left seems a bit nervous. I'd guess that he's afraid of heights.",
+        "Aliya: That's Erik!",
+        "Sam: Erik? Afraid of heights? It must have been his first climb. It reminds me of my first trip here."
+      ],
+      "context_ru": "Алия придумала рубрику: гость описывает фото для слушателей, которые его не видят.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "a group photo on a mountain top",
+      "a podcast describing photos for listeners",
+      "a mountain guide's first climb"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "It must have been [the update]",
+        "from_lesson": "UIL_IN_05_03"
+      },
+      {
+        "chunk_en": "This [carpet] was [made] by hand",
+        "from_lesson": "UIL_IN_07_02"
+      },
+      {
+        "chunk_en": "My brother, who you met [at the wedding], [is a pilot]",
+        "from_lesson": "UIL_IN_06_03"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about speculation and description.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "Последний урок блока — пишем рассказ: «It all started with a message…».",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 18,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Messages and privacy: never ask the student to paste or forward other people's real private messages, screenshots, phone numbers or account names; invented or retold messages are fine. Never ask for passwords or codes. Online bullying or threats: respond with support, suggest blocking and reporting, and talking to someone they trust; danger -> rule 3a. Don't take sides in the student's real arguments with friends or family. Speaking lesson (photo description): Assel describes the photo in text; the student describes and speculates for 1–2 minutes (R10), then at most 4 errors. Repairs: 'It looks like they celebrate', 'on the photo' (in the photo), 'might be taken' for the past, 'at the background'."
+    },
+    "lso_course": "intermediate",
+    "lso_module_title": {
+      "ru": "Сообщения",
+      "kk": "Хабарламалар"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_IN_08_06",
+    "lso_module": "IN-08",
+    "lso_lesson": "IN-08-06",
+    "level": "B1",
+    "lesson_number": 188,
+    "title_en": "It All Started with a Message",
+    "objective_ru": "Повторение блока и письмо: вы пишете рассказ (10–14 предложений) о недоразумении из-за сообщения — с пересказом слов и вопросов, вводными «It all started when…», «To my surprise…», «In the end…».",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "It all started when [I got a strange message]",
+        "slot_values": [
+          "I got a strange message",
+          "my phone died",
+          "I sent a voice message to the wrong chat"
+        ]
+      },
+      {
+        "chunk_en": "[He] said he [would be there] [the next day]",
+        "slot_values": [
+          "He",
+          "She",
+          "would be there",
+          "had already left",
+          "the next day",
+          "that evening"
+        ],
+        "semantic_note": "Review of lesson 2."
+      },
+      {
+        "chunk_en": "I asked [her] what [had happened]",
+        "slot_values": [
+          "her",
+          "him",
+          "my friend",
+          "had happened",
+          "she meant",
+          "he was doing"
+        ],
+        "semantic_note": "Review of lesson 3."
+      },
+      {
+        "chunk_en": "To my surprise, [she had sent it to the whole group]",
+        "slot_values": [
+          "she had sent it to the whole group",
+          "everyone was waiting for me",
+          "it was a joke"
+        ]
+      },
+      {
+        "chunk_en": "In the end, [we all laughed about it]",
+        "slot_values": [
+          "we all laughed about it",
+          "I apologised",
+          "everything was fine"
+        ]
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "Suddenly"
+      },
+      {
+        "chunk_en": "Meanwhile"
+      },
+      {
+        "chunk_en": "As soon as"
+      },
+      {
+        "chunk_en": "Eventually"
+      },
+      {
+        "chunk_en": "a misunderstanding"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "habits",
+        "family",
+        "work"
+      ],
+      "fallback": {
+        "habits": "Aliya's story about a message sent to the wrong chat",
+        "family": "a family misunderstanding",
+        "work": "a message mix-up at work"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "Writing lesson: the student writes a story (10–14 sentences) about a misunderstanding caused by a message, a call or a voice note (real or invented): beginning, what people said and asked (reported speech), the surprise, the ending. Assel reads it, asks one question, then gives at most 3 corrections; the student writes the final version. Use first names only; no real screenshots or numbers. Messages and privacy: never ask the student to paste or forward other people's real private messages, screenshots, phone numbers or account names; invented or retold messages are fine. Never ask for passwords or codes. Online bullying or threats: respond with support, suggest blocking and reporting, and talking to someone they trust; danger -> rule 3a. Don't take sides in the student's real arguments with friends or family."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Aliya (story for her course): It all started when I sent a voice message to the wrong chat.",
+        "I meant to tell Madina that I couldn't stand our professor's jokes.",
+        "Instead, the message went to the whole course chat — including the professor.",
+        "The next morning he asked me to stay after class. I asked him what had happened.",
+        "To my surprise, he said he had laughed for ten minutes and suggested using my voice for the university podcast.",
+        "In the end, he became our first guest!"
+      ],
+      "context_ru": "Алия пишет рассказ для курса журналистики — о голосовом, отправленном не в тот чат.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "a voice message in the wrong group chat",
+      "a professor with a sense of humour",
+      "a university podcast's first guest"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "I tried to call, but I couldn't get through",
+        "from_lesson": "UIL_IN_08_01"
+      },
+      {
+        "chunk_en": "[He] told me (that) [he had lost his keys]",
+        "from_lesson": "UIL_IN_08_02"
+      },
+      {
+        "chunk_en": "[He] asked where I [lived]",
+        "from_lesson": "UIL_IN_08_03"
+      },
+      {
+        "chunk_en": "[She] suggested [going together]",
+        "from_lesson": "UIL_IN_08_04"
+      },
+      {
+        "chunk_en": "It looks as if [they're celebrating]",
+        "from_lesson": "UIL_IN_08_05"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use the student's top weak areas from this block.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "Блок «Сообщения» закончен! Дальше — «Путешествие Элли и Тома»: «If I had known…» и проблемы в дороге.",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 18,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "Review and writing lesson: no new grammar. INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Messages and privacy: never ask the student to paste or forward other people's real private messages, screenshots, phone numbers or account names; invented or retold messages are fine. Never ask for passwords or codes. Online bullying or threats: respond with support, suggest blocking and reporting, and talking to someone they trust; danger -> rule 3a. Don't take sides in the student's real arguments with friends or family. Collect 2–3 repeated errors for closing_memory."
+    },
+    "lso_course": "intermediate",
+    "lso_module_title": {
+      "ru": "Сообщения",
+      "kk": "Хабарламалар"
     }
   }
 ],
