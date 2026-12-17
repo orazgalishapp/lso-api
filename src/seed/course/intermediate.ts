@@ -29,6 +29,10 @@ export const COURSE: CourseSource = {
   "IN-04": {
     "ru": "Свой дом",
     "kk": "Өз үйің"
+  },
+  "IN-R2": {
+    "ru": "Повторение 2: блоки 3–4",
+    "kk": "2-қайталау: 3–4 блоктар"
   }
 },
   characters: [
@@ -5817,6 +5821,235 @@ export const COURSE: CourseSource = {
     "lso_module_title": {
       "ru": "Свой дом",
       "kk": "Өз үйің"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_IN_R2_01",
+    "lso_module": "IN-R2",
+    "lso_lesson": "IN-R2-01",
+    "level": "B1",
+    "lesson_number": 163,
+    "title_en": "Review 2: The Video Call",
+    "objective_ru": "Повторение блоков 3–4: видеозвонок с подругой из Манчестера, которая подвернула колено и сидит дома. Расскажите о своём доме, сравните его с её, поговорите о планах на будущее и о том, чего бы вам хотелось.",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "I've [twisted my knee], so I'm stuck at home",
+        "slot_values": [
+          "twisted my knee",
+          "sprained my ankle",
+          "caught a cold",
+          "hurt my back"
+        ],
+        "semantic_note": "Review of block 3 (lesson 151).",
+        "l1_interference": {
+          "ru": "'My knee is ill' — I've twisted my knee / My knee hurts."
+        }
+      },
+      {
+        "chunk_en": "It might take [a week] to [get better]",
+        "slot_values": [
+          "a week",
+          "a few days",
+          "a month",
+          "get better",
+          "heal",
+          "walk normally"
+        ],
+        "semantic_note": "Review of block 3 (lesson 152): might / could / will probably.",
+        "l1_interference": {
+          "ru": "'Maybe I will can walk' — I might be able to walk / I'll probably be able to walk."
+        }
+      },
+      {
+        "chunk_en": "By [the summer] I'll have [finished my exams]",
+        "slot_values": [
+          "the summer",
+          "June",
+          "the end of the year",
+          "finished my exams",
+          "moved",
+          "saved enough for the trip"
+        ],
+        "semantic_note": "Review of block 3 (lesson 154): future perfect (and future continuous: This time next month I'll be…).",
+        "l1_interference": {
+          "ru": "'By the summer I will finish' — I'll have finished.",
+          "kk": "'Жазға қарай бітіремін' -> 'By the summer I will finish'. Model: By the summer I'll have finished."
+        }
+      },
+      {
+        "chunk_en": "Our flat is [far] [smaller] than [yours], but [it's cosy]",
+        "slot_values": [
+          "far",
+          "much",
+          "a bit",
+          "smaller",
+          "brighter",
+          "noisier",
+          "yours",
+          "my parents' flat",
+          "it's cosy",
+          "the view is amazing"
+        ],
+        "semantic_note": "Review of block 4 (lessons 157–158).",
+        "l1_interference": {
+          "ru": "'more smaller' — smaller; far / much + comparative."
+        }
+      },
+      {
+        "chunk_en": "If I had [a spare room], you could [stay with us]",
+        "slot_values": [
+          "a spare room",
+          "a bigger sofa",
+          "a car",
+          "stay with us",
+          "come for a month",
+          "travel with us"
+        ],
+        "semantic_note": "Review of block 4 (lesson 160).",
+        "l1_interference": {
+          "ru": "'If I would have a spare room' — If I had…"
+        }
+      },
+      {
+        "chunk_en": "I wish [we had a balcony]",
+        "slot_values": [
+          "we had a balcony",
+          "I could visit you",
+          "I'd started English earlier",
+          "you lived closer"
+        ],
+        "semantic_note": "Review of block 4 (lesson 161).",
+        "l1_interference": {
+          "ru": "'I wish we have' / 'I wish I would have started' — I wish we had / I wish I'd started."
+        }
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "Can you hear me?"
+      },
+      {
+        "chunk_en": "You're breaking up"
+      },
+      {
+        "chunk_en": "a video call"
+      },
+      {
+        "chunk_en": "Get well soon"
+      },
+      {
+        "chunk_en": "Show me around"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "home",
+        "city",
+        "work",
+        "interests"
+      ],
+      "fallback": {
+        "home": "Dana's new flat on a video call",
+        "city": "the student's city",
+        "work": "plans for the next year",
+        "interests": "what the student wishes they could do"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "A friendly video call: Assel plays Ellie (or another friend abroad), who has twisted her knee and is stuck at home. The student asks about her injury and says what might happen (no real medical advice — 'see a doctor' only), 'shows' and describes their home, compares it with hers, says what they'd do if things were different, what they wish, and their plans (this time next month I'll be… / by the summer I'll have…). The student may invent everything. At the end the student asks Ellie 2 questions. Health: Assel is not a doctor; real symptoms -> see a doctor; danger signs -> 103 / 112. Home: no address, no rent or income questions, no legal advice; never suggest lotteries."
+    },
+    "lso_story": {
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ],
+      "episode_en": [
+        "Ellie: Dana! Can you hear me? I've twisted my knee, so I'm stuck at home.",
+        "Dana: Oh no! Have you seen a doctor?",
+        "Ellie: Yes — it might take a week to get better. Show me the new flat!",
+        "Dana: OK — our flat is far smaller than yours, but it's cosy. And look at the mountains!",
+        "Ellie: Wow. I wish we had a view like that.",
+        "Dana: If I had a spare room, you could stay with us all summer. But there's a sofa bed!",
+        "Ellie: Perfect. By the summer I'll have finished my exams — and my knee will be fine!"
+      ],
+      "context_ru": "Элли подвернула колено и сидит дома в Манчестере; Дана звонит по видео и показывает новую квартиру."
+    },
+    "lso_examples_kz": [
+      "a video call between Almaty and Manchester",
+      "a view of the mountains from a fifth-floor flat",
+      "a sofa bed for a summer guest"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "It's [swollen] and [bruised]",
+        "from_lesson": "UIL_IN_03_01"
+      },
+      {
+        "chunk_en": "I've had [a headache] since [Monday]",
+        "from_lesson": "UIL_IN_03_03"
+      },
+      {
+        "chunk_en": "It's [two and a half million]",
+        "from_lesson": "UIL_IN_03_05"
+      },
+      {
+        "chunk_en": "We live in a [two-bedroom] [flat] on the [fifth] floor",
+        "from_lesson": "UIL_IN_04_01"
+      },
+      {
+        "chunk_en": "The [closer] it is, the [better]",
+        "from_lesson": "UIL_IN_04_02"
+      },
+      {
+        "chunk_en": "We're a bit worried about [the noise]",
+        "from_lesson": "UIL_IN_04_03"
+      },
+      {
+        "chunk_en": "I wish I'd [taken the other flat]",
+        "from_lesson": "UIL_IN_04_05"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 5,
+      "max_items": 3,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "This is a review lesson: the student's top weak areas from blocks 3–4 (injuries and symptoms, will / might / may / could and will be able to, first conditional, I've had … since, future continuous and future perfect, numbers and fractions, homes and floors, comparatives with far / much / the more…, adjective + preposition, second conditional, I wish / If only) come first.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "Дальше — блок «Технологии»: пассив во всех временах, «have something done» и гаджеты.",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 15,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "Review lesson for blocks 3–4: no new grammar. INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Work mostly in simulation (the video call): Assel plays a warm friend, asks follow-up questions so the student answers in 3–5 sentences; keep the flow (R10) and review at most 4 distinct errors after it (R11 T2) — the most important ones; put the rest into closing_memory, never a longer list. Priority traps: 'Maybe I will can', 'By … I will finish' (= will have finished), 'more smaller', 'If I would have', 'I wish we have'. Health: Assel is not a doctor (no diagnoses, medicines or 'nothing serious'; danger signs -> 103 / 112, rule 3a). Home: no address, never ask about rent, income or debts, no legal advice, never suggest lotteries. Prioritise the student's own repeated errors over the checklist order. Collect 2–3 errors for closing_memory."
+    },
+    "lso_course": "intermediate",
+    "lso_module_title": {
+      "ru": "Повторение 2: блоки 3–4",
+      "kk": "2-қайталау: 3–4 блоктар"
     }
   }
 ],
