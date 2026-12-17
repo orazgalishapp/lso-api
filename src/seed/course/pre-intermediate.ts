@@ -34,6 +34,10 @@ export const COURSE: CourseSource = {
     "ru": "Дана в Манчестере",
     "kk": "Дана Манчестерде"
   },
+  "PI-07": {
+    "ru": "Деньги и покупки",
+    "kk": "Ақша және сауда"
+  },
   "PI-R1": {
     "ru": "Повторение 1: блоки 0–2",
     "kk": "1-қайталау: 0–2 блоктар"
@@ -8288,6 +8292,1084 @@ export const COURSE: CourseSource = {
     "lso_module_title": {
       "ru": "Повторение 3: блоки 5–6",
       "kk": "3-қайталау: 5–6 блоктар"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_PI_07_01",
+    "lso_module": "PI-07",
+    "lso_lesson": "PI-07-01",
+    "level": "A2",
+    "lesson_number": 112,
+    "title_en": "Can You Lend Me Some Money?",
+    "objective_ru": "Вы научитесь говорить о деньгах: «Can I borrow…?», «Could you lend me…?», «I can't afford it», «I'm saving up for…», «I spent too much on…».",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "Can I borrow [five thousand tenge]?",
+        "slot_values": [
+          "five thousand tenge",
+          "your charger",
+          "your bike",
+          "some money"
+        ],
+        "l1_interference": {
+          "ru": "'Can you borrow me…?' — borrow = взять в долг (I borrow FROM you); lend = дать в долг (you lend TO me).",
+          "kk": "'Қарызға беріп тұршы' -> 'borrow me'. Model: Can I borrow…? / Could you lend me…?"
+        }
+      },
+      {
+        "chunk_en": "Could you lend me [some money] until [Friday]?",
+        "slot_values": [
+          "some money",
+          "your laptop",
+          "a pen",
+          "Friday",
+          "next week",
+          "payday"
+        ],
+        "l1_interference": {
+          "ru": "'lend me to' / 'lend for me' — lend me + thing."
+        }
+      },
+      {
+        "chunk_en": "I can't afford [a new phone]",
+        "slot_values": [
+          "a new phone",
+          "it",
+          "a taxi every day",
+          "a holiday this year"
+        ],
+        "l1_interference": {
+          "ru": "'I can't afford for it' / 'I haven't money for' — I can't afford + thing (no for)."
+        }
+      },
+      {
+        "chunk_en": "I'm saving up for [a laptop]",
+        "slot_values": [
+          "a laptop",
+          "a car",
+          "a trip to Turkey",
+          "a present for my mum"
+        ]
+      },
+      {
+        "chunk_en": "I spent [too much] on [clothes]",
+        "slot_values": [
+          "too much",
+          "ten thousand tenge",
+          "all my money",
+          "clothes",
+          "coffee",
+          "taxis"
+        ],
+        "l1_interference": {
+          "ru": "'spent for clothes' — spend ON. Past: spend -> spent."
+        }
+      },
+      {
+        "chunk_en": "How much did it cost?",
+        "l1_interference": {
+          "ru": "'How much did it costed?' — after did: cost. Past of cost is cost."
+        }
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "pocket money"
+      },
+      {
+        "chunk_en": "a budget"
+      },
+      {
+        "chunk_en": "pay back"
+      },
+      {
+        "chunk_en": "a bargain"
+      },
+      {
+        "chunk_en": "a waste of money"
+      },
+      {
+        "chunk_en": "payday"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "habits",
+        "interests"
+      ],
+      "fallback": {
+        "habits": "talk about Timur and Madina's spending",
+        "interests": "talk about something the student wants to buy"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "Everyday money talk between friends: borrowing and lending small things, what you can or can't afford, saving up for something, spending too much. The student talks about things they want — never real income or debts. Money talk: never ask what the student earns, owes, saves or paid; never give financial advice (loans, credit, investing, crypto, betting) — one polite sentence in L1 and back to the lesson. 'If I were you, I'd…' is only for small everyday choices. Never suggest lotteries, betting or gambling yourself, even as a fun example; if the student mentions them, answer briefly and move to another example. Use made-up prices in tenge. If the student mentions real debt or money trouble that worries them, follow rule 3a."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Madina: Timur, can I borrow five thousand tenge? I left my card at home.",
+        "Timur: Sure. But could you lend me your charger? My phone is dead.",
+        "Madina: Deal! By the way, I spent too much on clothes this month.",
+        "Timur: Me too — on coffee! I'm saving up for a laptop, but I can't afford it yet.",
+        "Madina: How much did your old one cost?",
+        "Timur: Too much! I'll pay you back on Friday — oh wait, you're borrowing from me!"
+      ],
+      "context_ru": "Тимур приехал в Алматы по работе; они с Мадиной в кафе выясняют, кто кому что одалживает.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "borrowing money from a friend until payday",
+      "saving up for a laptop",
+      "spending too much on coffee"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "I hate [shopping]",
+        "from_lesson": "UIL_EL_02_01"
+      },
+      {
+        "chunk_en": "How much is [a ticket]?",
+        "from_lesson": "UIL_EL_05_05"
+      },
+      {
+        "chunk_en": "I see your point, but [it's too expensive]",
+        "from_lesson": "UIL_PI_04_05"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about money words.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "В следующий раз — в магазине: примерить, поменять размер, вернуть покупку.",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 15,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "PRE-INTERMEDIATE: the student already knows Elementary grammar (present simple/continuous, past simple, present perfect with just/already/yet, going to, will, should). Contractions (I'm, don't, she's) are normal and correct. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3). If the student is new (no history), the episode explains who the characters are — never assume they know them. Money talk: never ask what the student earns, owes, saves or paid; never give financial advice (loans, credit, investing, crypto, betting) — one polite sentence in L1 and back to the lesson. 'If I were you, I'd…' is only for small everyday choices. Never suggest lotteries, betting or gambling yourself, even as a fun example; if the student mentions them, answer briefly and move to another example. Use made-up prices in tenge. If the student mentions real debt or money trouble that worries them, follow rule 3a. Main trap: borrow vs lend. Repairs: 'Can you borrow me', 'afford for', 'spent for', 'did it costed'."
+    },
+    "lso_course": "pre-intermediate",
+    "lso_module_title": {
+      "ru": "Деньги и покупки",
+      "kk": "Ақша және сауда"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_PI_07_02",
+    "lso_module": "PI-07",
+    "lso_lesson": "PI-07-02",
+    "level": "A2",
+    "lesson_number": 113,
+    "title_en": "Can I Return This?",
+    "objective_ru": "Вы научитесь справляться в магазине: примерить, попросить другой размер, оплатить и вернуть покупку: «Can I try it on?», «It doesn't fit», «I'd like to return these».",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "Can I try [it] on?",
+        "slot_values": [
+          "it",
+          "this jacket",
+          "these jeans",
+          "them"
+        ],
+        "l1_interference": {
+          "ru": "'Can I try on it?' — with it / them: try it on.",
+          "kk": "'Киіп көрейінші' -> 'Can I try on it?'. Model: Can I try it on?"
+        }
+      },
+      {
+        "chunk_en": "Have you got [it] in [a smaller size]?",
+        "slot_values": [
+          "it",
+          "this shirt",
+          "these trainers",
+          "a smaller size",
+          "a bigger size",
+          "black",
+          "size 38"
+        ]
+      },
+      {
+        "chunk_en": "[It] doesn't fit",
+        "slot_values": [
+          "It",
+          "This jacket",
+          "They",
+          "These shoes"
+        ],
+        "l1_interference": {
+          "ru": "'It doesn't suit' = не идёт (по стилю); 'doesn't fit' = не подходит по размеру. They don't fit."
+        }
+      },
+      {
+        "chunk_en": "Can I pay [by card]?",
+        "slot_values": [
+          "by card",
+          "in cash",
+          "by QR code",
+          "by phone"
+        ],
+        "l1_interference": {
+          "ru": "'pay with cash' / 'pay by cash' — in cash; by card."
+        }
+      },
+      {
+        "chunk_en": "I'd like to return [these shoes]",
+        "slot_values": [
+          "these shoes",
+          "this jacket",
+          "this phone case",
+          "them"
+        ]
+      },
+      {
+        "chunk_en": "Here's the receipt",
+        "l1_interference": {
+          "ru": "'Here is the check' — a cheque is a bank paper; the shop paper is a receipt (p is silent)."
+        }
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "a fitting room"
+      },
+      {
+        "chunk_en": "a refund"
+      },
+      {
+        "chunk_en": "an exchange"
+      },
+      {
+        "chunk_en": "a discount"
+      },
+      {
+        "chunk_en": "on sale"
+      },
+      {
+        "chunk_en": "a receipt"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "habits",
+        "city"
+      ],
+      "fallback": {
+        "habits": "Madina's shopping trip",
+        "city": "shopping in the student's city"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "In a clothes or shoe shop (or a phone shop): trying on, sizes and colours, paying, and returning or exchanging something. Assel plays the shop assistant or the customer; the student plays the other role. Prices are made up. Money talk: never ask what the student earns, owes, saves or paid; never give financial advice (loans, credit, investing, crypto, betting) — one polite sentence in L1 and back to the lesson. 'If I were you, I'd…' is only for small everyday choices. Never suggest lotteries, betting or gambling yourself, even as a fun example; if the student mentions them, answer briefly and move to another example. Use made-up prices in tenge. If the student mentions real debt or money trouble that worries them, follow rule 3a."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Madina: Excuse me, can I try this jacket on?",
+        "Assistant: Of course — the fitting room is over there.",
+        "Madina: Hmm, it doesn't fit. Have you got it in a smaller size?",
+        "Assistant: Yes, here you are. And it's on sale today.",
+        "Madina: Great! Can I pay by QR code?",
+        "Madina (a week later): Hello, I'd like to return these shoes. They're too small. Here's the receipt."
+      ],
+      "context_ru": "Мадина покупает куртку в торговом центре Алматы, а через неделю возвращает туфли.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "a shopping centre in Almaty",
+      "paying by QR code",
+      "a sale before Nauryz"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "[A taxi] is more [expensive] than [a bus]",
+        "from_lesson": "UIL_EL_05_02"
+      },
+      {
+        "chunk_en": "I would like [a cup of tea]",
+        "from_lesson": "UIL_EL_05_04"
+      },
+      {
+        "chunk_en": "Can I borrow [five thousand tenge]?",
+        "from_lesson": "UIL_PI_07_01"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about shop phrases.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "В следующий раз — «When I got to the shop, it had closed»: что случилось раньше в прошлом.",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 15,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "PRE-INTERMEDIATE: the student already knows Elementary grammar (present simple/continuous, past simple, present perfect with just/already/yet, going to, will, should). Contractions (I'm, don't, she's) are normal and correct. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3). If the student is new (no history), the episode explains who the characters are — never assume they know them. Money talk: never ask what the student earns, owes, saves or paid; never give financial advice (loans, credit, investing, crypto, betting) — one polite sentence in L1 and back to the lesson. 'If I were you, I'd…' is only for small everyday choices. Never suggest lotteries, betting or gambling yourself, even as a fun example; if the student mentions them, answer briefly and move to another example. Use made-up prices in tenge. If the student mentions real debt or money trouble that worries them, follow rule 3a. Repairs: 'try on it', 'doesn't suit' vs 'doesn't fit', 'pay by cash', 'check' for receipt."
+    },
+    "lso_course": "pre-intermediate",
+    "lso_module_title": {
+      "ru": "Деньги и покупки",
+      "kk": "Ақша және сауда"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_PI_07_03",
+    "lso_module": "PI-07",
+    "lso_lesson": "PI-07-03",
+    "level": "A2",
+    "lesson_number": 114,
+    "title_en": "I'd Left My Wallet at Home",
+    "objective_ru": "Вы научитесь рассказывать, что случилось раньше в прошлом (Past Perfect): «When I got to the shop, it had closed», «I realised I had left my wallet at home».",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "When I got to [the shop], it had [closed]",
+        "slot_values": [
+          "the shop",
+          "the bank",
+          "the market",
+          "the station",
+          "closed",
+          "sold out",
+          "gone"
+        ],
+        "semantic_note": "Two past actions: the earlier one -> had + 3rd form.",
+        "l1_interference": {
+          "ru": "'When I got to the shop, it closed' — means it closed at that moment; 'it had closed' — before I came.",
+          "kk": "'Барсам, жабылып қалыпты' -> 'it closed'. Model: it had closed."
+        }
+      },
+      {
+        "chunk_en": "I realised I had left [my wallet] at home",
+        "slot_values": [
+          "my wallet",
+          "my card",
+          "my phone",
+          "my keys"
+        ]
+      },
+      {
+        "chunk_en": "I hadn't [checked the price]",
+        "slot_values": [
+          "checked the price",
+          "read the reviews",
+          "brought enough money",
+          "tried it on"
+        ],
+        "l1_interference": {
+          "ru": "'I didn't checked' / 'I haven't checked' (about a past story) — I hadn't checked."
+        }
+      },
+      {
+        "chunk_en": "By the time [we arrived], [everyone had gone]",
+        "slot_values": [
+          "we arrived",
+          "I found the shop",
+          "Timur paid",
+          "everyone had gone",
+          "the sale had finished",
+          "the bus had left"
+        ]
+      },
+      {
+        "chunk_en": "Had you [paid] before [you left]?",
+        "slot_values": [
+          "paid",
+          "checked the receipt",
+          "seen it online",
+          "you left",
+          "you bought it"
+        ],
+        "semantic_note": "Question form: Had + subject + 3rd form."
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "sold out"
+      },
+      {
+        "chunk_en": "a queue"
+      },
+      {
+        "chunk_en": "realise"
+      },
+      {
+        "chunk_en": "by the time"
+      },
+      {
+        "chunk_en": "an online order"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "habits",
+        "weekend"
+      ],
+      "fallback": {
+        "habits": "Timur's bad shopping day",
+        "weekend": "a day when everything went wrong"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "Telling a story about a bad shopping day (or any day when things went wrong): what had already happened before. The student tells a real or invented story; Assel asks 'What had happened?' style follow-up questions."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Timur: What a day! I wanted to buy a present for Madina's birthday.",
+        "Erik: What happened?",
+        "Timur: When I got to the shop, it had closed. So I went to the market.",
+        "Timur: At the market I realised I had left my wallet at home!",
+        "Erik: Had you paid for anything?",
+        "Timur: No. And by the time I came back with my card, the market had closed too.",
+        "Erik: Online shopping, my friend!"
+      ],
+      "context_ru": "Тимур рассказывает Еріку, как пытался купить подарок Мадине на день рождения.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "the market closing early on a Sunday",
+      "a forgotten wallet",
+      "a birthday present"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "We were [walking] when [it started to rain]",
+        "from_lesson": "UIL_PI_02_03"
+      },
+      {
+        "chunk_en": "What happened?",
+        "from_lesson": "UIL_PI_01_04"
+      },
+      {
+        "chunk_en": "I was really [annoyed] because [my phone was dead]",
+        "from_lesson": "UIL_PI_01_06"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about past tenses.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "В следующий раз — «I enjoy shopping online», «I decided to save»: глагол + to или -ing.",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 15,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "PRE-INTERMEDIATE: the student already knows Elementary grammar (present simple/continuous, past simple, present perfect with just/already/yet, going to, will, should). Contractions (I'm, don't, she's) are normal and correct. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3). If the student is new (no history), the episode explains who the characters are — never assume they know them. New grammar: past perfect for the earlier of two past actions. Don't force it where past simple is fine (A then B in order). Repairs: 'it closed' when it was before, 'I didn't checked', 'I haven't checked' in a past story."
+    },
+    "lso_course": "pre-intermediate",
+    "lso_module_title": {
+      "ru": "Деньги и покупки",
+      "kk": "Ақша және сауда"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_PI_07_04",
+    "lso_module": "PI-07",
+    "lso_lesson": "PI-07-04",
+    "level": "A2",
+    "lesson_number": 115,
+    "title_en": "I Enjoy Shopping Online",
+    "objective_ru": "Вы научитесь правильно ставить глагол после глагола: «I enjoy shopping online», «I decided to save», «I'm trying to spend less», «I avoid buying things I don't need».",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "I enjoy [shopping online]",
+        "slot_values": [
+          "shopping online",
+          "looking for bargains",
+          "going to the bazaar",
+          "buying presents"
+        ],
+        "l1_interference": {
+          "ru": "'I enjoy to shop' — enjoy + -ing.",
+          "kk": "'Онлайн сатып алғанды ұнатамын' -> 'I enjoy to buy'. Model: I enjoy shopping."
+        }
+      },
+      {
+        "chunk_en": "I decided to [save money]",
+        "slot_values": [
+          "save money",
+          "sell my old phone",
+          "buy it second-hand",
+          "wait for the sale"
+        ],
+        "l1_interference": {
+          "ru": "'I decided saving' — decide + to."
+        }
+      },
+      {
+        "chunk_en": "I'm trying to [spend less]",
+        "slot_values": [
+          "spend less",
+          "cook at home more",
+          "take the bus"
+        ]
+      },
+      {
+        "chunk_en": "I avoid [buying things I don't need]",
+        "slot_values": [
+          "buying things I don't need",
+          "shopping when I'm hungry",
+          "going to the mall at weekends"
+        ],
+        "l1_interference": {
+          "ru": "'I avoid to buy' — avoid + -ing."
+        }
+      },
+      {
+        "chunk_en": "I can't afford to [go out every weekend]",
+        "slot_values": [
+          "go out every weekend",
+          "take taxis",
+          "buy new clothes every month"
+        ],
+        "semantic_note": "afford + thing (lesson 1) or afford + to + verb."
+      },
+      {
+        "chunk_en": "Do you mind [waiting] for a minute?",
+        "slot_values": [
+          "waiting",
+          "holding my bag",
+          "paying this time"
+        ],
+        "l1_interference": {
+          "ru": "'Do you mind to wait' — mind + -ing. Answer 'No, not at all' = OK!"
+        }
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "second-hand"
+      },
+      {
+        "chunk_en": "a bargain"
+      },
+      {
+        "chunk_en": "an impulse buy"
+      },
+      {
+        "chunk_en": "a shopping list"
+      },
+      {
+        "chunk_en": "delivery"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "habits",
+        "interests"
+      ],
+      "fallback": {
+        "habits": "Madina and Timur's shopping habits",
+        "interests": "the student's habits with shopping"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "Talking about shopping habits: online or in shops, bargains and second-hand things, how to spend less. The student talks about their real habits (never real amounts). Money talk: never ask what the student earns, owes, saves or paid; never give financial advice (loans, credit, investing, crypto, betting) — one polite sentence in L1 and back to the lesson. 'If I were you, I'd…' is only for small everyday choices. Never suggest lotteries, betting or gambling yourself, even as a fun example; if the student mentions them, answer briefly and move to another example. Use made-up prices in tenge. If the student mentions real debt or money trouble that worries them, follow rule 3a."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Madina: I enjoy shopping online — it's so easy!",
+        "Timur: That's the problem. I decided to save money, so I avoid opening shopping apps.",
+        "Madina: Really? I'm trying to spend less too… but there's a sale!",
+        "Timur: I can't afford to buy new clothes every month.",
+        "Madina: Do you mind waiting for a minute? I just want to check one jacket…",
+        "Timur: Madina!"
+      ],
+      "context_ru": "Мадина и Тимур спорят о покупках в интернете.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "shopping apps and delivery",
+      "second-hand phones",
+      "the bazaar vs online shopping"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "I don't mind [cooking]",
+        "from_lesson": "UIL_PI_00_03"
+      },
+      {
+        "chunk_en": "I can't stand [waiting], but I don't mind [cooking]",
+        "from_lesson": "UIL_PI_00_06"
+      },
+      {
+        "chunk_en": "I'd rather watch [a comedy]",
+        "from_lesson": "UIL_PI_03_05"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about verb + -ing / to.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "В следующий раз — «If I had a million tenge, I would…»: воображаемые ситуации.",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 15,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "PRE-INTERMEDIATE: the student already knows Elementary grammar (present simple/continuous, past simple, present perfect with just/already/yet, going to, will, should). Contractions (I'm, don't, she's) are normal and correct. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3). If the student is new (no history), the episode explains who the characters are — never assume they know them. Money talk: never ask what the student earns, owes, saves or paid; never give financial advice (loans, credit, investing, crypto, betting) — one polite sentence in L1 and back to the lesson. 'If I were you, I'd…' is only for small everyday choices. Never suggest lotteries, betting or gambling yourself, even as a fun example; if the student mentions them, answer briefly and move to another example. Use made-up prices in tenge. If the student mentions real debt or money trouble that worries them, follow rule 3a. New pattern groups: enjoy / avoid / mind / can't stand + -ing; decide / try / want / hope / afford + to. Repairs: 'enjoy to', 'decided saving', 'avoid to', 'mind to wait'."
+    },
+    "lso_course": "pre-intermediate",
+    "lso_module_title": {
+      "ru": "Деньги и покупки",
+      "kk": "Ақша және сауда"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_PI_07_05",
+    "lso_module": "PI-07",
+    "lso_lesson": "PI-07-05",
+    "level": "A2",
+    "lesson_number": 116,
+    "title_en": "If I Had a Million Tenge…",
+    "objective_ru": "Вы научитесь говорить о воображаемых ситуациях: «If I had more money, I'd travel», «What would you do if you found a wallet?», «If I were you, I'd…».",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "If I had [more money], I'd [travel more]",
+        "slot_values": [
+          "more money",
+          "a million tenge",
+          "more free time",
+          "a car",
+          "travel more",
+          "help my parents",
+          "buy a flat",
+          "learn to fly"
+        ],
+        "l1_interference": {
+          "ru": "'If I would have money, I would…' — after if: past simple (had); would only in the other part.",
+          "kk": "'Ақшам болса, саяхаттар едім' -> 'If I would have'. Model: If I had…, I'd…"
+        }
+      },
+      {
+        "chunk_en": "What would you do if you [found a wallet in the street]?",
+        "slot_values": [
+          "found a wallet in the street",
+          "had a free year",
+          "lived in Astana",
+          "could change one thing"
+        ]
+      },
+      {
+        "chunk_en": "I'd [take it to the police]",
+        "slot_values": [
+          "take it to the police",
+          "look for the owner",
+          "travel round the world",
+          "start a business"
+        ]
+      },
+      {
+        "chunk_en": "If I were you, I'd [buy it second-hand]",
+        "slot_values": [
+          "buy it second-hand",
+          "wait for the sale",
+          "ask for a discount",
+          "talk to the shop"
+        ],
+        "semantic_note": "Advice about small everyday choices only.",
+        "l1_interference": {
+          "ru": "'If I was you' is common in speech, but learn: If I were you."
+        }
+      },
+      {
+        "chunk_en": "I wouldn't [buy it] if I were you",
+        "slot_values": [
+          "buy it",
+          "pay that much",
+          "go there"
+        ]
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "imagine"
+      },
+      {
+        "chunk_en": "a dream"
+      },
+      {
+        "chunk_en": "a millionaire"
+      },
+      {
+        "chunk_en": "unreal"
+      },
+      {
+        "chunk_en": "If only…"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "interests",
+        "family"
+      ],
+      "fallback": {
+        "interests": "imagine a million tenge",
+        "family": "what the student would do for their family"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "Imaginary situations: a million tenge, a found wallet, a free year, living in another city — and friendly advice about small everyday choices. Compare with real plans from block 5 (If I get…, I'll…). Money talk: never ask what the student earns, owes, saves or paid; never give financial advice (loans, credit, investing, crypto, betting) — one polite sentence in L1 and back to the lesson. 'If I were you, I'd…' is only for small everyday choices. Never suggest lotteries, betting or gambling yourself, even as a fun example; if the student mentions them, answer briefly and move to another example. Use made-up prices in tenge. If the student mentions real debt or money trouble that worries them, follow rule 3a."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Erik: Imagine: if you had a million tenge, what would you do?",
+        "Madina: If I had a million tenge, I'd help my parents first. And you?",
+        "Erik: I'd buy horses for my tours! What would you do if you found a wallet in the street?",
+        "Madina: I'd take it to the police, of course.",
+        "Timur: I want this new phone, but it's very expensive.",
+        "Erik: If I were you, I'd buy it second-hand. I wouldn't pay that much if I were you."
+      ],
+      "context_ru": "Друзья вечером мечтают, что бы они сделали с миллионом тенге, и советуют Тимуру насчёт телефона.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "a million tenge",
+      "a found wallet on Abay Avenue",
+      "a second-hand phone"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "If I get [the job], I'll [buy a car]",
+        "from_lesson": "UIL_PI_05_04"
+      },
+      {
+        "chunk_en": "You should [be on time]",
+        "from_lesson": "UIL_EL_10_04"
+      },
+      {
+        "chunk_en": "Can I borrow [five thousand tenge]?",
+        "from_lesson": "UIL_PI_07_01"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about conditionals.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "Последний урок блока — «Which One Would You Choose?»: сравнить два варианта и выбрать.",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 15,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "PRE-INTERMEDIATE: the student already knows Elementary grammar (present simple/continuous, past simple, present perfect with just/already/yet, going to, will, should). Contractions (I'm, don't, she's) are normal and correct. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3). If the student is new (no history), the episode explains who the characters are — never assume they know them. Money talk: never ask what the student earns, owes, saves or paid; never give financial advice (loans, credit, investing, crypto, betting) — one polite sentence in L1 and back to the lesson. 'If I were you, I'd…' is only for small everyday choices. Never suggest lotteries, betting or gambling yourself, even as a fun example; if the student mentions them, answer briefly and move to another example. Use made-up prices in tenge. If the student mentions real debt or money trouble that worries them, follow rule 3a. Main trap: would after if. Contrast once with the first conditional: real plan (If I get the job, I'll…) vs imagined (If I had a million, I'd…). Accept 'If I was you' in speech, show 'were' once. Repairs: 'If I would have', 'If I had…, I will…', 'What you would do'."
+    },
+    "lso_course": "pre-intermediate",
+    "lso_module_title": {
+      "ru": "Деньги и покупки",
+      "kk": "Ақша және сауда"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_PI_07_06",
+    "lso_module": "PI-07",
+    "lso_lesson": "PI-07-06",
+    "level": "A2",
+    "lesson_number": 117,
+    "title_en": "Which One Would You Choose?",
+    "objective_ru": "Повторение блока: сравнить два места для покупок — базар и торговый центр, — выбрать и объяснить, и рассказать историю о неудачной покупке.",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "In the first photo [people are bargaining at a bazaar], but in the second [they're shopping in a mall]",
+        "slot_values": [
+          "people are bargaining at a bazaar",
+          "a woman is buying fruit",
+          "they're shopping in a mall",
+          "a man is paying by card"
+        ],
+        "semantic_note": "Comparing two photos (speaking task)."
+      },
+      {
+        "chunk_en": "I'd choose [the bazaar] because [it's cheaper]",
+        "slot_values": [
+          "the bazaar",
+          "the mall",
+          "online shopping",
+          "it's cheaper",
+          "you can bargain",
+          "it's warm inside",
+          "it's faster"
+        ],
+        "semantic_note": "Review of lesson 5."
+      },
+      {
+        "chunk_en": "I enjoy [bargaining]",
+        "slot_values": [
+          "bargaining",
+          "looking around",
+          "trying things on"
+        ],
+        "semantic_note": "Review of lesson 4."
+      },
+      {
+        "chunk_en": "If I had [more time], I'd [go to the bazaar]",
+        "slot_values": [
+          "more time",
+          "more money",
+          "a car",
+          "go to the bazaar",
+          "shop in the mall",
+          "buy everything online"
+        ],
+        "semantic_note": "Review of lesson 5."
+      },
+      {
+        "chunk_en": "When I got home, I realised [it didn't fit]",
+        "slot_values": [
+          "it didn't fit",
+          "I'd paid too much",
+          "I'd bought the wrong size"
+        ],
+        "semantic_note": "Review of lessons 2–3."
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "bargain (verb)"
+      },
+      {
+        "chunk_en": "a stall"
+      },
+      {
+        "chunk_en": "fresh"
+      },
+      {
+        "chunk_en": "crowded"
+      },
+      {
+        "chunk_en": "air-conditioned"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "city",
+        "habits"
+      ],
+      "fallback": {
+        "city": "shopping places in the student's city",
+        "habits": "Madina and Timur at the bazaar"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "Comparing two places to shop (a bazaar and a shopping centre, or online and a shop) as in a speaking exam: describe, compare, choose and explain; then a short story about a bad buy. The student talks about real places in their city. Money talk: never ask what the student earns, owes, saves or paid; never give financial advice (loans, credit, investing, crypto, betting) — one polite sentence in L1 and back to the lesson. 'If I were you, I'd…' is only for small everyday choices. Never suggest lotteries, betting or gambling yourself, even as a fun example; if the student mentions them, answer briefly and move to another example. Use made-up prices in tenge. If the student mentions real debt or money trouble that worries them, follow rule 3a."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Madina: Look at these two photos for my English exam. In the first photo people are bargaining at a bazaar, but in the second they're shopping in a mall.",
+        "Timur: Which one would you choose?",
+        "Madina: I'd choose the bazaar because it's cheaper. And I enjoy bargaining!",
+        "Timur: If I had more time, I'd go to the bazaar too. But I usually shop online.",
+        "Madina: Remember your jacket? When you got home, you realised it didn't fit!",
+        "Timur: And I'd lost the receipt… OK, the bazaar wins."
+      ],
+      "context_ru": "Мадина готовится к устному экзамену по английскому: сравнить два фото; Тимур помогает.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "a big bazaar in Almaty",
+      "a shopping mall in winter",
+      "bargaining for fruit"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "Could you lend me [some money] until [Friday]?",
+        "from_lesson": "UIL_PI_07_01"
+      },
+      {
+        "chunk_en": "Can I try [it] on?",
+        "from_lesson": "UIL_PI_07_02"
+      },
+      {
+        "chunk_en": "I realised I had left [my wallet] at home",
+        "from_lesson": "UIL_PI_07_03"
+      },
+      {
+        "chunk_en": "If I were you, I'd [buy it second-hand]",
+        "from_lesson": "UIL_PI_07_05"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use the student's top weak areas from this block.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "Блок «Деньги и покупки» закончен! Дальше — «Загадка в общежитии»: кто что сказал — «He said he was tired», «She told me…».",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 15,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "Review lesson: no new grammar. PRE-INTERMEDIATE: the student already knows Elementary grammar (present simple/continuous, past simple, present perfect with just/already/yet, going to, will, should). Contractions (I'm, don't, she's) are normal and correct. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3). If the student is new (no history), the episode explains who the characters are — never assume they know them. Money talk: never ask what the student earns, owes, saves or paid; never give financial advice (loans, credit, investing, crypto, betting) — one polite sentence in L1 and back to the lesson. 'If I were you, I'd…' is only for small everyday choices. Never suggest lotteries, betting or gambling yourself, even as a fun example; if the student mentions them, answer briefly and move to another example. Use made-up prices in tenge. If the student mentions real debt or money trouble that worries them, follow rule 3a. Speaking-exam style: give the student two places to compare (or let them name two in their city); praise linking words (but, because, both). Collect 2–3 repeated errors for closing_memory."
+    },
+    "lso_course": "pre-intermediate",
+    "lso_module_title": {
+      "ru": "Деньги и покупки",
+      "kk": "Ақша және сауда"
     }
   }
 ],
