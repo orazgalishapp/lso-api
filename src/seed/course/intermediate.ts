@@ -17,6 +17,10 @@ export const COURSE: CourseSource = {
   "IN-02": {
     "ru": "Свободное время",
     "kk": "Бос уақыт"
+  },
+  "IN-R1": {
+    "ru": "Повторение 1: блоки 0–2",
+    "kk": "1-қайталау: 0–2 блоктар"
   }
 },
   characters: [
@@ -3334,6 +3338,226 @@ export const COURSE: CourseSource = {
     "lso_module_title": {
       "ru": "Свободное время",
       "kk": "Бос уақыт"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_IN_R1_01",
+    "lso_module": "IN-R1",
+    "lso_lesson": "IN-R1-01",
+    "level": "B1",
+    "lesson_number": 150,
+    "title_en": "Review 1: Guest on the Podcast",
+    "objective_ru": "Повторение блоков 0–2: вы — гость подкаста Алии. Рассказываете, чем заняты сейчас и как давно, как жили раньше и к чему привыкаете, что пробовали и какие у вас планы.",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "These days I'm [working on a big project]",
+        "slot_values": [
+          "working on a big project",
+          "studying for an exam",
+          "looking for a new flat",
+          "training for a race"
+        ],
+        "semantic_note": "Review of block 0 (lesson 133): temporary situation now.",
+        "l1_interference": {
+          "ru": "'These days I work on…' for a temporary period — I'm working."
+        }
+      },
+      {
+        "chunk_en": "I've been [learning English] for [two years]",
+        "slot_values": [
+          "learning English",
+          "working there",
+          "living in my city",
+          "doing yoga",
+          "two years",
+          "six months",
+          "since 2022"
+        ],
+        "semantic_note": "Review of block 2 (lesson 147).",
+        "l1_interference": {
+          "ru": "'I learn English since two years' — I've been learning … for two years.",
+          "kk": "'Екі жылдан бері үйреніп жүрмін' -> 'I learn since two years'. Model: I've been learning for two years."
+        }
+      },
+      {
+        "chunk_en": "When I was a child, I used to [spend summers in the village]",
+        "slot_values": [
+          "spend summers in the village",
+          "play outside all day",
+          "want to be a pilot"
+        ],
+        "semantic_note": "Review of block 1 (lesson 140).",
+        "l1_interference": {
+          "ru": "'I was used to spend' — past habit: I used to spend."
+        }
+      },
+      {
+        "chunk_en": "I'm still getting used to [my new routine]",
+        "slot_values": [
+          "my new routine",
+          "working from home",
+          "living alone",
+          "getting up early"
+        ],
+        "semantic_note": "Review of block 1 (lesson 141): get used to + noun / -ing.",
+        "l1_interference": {
+          "ru": "'getting used to get up' — + -ing."
+        }
+      },
+      {
+        "chunk_en": "Yes, I've [been skiing] [twice] — the last time was [in January]",
+        "slot_values": [
+          "been skiing",
+          "tried horse riding",
+          "run a half-marathon",
+          "twice",
+          "once",
+          "a few times",
+          "in January",
+          "last summer"
+        ],
+        "semantic_note": "Review of block 2 (lesson 145): experience -> past-simple details."
+      },
+      {
+        "chunk_en": "Next year I'm going to [apply for a new job] — I think it'll be [hard but worth it]",
+        "slot_values": [
+          "apply for a new job",
+          "move to Almaty",
+          "take an English exam",
+          "hard but worth it",
+          "a big change",
+          "fun"
+        ],
+        "semantic_note": "Review of block 0 (lesson 136): plan (going to) + opinion (will)."
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "a podcast guest"
+      },
+      {
+        "chunk_en": "a listener"
+      },
+      {
+        "chunk_en": "Welcome to the show"
+      },
+      {
+        "chunk_en": "Thanks for having me"
+      },
+      {
+        "chunk_en": "Tell us a bit about yourself"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "work",
+        "interests",
+        "family",
+        "city"
+      ],
+      "fallback": {
+        "work": "a guest on Aliya's podcast",
+        "interests": "the student's hobbies",
+        "family": "a childhood memory",
+        "city": "life in the student's city"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "A friendly podcast interview: Assel plays Aliya, the host of 'Three Generations', and the student is the guest. Questions move through the student's life now (what they're doing these days, how long), the past (what they used to do as a child, a family celebration they remember), changes (what they're getting used to), experiences (Have you ever…? When…? How did you find it?) and plans (going to / will). The student may invent details. At the end the student asks the host 2 questions. Nothing goes on air — it is practice only; no real surnames, addresses or workplaces are needed."
+    },
+    "lso_story": {
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ],
+      "episode_en": [
+        "Aliya: Welcome to the show, Madina! What are you up to these days?",
+        "Madina: Thanks for having me! These days I'm working nights at the hospital — I've been doing it for six months.",
+        "Aliya: Has it always been like this?",
+        "Madina: No! When I was a child, I used to sleep ten hours. I'm still getting used to my new routine.",
+        "Aliya: Have you ever been skiing?",
+        "Madina: Yes, I've been twice — the last time was in January. I fell eleven times!",
+        "Aliya: And next year?",
+        "Madina: Next year I'm going to apply for a job in Almaty — I think it'll be hard but worth it."
+      ],
+      "context_ru": "Алия записывает спецвыпуск подкаста: гости рассказывают о себе — сейчас, раньше и дальше. Первая гостья — Мадина."
+    },
+    "lso_examples_kz": [
+      "a student podcast recorded in Almaty",
+      "night shifts at a hospital",
+      "skiing at Shymbulak"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "I usually [work from home], but this month I'm [working in the office]",
+        "from_lesson": "UIL_IN_00_02"
+      },
+      {
+        "chunk_en": "She's [a nurse] and he's [an engineer]",
+        "from_lesson": "UIL_IN_00_04"
+      },
+      {
+        "chunk_en": "I'm going to [move] [next month]",
+        "from_lesson": "UIL_IN_00_05"
+      },
+      {
+        "chunk_en": "By the time Timur arrived, we had already [eaten the beshbarmak]",
+        "from_lesson": "UIL_IN_01_02"
+      },
+      {
+        "chunk_en": "I really look up to [my grandmother]",
+        "from_lesson": "UIL_IN_01_05"
+      },
+      {
+        "chunk_en": "I go [swimming] at the weekend",
+        "from_lesson": "UIL_IN_02_01"
+      },
+      {
+        "chunk_en": "How long have you been [playing the dombra]?",
+        "from_lesson": "UIL_IN_02_04"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 5,
+      "max_items": 3,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "This is a review lesson: the student's top weak areas from blocks 0–2 (present simple vs continuous and state verbs, articles, going to vs will, past simple / continuous / perfect, used to vs be / get used to, do / play / go, present perfect vs past simple, present perfect continuous with for / since) come first.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "Дальше — блок «Тело и здоровье»: части тела, травмы, у врача и «I should have…».",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 15,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "Review lesson for blocks 0–2: no new grammar. INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Work mostly in simulation (the podcast interview): Assel plays a warm host, asks open questions and follow-ups so the student answers in 3–5 sentences; keep the flow (R10) and review at most 4 distinct errors after it (R11 T2) — the most important ones; put the rest into closing_memory, never a longer list. Priority traps: present tense for 'started and still going', since + a period, 'was used to' for past habits, 'used to + verb' after 'getting', present perfect with a finished time. Family stays light: no sides, no advice; serious trouble -> rule 3a. Prioritise the student's own repeated errors over the checklist order. Collect 2–3 errors for closing_memory."
+    },
+    "lso_course": "intermediate",
+    "lso_module_title": {
+      "ru": "Повторение 1: блоки 0–2",
+      "kk": "1-қайталау: 0–2 блоктар"
     }
   }
 ],
