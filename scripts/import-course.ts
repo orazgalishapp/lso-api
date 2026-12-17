@@ -68,6 +68,7 @@ const COURSES: Array<{ id: string; dir: string; prefix: string; title: Text; mod
     modules: {
       'IN-00': { ru: 'Новая глава', kk: 'Жаңа тарау' },
       'IN-01': { ru: 'Три поколения', kk: 'Үш буын' },
+      'IN-02': { ru: 'Свободное время', kk: 'Бос уақыт' },
     },
   },
 ];

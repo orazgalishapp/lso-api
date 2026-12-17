@@ -13,6 +13,10 @@ export const COURSE: CourseSource = {
   "IN-01": {
     "ru": "Три поколения",
     "kk": "Үш буын"
+  },
+  "IN-02": {
+    "ru": "Свободное время",
+    "kk": "Бос уақыт"
   }
 },
   characters: [
@@ -2218,6 +2222,1118 @@ export const COURSE: CourseSource = {
     "lso_module_title": {
       "ru": "Три поколения",
       "kk": "Үш буын"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_IN_02_01",
+    "lso_module": "IN-02",
+    "lso_lesson": "IN-02-01",
+    "level": "B1",
+    "lesson_number": 144,
+    "title_en": "Do, Play or Go?",
+    "objective_ru": "Вы научитесь говорить о хобби и спорте без ошибок: «I do yoga», «I play volleyball», «I go swimming», «I took up climbing last year», «I'm really into board games».",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "I do [yoga] twice a week",
+        "slot_values": [
+          "yoga",
+          "karate",
+          "gymnastics",
+          "exercise",
+          "ballet"
+        ],
+        "semantic_note": "do + activities without a ball / non-team sports.",
+        "l1_interference": {
+          "ru": "'I play yoga' / 'I make sport' — do yoga, do sport (or play sport).",
+          "kk": "'Йогамен айналысамын' -> 'I play yoga'. Model: I do yoga."
+        }
+      },
+      {
+        "chunk_en": "I play [volleyball] with [my colleagues]",
+        "slot_values": [
+          "volleyball",
+          "football",
+          "chess",
+          "togyzkumalak",
+          "basketball",
+          "my colleagues",
+          "friends from school"
+        ],
+        "semantic_note": "play + games and ball sports (no 'the')."
+      },
+      {
+        "chunk_en": "I go [swimming] at the weekend",
+        "slot_values": [
+          "swimming",
+          "cycling",
+          "hiking",
+          "skiing",
+          "fishing"
+        ],
+        "l1_interference": {
+          "ru": "'I go to swimming' / 'I go to the swim' — go + -ing, no 'to'."
+        }
+      },
+      {
+        "chunk_en": "I took up [climbing] [last year]",
+        "slot_values": [
+          "climbing",
+          "the dombra",
+          "running",
+          "photography",
+          "last year",
+          "a few months ago"
+        ],
+        "semantic_note": "take up = start a new hobby."
+      },
+      {
+        "chunk_en": "I'm really into [board games]",
+        "slot_values": [
+          "board games",
+          "cooking",
+          "old films",
+          "football"
+        ],
+        "l1_interference": {
+          "ru": "'I'm interested about' — interested IN; informal: I'm into…"
+        }
+      },
+      {
+        "chunk_en": "I gave up [football] when [I hurt my knee]",
+        "slot_values": [
+          "football",
+          "the piano",
+          "running",
+          "I hurt my knee",
+          "I started work",
+          "I moved"
+        ]
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "a gym membership"
+      },
+      {
+        "chunk_en": "a team"
+      },
+      {
+        "chunk_en": "a coach"
+      },
+      {
+        "chunk_en": "train"
+      },
+      {
+        "chunk_en": "a tournament"
+      },
+      {
+        "chunk_en": "a beginner"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "interests",
+        "weekend",
+        "habits"
+      ],
+      "fallback": {
+        "interests": "the friends' hobbies",
+        "weekend": "a typical weekend",
+        "habits": "hobbies the student has tried"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "Talking about hobbies and sport: what you do, play and go; what you took up and gave up and why. A quick quiz both ways ('What do you need for…?', 'Do, play or go?'). The student talks about their real free time. Sport and food: no medical or diet advice — for injuries, allergies or health limits, suggest asking a doctor or the restaurant staff. Talk about risky sports neutrally; never encourage dangerous behaviour."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Aliya (podcast): Today — your free time! Erik, you first.",
+        "Erik: I go hiking almost every weekend, of course. And I took up climbing last year.",
+        "Madina: I do yoga twice a week after my shifts — it helps me relax.",
+        "Timur: I play volleyball with my colleagues on Thursdays. I gave up football when I hurt my knee.",
+        "Aliya: And Sam?",
+        "Sam: I'm really into board games — and I'm learning togyzkumalak!"
+      ],
+      "context_ru": "Алия записывает выпуск подкаста про свободное время: друзья рассказывают о своих хобби.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "togyzkumalak, the Kazakh board game",
+      "volleyball with colleagues",
+      "climbing near Almaty"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "I enjoy [shopping online]",
+        "from_lesson": "UIL_PI_07_04"
+      },
+      {
+        "chunk_en": "I'm interested in [history]",
+        "from_lesson": "UIL_PI_01_02"
+      },
+      {
+        "chunk_en": "I usually [work from home], but this month I'm [working in the office]",
+        "from_lesson": "UIL_IN_00_02"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about do / play / go and prepositions.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "В следующий раз — опыт: «Have you ever tried…?» и когда это было.",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 18,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Sport and food: no medical or diet advice — for injuries, allergies or health limits, suggest asking a doctor or the restaurant staff. Talk about risky sports neutrally; never encourage dangerous behaviour. Repairs: 'play yoga', 'make sport', 'go to swimming', 'interested about', 'play the football'."
+    },
+    "lso_course": "intermediate",
+    "lso_module_title": {
+      "ru": "Свободное время",
+      "kk": "Бос уақыт"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_IN_02_02",
+    "lso_module": "IN-02",
+    "lso_lesson": "IN-02-02",
+    "level": "B1",
+    "lesson_number": 145,
+    "title_en": "Have You Ever Tried It?",
+    "objective_ru": "Вы научитесь рассказывать об опыте и тут же добавлять подробности: «Have you ever been skiing?» — «Yes, I've been twice. I went last winter», «I've done three marathons — the last one was in May».",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "Have you ever been [skiing]?",
+        "slot_values": [
+          "skiing",
+          "rafting",
+          "horse riding",
+          "ice skating at Medeu"
+        ],
+        "l1_interference": {
+          "ru": "'Did you ever go skiing?' (US) is OK; for life experience here: Have you ever been skiing?"
+        }
+      },
+      {
+        "chunk_en": "Yes, I've been [twice]. I went [last winter]",
+        "slot_values": [
+          "twice",
+          "once",
+          "a few times",
+          "last winter",
+          "in 2023",
+          "with my school"
+        ],
+        "semantic_note": "Experience (present perfect) -> details with a time (past simple).",
+        "l1_interference": {
+          "ru": "'I've been last winter' — with a finished time: I went last winter.",
+          "kk": "'Былтыр қыста бардым' -> 'I have been last winter'. Model: I went last winter."
+        }
+      },
+      {
+        "chunk_en": "I've done [three marathons] — the last one was [in May]",
+        "slot_values": [
+          "three marathons",
+          "two big hikes",
+          "a cooking course",
+          "in May",
+          "last year",
+          "in Turkey"
+        ]
+      },
+      {
+        "chunk_en": "When did you first [try it]?",
+        "slot_values": [
+          "try it",
+          "go there",
+          "take it up"
+        ],
+        "l1_interference": {
+          "ru": "'When have you first tried it?' — When…? -> past simple."
+        }
+      },
+      {
+        "chunk_en": "How did you find it?",
+        "semantic_note": "= What did you think of it? (not 'how did you look for it')."
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "a once-in-a-lifetime experience"
+      },
+      {
+        "chunk_en": "a bucket list"
+      },
+      {
+        "chunk_en": "an adrenaline rush"
+      },
+      {
+        "chunk_en": "terrifying"
+      },
+      {
+        "chunk_en": "exhilarating"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "interests",
+        "weekend"
+      ],
+      "fallback": {
+        "interests": "Erik's adventures",
+        "weekend": "the student's most exciting weekend"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "Swapping experiences: the student and Assel ask 'Have you ever…?' about sports, food, places and adventures, then ask for details (when, with whom, how did you find it). The student talks about real experiences or ones on their wish list. Sport and food: no medical or diet advice — for injuries, allergies or health limits, suggest asking a doctor or the restaurant staff. Talk about risky sports neutrally; never encourage dangerous behaviour."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Timur: Erik, have you ever been rafting?",
+        "Erik: Yes, I've been about twenty times. I went last week with a group from Korea.",
+        "Timur: When did you first try it?",
+        "Erik: When I was sixteen, on the Katun River. How about you — have you ever been skiing?",
+        "Timur: Once. I went to Shymbulak last winter.",
+        "Erik: How did you find it?",
+        "Timur: Terrifying! I've done three marathons, but skiing — never again."
+      ],
+      "context_ru": "Тимур и Ерік сравнивают, кто что пробовал из экстремальных развлечений.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "rafting in the Altai",
+      "skiing at Shymbulak",
+      "ice skating at Medeu"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "Have you ever been to [England]?",
+        "from_lesson": "UIL_PI_06_02"
+      },
+      {
+        "chunk_en": "I went there [last year]",
+        "from_lesson": "UIL_PI_06_04"
+      },
+      {
+        "chunk_en": "I've never [flown alone]",
+        "from_lesson": "UIL_PI_06_02"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about present perfect vs past simple.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "В следующий раз — в кафе: заказать, спросить совет и описать вкус.",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 18,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Sport and food: no medical or diet advice — for injuries, allergies or health limits, suggest asking a doctor or the restaurant staff. Talk about risky sports neutrally; never encourage dangerous behaviour. Pre-Intermediate already contrasted the two tenses; here push for the natural pattern: experience question -> short answer -> past-simple details -> follow-up. Repairs: 'I've been last winter', 'When have you…?', 'How did you find it?' misunderstood as 'look for' (explain once)."
+    },
+    "lso_course": "intermediate",
+    "lso_module_title": {
+      "ru": "Свободное время",
+      "kk": "Бос уақыт"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_IN_02_03",
+    "lso_module": "IN-02",
+    "lso_lesson": "IN-02-03",
+    "level": "B1",
+    "lesson_number": 146,
+    "title_en": "What Would You Recommend?",
+    "objective_ru": "Вы научитесь уверенно вести себя в кафе и описывать еду: «Could we have a table by the window?», «What would you recommend?», «It's quite spicy», «It was nothing special».",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "Could we have [a table by the window]?",
+        "slot_values": [
+          "a table by the window",
+          "a table for four",
+          "the menu in English",
+          "some more bread"
+        ],
+        "l1_interference": {
+          "ru": "'Give us a table' — too direct: Could we have…?"
+        }
+      },
+      {
+        "chunk_en": "What would you recommend?",
+        "semantic_note": "Also: What's the dish of the day?"
+      },
+      {
+        "chunk_en": "Is it [spicy]?",
+        "slot_values": [
+          "spicy",
+          "very filling",
+          "suitable for vegetarians",
+          "made with nuts"
+        ],
+        "semantic_note": "For allergies: ask the staff — Assel never says what is safe to eat."
+      },
+      {
+        "chunk_en": "It's [quite spicy] but really [tasty]",
+        "slot_values": [
+          "quite spicy",
+          "a bit bland",
+          "rich",
+          "light",
+          "tasty",
+          "filling",
+          "fresh"
+        ],
+        "l1_interference": {
+          "ru": "'very tasty' is fine; 'delicious' is already 'very' — not 'very delicious'."
+        }
+      },
+      {
+        "chunk_en": "It was [a bit special] / It was nothing special",
+        "slot_values": [
+          "a bit special",
+          "unforgettable",
+          "better than I'd expected"
+        ]
+      },
+      {
+        "chunk_en": "Could we have the bill, please?",
+        "l1_interference": {
+          "ru": "'Give the check' — the bill (UK) / the check (US)."
+        }
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "a starter"
+      },
+      {
+        "chunk_en": "a main course"
+      },
+      {
+        "chunk_en": "a side dish"
+      },
+      {
+        "chunk_en": "medium / well done"
+      },
+      {
+        "chunk_en": "a tip"
+      },
+      {
+        "chunk_en": "a booking"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "city",
+        "habits"
+      ],
+      "fallback": {
+        "city": "a restaurant evening in Almaty",
+        "habits": "the student's favourite place to eat out"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "Eating out: Assel plays the waiter or a friend; the student books, orders, asks for a recommendation, describes the food and asks for the bill. Then the student describes a real favourite café or a memorable meal. Prices are made up. Sport and food: no medical or diet advice — for injuries, allergies or health limits, suggest asking a doctor or the restaurant staff. Talk about risky sports neutrally; never encourage dangerous behaviour."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Waiter: Good evening! Do you have a booking?",
+        "Sam: Yes, Carter, for two. Could we have a table by the window?",
+        "Sam: What would you recommend?",
+        "Waiter: The lagman — it's quite spicy but really tasty. And the samsa from the tandoor.",
+        "Madina: Is the soup suitable for vegetarians?",
+        "Waiter: I'm afraid not — it's made with meat stock.",
+        "Sam (later): That lagman was a bit special!",
+        "Madina: The soup was nothing special. Could we have the bill, please?"
+      ],
+      "context_ru": "Сэм ведёт Мадину в новый ресторан — он пишет обзор для своего блога.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "lagman and tandoor samsa",
+      "a new restaurant in Almaty",
+      "a vegetarian in a meat-loving country"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "I would like [a cup of tea] with [milk]",
+        "from_lesson": "UIL_EL_08_05"
+      },
+      {
+        "chunk_en": "This [soup] tastes [amazing]",
+        "from_lesson": "UIL_IN_00_02"
+      },
+      {
+        "chunk_en": "Can I pay [by card]?",
+        "from_lesson": "UIL_PI_07_02"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about polite requests and food words.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "В следующий раз — «I've been learning English for two years»: как долго это продолжается.",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 18,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Sport and food: no medical or diet advice — for injuries, allergies or health limits, suggest asking a doctor or the restaurant staff. Talk about risky sports neutrally; never encourage dangerous behaviour. Repairs: 'Give us…', 'very delicious', 'the check' (accept, show 'the bill'), 'Is it vegetarian food?' (fine)."
+    },
+    "lso_course": "intermediate",
+    "lso_module_title": {
+      "ru": "Свободное время",
+      "kk": "Бос уақыт"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_IN_02_04",
+    "lso_module": "IN-02",
+    "lso_lesson": "IN-02-04",
+    "level": "B1",
+    "lesson_number": 147,
+    "title_en": "I've Been Learning English for Two Years",
+    "objective_ru": "Вы научитесь говорить о том, что началось в прошлом и продолжается: «I've been learning English for two years», «since September», «How long have you been…?», «I've known her since school».",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "I've been [learning English] for [two years]",
+        "slot_values": [
+          "learning English",
+          "playing the dombra",
+          "working here",
+          "living in Almaty",
+          "two years",
+          "six months",
+          "ages"
+        ],
+        "l1_interference": {
+          "ru": "'I am learning English for two years' / 'I learn English two years' — started in the past and still going: I've been learning… for…",
+          "kk": "'Екі жылдан бері ағылшын үйреніп жүрмін' -> 'I learn English since two years'. Model: I've been learning English for two years."
+        }
+      },
+      {
+        "chunk_en": "I've been [waiting] since [six o'clock]",
+        "slot_values": [
+          "waiting",
+          "training",
+          "working on it",
+          "six o'clock",
+          "September",
+          "Monday",
+          "I was a child"
+        ],
+        "l1_interference": {
+          "ru": "'since two years' — for + a period (two years), since + a starting point (2023, Monday)."
+        }
+      },
+      {
+        "chunk_en": "How long have you been [playing the dombra]?",
+        "slot_values": [
+          "playing the dombra",
+          "doing yoga",
+          "studying here",
+          "learning to drive"
+        ],
+        "l1_interference": {
+          "ru": "'How long do you play…?' / 'How long are you playing…?' — How long have you been playing…?"
+        }
+      },
+      {
+        "chunk_en": "I've known [her] since [school]",
+        "slot_values": [
+          "her",
+          "him",
+          "Timur",
+          "school",
+          "2019",
+          "we were kids"
+        ],
+        "semantic_note": "State verbs (know, have, like, be) -> present perfect simple, not continuous.",
+        "l1_interference": {
+          "ru": "'I've been knowing her' — know is a state verb: I've known."
+        }
+      },
+      {
+        "chunk_en": "I've been [training] a lot lately, so I'm [exhausted]",
+        "slot_values": [
+          "training",
+          "working",
+          "studying",
+          "exhausted",
+          "tired",
+          "fitter than ever"
+        ],
+        "semantic_note": "Recent activity with a result you can see now."
+      },
+      {
+        "chunk_en": "I've [read three books] this month",
+        "slot_values": [
+          "read three books",
+          "played five matches",
+          "learned forty new words"
+        ],
+        "semantic_note": "How many / how much (finished results) -> present perfect simple."
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "lately"
+      },
+      {
+        "chunk_en": "recently"
+      },
+      {
+        "chunk_en": "all day"
+      },
+      {
+        "chunk_en": "ages"
+      },
+      {
+        "chunk_en": "so far"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "interests",
+        "work",
+        "languages"
+      ],
+      "fallback": {
+        "interests": "Madina and her dombra",
+        "work": "how long the student has been in their job",
+        "languages": "how long the student has been learning English"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "How long? Talking about things that started in the past and continue: studies, jobs, hobbies, friendships, learning English, waiting for something. The student answers about their real life with for / since; Assel asks 'How long have you been…?' and 'How many … have you…?'."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Aliya: Madina, how long have you been playing the dombra?",
+        "Madina: I've been playing since I was seven — so fourteen years.",
+        "Aliya: And you play with Dana's cousin, right?",
+        "Madina: Yes, I've known her since school. We've been practising a lot lately for a concert.",
+        "Aliya: You look tired.",
+        "Madina: I've been working nights at the hospital all week, so I'm exhausted. But I've learned two new pieces this month!"
+      ],
+      "context_ru": "Алия расспрашивает Мадину о домбре перед студенческим концертом.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "playing the dombra since childhood",
+      "a student concert",
+      "a week of night shifts"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "I'm getting used to [living alone]",
+        "from_lesson": "UIL_IN_01_04"
+      },
+      {
+        "chunk_en": "She retired [ten years ago], but she's still [very active]",
+        "from_lesson": "UIL_IN_01_01"
+      },
+      {
+        "chunk_en": "I've already [seen the stadium], but I haven't [been on a canal boat] yet",
+        "from_lesson": "UIL_PI_06_04"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about present perfect and for / since.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "В следующий раз — выбрать занятие для всей компании: предложить, сравнить, договориться.",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 18,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. New grammar: present perfect continuous + for / since (first taught here; in Pre-Intermediate it was only accepted). Main trap for KZ/RU: present tense for 'started and still going'. Repairs: 'I am learning for two years', 'since two years', 'How long do you…?', 'I've been knowing'."
+    },
+    "lso_course": "intermediate",
+    "lso_module_title": {
+      "ru": "Свободное время",
+      "kk": "Бос уақыт"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_IN_02_05",
+    "lso_module": "IN-02",
+    "lso_lesson": "IN-02-05",
+    "level": "B1",
+    "lesson_number": 148,
+    "title_en": "Let's Go with the Climbing Wall",
+    "objective_ru": "Вы научитесь вместе выбирать, чем заняться: предложить, сравнить варианты, учесть всех и договориться: «I'd go for…», «It's a good option, but…», «It would suit everyone», «Let's go with…».",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "I'd go for [the climbing wall] because [it's something new]",
+        "slot_values": [
+          "the climbing wall",
+          "a picnic",
+          "the escape room",
+          "a two-hour hike",
+          "it's something new",
+          "it's cheap",
+          "everyone can join"
+        ],
+        "l1_interference": {
+          "ru": "'I choose…' (sounds final) — when discussing: I'd go for…"
+        }
+      },
+      {
+        "chunk_en": "[The cinema] is a good option, but [it's not very social]",
+        "slot_values": [
+          "The cinema",
+          "Karaoke",
+          "The picnic",
+          "it's not very social",
+          "it depends on the weather",
+          "not everyone likes singing"
+        ]
+      },
+      {
+        "chunk_en": "What about [the escape room]?",
+        "slot_values": [
+          "the escape room",
+          "bowling",
+          "a cooking class"
+        ]
+      },
+      {
+        "chunk_en": "I think [a picnic] would suit everyone",
+        "slot_values": [
+          "a picnic",
+          "bowling",
+          "a short walk"
+        ],
+        "l1_interference": {
+          "ru": "'would suit for everyone' — suit + person (no for)."
+        }
+      },
+      {
+        "chunk_en": "It's a [two-hour] [hike], so [Grandma can't come]",
+        "slot_values": [
+          "two-hour",
+          "three-day",
+          "ten-minute",
+          "hike",
+          "trip",
+          "drive",
+          "Grandma can't come",
+          "we need to start early"
+        ],
+        "semantic_note": "Compound adjectives: number + noun (no -s): a two-hour hike.",
+        "l1_interference": {
+          "ru": "'a two-hours hike' — no plural in compound adjectives."
+        }
+      },
+      {
+        "chunk_en": "OK, let's go with [the escape room]",
+        "slot_values": [
+          "the escape room",
+          "the picnic",
+          "your idea"
+        ]
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "an escape room"
+      },
+      {
+        "chunk_en": "a climbing wall"
+      },
+      {
+        "chunk_en": "karaoke"
+      },
+      {
+        "chunk_en": "a team-building day"
+      },
+      {
+        "chunk_en": "outdoorsy"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "weekend",
+        "interests",
+        "work"
+      ],
+      "fallback": {
+        "weekend": "a Saturday for the whole group",
+        "interests": "choosing an activity for friends",
+        "work": "a team-building day at work"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "Choosing one activity for a group (friends of different ages, a team-building day, a family weekend) from 3–4 options Assel offers — like the speaking exam's 'stimulus-based discussion'. The student compares, considers everyone, disagrees politely and agrees on one option with reasons. Sport and food: no medical or diet advice — for injuries, allergies or health limits, suggest asking a doctor or the restaurant staff. Talk about risky sports neutrally; never encourage dangerous behaviour."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Timur: Team-building on Saturday — I need ideas! Twelve people, ages 22 to 50.",
+        "Erik: I'd go for the climbing wall because it's something new.",
+        "Sam: It's a good option, but our boss is afraid of heights.",
+        "Dana: What about a picnic in the mountains? I think it would suit everyone.",
+        "Erik: It's a two-hour drive, so we'd need to start early.",
+        "Timur: Hmm. Escape room in the city?",
+        "All: OK, let's go with the escape room!"
+      ],
+      "context_ru": "Тимур выбирает, чем занять команду на тимбилдинге, и спрашивает друзей.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "a team-building day for an IT company",
+      "an escape room in Almaty",
+      "a picnic two hours from the city"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "I'd rather watch [a comedy]",
+        "from_lesson": "UIL_PI_03_05"
+      },
+      {
+        "chunk_en": "Why don't we [go camping]?",
+        "from_lesson": "UIL_PI_02_05"
+      },
+      {
+        "chunk_en": "I see where you're coming from, but [I don't agree]",
+        "from_lesson": "UIL_IN_01_05"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use weak areas about suggestions and opinions.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "Последний урок блока — пост для блога: свободное время в вашем городе.",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 18,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Sport and food: no medical or diet advice — for injuries, allergies or health limits, suggest asking a doctor or the restaurant staff. Talk about risky sports neutrally; never encourage dangerous behaviour. Speaking lesson: Assel offers 3–4 options and plays a friend who keeps raising problems, so the student must compare and justify; R10 during the discussion, then at most 4 errors. Repairs: 'I choose', 'suit for', 'a two-hours hike'."
+    },
+    "lso_course": "intermediate",
+    "lso_module_title": {
+      "ru": "Свободное время",
+      "kk": "Бос уақыт"
+    }
+  },
+  {
+    "schema_version": "5.1-declarative+lso.2",
+    "lesson_id": "UIL_IN_02_06",
+    "lso_module": "IN-02",
+    "lso_lesson": "IN-02-06",
+    "level": "B1",
+    "lesson_number": 149,
+    "title_en": "Weekends in My City",
+    "objective_ru": "Повторение блока и письмо: вы пишете пост для блога о свободном времени в своём городе — что вы давно делаете, что недавно попробовали и что советуете.",
+    "objective_kk": null,
+    "checklist": [
+      {
+        "chunk_en": "I've been living in [Almaty] for [three years]",
+        "slot_values": [
+          "Almaty",
+          "Astana",
+          "this city",
+          "three years",
+          "most of my life"
+        ],
+        "semantic_note": "Review of lesson 4."
+      },
+      {
+        "chunk_en": "I've recently taken up [climbing]",
+        "slot_values": [
+          "climbing",
+          "yoga",
+          "the dombra",
+          "cycling"
+        ],
+        "semantic_note": "Review of lesson 1."
+      },
+      {
+        "chunk_en": "One of my favourite places is [a small café near the park]",
+        "slot_values": [
+          "a small café near the park",
+          "the lake outside the city",
+          "the old market"
+        ],
+        "l1_interference": {
+          "ru": "'One of my favourite place' — one of + plural: places."
+        }
+      },
+      {
+        "chunk_en": "If you've never tried [lagman], you should",
+        "slot_values": [
+          "lagman",
+          "skating at Medeu",
+          "a sunset hike"
+        ],
+        "semantic_note": "Review of lessons 2–3."
+      },
+      {
+        "chunk_en": "Have you ever [been there]? Let me know in the comments!",
+        "slot_values": [
+          "been there",
+          "tried it",
+          "done anything like this"
+        ],
+        "semantic_note": "Blog ending."
+      }
+    ],
+    "vocab_passive_allowed": [
+      {
+        "chunk_en": "a blog post"
+      },
+      {
+        "chunk_en": "followers"
+      },
+      {
+        "chunk_en": "a tip"
+      },
+      {
+        "chunk_en": "hidden gem"
+      },
+      {
+        "chunk_en": "must-see"
+      }
+    ],
+    "form_policy": "contractions_ok",
+    "personal_facts": {
+      "used": [
+        "city",
+        "weekend",
+        "interests"
+      ],
+      "fallback": {
+        "city": "Sam's blog about Almaty",
+        "weekend": "a perfect weekend in the student's city",
+        "interests": "the student's hobbies"
+      }
+    },
+    "teacher_freedom": {
+      "can_choose_situation": true,
+      "must_cover_full_checklist": true,
+      "must_use_only_listed_vocab": false,
+      "situation_constraint": "Writing lesson: the student writes a blog post (8–12 sentences) about free time in their city or village: how long they've lived there, what they do, something they've recently taken up, a favourite place, a recommendation, a question to readers. Assel reads it as a follower, comments, then gives at most 3 corrections; the student writes the final version. No home address."
+    },
+    "lso_story": {
+      "episode_en": [
+        "Sam's blog: «Weekends in Almaty — by a Mancunian»",
+        "I've been living in Almaty for three years, and I still find something new every weekend.",
+        "I've recently taken up climbing — there's a great wall near my office.",
+        "One of my favourite places is a small café near the park, where the lagman is a bit special.",
+        "If you've never tried skating at Medeu, you should!",
+        "Have you ever been there? Let me know in the comments!"
+      ],
+      "context_ru": "Сэм пишет новый пост для своего блога о жизни в Казахстане.",
+      "use": [
+        "setup_input",
+        "simulation_option"
+      ]
+    },
+    "lso_examples_kz": [
+      "a blog about Almaty written by a Brit",
+      "skating at Medeu",
+      "a favourite small café"
+    ],
+    "scheduled_review": [
+      {
+        "chunk_en": "I go [swimming] at the weekend",
+        "from_lesson": "UIL_IN_02_01"
+      },
+      {
+        "chunk_en": "Yes, I've been [twice]. I went [last winter]",
+        "from_lesson": "UIL_IN_02_02"
+      },
+      {
+        "chunk_en": "What would you recommend?",
+        "from_lesson": "UIL_IN_02_03"
+      },
+      {
+        "chunk_en": "How long have you been [playing the dombra]?",
+        "from_lesson": "UIL_IN_02_04"
+      },
+      {
+        "chunk_en": "I'd go for [the climbing wall] because [it's something new]",
+        "from_lesson": "UIL_IN_02_05"
+      }
+    ],
+    "adaptive_review": {
+      "enabled": true,
+      "max_minutes": 2,
+      "max_items": 2,
+      "allowed_sources": [
+        "recent_progress.weak_areas",
+        "recent_progress.adaptive_review_queue",
+        "recent_progress.teaching_notes"
+      ],
+      "modes": [
+        "warm_up",
+        "embedded",
+        "contrastive",
+        "adaptive"
+      ],
+      "placement": [
+        "setup_warmup",
+        "simulation_repair",
+        "closing_memory"
+      ],
+      "relevance_rule": "Use the student's top weak areas from this block.",
+      "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
+    },
+    "preview_next_ru": "Блок «Свободное время» закончен! Дальше — повторение блоков 0–2, а потом «Тело и здоровье».",
+    "preview_next_kk": null,
+    "metadata": {
+      "duration_min": 18,
+      "audited_by_human": false,
+      "authored_by": "UiLearn",
+      "notes": "Review and writing lesson: no new grammar. INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Collect 2–3 repeated errors for closing_memory."
+    },
+    "lso_course": "intermediate",
+    "lso_module_title": {
+      "ru": "Свободное время",
+      "kk": "Бос уақыт"
     }
   }
 ],
