@@ -14,7 +14,7 @@ import { LegalService } from '../legal/legal.service.js';
 
 /** Decision 1B (2026-12-12): data goes to the AI abroad only after this consent (scrubbed, pseudonym). */
 export const AI_CONSENT = 'ai_external_processing';
-import { type AiProvider, AiProviderError, aiProviderFor } from './ai-provider.js';
+import { type AiProvider, AiProviderError, type AiSystemBlock, aiProviderFor } from './ai-provider.js';
 import { scrubPii } from './pii.js';
 
 export type AiFeature = 'lesson_plan' | 'chat' | 'game' | 'story' | 'club';
@@ -31,7 +31,7 @@ const DAILY: Record<AiFeature, string> = {
 export interface AiCall<T> {
   userId: string;
   feature: AiFeature;
-  system: string;
+  system: string | AiSystemBlock[];
   prompt: string;
   schema: Record<string, unknown>;
   /** The answer must pass this too (lengths, counts) before anyone sees it. */
@@ -113,7 +113,7 @@ export class AiGatewayService {
       effort: call.effort,
     };
     const record = async (ok: boolean, model: string, inTok: number, outTok: number, error: string | null) => {
-      const p = RULES.ai.priceUsdPerMTok;
+      const p = RULES.ai.priceByModel[model] ?? RULES.ai.priceUsdPerMTok;
       const usd = this.provider.name === 'fake' ? 0 : (inTok * p.input + outTok * p.output) / 1e6;
       await this.db.insert(aiUsage).values({
         userId: call.userId,

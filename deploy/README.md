@@ -40,11 +40,13 @@
 - [ ] Хранилище S3 в Казахстане: заказать (PS Object Storage), потом `set-backup-storage.sh`.
 - [ ] Бот в Telegram: создать, потом `set-telegram.sh`.
 - [ ] Почта SMTP: пароль через `set-smtp-password.sh`.
+- [ ] ИИ-учитель (Claude): ключ через `set-ai-key.sh` — только после текста «Использование ИИ» от юриста.
 
 ## Ваши шаги (по одной команде; секреты вводите только на сервере)
 
 ```
 ssh -t root@YOUR_SERVER_IP /opt/uilearn/deploy/set-smtp-password.sh
+ssh -t root@YOUR_SERVER_IP /opt/uilearn/deploy/set-ai-key.sh
 ssh -t root@YOUR_SERVER_IP /opt/uilearn/deploy/set-backup-storage.sh
 ssh -t root@YOUR_SERVER_IP /opt/uilearn/deploy/set-telegram.sh
 ssh root@YOUR_SERVER_IP /opt/uilearn/deploy/restore-test.sh

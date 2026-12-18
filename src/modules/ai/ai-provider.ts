@@ -2,11 +2,19 @@ import Anthropic from '@anthropic-ai/sdk';
 import type { AppConfig } from '../../config/config.js';
 import { RULES } from '../../config/config.js';
 
+/** A part of the system prompt; `cache` marks the end of a stable prefix (prompt caching: paid once, then read cheaply). */
+export interface AiSystemBlock {
+  text: string;
+  cache?: boolean;
+}
+
+export const systemText = (s: string | AiSystemBlock[]) => (typeof s === 'string' ? s : s.map((b) => b.text).join('\n\n'));
+
 /** A request for JSON that follows `schema`. The gateway has already removed personal data. */
 export interface AiJsonRequest {
   /** What it is for; the fake provider answers by this. */
   task: string;
-  system: string;
+  system: string | AiSystemBlock[];
   prompt: string;
   /** JSON Schema of the answer (structured outputs). */
   schema: Record<string, unknown>;
@@ -56,7 +64,7 @@ export class FakeAiProvider implements AiProvider {
     const fn = this.tasks.get(req.task);
     if (!fn) throw new AiProviderError('unavailable', `fake provider has no task ${req.task}`);
     const json = fn(req);
-    return { json, model: 'fake', inputTokens: Math.ceil((req.system.length + req.prompt.length) / 4), outputTokens: Math.ceil(JSON.stringify(json).length / 4) };
+    return { json, model: 'fake', inputTokens: Math.ceil((systemText(req.system).length + req.prompt.length) / 4), outputTokens: Math.ceil(JSON.stringify(json).length / 4) };
   }
 }
 
@@ -86,7 +94,10 @@ export class AnthropicAiProvider implements AiProvider {
         thinking: { type: 'adaptive' },
         output_config: { effort: req.effort ?? 'medium', format: { type: 'json_schema', schema: req.schema } },
         metadata: { user_id: req.pseudonym },
-        system: req.system,
+        system:
+          typeof req.system === 'string'
+            ? req.system
+            : req.system.map((b) => ({ type: 'text' as const, text: b.text, ...(b.cache ? { cache_control: { type: 'ephemeral' as const } } : {}) })),
         messages: [{ role: 'user', content: req.prompt }],
       });
       res = await stream.finalMessage();
@@ -105,7 +116,9 @@ export class AnthropicAiProvider implements AiProvider {
     } catch {
       throw new AiProviderError('invalid_json');
     }
-    return { json, model: res.model, inputTokens: res.usage.input_tokens, outputTokens: res.usage.output_tokens };
+    const u = res.usage;
+    // Cached prompt parts are billed separately (writes ~1.25×, reads ~0.1× of input); counted here as input for the cost log.
+    return { json, model: res.model, inputTokens: u.input_tokens + (u.cache_creation_input_tokens ?? 0) + Math.ceil((u.cache_read_input_tokens ?? 0) / 10), outputTokens: u.output_tokens };
   }
 }
 

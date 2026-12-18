@@ -91,6 +91,7 @@ export interface AppDeps {
 import { CourseController } from './modules/course/course.controller.js';
 import { CourseService } from './modules/course/course.service.js';
 import { StudentProfileService } from './modules/course/student-profile.service.js';
+import { LessonChatService } from './modules/course/lesson-chat.service.js';
 import { StudySetsController } from './modules/study-sets/study-sets.controller.js';
 import { StudySetsService } from './modules/study-sets/study-sets.service.js';
 @Module({})
@@ -134,6 +135,7 @@ export class AppModule {
         LessonPlansService,
         CourseService,
         StudentProfileService,
+        LessonChatService,
         StudySetsService,
         AiGatewayService,
         EntitlementsService,

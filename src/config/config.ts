@@ -195,8 +195,13 @@ export const RULES = {
     /** Speaking club: AI turns per person per hour (the daily cap is the tariff's club_turns_per_day). */
     clubTurnsPerHour: 120,
     maxOutputTokens: 16_000,
-    /** USD per million tokens, for the cost log (claude-opus-5-5 list price). */
+    /** USD per million tokens, for the cost log (list prices; an unknown model is logged at the Opus price). */
     priceUsdPerMTok: { input: 4, output: 20 } as Record<'input' | 'output', number>,
+    priceByModel: {
+      'claude-opus-5-5': { input: 4, output: 20 },
+      'claude-sonnet-5-5': { input: 2, output: 10 },
+      'claude-haiku-5-5': { input: 0.1, output: 0.5 },
+    } as Record<string, Record<'input' | 'output', number>>,
     timeoutMs: 120_000,
   },
   otp: {

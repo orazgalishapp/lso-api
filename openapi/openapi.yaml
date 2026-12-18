@@ -1434,6 +1434,114 @@ paths:
                   rule: { type: string, description: 'What Асель may and may not change (English, for the AI instructions)' }
         '401': { $ref: '#/components/responses/Unauthorized' }
         '404': { $ref: '#/components/responses/NotFound' }
+  /v1/course/me/lesson-chat:
+    get:
+      tags: [course]
+      operationId: lessonChatStatus
+      summary: Student — is the AI lesson with Асель available (fake = no real AI on the server; consent_required; ready) and today's sessions
+      security:
+        - sessionCookie: []
+      parameters:
+        - $ref: '#/components/parameters/XLsoClient'
+      responses:
+        '200':
+          description: Status
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required: [ai, remaining]
+                properties:
+                  ai: { type: string, enum: [fake, consent_required, ready] }
+                  remaining:
+                    type: object
+                    additionalProperties: false
+                    required: [used, max]
+                    properties: { used: { type: integer }, max: { type: [integer, 'null'] } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+  /v1/course/me/lessons/{lessonId}/turn:
+    parameters:
+      - name: lessonId
+        in: path
+        required: true
+        schema: { type: string, maxLength: 40 }
+    post:
+      tags: [course]
+      operationId: courseLessonTurn
+      summary: Student — Асель teaches this course lesson in text chat, one turn (the site keeps the transcript; nothing of it is stored)
+      description: >
+        Empty `text` with an empty `history` starts the lesson. One lesson counts as one AI chat session for the daily
+        limit. Without real AI (`demo`), without the «Использование ИИ» consent, over the limit or on an AI error the
+        answer is `source: demo` with a note, and the site uses the scripted lesson board. A turn with `done` and
+        `endReason: completed` marks the lesson done in the course path.
+      security:
+        - sessionCookie: []
+      parameters:
+        - $ref: '#/components/parameters/XLsoClient'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              properties:
+                history:
+                  type: array
+                  maxItems: 80
+                  items:
+                    type: object
+                    additionalProperties: false
+                    required: [who, text]
+                    properties:
+                      who: { type: string, enum: [student, assel] }
+                      text: { type: string, maxLength: 1500 }
+                text: { type: string, maxLength: 800 }
+      responses:
+        '200':
+          description: Асель's turn, or why the site should use the scripted board
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - type: object
+                    additionalProperties: false
+                    required: [source, say, fixes, stage, done, endReason, topic]
+                    properties:
+                      source: { type: string, const: ai }
+                      say: { type: string }
+                      fixes:
+                        type: array
+                        items: { type: object, additionalProperties: false, required: [wrong, right, why], properties: { wrong: { type: string }, right: { type: string }, why: { type: string } } }
+                      stage: { type: string, enum: [setup, teach, simulation, close] }
+                      done: { type: boolean }
+                      endReason: { type: string, enum: [none, completed, user_requested] }
+                      topic:
+                        oneOf:
+                          - type: 'null'
+                          - type: object
+                            additionalProperties: false
+                            required: [text, scope, by]
+                            properties:
+                              text: { type: string }
+                              scope: { type: string, enum: [lesson, all] }
+                              by: { type: string }
+                  - type: object
+                    additionalProperties: false
+                    required: [source, note]
+                    properties:
+                      source: { type: string, const: demo }
+                      note: { type: string, enum: [demo, consent_required, limit_reached, ai_failed] }
+                      remaining:
+                        type: object
+                        additionalProperties: false
+                        required: [used, max]
+                        properties: { used: { type: integer }, max: { type: [integer, 'null'] } }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '429': { $ref: '#/components/responses/TooManyRequests' }
   /v1/course/students/{studentId}/topics:
     parameters:
       - name: studentId

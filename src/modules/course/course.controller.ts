@@ -4,6 +4,7 @@ import type { AppRequest } from '../../common/http.js';
 import { parseBody } from '../../common/validation.js';
 import { SessionGuard } from '../auth/session.guard.js';
 import { CourseService, courseChoiceSchema, courseStepInputSchema, lessonTopicSchema } from './course.service.js';
+import { LessonChatService, lessonTurnSchema } from './lesson-chat.service.js';
 import { StudentProfileService } from './student-profile.service.js';
 
 
@@ -14,6 +15,7 @@ export class CourseController {
   constructor(
     @Inject(CourseService) private readonly course: CourseService,
     @Inject(StudentProfileService) private readonly profiles: StudentProfileService,
+    @Inject(LessonChatService) private readonly chat: LessonChatService,
   ) {}
 
   @Get('lessons')
@@ -54,6 +56,18 @@ export class CourseController {
   @Get('me/lessons/:id/brief')
   brief(@Param('id') id: string, @Req() req: AppRequest) {
     return this.course.brief(req.auth!.userId, id);
+  }
+
+  @Get('me/lesson-chat')
+  chatStatus(@Req() req: AppRequest) {
+    return this.chat.status(req.auth!.userId);
+  }
+
+  /** Асель teaches a course lesson in text chat: one turn (the transcript is kept by the site). */
+  @Post('me/lessons/:id/turn')
+  @HttpCode(200)
+  turn(@Param('id') id: string, @Body() body: unknown, @Req() req: AppRequest) {
+    return this.chat.turn(req.auth!.userId, id, parseBody(lessonTurnSchema, body));
   }
 
   @Get('students/:id/topics')
