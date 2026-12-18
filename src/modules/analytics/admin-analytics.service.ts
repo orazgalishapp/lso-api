@@ -55,11 +55,11 @@ export class AdminAnalyticsService {
     const from = new Date(now.getTime() - days * DAY);
     const prevFrom = new Date(from.getTime() - days * DAY);
 
-    const [traffic, prevTraffic, live, daily, pages, transitions, clicks, sources, audience, heatmap, sessions, people, funnel, tutorFunnel, retention, platform, expenses] =
+    const [traffic, prevTraffic, live, daily, pages, transitions, clicks, sources, audience, heatmap, sessions, people, funnel, tutorFunnel, retention, platform, expenses, campaigns] =
       await Promise.all([
         this.traffic(from, to),
         this.traffic(prevFrom, from),
-        this.live(now),
+        this.liveCount(now),
         this.daily(from, to),
         this.pages(from, to),
         this.transitions(from, to),
@@ -74,6 +74,7 @@ export class AdminAnalyticsService {
         this.retention(now),
         this.platform(from, to),
         this.expenses(from, to, days),
+        this.campaigns(from, to),
       ]);
 
     return {
@@ -85,6 +86,7 @@ export class AdminAnalyticsService {
       transitions,
       clicks,
       sources,
+      campaigns,
       audience,
       heatmap,
       sessions,
@@ -159,7 +161,7 @@ export class AdminAnalyticsService {
     };
   }
 
-  private async live(now: Date) {
+  private async liveCount(now: Date) {
     const [r] = await this.q(sql`select count(distinct session_id) as n from site_events where created_at > ${new Date(now.getTime() - 5 * 60_000)}`);
     return num(r?.n);
   }
@@ -331,6 +333,142 @@ export class AdminAnalyticsService {
       activities: num(r.activities),
       lastSeenAt: r.last_seen ? new Date(String(r.last_seen)).toISOString() : null,
     }));
+  }
+
+  // ---------------------------------------------------------------- marketing: what each source brings
+
+  /**
+   * For each source / campaign: visitors in the period, and the people who signed up in the period and came first
+   * from there — how many filled the questionnaire, booked, had and paid a lesson. A person is traced back through
+   * the browser they signed in on: its very first page view carries the referrer and utm tags.
+   */
+  private async campaigns(from: Date, to: Date) {
+    const rows = await this.q(sql`with
+      first_view as (
+        select distinct on (visitor_id) visitor_id, coalesce(utm_source, referrer, '') as source, coalesce(utm_campaign, '') as campaign,
+          coalesce(utm_medium, '') as medium
+        from site_events where type = 'view' order by visitor_id, created_at),
+      person as (
+        select distinct on (e.user_id) e.user_id, f.source, f.campaign, f.medium
+        from (select distinct user_id, visitor_id from site_events where user_id is not null) e
+        join first_view f on f.visitor_id = e.visitor_id
+        join (select visitor_id, min(created_at) as first_at from site_events group by visitor_id) v on v.visitor_id = e.visitor_id
+        order by e.user_id, v.first_at),
+      n as (
+        select u.id, coalesce(p.source, '?') as source, coalesce(p.campaign, '') as campaign, coalesce(p.medium, '') as medium from users u
+        left join person p on p.user_id = u.id
+        where u.created_at >= ${from} and u.created_at < ${to} and u.status <> 'deleted'
+          and u.id not in (select user_id from user_roles where role in ('admin', 'tutor'))),
+      people as (
+        select source, campaign, medium, count(*) as signups,
+          count(*) filter (where exists (select 1 from student_profiles sp where sp.user_id = n.id and sp.onboarding_completed_at is not null)) as onboarded,
+          count(*) filter (where exists (select 1 from bookings b where b.student_id = n.id)) as booked,
+          count(*) filter (where exists (select 1 from bookings b where b.student_id = n.id and b.status = 'completed')) as completed,
+          count(*) filter (where exists (select 1 from bookings b where b.student_id = n.id and b.student_paid_at is not null)) as paid
+        from n group by 1, 2, 3),
+      visits as (
+        select f.source, f.campaign, f.medium, count(distinct ev.visitor_id) as visitors
+        from (${this.ev(from, to)}) ev join first_view f on f.visitor_id = ev.visitor_id group by 1, 2, 3)
+      select coalesce(v.source, p.source) as source, coalesce(v.campaign, p.campaign) as campaign, coalesce(v.medium, p.medium) as medium,
+        coalesce(v.visitors, 0) as visitors, coalesce(p.signups, 0) as signups, coalesce(p.onboarded, 0) as onboarded,
+        coalesce(p.booked, 0) as booked, coalesce(p.completed, 0) as completed, coalesce(p.paid, 0) as paid
+      from visits v full join people p on p.source = v.source and p.campaign = v.campaign and p.medium = v.medium
+      order by signups desc, visitors desc limit 100`);
+    return rows.map((r) => {
+      const visitors = num(r.visitors);
+      const signups = num(r.signups);
+      return {
+        source: String(r.source),
+        medium: String(r.medium),
+        campaign: String(r.campaign),
+        visitors,
+        signups,
+        onboarded: num(r.onboarded),
+        booked: num(r.booked),
+        completed: num(r.completed),
+        paid: num(r.paid),
+        signupRatePct: pct(signups, visitors),
+        paidRatePct: pct(num(r.paid), signups),
+      };
+    });
+  }
+
+  // ---------------------------------------------------------------- live screen
+
+  /** Who is on the site this minute, what just happened, and today so far. Polled every few seconds. */
+  async liveScreen() {
+    const now = this.clock.now();
+    const ahead = new Date(now.getTime() + 60_000);
+    const fiveMin = new Date(now.getTime() - 5 * 60_000);
+    const dayAgo = new Date(now.getTime() - DAY);
+    const local = new Date(now.getTime() + 5 * 3_600_000);
+    const todayStart = new Date(Date.UTC(local.getUTCFullYear(), local.getUTCMonth(), local.getUTCDate()) - 5 * 3_600_000);
+    const halfHour = new Date(now.getTime() - 30 * 60_000);
+
+    const [online, feed, joins, minutes, today] = await Promise.all([
+      this.q(sql`with ev as (${this.ev(dayAgo, ahead)}),
+        active as (select session_id from ev group by session_id having max(created_at) > ${fiveMin})
+        select ev.session_id, max(ev.created_at) as last_at, min(ev.created_at) as started,
+          count(*) filter (where ev.type = 'view') as views,
+          (array_agg(ev.path order by ev.created_at desc) filter (where ev.type = 'view'))[1] as page,
+          max(ev.device) as device, max(ev.os) as os, max(ev.browser) as browser, max(ev.lang) as lang,
+          max(coalesce(ev.utm_source, ev.referrer)) as source, max(ev.user_id::text) as user_id, max(u.display_name) as name
+        from ev join active using (session_id) left join users u on u.id = ev.user_id
+        group by ev.session_id order by last_at desc limit 100`),
+      this.q(sql`select ev.id, ev.type, ev.path, ev.label, ev.target, ev.created_at, ev.device, ev.session_id, ev.duration_ms,
+          coalesce(ev.utm_source, ev.referrer) as source, u.display_name as name
+        from (${this.ev(dayAgo, ahead)}) ev left join users u on u.id = ev.user_id
+        where ev.type in ('view', 'click') order by ev.created_at desc, ev.id desc limit 80`),
+      this.q(sql`select 'signup' as kind, u.created_at as at, u.display_name as name, '' as detail from users u where u.created_at > ${dayAgo}
+        and u.id not in (select user_id from user_roles where role = 'admin')
+        union all select 'booking', b.created_at, s.display_name, to_char(b.starts_at + ${TZ}, 'DD.MM HH24:MI') from bookings b join users s on s.id = b.student_id where b.created_at > ${dayAgo}
+        union all select 'payment', p.created_at, t.display_name, p.amount_kzt::text from tutor_subscription_payments p join users t on t.id = p.tutor_id
+          where p.created_at > ${dayAgo} and p.method = 'manual' and p.amount_kzt > 0
+        order by at desc limit 30`),
+      this.q(sql`select floor(extract(epoch from (${ahead}::timestamptz - created_at)) / 60) as m, count(*) as n
+        from (${this.ev(halfHour, ahead)}) ev where type = 'view' group by 1`),
+      this.q(sql`select
+        (select count(distinct visitor_id) from (${this.ev(todayStart, ahead)}) a) as visitors,
+        (select count(*) from (${this.ev(todayStart, ahead)}) b where type = 'view') as views,
+        (select count(*) from (${this.ev(todayStart, ahead)}) c where type = 'click') as clicks,
+        (select count(*) from users where created_at >= ${todayStart} and id not in (select user_id from user_roles where role = 'admin')) as signups,
+        (select count(*) from bookings where created_at >= ${todayStart}) as bookings`),
+    ]);
+    const perMin = new Map(minutes.map((r) => [num(r.m), num(r.n)]));
+    const t = today[0];
+    const iso = (v: unknown) => new Date(String(v)).toISOString();
+    return {
+      at: now.toISOString(),
+      online: online.map((r) => ({
+        session: String(r.session_id),
+        page: String(r.page ?? ''),
+        startedAt: iso(r.started),
+        lastAt: iso(r.last_at),
+        pageViews: num(r.views),
+        device: String(r.device ?? ''),
+        os: String(r.os ?? ''),
+        browser: String(r.browser ?? ''),
+        lang: String(r.lang ?? ''),
+        source: String(r.source ?? ''),
+        user: r.user_id ? { id: String(r.user_id), displayName: String(r.name ?? '') } : null,
+      })),
+      feed: feed.map((r) => ({
+        id: String(r.id),
+        type: String(r.type),
+        path: String(r.path),
+        label: String(r.label ?? ''),
+        target: String(r.target ?? ''),
+        at: iso(r.created_at),
+        device: String(r.device ?? ''),
+        session: String(r.session_id),
+        source: String(r.source ?? ''),
+        who: r.name ? String(r.name) : null,
+      })),
+      moments: joins.map((r) => ({ kind: String(r.kind), at: iso(r.at), who: String(r.name ?? ''), detail: String(r.detail ?? '') })),
+      /** Page views per minute, oldest first (30 values, the last is this minute). */
+      perMinute: Array.from({ length: 30 }, (_, i) => perMin.get(30 - i) ?? 0),
+      today: { visitors: num(t?.visitors), pageViews: num(t?.views), clicks: num(t?.clicks), signups: num(t?.signups), bookings: num(t?.bookings) },
+    };
   }
 
   // ---------------------------------------------------------------- funnel and retention

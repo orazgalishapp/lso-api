@@ -105,11 +105,13 @@ export class AnalyticsService {
     ]);
     const now = this.clock.now().getTime();
     const agent = parseAgent(meta.userAgent, input.screenW);
+    // Where the visit came from belongs to its first page view only.
+    const firstView = input.events.findIndex((e) => e.type === 'view');
     const rows = input.events
-      .map((e) => {
+      .map((e, i) => {
         const { path, lang } = normalizePath(e.path);
         if (path.startsWith('/admin')) return null; // the admin's own clicks are not site traffic
-        const first = e.type === 'view';
+        const first = i === firstView;
         return {
           visitorId: input.visitorId,
           sessionId: input.sessionId,

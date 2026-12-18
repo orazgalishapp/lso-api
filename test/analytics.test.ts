@@ -97,6 +97,23 @@ describe('site analytics', () => {
     expect(b.expenses.totals.totalKzt).toBeGreaterThan(11_000);
     expect(b.expenses.totals.perMonthNowKzt).toBeGreaterThan(11_440);
 
+    // Marketing: Дана signed in on a browser whose first visit came from an Instagram ad.
+    expect((await send(student.c, { visitorId, sessionId, events: [{ type: 'view', path: '/ru/app' }] }, student.cookie)).status).toBe(204);
+    const rep2 = await boss.c.get('/v1/admin/analytics?days=30', cookie);
+    expectContract(rep2, 'get', '/v1/admin/analytics');
+    expect(rep2.body.campaigns.find((c: { source: string }) => c.source === 'instagram')).toMatchObject({ visitors: 1, signups: 1 });
+
+    // Live screen: who is here, what just happened, today.
+    const live = await boss.c.get('/v1/admin/analytics/live', cookie);
+    expectContract(live, 'get', '/v1/admin/analytics/live');
+    expect(live.body.online.length).toBe(2);
+    expect(live.body.online.find((o: { user: { displayName: string } | null }) => o.user?.displayName === 'Дана').page).toBe('/app');
+    expect(live.body.feed[0]).toMatchObject({ type: 'view', path: '/app', who: 'Дана' });
+    expect(live.body.moments.map((m: { kind: string }) => m.kind)).toContain('signup');
+    expect(live.body.perMinute.at(-1)).toBeGreaterThan(0);
+    expect(live.body.today.clicks).toBe(1);
+    expect((await student.c.get('/v1/admin/analytics/live', student.cookie)).status).toBe(404);
+
     const upd = await boss.c.post(`/v1/admin/expenses/${added.body.id}`, { name: 'ElevenLabs Creator', category: 'voice', amountKzt: 12_000, period: 'monthly', startsOn: '2026-01-01', endsOn: null }, { cookie });
     expect(upd.status).toBe(200);
     const del = await boss.c.del(`/v1/admin/expenses/${added.body.id}`, cookie);

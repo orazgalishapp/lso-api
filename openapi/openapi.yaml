@@ -2607,6 +2607,22 @@ paths:
         '401': { $ref: '#/components/responses/Unauthorized' }
         '403': { $ref: '#/components/responses/Forbidden' }
         '404': { $ref: '#/components/responses/NotFound' }
+  /v1/admin/analytics/live:
+    get:
+      tags: [admin]
+      operationId: adminAnalyticsLive
+      summary: «Вживую» — who is on the site now (last 5 minutes), latest page views and clicks, sign-ups, bookings and payments of the last 24 h, views per minute, today so far
+      security:
+        - sessionCookie: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AdminAnalyticsLive' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
   /v1/admin/expenses:
     post:
       tags: [admin]
@@ -4134,9 +4150,72 @@ components:
           key: { type: string }
           sessions: { type: integer }
           avgSessionSec: { type: integer }
+    AdminAnalyticsLive:
+      type: object
+      required: [at, online, feed, moments, perMinute, today]
+      properties:
+        at: { type: string, format: date-time }
+        online:
+          type: array
+          items:
+            type: object
+            required: [session, page, startedAt, lastAt, pageViews, device, os, browser, lang, source, user]
+            properties:
+              session: { type: string }
+              page: { type: string }
+              startedAt: { type: string, format: date-time }
+              lastAt: { type: string, format: date-time }
+              pageViews: { type: integer }
+              device: { type: string }
+              os: { type: string }
+              browser: { type: string }
+              lang: { type: string }
+              source: { type: string }
+              user:
+                oneOf:
+                  - type: 'null'
+                  - type: object
+                    required: [id, displayName]
+                    properties: { id: { type: string }, displayName: { type: string } }
+        feed:
+          type: array
+          items:
+            type: object
+            required: [id, type, path, label, target, at, device, session, source, who]
+            properties:
+              id: { type: string }
+              type: { type: string, enum: [view, click] }
+              path: { type: string }
+              label: { type: string }
+              target: { type: string }
+              at: { type: string, format: date-time }
+              device: { type: string }
+              session: { type: string }
+              source: { type: string }
+              who: { type: [string, 'null'] }
+        moments:
+          type: array
+          items:
+            type: object
+            required: [kind, at, who, detail]
+            properties:
+              kind: { type: string, enum: [signup, booking, payment] }
+              at: { type: string, format: date-time }
+              who: { type: string }
+              detail: { type: string }
+        perMinute: { type: array, items: { type: integer }, minItems: 30, maxItems: 30 }
+        today:
+          type: object
+          required: [visitors, pageViews, clicks, signups, bookings]
+          properties:
+            visitors: { type: integer }
+            pageViews: { type: integer }
+            clicks: { type: integer }
+            signups: { type: integer }
+            bookings: { type: integer }
     AdminAnalytics:
       type: object
-      required: [period, generatedAt, traffic, daily, pages, transitions, clicks, sources, audience, heatmap, sessions, people, funnel, tutorFunnel, retention, platform, expenses, keepDays]
+      required: [period, generatedAt, traffic, daily, pages, transitions, clicks, sources, campaigns, audience, heatmap, sessions, people, funnel, tutorFunnel, retention, platform, expenses, keepDays]
       properties:
         period:
           type: object
@@ -4212,6 +4291,24 @@ components:
               signedIn: { type: integer }
               avgSessionSec: { type: integer }
               bounceRatePct: { type: number }
+        campaigns:
+          type: array
+          description: What each source / campaign brings — visitors in the period, and people who signed up in the period and first came from it
+          items:
+            type: object
+            required: [source, medium, campaign, visitors, signups, onboarded, booked, completed, paid, signupRatePct, paidRatePct]
+            properties:
+              source: { type: string, description: "utm_source or referring site; empty = direct; ? = signed up on a browser we never saw before" }
+              medium: { type: string }
+              campaign: { type: string }
+              visitors: { type: integer }
+              signups: { type: integer }
+              onboarded: { type: integer }
+              booked: { type: integer }
+              completed: { type: integer }
+              paid: { type: integer }
+              signupRatePct: { type: number }
+              paidRatePct: { type: number }
         audience:
           type: object
           required: [devices, browsers, os, langs, screens]

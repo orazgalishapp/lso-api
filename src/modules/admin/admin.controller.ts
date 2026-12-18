@@ -66,6 +66,13 @@ export class AdminController {
     return this.analytics.report(parseBody(analyticsQuerySchema, q).days);
   }
 
+  /** «Вживую»: who is on the site now, the last events, today's numbers. Polled every few seconds. */
+  @Get('analytics/live')
+  analyticsLive(@Req() req: AppRequest, @Res({ passthrough: true }) res: Response) {
+    this.ctx(req, res);
+    return this.analytics.liveScreen();
+  }
+
   /** A running cost of the platform (server, domain, plans…). Logged. */
   @Post('expenses')
   @HttpCode(201)
