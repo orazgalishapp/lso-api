@@ -1,4 +1,7 @@
 import { type DynamicModule, Module } from '@nestjs/common';
+import { AnalyticsController } from './modules/analytics/analytics.controller.js';
+import { AnalyticsService } from './modules/analytics/analytics.service.js';
+import { AdminAnalyticsService } from './modules/analytics/admin-analytics.service.js';
 import { APP_FILTER, APP_GUARD } from '@nestjs/core';
 import type { AppConfig } from './config/config.js';
 import type { CaptchaVerifier } from './common/captcha.js';
@@ -99,7 +102,7 @@ export class AppModule {
   static forRoot(deps: AppDeps): DynamicModule {
     return {
       module: AppModule,
-      controllers: [HealthController, LegalController, AuthController, MeController, SessionsController, OnboardingController, PrivacyController, TariffsController, LeadsController, VideoController, BookingsController, LessonPlansController, TutorsController, MyScheduleController, LiveKitWebhookController, AdminController, ComplaintsController, ConsentsController, NotificationSettingsController, LearningController, ContentController, ContentAdminController, ClubController, CourseController, StudySetsController],
+      controllers: [HealthController, LegalController, AuthController, MeController, SessionsController, OnboardingController, PrivacyController, TariffsController, LeadsController, VideoController, BookingsController, LessonPlansController, TutorsController, MyScheduleController, LiveKitWebhookController, AdminController, ComplaintsController, ConsentsController, NotificationSettingsController, LearningController, ContentController, ContentAdminController, ClubController, CourseController, StudySetsController, AnalyticsController],
       providers: [
         { provide: CONFIG, useValue: deps.config },
         { provide: DB, useValue: deps.db },
@@ -113,6 +116,8 @@ export class AppModule {
         { provide: APP_FILTER, useClass: ErrorFilter },
         { provide: APP_GUARD, useClass: ClientHeaderGuard },
         RateLimitService,
+        AnalyticsService,
+        AdminAnalyticsService,
         IdempotencyService,
         LegalService,
         MeService,

@@ -22,3 +22,4 @@ One line per change, newest last. Details: `git log`, and the vault folder `10 �
 - 2026-12-12 `a9d9274` AI gateway and AI lesson builder (fake AI until decision №4).
 - 2026-12-12 `df69df7` Level test, my words, my mistakes, progress, plan limits in one place.
 - 2026-12-12 Decisions 1B and 4A: real AI only after the `ai_external_processing` consent; sign-up from 16 (`under_16`). API 0.18.0.
+- 2026-12-18 Admin «Аналитика»: site visits, time on pages, scroll, clicks, exits and next pages, sources, devices, funnel, weekly retention, learning, running costs (`platform_expenses`) vs income; collector `POST /v1/analytics/events` (no IP, no cookie); ElevenLabs voice use logged; raw events kept 400 days; migration 0025.

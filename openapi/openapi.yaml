@@ -2540,6 +2540,135 @@ paths:
         '401': { $ref: '#/components/responses/Unauthorized' }
         '403': { $ref: '#/components/responses/Forbidden' }
         '404': { $ref: '#/components/responses/NotFound' }
+  /v1/analytics/events:
+    post:
+      tags: [analytics]
+      operationId: collectSiteEvents
+      summary: Page views, time on page, scroll depth and clicks from the site (no sign-in needed)
+      description: |
+        `visitorId` is a random id the browser keeps (no cookie). If the visitor is signed in, the visit is linked to
+        the account. No IP, typed text or form values are stored; /admin pages are dropped. Up to 50 events per call,
+        600 calls per visitor and 3000 per IP an hour.
+      parameters:
+        - $ref: '#/components/parameters/XLsoClient'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [visitorId, sessionId, events]
+              properties:
+                visitorId: { type: string, format: uuid }
+                sessionId: { type: string, format: uuid }
+                screenW: { type: integer, minimum: 0, maximum: 10000 }
+                referrer: { type: string, maxLength: 500 }
+                utmSource: { type: string, maxLength: 100 }
+                utmMedium: { type: string, maxLength: 100 }
+                utmCampaign: { type: string, maxLength: 100 }
+                events:
+                  type: array
+                  minItems: 1
+                  maxItems: 50
+                  items:
+                    type: object
+                    additionalProperties: false
+                    required: [type, path]
+                    properties:
+                      type: { type: string, enum: [view, leave, click] }
+                      path: { type: string, maxLength: 500 }
+                      ago: { type: integer, minimum: 0, maximum: 3600000, description: How long ago, ms }
+                      durationMs: { type: integer, minimum: 0 }
+                      scrollPct: { type: integer, minimum: 0, maximum: 100 }
+                      label: { type: string, maxLength: 200 }
+                      target: { type: string, maxLength: 500 }
+      responses:
+        '204': { description: Saved }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '429': { $ref: '#/components/responses/TooManyRequests' }
+  /v1/admin/analytics:
+    get:
+      tags: [admin]
+      operationId: adminAnalytics
+      summary: «Аналитика» — site traffic, pages, drop-offs, clicks, sources, funnel, retention, platform use, costs vs income
+      security:
+        - sessionCookie: []
+      parameters:
+        - { name: days, in: query, schema: { type: integer, minimum: 1, maximum: 365, default: 30 } }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/AdminAnalytics' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+  /v1/admin/expenses:
+    post:
+      tags: [admin]
+      operationId: adminAddExpense
+      summary: Add a running cost of the platform (logged)
+      security:
+        - sessionCookie: []
+      parameters:
+        - $ref: '#/components/parameters/XLsoClient'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ExpenseInput' }
+      responses:
+        '201':
+          description: Saved
+          content:
+            application/json:
+              schema: { type: object, required: [id], properties: { id: { type: string, format: uuid } } }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+  /v1/admin/expenses/{id}:
+    parameters:
+      - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+    post:
+      tags: [admin]
+      operationId: adminUpdateExpense
+      summary: Change a running cost (logged)
+      security:
+        - sessionCookie: []
+      parameters:
+        - $ref: '#/components/parameters/XLsoClient'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ExpenseInput' }
+      responses:
+        '200':
+          description: Saved
+          content:
+            application/json:
+              schema: { type: object, required: [id], properties: { id: { type: string, format: uuid } } }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+    delete:
+      tags: [admin]
+      operationId: adminDeleteExpense
+      summary: Remove a running cost (logged)
+      security:
+        - sessionCookie: []
+      parameters:
+        - $ref: '#/components/parameters/XLsoClient'
+      responses:
+        '204': { description: Removed }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
   /v1/admin/overview:
     get:
       tags: [admin]
@@ -3957,6 +4086,286 @@ components:
       properties:
         id: { type: string, format: uuid }
         displayName: { type: string }
+    ExpenseInput:
+      type: object
+      additionalProperties: false
+      required: [name, category, amountKzt, period, startsOn]
+      properties:
+        name: { type: string, minLength: 2, maxLength: 120 }
+        category: { type: string, enum: [server, domain, ai, voice, email, sms, video, design, legal, marketing, other] }
+        amountKzt: { type: integer, minimum: 0 }
+        period: { type: string, enum: [monthly, yearly, once] }
+        startsOn: { type: string, format: date }
+        endsOn: { type: [string, 'null'], format: date }
+        note: { type: string, maxLength: 300 }
+    AnalyticsFunnelStep:
+      type: object
+      required: [key, count, ofFirstPct, ofPreviousPct, lost]
+      properties:
+        key: { type: string }
+        count: { type: integer }
+        ofFirstPct: { type: number }
+        ofPreviousPct: { type: number }
+        lost: { type: integer }
+    AnalyticsTraffic:
+      type: object
+      required: [visitors, newVisitors, returningVisitors, signedInVisitors, sessions, pageViews, clicks, avgSessionSec, medianSessionSec, totalHours, bounceRatePct, pagesPerSession]
+      properties:
+        visitors: { type: integer }
+        newVisitors: { type: integer }
+        returningVisitors: { type: integer }
+        signedInVisitors: { type: integer }
+        sessions: { type: integer }
+        pageViews: { type: integer }
+        clicks: { type: integer }
+        avgSessionSec: { type: integer }
+        medianSessionSec: { type: integer }
+        totalHours: { type: number }
+        bounceRatePct: { type: number }
+        pagesPerSession: { type: number }
+        live: { type: integer, description: Visits with activity in the last 5 minutes }
+        previous: { $ref: '#/components/schemas/AnalyticsTraffic' }
+    AnalyticsBreakdown:
+      type: array
+      items:
+        type: object
+        required: [key, sessions, avgSessionSec]
+        properties:
+          key: { type: string }
+          sessions: { type: integer }
+          avgSessionSec: { type: integer }
+    AdminAnalytics:
+      type: object
+      required: [period, generatedAt, traffic, daily, pages, transitions, clicks, sources, audience, heatmap, sessions, people, funnel, tutorFunnel, retention, platform, expenses, keepDays]
+      properties:
+        period:
+          type: object
+          required: [days, from, to]
+          properties:
+            days: { type: integer }
+            from: { type: string, format: date-time }
+            to: { type: string, format: date-time }
+        generatedAt: { type: string, format: date-time }
+        keepDays: { type: integer, description: Raw events are kept this many days }
+        traffic: { $ref: '#/components/schemas/AnalyticsTraffic' }
+        daily:
+          type: array
+          items:
+            type: object
+            required: [day, visitors, sessions, pageViews, avgSessionSec, bounceRatePct, signups]
+            properties:
+              day: { type: string, format: date }
+              visitors: { type: integer }
+              sessions: { type: integer }
+              pageViews: { type: integer }
+              avgSessionSec: { type: integer }
+              bounceRatePct: { type: number }
+              signups: { type: integer }
+        pages:
+          type: array
+          items:
+            type: object
+            required: [path, views, visitors, avgTimeSec, medianTimeSec, avgScrollPct, readToEndPct, clicks, entries, exits, exitRatePct, bounceRatePct]
+            properties:
+              path: { type: string }
+              views: { type: integer }
+              visitors: { type: integer }
+              avgTimeSec: { type: integer }
+              medianTimeSec: { type: integer }
+              avgScrollPct: { type: integer }
+              readToEndPct: { type: number }
+              clicks: { type: integer }
+              entries: { type: integer }
+              exits: { type: integer }
+              exitRatePct: { type: number }
+              bounceRatePct: { type: number }
+        transitions:
+          type: array
+          items:
+            type: object
+            required: [from, to, count]
+            properties:
+              from: { type: string }
+              to: { type: string, description: Empty = left the site }
+              count: { type: integer }
+        clicks:
+          type: array
+          items:
+            type: object
+            required: [path, label, target, count, visitors]
+            properties:
+              path: { type: string }
+              label: { type: string }
+              target: { type: string }
+              count: { type: integer }
+              visitors: { type: integer }
+        sources:
+          type: array
+          items:
+            type: object
+            required: [source, campaign, sessions, visitors, signedIn, avgSessionSec, bounceRatePct]
+            properties:
+              source: { type: string, description: Empty = typed the address or a bookmark }
+              campaign: { type: string }
+              sessions: { type: integer }
+              visitors: { type: integer }
+              signedIn: { type: integer }
+              avgSessionSec: { type: integer }
+              bounceRatePct: { type: number }
+        audience:
+          type: object
+          required: [devices, browsers, os, langs, screens]
+          properties:
+            devices: { $ref: '#/components/schemas/AnalyticsBreakdown' }
+            browsers: { $ref: '#/components/schemas/AnalyticsBreakdown' }
+            os: { $ref: '#/components/schemas/AnalyticsBreakdown' }
+            langs: { $ref: '#/components/schemas/AnalyticsBreakdown' }
+            screens: { $ref: '#/components/schemas/AnalyticsBreakdown' }
+        heatmap:
+          type: array
+          items:
+            type: object
+            required: [weekday, hour, views]
+            properties:
+              weekday: { type: integer, minimum: 1, maximum: 7 }
+              hour: { type: integer, minimum: 0, maximum: 23 }
+              views: { type: integer }
+        sessions:
+          type: array
+          items:
+            type: object
+            required: [id, startedAt, durationSec, pageViews, clicks, entry, exit, journey, source, device, browser, os, lang, user]
+            properties:
+              id: { type: string }
+              startedAt: { type: string, format: date-time }
+              durationSec: { type: integer }
+              pageViews: { type: integer }
+              clicks: { type: integer }
+              entry: { type: string }
+              exit: { type: string }
+              journey: { type: string }
+              source: { type: string }
+              device: { type: string }
+              browser: { type: string }
+              os: { type: string }
+              lang: { type: string }
+              user:
+                oneOf:
+                  - type: 'null'
+                  - type: object
+                    required: [id, displayName]
+                    properties: { id: { type: string }, displayName: { type: string } }
+        people:
+          type: array
+          items:
+            type: object
+            required: [user, roles, sessions, pageViews, siteMinutes, learningMinutes, activities, lastSeenAt]
+            properties:
+              user: { type: object, required: [id, displayName], properties: { id: { type: string }, displayName: { type: string } } }
+              roles: { type: array, items: { type: string } }
+              sessions: { type: integer }
+              pageViews: { type: integer }
+              siteMinutes: { type: integer }
+              learningMinutes: { type: integer }
+              activities: { type: integer }
+              lastSeenAt: { type: [string, 'null'], format: date-time }
+        funnel: { type: array, items: { $ref: '#/components/schemas/AnalyticsFunnelStep' } }
+        tutorFunnel: { type: array, items: { $ref: '#/components/schemas/AnalyticsFunnelStep' } }
+        retention:
+          type: array
+          items:
+            type: object
+            required: [week, signups, weeksPct]
+            properties:
+              week: { type: string, format: date }
+              signups: { type: integer }
+              weeksPct: { type: array, items: { type: number }, minItems: 5, maxItems: 5, description: 'Share active in week 0, 1, 2, 3 and 4+ after sign-up' }
+        platform:
+          type: object
+          required: [signups, activeLearners, learningMinutes, speakingMinutes, activities, lessonsBooked, lessonsCompleted, lessonsCancelled, noShows, games, quizzes, levelTests, avgRating, complaints, daily]
+          properties:
+            signups: { type: integer }
+            activeLearners: { type: integer }
+            learningMinutes: { type: integer }
+            speakingMinutes: { type: integer }
+            activities: { type: integer }
+            lessonsBooked: { type: integer }
+            lessonsCompleted: { type: integer }
+            lessonsCancelled: { type: integer }
+            noShows: { type: integer }
+            games: { type: integer }
+            quizzes: { type: integer }
+            levelTests: { type: integer }
+            avgRating: { type: number }
+            complaints: { type: integer }
+            daily:
+              type: array
+              items:
+                type: object
+                required: [day, learners, minutes, activities]
+                properties: { day: { type: string }, learners: { type: integer }, minutes: { type: integer }, activities: { type: integer } }
+        expenses:
+          type: object
+          required: [fixed, ai, aiDaily, byCategory, totals]
+          properties:
+            fixed:
+              type: array
+              items:
+                type: object
+                required: [id, name, category, amountKzt, period, startsOn, endsOn, note, active, inPeriodKzt, perMonthKzt]
+                properties:
+                  id: { type: string, format: uuid }
+                  name: { type: string }
+                  category: { type: string }
+                  amountKzt: { type: integer }
+                  period: { type: string, enum: [monthly, yearly, once] }
+                  startsOn: { type: string, format: date }
+                  endsOn: { type: [string, 'null'], format: date }
+                  note: { type: string }
+                  active: { type: boolean }
+                  inPeriodKzt: { type: integer, description: The part of this cost that falls in the period }
+                  perMonthKzt: { type: integer }
+            ai:
+              type: array
+              items:
+                type: object
+                required: [feature, provider, model, calls, errors, inputTokens, outputTokens, costKzt, avgLatencyMs, users]
+                properties:
+                  feature: { type: string, description: 'lesson_plan | chat | game | story | club | voice (voice: inputTokens = characters)' }
+                  provider: { type: string }
+                  model: { type: string }
+                  calls: { type: integer }
+                  errors: { type: integer }
+                  inputTokens: { type: integer }
+                  outputTokens: { type: integer }
+                  costKzt: { type: number }
+                  avgLatencyMs: { type: integer }
+                  users: { type: integer }
+            aiDaily:
+              type: array
+              items:
+                type: object
+                required: [day, costKzt, calls]
+                properties: { day: { type: string }, costKzt: { type: number }, calls: { type: integer } }
+            byCategory:
+              type: array
+              items:
+                type: object
+                required: [category, kzt]
+                properties: { category: { type: string }, kzt: { type: number } }
+            totals:
+              type: object
+              required: [fixedKzt, aiKzt, totalKzt, perMonthNowKzt, revenueKzt, netKzt, perLearnerKzt, perVisitorKzt, perSignupKzt]
+              properties:
+                fixedKzt: { type: number }
+                aiKzt: { type: number }
+                totalKzt: { type: number }
+                perMonthNowKzt: { type: number, description: Fixed costs per month now + AI at this period's pace }
+                revenueKzt: { type: number, description: Tutor subscriptions paid in the period }
+                netKzt: { type: number }
+                perLearnerKzt: { type: [number, 'null'] }
+                perVisitorKzt: { type: [number, 'null'] }
+                perSignupKzt: { type: [number, 'null'] }
     AdminOverview:
       type: object
       required: [users, students, tutors, tutorApplicants, tutorsWithPaidSubscription, upcomingLessons, lessonsCompleted30d, lessonsMarkedPaid30d, subscriptionRevenue30dKzt, subscriptionPriceKzt, openComplaints, tutorStrikeAlerts, subscriptionsEndingSoon]

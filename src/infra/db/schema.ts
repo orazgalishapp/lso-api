@@ -1277,3 +1277,76 @@ export const contentReports = pgTable(
   },
   (t) => [index('content_reports_status_ix').on(t.status, t.createdAt)],
 );
+
+// ---------------------------------------------------------------- site analytics (admin «Аналитика»)
+
+/**
+ * What visitors do on the site: page views, time on a page, how far they scrolled, what they clicked.
+ * `visitorId` is a random id kept in the browser (no cookie, no IP, no fingerprint); `userId` is set only when the
+ * visitor is signed in. Never typed text or form values. Raw rows are deleted after RULES.analytics.keepDays.
+ */
+export const siteEvents = pgTable(
+  'site_events',
+  {
+    id: bigint('id', { mode: 'number' }).primaryKey().generatedAlwaysAsIdentity(),
+    visitorId: uuid('visitor_id').notNull(),
+    /** One visit: a new one starts after 30 minutes without activity. */
+    sessionId: uuid('session_id').notNull(),
+    userId: uuid('user_id').references(() => users.id, { onDelete: 'set null' }),
+    /** view | leave | click */
+    type: text('type').notNull(),
+    /** Path without the language prefix and without query, e.g. /tutors/123 → /tutors/:id */
+    path: text('path').notNull(),
+    lang: text('lang'),
+    /** Host of the site the visitor came from (first view of a visit only). */
+    referrer: text('referrer'),
+    utmSource: text('utm_source'),
+    utmMedium: text('utm_medium'),
+    utmCampaign: text('utm_campaign'),
+    /** mobile | tablet | desktop */
+    device: text('device'),
+    browser: text('browser'),
+    os: text('os'),
+    screenW: integer('screen_w'),
+    /** leave: time on the page with the tab visible. */
+    durationMs: integer('duration_ms'),
+    /** leave: deepest scroll, 0–100. */
+    scrollPct: integer('scroll_pct'),
+    /** click: the button or link text (60 chars), or its aria-label. */
+    label: text('label'),
+    /** click: where a link goes (path only). */
+    target: text('target'),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    index('site_events_created_ix').on(t.createdAt),
+    index('site_events_session_ix').on(t.sessionId, t.createdAt),
+    index('site_events_user_ix').on(t.userId, t.createdAt),
+    check('site_events_type_ck', sql`${t.type} in ('view','leave','click')`),
+  ],
+);
+
+/**
+ * Running costs of the platform the owner types in (server, domain, ElevenLabs plan, email…). AI calls are counted
+ * on their own in ai_usage. `period`: monthly | yearly | once (once = paid on starts_on).
+ */
+export const platformExpenses = pgTable(
+  'platform_expenses',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    name: text('name').notNull(),
+    /** server | domain | ai | voice | email | sms | video | design | legal | marketing | other */
+    category: text('category').notNull(),
+    amountKzt: integer('amount_kzt').notNull(),
+    period: text('period').notNull(),
+    startsOn: date('starts_on', { mode: 'string' }).notNull(),
+    endsOn: date('ends_on', { mode: 'string' }),
+    note: text('note').notNull().default(''),
+    createdBy: uuid('created_by').references(() => users.id, { onDelete: 'set null' }),
+    ...timestamps,
+  },
+  (t) => [
+    check('platform_expenses_period_ck', sql`${t.period} in ('monthly','yearly','once')`),
+    check('platform_expenses_amount_ck', sql`${t.amountKzt} >= 0`),
+  ],
+);

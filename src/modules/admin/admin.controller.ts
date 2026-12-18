@@ -1,10 +1,11 @@
-import { Body, Controller, Get, HttpCode, Inject, Param, Post, Query, Req, Res, UseGuards } from '@nestjs/common';
+import { Body, Controller, Delete, Get, HttpCode, Inject, Param, Post, Query, Req, Res, UseGuards } from '@nestjs/common';
 import type { Response } from 'express';
 import { type AppRequest, clientIp } from '../../common/http.js';
 import { parseBody } from '../../common/validation.js';
 import { SessionGuard } from '../auth/session.guard.js';
 import { AdminGuard } from './admin.guard.js';
 import { PlatformStatusService } from './platform-status.service.js';
+import { AdminAnalyticsService, analyticsQuerySchema, expenseSchema } from '../analytics/admin-analytics.service.js';
 import { z } from 'zod';
 import {
   adminCancelSchema,
@@ -32,6 +33,7 @@ export class AdminController {
   constructor(
     @Inject(AdminService) private readonly admin: AdminService,
     @Inject(PlatformStatusService) private readonly platform: PlatformStatusService,
+    @Inject(AdminAnalyticsService) private readonly analytics: AdminAnalyticsService,
   ) {}
 
   private ctx(req: AppRequest, res: Response) {
@@ -55,6 +57,40 @@ export class AdminController {
     await this.platform.setItem(key, input.done, input.note, ctx.adminId);
     await this.admin.log(ctx, 'launch.item', null, { key, done: input.done });
     return this.platform.status();
+  }
+
+  /** «Аналитика»: site traffic, pages, drop-offs, funnel, retention, platform use, costs vs income for the last `days`. */
+  @Get('analytics')
+  analyticsReport(@Query() q: unknown, @Req() req: AppRequest, @Res({ passthrough: true }) res: Response) {
+    this.ctx(req, res);
+    return this.analytics.report(parseBody(analyticsQuerySchema, q).days);
+  }
+
+  /** A running cost of the platform (server, domain, plans…). Logged. */
+  @Post('expenses')
+  @HttpCode(201)
+  async addExpense(@Body() body: unknown, @Req() req: AppRequest, @Res({ passthrough: true }) res: Response) {
+    const ctx = this.ctx(req, res);
+    const row = await this.analytics.addExpense(ctx.adminId, parseBody(expenseSchema, body));
+    await this.admin.log(ctx, 'expense.add', null, { id: row.id, name: row.name, amountKzt: row.amountKzt, period: row.period });
+    return { id: row.id };
+  }
+
+  @Post('expenses/:id')
+  @HttpCode(200)
+  async updateExpense(@Param('id') id: string, @Body() body: unknown, @Req() req: AppRequest, @Res({ passthrough: true }) res: Response) {
+    const ctx = this.ctx(req, res);
+    const row = await this.analytics.updateExpense(id, parseBody(expenseSchema, body));
+    await this.admin.log(ctx, 'expense.update', null, { id, name: row.name, amountKzt: row.amountKzt, period: row.period });
+    return { id: row.id };
+  }
+
+  @Delete('expenses/:id')
+  @HttpCode(204)
+  async deleteExpense(@Param('id') id: string, @Req() req: AppRequest, @Res({ passthrough: true }) res: Response) {
+    const ctx = this.ctx(req, res);
+    const row = await this.analytics.deleteExpense(id);
+    await this.admin.log(ctx, 'expense.delete', null, { id, name: row.name, amountKzt: row.amountKzt });
   }
 
   @Get('overview')

@@ -4,7 +4,7 @@ import type { Clock } from '../../common/clock.js';
 import { CLOCK, DB } from '../../common/tokens.js';
 import { RULES } from '../../config/config.js';
 import type { Db } from '../../infra/db/db.js';
-import { adminAuditLog, authSessions, otpRequests, userConsents, users } from '../../infra/db/schema.js';
+import { adminAuditLog, authSessions, otpRequests, siteEvents, userConsents, users } from '../../infra/db/schema.js';
 
 const DAY = 86_400_000;
 const R = RULES.retention;
@@ -36,6 +36,7 @@ export class RetentionService {
       .delete(authSessions)
       .where(or(lt(authSessions.expiresAt, cutoff), lt(authSessions.absoluteExpiresAt, cutoff), and(isNotNull(authSessions.revokedAt), lt(authSessions.revokedAt, cutoff))))
       .returning({ id: authSessions.id });
-    return { consents: consents.length, adminLog: adminLog.length, codes: codes.length, sessions: sessions.length };
+    const events = await this.db.delete(siteEvents).where(lt(siteEvents.createdAt, ago(R.siteEventsDays))).returning({ id: siteEvents.id });
+    return { consents: consents.length, adminLog: adminLog.length, codes: codes.length, sessions: sessions.length, siteEvents: events.length };
   }
 }

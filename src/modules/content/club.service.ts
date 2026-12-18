@@ -2,7 +2,9 @@ import { Inject, Injectable, Logger } from '@nestjs/common';
 import { z } from 'zod';
 import { ApiError } from '../../common/errors.js';
 import { RateLimitService } from '../../common/rate-limit.service.js';
-import { CONFIG } from '../../common/tokens.js';
+import { CONFIG, DB } from '../../common/tokens.js';
+import type { Db } from '../../infra/db/db.js';
+import { aiUsage } from '../../infra/db/schema.js';
 import type { AppConfig } from '../../config/config.js';
 import { AiGatewayService } from '../ai/ai-gateway.service.js';
 import { scrubPii } from '../ai/pii.js';
@@ -85,6 +87,7 @@ export class ClubService {
     @Inject(AiGatewayService) private readonly gateway: AiGatewayService,
     @Inject(RateLimitService) private readonly limits: RateLimitService,
     @Inject(CONFIG) private readonly config: AppConfig,
+    @Inject(DB) private readonly db: Db,
   ) {}
 
   async reply(userId: string, input: z.infer<typeof clubReplySchema>): Promise<ClubReplyResponse> {
@@ -151,6 +154,13 @@ export class ClubService {
     if (hit) return { audio: hit };
     await this.limits.hit([{ key: `club_tts:${userId}`, max: TTS_PER_HOUR, windowSec: 3600 }]);
 
+    const started = Date.now();
+    // Voice use for «Аналитика → Расходы»: characters go in input_tokens; the plan price itself is a fixed expense.
+    const logUse = (ok: boolean, error: string | null) =>
+      this.db
+        .insert(aiUsage)
+        .values({ userId, feature: 'voice', provider: 'elevenlabs', model: this.config.ELEVENLABS_MODEL, inputTokens: text.length, outputTokens: 0, costTiyn: 0, latencyMs: Date.now() - started, ok, error })
+        .catch(() => undefined);
     try {
       const res = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${partner.voiceId}?output_format=mp3_44100_64`, {
         method: 'POST',
@@ -161,14 +171,17 @@ export class ClubService {
       if (!res.ok) {
         // 401/402/403: key or plan (library voices need a paid plan); 404: the author removed the voice.
         this.log.warn(`voice ${partner.id}: ElevenLabs ${res.status}`);
+        await logUse(false, `http_${res.status}`);
         return { fallback: `el_${res.status}` };
       }
       const audio = Buffer.from(await res.arrayBuffer());
       if (this.voiceCache.size >= 300) this.voiceCache.delete(this.voiceCache.keys().next().value!);
       this.voiceCache.set(cacheKey, audio);
+      await logUse(true, null);
       return { audio };
     } catch {
       this.log.warn(`voice ${partner.id}: ElevenLabs unreachable`);
+      await logUse(false, 'unreachable');
       return { fallback: 'el_failed' };
     }
   }

@@ -316,6 +316,16 @@ export const RULES = {
     otpDays: 90,
     /** Ended (expired or revoked) sign-in sessions. */
     endedSessionDays: 30,
+    /** Raw site analytics events (pages, clicks, time). */
+    siteEventsDays: 400,
+  },
+  /** Site analytics collector (admin «Аналитика»). */
+  analytics: {
+    /** Events in one request. */
+    maxBatch: 50,
+    /** Requests per browser id per hour, and per IP per hour (IP is used only for this counter, never stored). */
+    perVisitorPerHour: 600,
+    perIpPerHour: 3000,
   },
   /** What the tutor marks during a lesson (words, mistakes, slides, stages, games) for the lesson page. */
   lessonNotes: {

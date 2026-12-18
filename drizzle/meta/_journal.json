@@ -176,6 +176,13 @@
       "when": 1797547101709,
       "tag": "0024_interests_and_lesson_topics",
       "breakpoints": true
+    },
+    {
+      "idx": 25,
+      "version": "7",
+      "when": 1797628354436,
+      "tag": "0025_site_analytics",
+      "breakpoints": true
     }
   ]
 }
