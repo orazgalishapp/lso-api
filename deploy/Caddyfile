@@ -27,8 +27,7 @@
 		# Camera and microphone only for our own pages (lessons, AI voice); nothing else.
 		Permissions-Policy "camera=(self), microphone=(self), geolocation=(), payment=()"
 		Cross-Origin-Opener-Policy same-origin
-		# Closed beta: keep out of Google until launch.
-		X-Robots-Tag "noindex, nofollow"
+		# Search engines: open since 2026-12-19; the website itself marks the signed-in pages noindex.
 	}
 	# The API is not public: the website forwards /api/v1/* to it inside the server.
 	# The beta password applies to everything except /healthz (basic_auth inside this handle).
