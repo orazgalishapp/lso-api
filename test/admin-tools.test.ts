@@ -158,4 +158,26 @@ describe('admin tools', () => {
     await boss.post(`/v1/admin/users/${tu.userId}/block`, { reason: 'спам' });
     expect((await audit('user.block'))!.details).toMatchObject({ reason: 'спам', before: { status: 'active' }, after: { status: 'blocked' } });
   });
+
+  it('starts a test video lesson right now: both can enter the room at once, no strike when it closes, logged', async () => {
+    const boss = await adminPerson();
+    const tu = await tutor('Тест Тьютор');
+    const s = await person('Тест Ученик');
+    const r = await boss.post('/v1/admin/test-lesson', { tutor: tu.phone, student: s.phone });
+    expect(r.status, JSON.stringify(r.body)).toBe(201);
+    expectContract(r, 'post', '/v1/admin/test-lesson');
+    // The room is open at once (LiveKit itself is not set up in this test file, so 503 here; bookings.test checks the ticket).
+    for (const p of [s, tu]) expect((await p.post(`/v1/bookings/${r.body.id}/join`)).body.error?.code).not.toBe('room_not_open');
+    expect(new Date(r.body.opensAt).getTime()).toBeLessThanOrEqual(t.clock.now().getTime());
+    expect((await s.post('/v1/admin/test-lesson', { tutor: tu.phone, student: s.phone })).status).toBe(404); // admin area is hidden
+    expect((await boss.post('/v1/admin/test-lesson', { tutor: s.phone, student: s.phone })).status).toBe(404); // not a tutor
+    expect((await audit('booking.test_lesson'))!.details).toMatchObject({ bookingId: r.body.id });
+    // Only the student came: closes as no_show_tutor, but a test call never strikes the tutor.
+    await t.app.get(BookingsService).onRoomEvent({ type: 'participant_joined', roomName: `lesson_test_${r.body.id}`, identity: s.userId, at: t.clock.now() });
+    goTo(r.body.closesAt, 600);
+    await runJobs(t.app);
+    const [row] = await t.db.select().from(bookings).where(eq(bookings.id, r.body.id));
+    expect(row!.status).toBe('no_show_tutor');
+    expect(t.email.sent.some((m: { text?: string }) => (m.text ?? '').includes('Тест Тьютор') && /strike|предупрежд/i.test(m.text ?? ''))).toBe(false);
+  });
 });

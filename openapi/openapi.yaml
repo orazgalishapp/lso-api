@@ -3263,6 +3263,48 @@ paths:
         '404': { $ref: '#/components/responses/NotFound' }
         '422': { $ref: '#/components/responses/Unprocessable' }
 
+  /v1/admin/test-lesson:
+    post:
+      tags: [admin]
+      operationId: adminTestLesson
+      summary: A test video lesson between a tutor and a student starting now or in N minutes (skips schedule rules; no strike, no rating; logged)
+      security:
+        - sessionCookie: []
+      parameters:
+        - $ref: '#/components/parameters/XLsoClient'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [tutor, student]
+              properties:
+                tutor: { type: string, minLength: 3, maxLength: 200, description: Tutor email or phone }
+                student: { type: string, minLength: 3, maxLength: 200, description: Student email or phone }
+                startInMin: { type: integer, minimum: 0, maximum: 120, default: 0 }
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required: [id, startsAt, opensAt, closesAt]
+                properties:
+                  id: { type: string, format: uuid }
+                  startsAt: { type: string, format: date-time }
+                  opensAt: { type: string, format: date-time }
+                  closesAt: { type: string, format: date-time }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '422': { $ref: '#/components/responses/Unprocessable' }
+
   /v1/admin/users/{id}/consents:
     get:
       tags: [admin]

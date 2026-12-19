@@ -4,6 +4,7 @@ import { type AppRequest, clientIp } from '../../common/http.js';
 import { parseBody } from '../../common/validation.js';
 import { SessionGuard } from '../auth/session.guard.js';
 import { AdminGuard } from './admin.guard.js';
+import { BookingsService } from '../bookings/bookings.service.js';
 import { PlatformStatusService } from './platform-status.service.js';
 import { AdminAnalyticsService, analyticsQuerySchema, expenseSchema } from '../analytics/admin-analytics.service.js';
 import { z } from 'zod';
@@ -24,6 +25,12 @@ import {
   tutorStatusSchema,
 } from './admin.service.js';
 
+const testLessonSchema = z.strictObject({
+  tutor: z.string().trim().min(3).max(200),
+  student: z.string().trim().min(3).max(200),
+  startInMin: z.number().int().min(0).max(120).default(0),
+});
+
 const statusItemSchema = z.strictObject({ done: z.boolean(), note: z.string().trim().max(300).optional() });
 
 /** Admin area. Special access: admin role + 12-hour admin session (AdminGuard); every action is logged. */
@@ -34,6 +41,7 @@ export class AdminController {
     @Inject(AdminService) private readonly admin: AdminService,
     @Inject(PlatformStatusService) private readonly platform: PlatformStatusService,
     @Inject(AdminAnalyticsService) private readonly analytics: AdminAnalyticsService,
+    @Inject(BookingsService) private readonly bookingsSvc: BookingsService,
   ) {}
 
   private ctx(req: AppRequest, res: Response) {
@@ -194,6 +202,17 @@ export class AdminController {
   @HttpCode(200)
   cancelBooking(@Param('id') id: string, @Body() body: unknown, @Req() req: AppRequest, @Res({ passthrough: true }) res: Response) {
     return this.admin.cancelBooking(this.ctx(req, res), id, parseBody(adminCancelSchema, body));
+  }
+
+  /** A test video lesson between a tutor and a student, starting now (or in N minutes): skips the schedule rules. Logged. */
+  @Post('test-lesson')
+  @HttpCode(201)
+  async testLesson(@Body() body: unknown, @Req() req: AppRequest, @Res({ passthrough: true }) res: Response) {
+    const ctx = this.ctx(req, res);
+    const input = parseBody(testLessonSchema, body);
+    const r = await this.bookingsSvc.createTestLesson(input.tutor, input.student, input.startInMin);
+    await this.admin.log(ctx, 'booking.test_lesson', null, { bookingId: r.id, startInMin: input.startInMin });
+    return r;
   }
 
   @Get('users/:id/consents')

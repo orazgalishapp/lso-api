@@ -500,7 +500,8 @@ export class BookingsService {
         kind: 'regular',
         startsAt,
         endsAt: new Date(startsAt.getTime() + L.durationMin * MIN),
-        roomName: `lesson_${id}`,
+        // `lesson_test_` marks a test call: no strike, no rating or «lesson done» event when it closes.
+        roomName: `lesson_test_${id}`,
         createdAt: now,
         updatedAt: now,
       });
@@ -604,6 +605,7 @@ export class BookingsService {
         .returning({ id: bookings.id });
       if (!done.length) continue;
       n += 1;
+      if (b.roomName.startsWith('lesson_test_')) continue;
       if (status === 'no_show_tutor') await this.strikeCheck(b.tutorId);
       if (status === 'completed') await this.onEvent({ type: 'booking.completed', bookingId: b.id, actorId: null });
     }
