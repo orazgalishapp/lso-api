@@ -3,6 +3,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { notifications, tutorAvailabilityRules, tutorProfiles, userRoles } from '../src/infra/db/schema.js';
 import type { EmailMessage } from '../src/infra/messaging/senders.js';
 import { runJobs } from '../src/jobs/run-jobs.js';
+import { BookingsService } from '../src/modules/bookings/bookings.service.js';
 import { NotificationsService } from '../src/modules/notifications/notifications.service.js';
 import { TutorAdminService } from '../src/modules/tutors/tutor-admin.service.js';
 import { api, createTestApp, expectContract, lastCode, profile, sessionCookie, type TestApp } from './helpers.js';
@@ -50,17 +51,33 @@ describe('notification emails', () => {
     expect(inbox(tu.email).map((m) => m.subject).sort()).toEqual(['UiLearn: новый урок — 05.12, 19:00', 'UiLearn: ученик отметил оплату'].sort());
     const created = inbox(tu.email).find((m) => m.subject.includes('новый урок'))!;
     expect(created.text).toContain('Айгерим записался');
-    expect(created.text).toContain('https://uilearn.kz/ru/app/lessons');
+    // Each person's own link straight into the call.
+    expect(created.text).toContain(`https://uilearn.kz/ru/tutor/room/${b.id}`);
+    // The student gets a confirmation with the link too.
+    const confirmed = inbox(s.email);
+    expect(confirmed.map((m) => m.subject)).toEqual(['UiLearn: сіз сабаққа жазылдыңыз — 05.12, 19:00']);
+    expect(confirmed[0]!.text).toContain(`https://uilearn.kz/kk/app/room/${b.id}/check`);
 
     t.clock.advance(32 * HOUR); // 24 h before the start
     await runJobs(t.app);
     await runJobs(t.app); // twice: still one reminder each
-    expect(inbox(s.email).map((m) => m.subject)).toEqual(['UiLearn: ертең сабақ — 05.12, 19:00']);
-    expect(inbox(s.email)[0]!.text).toContain('Данияр'); // first name only
-    expect(inbox(s.email)[0]!.text).not.toContain('Серікұлы');
+    const rem = inbox(s.email).filter((m) => m.subject.includes('ертең'));
+    expect(rem.map((m) => m.subject)).toEqual(['UiLearn: ертең сабақ — 05.12, 19:00']);
+    expect(rem[0]!.text).toContain('Данияр'); // first name only
+    expect(rem[0]!.text).not.toContain('Серікұлы');
+    expect(rem[0]!.text).toContain(`/kk/app/room/${b.id}/check`);
     t.clock.advance(23 * HOUR + 30 * 60); // 30 min before
     await runJobs(t.app);
     expect(inbox(tu.email).at(-1)!.subject).toBe('UiLearn: урок через час');
+    expect(inbox(tu.email).at(-1)!.text).toContain(`/ru/tutor/room/${b.id}`);
+    // The room opens 10 minutes before: «join now» to both, once.
+    t.clock.advance(22 * 60);
+    await runJobs(t.app);
+    await runJobs(t.app);
+    expect(inbox(tu.email).filter((m) => m.subject.includes('комната открыта'))).toHaveLength(1);
+    const open = inbox(s.email).filter((m) => m.subject.includes('бөлме ашық'));
+    expect(open).toHaveLength(1);
+    expect(open[0]!.text).toContain(`https://uilearn.kz/kk/app/room/${b.id}/check`);
 
     // Another lesson, cancelled by the tutor → the student hears.
     const b2 = (await s.post('/v1/bookings', { tutorId: tu.userId, startsAt: '2026-12-09T14:00:00Z' })).body;
@@ -68,6 +85,22 @@ describe('notification emails', () => {
     await runJobs(t.app);
     expect(inbox(s.email).at(-1)!.subject).toBe('UiLearn: сабақ болмайды — 09.12, 19:00');
     expect(inbox(tu.email).filter((m) => m.subject.includes('отменён'))).toHaveLength(0);
+  });
+
+  it('test call from the admin panel: both get their own link at once; no reminders or «room open» later', async () => {
+    const tu = await tutor('Сәуле');
+    const s = await person('Бекзат');
+    const r = await t.app.get(BookingsService).createTestLesson(tu.email, s.email, 0);
+    await runJobs(t.app);
+    expect(inbox(tu.email).map((m) => m.subject)).toEqual(['UiLearn: тестовый видеоурок — заходите']);
+    expect(inbox(tu.email)[0]!.text).toContain(`https://uilearn.kz/ru/tutor/room/${r.id}`);
+    expect(inbox(tu.email)[0]!.text).toContain('Бекзат');
+    expect(inbox(s.email).map((m) => m.subject)).toEqual(['UiLearn: тестовый видеоурок — заходите']);
+    expect(inbox(s.email)[0]!.text).toContain(`https://uilearn.kz/ru/app/room/${r.id}/check`);
+    t.clock.advance(5 * 60);
+    await runJobs(t.app);
+    expect(inbox(s.email)).toHaveLength(1);
+    expect(inbox(tu.email)).toHaveLength(1);
   });
 
   it('settings switch groups off; a cancelled lesson gets no reminder', async () => {

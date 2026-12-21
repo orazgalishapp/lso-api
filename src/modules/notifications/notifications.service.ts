@@ -25,6 +25,7 @@ export const settingsSchema = z.strictObject({
 /** Which setting switches a kind off. Admin and complaint messages cannot be switched off. */
 const SETTING_OF: Record<string, keyof Settings | null> = {
   booking_created: 'lessonUpdates',
+  booking_confirmed: 'lessonUpdates',
   booking_cancelled: 'lessonUpdates',
   booking_rescheduled: 'lessonUpdates',
   booking_paid_marked: 'lessonUpdates',
@@ -33,6 +34,9 @@ const SETTING_OF: Record<string, keyof Settings | null> = {
   booking_cancelled_admin: null,
   lesson_reminder_24h: 'lessonReminders',
   lesson_reminder_1h: 'lessonReminders',
+  lesson_room_open: 'lessonReminders',
+  /** Sent because the admin started a test call: always. */
+  lesson_test: null,
   subscription_7d: 'subscriptionReminders',
   subscription_1d: 'subscriptionReminders',
   subscription_ended: 'subscriptionReminders',
@@ -60,6 +64,10 @@ export const localDay = (d: Date) => {
   return `${pad(x.getUTCDate())}.${pad(x.getUTCMonth() + 1)}.${x.getUTCFullYear()}`;
 };
 const firstName = (s: string) => s.trim().split(/\s+/)[0] ?? '';
+/** Test calls from the admin panel (`lesson_test_` rooms): no reminders or «room open» emails. */
+const isTest = (b: { roomName: string }) => b.roomName.startsWith('lesson_test_');
+/** Emails that carry each person's own link straight into the call. */
+const ROOM_LINK_KINDS = new Set(['booking_created', 'booking_confirmed', 'booking_rescheduled', 'lesson_reminder_24h', 'lesson_reminder_1h', 'lesson_room_open', 'lesson_test']);
 
 /**
  * Email notifications. Events from other modules and the scheduler put rows in the `notifications` queue
@@ -137,7 +145,14 @@ export class NotificationsService implements OnModuleInit {
     const [b] = await this.db.select().from(bookings).where(eq(bookings.id, e.bookingId));
     if (!b) return;
     const other = e.actorId === b.studentId ? b.tutorId : b.studentId;
-    if (e.type === 'booking.created') await this.enqueue(b.tutorId, 'booking_created', `booking_created:${b.id}`, { bookingId: b.id });
+    if (e.type === 'booking.created') {
+      await this.enqueue(b.tutorId, 'booking_created', `booking_created:${b.id}`, { bookingId: b.id });
+      // The student gets a confirmation with the link into the call.
+      await this.enqueue(b.studentId, 'booking_confirmed', `booking_confirmed:${b.id}`, { bookingId: b.id });
+    }
+    if (e.type === 'booking.test_created') {
+      for (const u of [b.studentId, b.tutorId]) await this.enqueue(u, 'lesson_test', `lesson_test:${b.id}:${u}`, { bookingId: b.id });
+    }
     if (e.type === 'booking.cancelled' && b.status === 'cancelled_by_admin') {
       // Cancelled by UiLearn: both people hear, with the reason.
       for (const u of [b.studentId, b.tutorId]) await this.enqueue(u, 'booking_cancelled_admin', `booking_cancelled_admin:${b.id}:${u}`, { bookingId: b.id });
@@ -174,8 +189,18 @@ export class NotificationsService implements OnModuleInit {
       .select()
       .from(bookings)
       .where(and(eq(bookings.status, 'booked'), gt(bookings.startsAt, now), lte(bookings.startsAt, new Date(now.getTime() + maxH * HOUR))));
+    const openMs = RULES.lessons.roomOpensBeforeMin * MIN;
     for (const b of soon) {
+      if (isTest(b)) continue;
       const left = b.startsAt.getTime() - now.getTime();
+      // The room has opened: «join now» with the link. Not for a lesson booked after the room opened
+      // (its confirmation already came with the link).
+      if (left <= openMs && b.createdAt.getTime() < b.startsAt.getTime() - openMs) {
+        for (const u of [b.studentId, b.tutorId]) {
+          await this.enqueue(u, 'lesson_room_open', `open:${b.id}:${u}`, { bookingId: b.id });
+          n += 1;
+        }
+      }
       // The nearest reminder that is due; one booked late gets only the reminders still ahead of it.
       const h = [...N.reminderHours].sort((a, c) => a - c).find((x) => left <= x * HOUR && b.createdAt.getTime() <= b.startsAt.getTime() - x * HOUR);
       if (h === undefined) continue;
@@ -275,11 +300,13 @@ export class NotificationsService implements OnModuleInit {
     if (p.bookingId) {
       const [b] = await this.db.select().from(bookings).where(eq(bookings.id, p.bookingId));
       if (!b) return null;
-      // A reminder for a lesson that was cancelled meanwhile is not sent.
-      if (row.kind.startsWith('lesson_reminder') && b.status !== 'booked') return null;
+      // A reminder (or «join now») for a lesson that was cancelled or moved meanwhile is not sent.
+      if ((row.kind.startsWith('lesson_reminder') || row.kind === 'lesson_room_open' || row.kind === 'lesson_test' || row.kind === 'booking_confirmed') && b.status !== 'booked') return null;
       const otherId = b.studentId === u.id ? b.tutorId : b.studentId;
       const [o] = await this.db.select({ displayName: users.displayName }).from(users).where(eq(users.id, otherId));
       vars = { ...vars, name: firstName(o?.displayName ?? ''), when: localWhen(b.startsAt), reason: b.cancelReason ?? '' };
+      // Straight into the call: the tutor's room, or the student's camera check before it.
+      if (ROOM_LINK_KINDS.has(row.kind)) vars = { ...vars, link: `${site}/${lang}/${u.id === b.tutorId ? `tutor/room/${b.id}` : `app/room/${b.id}/check`}` };
     }
     if (row.kind === 'lesson_homework' && p.bookingId) {
       // Nothing to practise (no words or mistakes marked, no plan): no email.

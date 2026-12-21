@@ -3383,7 +3383,7 @@ paths:
     post:
       tags: [admin]
       operationId: adminTestLesson
-      summary: A test video lesson between a tutor and a student starting now or in N minutes (skips schedule rules; no strike, no rating; logged)
+      summary: A test video lesson between a tutor and a student starting now or in N minutes (skips schedule rules; no strike, no rating; logged; both get an email with their own link)
       security:
         - sessionCookie: []
       parameters:
@@ -6362,8 +6362,8 @@ components:
       type: object
       required: [lessonReminders, lessonUpdates, subscriptionReminders]
       properties:
-        lessonReminders: { type: boolean, description: 24 hours and 1 hour before a lesson }
-        lessonUpdates: { type: boolean, description: 'New booking (tutor), cancellation (the other side), "I paid" (tutor)' }
+        lessonReminders: { type: boolean, description: '24 hours and 1 hour before a lesson, and «room open» 10 minutes before (each with the person''s own link into the call)' }
+        lessonUpdates: { type: boolean, description: 'New booking (tutor; the student gets a confirmation), cancellation (the other side), "I paid" (tutor)' }
         subscriptionReminders: { type: boolean, description: 'Tutors: 7 days and 1 day before the UiLearn subscription ends, and when it has ended' }
 
     AdminConsent:

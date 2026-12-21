@@ -28,8 +28,8 @@ const footer = (lang: Lang, link: string) =>
 export const notice: Record<string, (lang: Lang, v: NoticeVars) => Text> = {
   booking_created: (lang, v) =>
     lang === 'kk'
-      ? { subject: `UiLearn: жаңа сабақ — ${v.when}`, text: `${v.name} сізге ${v.when} сабаққа жазылды.${footer(lang, v.link)}` }
-      : { subject: `UiLearn: новый урок — ${v.when}`, text: `${v.name} записался(-ась) к вам на урок ${v.when}.${footer(lang, v.link)}` },
+      ? { subject: `UiLearn: жаңа сабақ — ${v.when}`, text: `${v.name} сізге ${v.when} сабаққа жазылды. Сабаққа кіру сілтемесі төменде.${footer(lang, v.link)}` }
+      : { subject: `UiLearn: новый урок — ${v.when}`, text: `${v.name} записался(-ась) к вам на урок ${v.when}. Ссылка на урок — ниже.${footer(lang, v.link)}` },
   booking_cancelled: (lang, v) =>
     lang === 'kk'
       ? { subject: `UiLearn: сабақ болмайды — ${v.when}`, text: `${v.name} ${v.when} сабақты болдырмады.${v.reason ? ` Себебі: ${v.reason}` : ''}${footer(lang, v.link)}` }
@@ -62,12 +62,24 @@ export const notice: Record<string, (lang: Lang, v: NoticeVars) => Text> = {
       : { subject: 'UiLearn: ученик отметил оплату', text: `${v.name} отметил(а) «Я оплатил(а)» за урок ${v.when}. Проверьте Kaspi и нажмите «Оплату получил(а)».${footer(lang, v.link)}` },
   lesson_reminder_24h: (lang, v) =>
     lang === 'kk'
-      ? { subject: `UiLearn: ертең сабақ — ${v.when}`, text: `Еске саламыз: ${v.name} екеуіңіздің сабағыңыз ${v.when}.${footer(lang, v.link)}` }
-      : { subject: `UiLearn: завтра урок — ${v.when}`, text: `Напоминаем: урок с ${v.name} — ${v.when}.${footer(lang, v.link)}` },
+      ? { subject: `UiLearn: ертең сабақ — ${v.when}`, text: `Еске саламыз: ${v.name} екеуіңіздің сабағыңыз ${v.when}.\nСабаққа кіру сілтемесі төменде (бөлме 10 минут бұрын ашылады).${footer(lang, v.link)}` }
+      : { subject: `UiLearn: завтра урок — ${v.when}`, text: `Напоминаем: урок с ${v.name} — ${v.when}.\nСсылка на урок — ниже (комната откроется за 10 минут).${footer(lang, v.link)}` },
   lesson_reminder_1h: (lang, v) =>
     lang === 'kk'
-      ? { subject: 'UiLearn: сабақ бір сағаттан кейін', text: `${v.name} екеуіңіздің сабағыңыз ${v.when} басталады. Бөлме 10 минут бұрын ашылады.${footer(lang, v.link)}` }
-      : { subject: 'UiLearn: урок через час', text: `Урок с ${v.name} начнётся в ${v.when}. Комната откроется за 10 минут.${footer(lang, v.link)}` },
+      ? { subject: 'UiLearn: сабақ бір сағаттан кейін', text: `${v.name} екеуіңіздің сабағыңыз ${v.when} басталады. Бөлме 10 минут бұрын ашылады — сабаққа кіру сілтемесі төменде.${footer(lang, v.link)}` }
+      : { subject: 'UiLearn: урок через час', text: `Урок с ${v.name} начнётся в ${v.when}. Комната откроется за 10 минут — ссылка на урок ниже.${footer(lang, v.link)}` },
+  lesson_room_open: (lang, v) =>
+    lang === 'kk'
+      ? { subject: 'UiLearn: бөлме ашық — сабаққа кіріңіз', text: `${v.name} екеуіңіздің сабағыңыз — ${v.when}. Бөлме ашық — төмендегі сілтеме арқылы кіріңіз.${footer(lang, v.link)}` }
+      : { subject: 'UiLearn: комната открыта — заходите на урок', text: `Урок с ${v.name} — ${v.when}. Комната уже открыта — войдите по ссылке ниже.${footer(lang, v.link)}` },
+  lesson_test: (lang, v) =>
+    lang === 'kk'
+      ? { subject: 'UiLearn: сынақ бейнесабақ — кіріңіз', text: `${v.name} екеуіңіздің сынақ бейнесабағыңыз қазір басталады. Төмендегі сілтеме арқылы кіріңіз.${footer(lang, v.link)}` }
+      : { subject: 'UiLearn: тестовый видеоурок — заходите', text: `Тестовый видеоурок с ${v.name} начинается сейчас. Войдите по ссылке ниже.${footer(lang, v.link)}` },
+  booking_confirmed: (lang, v) =>
+    lang === 'kk'
+      ? { subject: `UiLearn: сіз сабаққа жазылдыңыз — ${v.when}`, text: `${v.name} мұғаліммен сабақ: ${v.when}. Бөлме 10 минут бұрын ашылады — сабаққа кіру сілтемесі төменде. Сабақтың алдында тағы еске саламыз.${footer(lang, v.link)}` }
+      : { subject: `UiLearn: вы записаны на урок — ${v.when}`, text: `Урок с преподавателем ${v.name}: ${v.when}. Комната откроется за 10 минут — ссылка на урок ниже. Перед уроком мы ещё напомним.${footer(lang, v.link)}` },
   subscription_7d: (lang, v) =>
     lang === 'kk'
       ? { subject: 'UiLearn: жазылым 7 күннен кейін аяқталады', text: `UiLearn жазылымыңыз ${v.until} дейін төленген. Оқушылар сізді каталогта көре беруі үшін уақытында төлеңіз.${footer(lang, v.link)}` }

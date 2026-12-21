@@ -108,7 +108,7 @@ const CANCELLED = ['cancelled_by_student', 'cancelled_by_tutor', 'cancelled_by_a
 
 /** Things other modules (notifications) react to. */
 export type BookingEvent =
-  | { type: 'booking.created' | 'booking.cancelled' | 'booking.paid_marked' | 'booking.rated'; bookingId: string; actorId: string | null }
+  | { type: 'booking.created' | 'booking.cancelled' | 'booking.paid_marked' | 'booking.rated' | 'booking.test_created'; bookingId: string; actorId: string | null }
   | { type: 'booking.rescheduled'; bookingId: string; fromId: string; actorId: string }
   | { type: 'booking.completed'; bookingId: string; actorId: string | null }
   | { type: 'tutor.strikes_alert'; tutorId: string; strikes: number };
@@ -510,6 +510,8 @@ export class BookingsService {
       throw err;
     }
     const { opensAt, closesAt } = roomWindow({ startsAt, endsAt: new Date(startsAt.getTime() + L.durationMin * MIN) });
+    // Both people get an email with their own link into the call.
+    await this.onEvent({ type: 'booking.test_created', bookingId: id, actorId: null });
     return { id, startsAt, opensAt, closesAt };
   }
 
