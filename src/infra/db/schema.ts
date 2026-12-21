@@ -163,6 +163,8 @@ export const tutorProfiles = pgTable(
     status: text('status').notNull().default('applicant'),
     /** "About me" shown to students in the catalogue (written by the tutor, up to 600 characters). */
     bio: text('bio'),
+    /** Languages the tutor explains in (TUTOR_EXPLAIN_LANGS), in the tutor's order; shown in the catalogue. */
+    explainLanguages: text('explain_languages').array().notNull().default(sql`'{}'::text[]`),
     /** The tutor's own price for one lesson, in tenge. Students pay the tutor directly; null → "price on request". */
     lessonPriceKzt: integer('lesson_price_kzt'),
     /** Kaspi phone (+7…) for a direct transfer. Shown only to the tutor's own students with a lesson. */
@@ -187,6 +189,7 @@ export const tutorProfiles = pgTable(
     uniqueIndex('tutor_profiles_invite_uq').on(t.inviteCode),
     check('tutor_profiles_document_ck', sql`${t.documentType} is null or (${t.documentType} in ('id_card','passport','residence_permit') and ${t.documentLast4} ~ '^[0-9A-Z]{4}$')`),
     check('tutor_profiles_status_ck', sql`${t.status} in ('applicant','approved','suspended','disabled')`),
+    check('tutor_profiles_explain_languages_ck', sql`${t.explainLanguages} <@ array['kk','ru','en','uz','ky','tr','zh']::text[]`),
     check('tutor_profiles_price_ck', sql`${t.lessonPriceKzt} is null or ${t.lessonPriceKzt} between 0 and 1000000`),
   ],
 );

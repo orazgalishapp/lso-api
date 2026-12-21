@@ -111,6 +111,15 @@ describe('the tutor’s week', () => {
     expectContract(bio, 'put', '/v1/me/tutor-profile');
     expect(bio.body).toMatchObject({ status: 'approved', bio: 'Объясняю на казахском и русском.', subscription: { status: 'active', priceKzt: 14_673 } });
     expectContract(await tu.get('/v1/me/tutor-profile'), 'get', '/v1/me/tutor-profile');
+    expect(bio.body.explainLanguages).toEqual([]);
+
+    const langs = await tu.put('/v1/me/tutor-profile', { explainLanguages: ['kk', 'ru', 'en'] });
+    expect(langs.status).toBe(200);
+    expectContract(langs, 'put', '/v1/me/tutor-profile');
+    expect(langs.body).toMatchObject({ explainLanguages: ['kk', 'ru', 'en'], bio: 'Объясняю на казахском и русском.' });
+    for (const bad of [['fr'], ['kk', 'kk']]) {
+      expect((await tu.put('/v1/me/tutor-profile', { explainLanguages: bad })).status).toBe(400);
+    }
   });
 
   it('refuses overlapping, too short or off-grid windows', async () => {
@@ -186,7 +195,7 @@ describe('finding a time and booking it', () => {
     const busy = await tutor('approved', 'Ербол Без Времени');
     const free = await tutor('approved', 'Мадина Свободная');
     await free.put('/v1/me/schedule', FRIDAY_EVENING);
-    await free.put('/v1/me/tutor-profile', { bio: 'IELTS 8.0' });
+    await free.put('/v1/me/tutor-profile', { bio: 'IELTS 8.0', explainLanguages: ['ru', 'en'] });
     const applicant = await tutor('applicant', 'Аружан Заявка');
     await applicant.put('/v1/me/schedule', FRIDAY_EVENING);
 
@@ -198,8 +207,9 @@ describe('finding a time and booking it', () => {
     expect(ids).toContain(busy.userId);
     expect(ids).not.toContain(applicant.userId);
     expect(ids.indexOf(free.userId)).toBeLessThan(ids.indexOf(busy.userId));
+    expect(list.body.items.find((x: { id: string }) => x.id === free.userId).explainLanguages).toEqual(['ru', 'en']);
     const card = list.body.items.find((x: { id: string }) => x.id === free.userId);
-    expect(card).toEqual({ id: free.userId, displayName: 'Мадина', bio: 'IELTS 8.0', nextSlotAt: expect.any(String), lessonPriceKzt: null, paymentMethods: [] });
+    expect(card).toEqual({ id: free.userId, displayName: 'Мадина', bio: 'IELTS 8.0', explainLanguages: ['ru', 'en'], nextSlotAt: expect.any(String), lessonPriceKzt: null, paymentMethods: [] });
     expect(list.body.items.find((x: { id: string }) => x.id === busy.userId).nextSlotAt).toBeNull();
 
     // A tutor does not see themself; an applicant's page is not there.

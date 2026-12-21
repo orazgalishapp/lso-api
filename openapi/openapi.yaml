@@ -2401,7 +2401,7 @@ paths:
     put:
       tags: [tutors]
       operationId: setMyTutorProfile
-      summary: Save "about me", lesson price and Kaspi payment details
+      summary: Save "about me", explanation languages, lesson price and Kaspi payment details
       description: |
         Every field is optional: left out → unchanged, `null` → cleared. `kaspiPhone` must be a Kazakh number
         (`phone_invalid` otherwise); `kaspiPayUrl` must be https on kaspi.kz. The Kaspi details are shown only to
@@ -2420,6 +2420,12 @@ paths:
               additionalProperties: false
               properties:
                 bio: { type: string, maxLength: 600 }
+                explainLanguages:
+                  type: array
+                  maxItems: 7
+                  uniqueItems: true
+                  description: Languages I explain in, in my order; the whole list is replaced
+                  items: { $ref: '#/components/schemas/ExplainLanguage' }
                 lessonPriceKzt: { type: [integer, 'null'], minimum: 0, maximum: 1000000 }
                 kaspiPhone: { type: [string, 'null'], maxLength: 32 }
                 kaspiPayUrl: { type: [string, 'null'], maxLength: 500 }
@@ -6042,14 +6048,20 @@ components:
                 checklist: { type: array, items: { type: string } }
                 homework: { type: array, items: { type: string } }
 
+    ExplainLanguage:
+      type: string
+      enum: [kk, ru, en, uz, ky, tr, zh]
+      description: A language the tutor explains in (en = English only)
+
     TutorCard:
       type: object
-      required: [id, displayName, bio, nextSlotAt, lessonPriceKzt, paymentMethods]
+      required: [id, displayName, bio, explainLanguages, nextSlotAt, lessonPriceKzt, paymentMethods]
       description: Only approved tutors with a paid UiLearn subscription are listed. No Kaspi details here.
       properties:
         id: { type: string, format: uuid }
         displayName: { type: string, description: First name only }
         bio: { type: string }
+        explainLanguages: { type: array, items: { $ref: '#/components/schemas/ExplainLanguage' } }
         nextSlotAt: { type: [string, 'null'], format: date-time, description: First free start in the next 14 days }
         lessonPriceKzt: { type: [integer, 'null'], description: Price of one lesson, paid to the tutor directly }
         paymentMethods: { type: array, items: { $ref: '#/components/schemas/TutorPaymentMethod' } }
@@ -6083,10 +6095,11 @@ components:
 
     MyTutorProfile:
       type: object
-      required: [status, bio, lessonPriceKzt, kaspiPhone, kaspiPayUrl, kaspiPhoneShown, inviteCode, documentChecked, subscription]
+      required: [status, bio, explainLanguages, lessonPriceKzt, kaspiPhone, kaspiPayUrl, kaspiPhoneShown, inviteCode, documentChecked, subscription]
       properties:
         status: { type: string, enum: [applicant, approved, suspended, disabled] }
         bio: { type: string }
+        explainLanguages: { type: array, items: { $ref: '#/components/schemas/ExplainLanguage' } }
         lessonPriceKzt: { type: [integer, 'null'] }
         kaspiPhone: { type: [string, 'null'], description: E.164 }
         kaspiPayUrl: { type: [string, 'null'], format: uri }

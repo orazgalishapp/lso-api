@@ -1,0 +1,2 @@
+ALTER TABLE "tutor_profiles" ADD COLUMN "explain_languages" text[] DEFAULT '{}'::text[] NOT NULL;--> statement-breakpoint
+ALTER TABLE "tutor_profiles" ADD CONSTRAINT "tutor_profiles_explain_languages_ck" CHECK ("tutor_profiles"."explain_languages" <@ array['kk','ru','en','uz','ky','tr','zh']::text[]);

@@ -41,9 +41,17 @@ const kaspiPayUrl = z
       return false;
     }
   }, 'A https link on kaspi.kz');
+/** Languages a tutor can explain in: Kazakh, Russian, English only, Uzbek, Kyrgyz, Turkish, Chinese. */
+export const TUTOR_EXPLAIN_LANGS = ['kk', 'ru', 'en', 'uz', 'ky', 'tr', 'zh'] as const;
+export type ExplainLanguage = (typeof TUTOR_EXPLAIN_LANGS)[number];
 /** Every field is optional: left out → unchanged, null → cleared. */
 export const tutorProfileSchema = z.strictObject({
   bio: z.string().trim().max(600).optional(),
+  explainLanguages: z
+    .array(z.enum(TUTOR_EXPLAIN_LANGS))
+    .max(TUTOR_EXPLAIN_LANGS.length)
+    .refine((a) => new Set(a).size === a.length, 'No repeats')
+    .optional(),
   lessonPriceKzt: z.number().int().min(0).max(1_000_000).nullable().optional(),
   kaspiPhone: z.string().trim().max(32).nullable().optional(),
   kaspiPayUrl: kaspiPayUrl.nullable().optional(),
@@ -62,6 +70,8 @@ export interface TutorCard {
   id: string;
   displayName: string;
   bio: string;
+  /** Languages the tutor explains in, the tutor's order (empty = not said). */
+  explainLanguages: ExplainLanguage[];
   /** The first free start time in the next 14 days, or null. */
   nextSlotAt: string | null;
   /** Price of one lesson set by the tutor (paid to the tutor directly); null → not set. */
@@ -79,6 +89,7 @@ export const paymentMethodsOf = (p: { kaspiPhone: string | null; kaspiPayUrl: st
 export interface MyTutorProfile {
   status: string;
   bio: string;
+  explainLanguages: ExplainLanguage[];
   lessonPriceKzt: number | null;
   kaspiPhone: string | null;
   kaspiPayUrl: string | null;
@@ -286,6 +297,7 @@ export class TutorsService {
     return {
       status: p?.status ?? 'applicant',
       bio: p?.bio ?? '',
+      explainLanguages: (p?.explainLanguages ?? []) as ExplainLanguage[],
       lessonPriceKzt: p?.lessonPriceKzt ?? null,
       kaspiPhone: p?.kaspiPhone ?? null,
       kaspiPayUrl: p?.kaspiPayUrl ?? null,
@@ -301,6 +313,7 @@ export class TutorsService {
     await this.mustBeTutor(tutorId);
     const set: Partial<typeof tutorProfiles.$inferInsert> = {};
     if (input.bio !== undefined) set.bio = input.bio || null;
+    if (input.explainLanguages !== undefined) set.explainLanguages = input.explainLanguages;
     if (input.lessonPriceKzt !== undefined) set.lessonPriceKzt = input.lessonPriceKzt;
     if (input.kaspiPayUrl !== undefined) set.kaspiPayUrl = input.kaspiPayUrl || null;
     if (input.kaspiPhone !== undefined) {
@@ -343,13 +356,14 @@ export class TutorsService {
   }
 
   private card(
-    t: { id: string; displayName: string; bio: string | null; lessonPriceKzt: number | null; kaspiPhone: string | null; kaspiPayUrl: string | null },
+    t: { id: string; displayName: string; bio: string | null; explainLanguages: string[]; lessonPriceKzt: number | null; kaspiPhone: string | null; kaspiPayUrl: string | null },
     nextSlotAt: string | null,
   ): TutorCard {
     return {
       id: t.id,
       displayName: firstName(t.displayName),
       bio: t.bio ?? '',
+      explainLanguages: t.explainLanguages as ExplainLanguage[],
       nextSlotAt,
       lessonPriceKzt: t.lessonPriceKzt,
       paymentMethods: paymentMethodsOf(t),
@@ -363,6 +377,7 @@ export class TutorsService {
         id: users.id,
         displayName: users.displayName,
         bio: tutorProfiles.bio,
+        explainLanguages: tutorProfiles.explainLanguages,
         lessonPriceKzt: tutorProfiles.lessonPriceKzt,
         kaspiPhone: tutorProfiles.kaspiPhone,
         kaspiPayUrl: tutorProfiles.kaspiPayUrl,
