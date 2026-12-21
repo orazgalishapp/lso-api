@@ -689,7 +689,7 @@ export const lessonNotes = pgTable(
   },
   (t) => [
     index('lesson_notes_booking_ix').on(t.bookingId, t.at),
-    check('lesson_notes_kind_ck', sql`${t.kind} in ('word','mistake','slide','stage','game')`),
+    check('lesson_notes_kind_ck', sql`${t.kind} in ('word','mistake','slide','stage','game','board')`),
   ],
 );
 

@@ -93,6 +93,36 @@ describe('lesson notes («Конспект урока»)', () => {
     expect((await tu.post(`/v1/bookings/${b.id}/notes`, { kind: 'word', en: '' })).status).toBe(400);
   });
 
+  it('the whiteboard is saved as one note per board, replaced on every save, and kept after the lesson', async () => {
+    const s = await person();
+    const tu = await tutor();
+    const b = await book(s, tu);
+    goTo(b.startsAt, 60);
+    const line = { id: 'a1', t: 'pen', c: '#1f1d2b', w: 4, p: [100, 100, 300, 120, 500, 160] };
+    const first = await tu.post(`/v1/bookings/${b.id}/notes`, { kind: 'board', board: 0, items: [line] });
+    expect(first.status, JSON.stringify(first.body)).toBe(201);
+    expectContract(first, 'post', '/v1/bookings/{bookingId}/notes');
+    t.clock.advance(60);
+    const text = { id: 'b2', t: 'text', c: '#e5484d', x: 120, y: 300, s: 48, v: 'I have been → I’ve been' };
+    const second = await tu.post(`/v1/bookings/${b.id}/notes`, { kind: 'board', board: 0, items: [line, text] });
+    expect(second.body.id).toBe(first.body.id);
+    await tu.post(`/v1/bookings/${b.id}/notes`, { kind: 'board', board: 1, items: [] });
+
+    const list = await s.get(`/v1/bookings/${b.id}/notes`);
+    expectContract(list, 'get', '/v1/bookings/{bookingId}/notes');
+    const boards = list.body.items.filter((n: { kind: string }) => n.kind === 'board');
+    expect(boards).toHaveLength(2);
+    expect(boards[0]).toMatchObject({ board: 0, items: [line, text], at: first.body.at });
+
+    // Odd points, unknown tool, a colour that is not hex → 400.
+    for (const bad of [{ ...line, p: [1, 2, 3] }, { ...line, t: 'laser' }, { ...line, c: 'red' }]) {
+      expect((await tu.post(`/v1/bookings/${b.id}/notes`, { kind: 'board', board: 2, items: [bad] })).status).toBe(400);
+    }
+    // After the room closes the board can still be saved for a while (the tutor's last autosave).
+    goTo(b.startsAt, 60 * 60 * 3);
+    expect((await tu.post(`/v1/bookings/${b.id}/notes`, { kind: 'board', board: 0, items: [line] })).status).toBe(201);
+  });
+
   it('words and mistakes go to the student’s own lists; taking a note back removes the copy too', async () => {
     const s = await person();
     const tu = await tutor();

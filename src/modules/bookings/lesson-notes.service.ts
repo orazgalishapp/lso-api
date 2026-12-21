@@ -15,13 +15,51 @@ const ACTIVE = ['booked', 'in_progress'];
 const GAMES = ['translate', 'reverse', 'timed', 'spell', 'sentence', 'pairs'] as const;
 const line = (max: number) => z.string().trim().min(1).max(max);
 
-/** One thing the tutor marked. Words and mistakes may come a little after the lesson; the rest only while the room is open. */
+/** Whiteboard coordinates: the board is 1600 × 900 whatever the screen size. */
+export const BOARD = { w: 1600, h: 900, maxItems: 400, maxPoints: 4000, maxChars: 200_000 } as const;
+const color = z.string().regex(/^#[0-9a-f]{6}$/);
+const boardId = z.string().regex(/^[A-Za-z0-9_-]{1,24}$/);
+const boardItem = z.discriminatedUnion('t', [
+  /** A pen or highlighter line: x,y,x,y… */
+  z.strictObject({
+    id: boardId,
+    t: z.enum(['pen', 'hl']),
+    c: color,
+    w: z.number().int().min(1).max(60),
+    p: z
+      .array(z.number().int().min(-50).max(BOARD.w + 50))
+      .min(2)
+      .max(BOARD.maxPoints)
+      .refine((p) => p.length % 2 === 0, 'x,y pairs'),
+  }),
+  /** Typed text, top-left at x,y. */
+  z.strictObject({
+    id: boardId,
+    t: z.literal('text'),
+    c: color,
+    x: z.number().int().min(0).max(BOARD.w),
+    y: z.number().int().min(0).max(BOARD.h),
+    s: z.number().int().min(12).max(160),
+    v: z.string().min(1).max(300),
+  }),
+]);
+
+/** One thing the tutor marked. Words, mistakes and boards may come a little after the lesson; the rest only while the room is open. */
 export const addNoteSchema = z.discriminatedUnion('kind', [
   z.strictObject({ kind: z.literal('word'), en: line(60), tr: line(80) }),
   z.strictObject({ kind: z.literal('mistake'), wrong: line(300), right: line(300), tag: z.string().regex(/^[a-z0-9_]{2,40}$/) }),
   z.strictObject({ kind: z.literal('slide'), index: z.number().int().min(0).max(19), title: line(120) }),
   z.strictObject({ kind: z.literal('stage'), index: z.number().int().min(0).max(4) }),
   z.strictObject({ kind: z.literal('game'), game: z.enum(GAMES), prompt: line(300), correct: z.boolean() }),
+  /** The whiteboard: `board` numbers the boards of this lesson; saving the same number again replaces it. */
+  z.strictObject({
+    kind: z.literal('board'),
+    board: z.number().int().min(0).max(19),
+    items: z
+      .array(boardItem)
+      .max(BOARD.maxItems)
+      .refine((a) => JSON.stringify(a).length <= BOARD.maxChars, 'Board too big'),
+  }),
 ]);
 export type AddNote = z.output<typeof addNoteSchema>;
 
@@ -59,11 +97,20 @@ export class LessonNotesService {
     const now = this.clock.now();
     const { opensAt, closesAt } = roomWindow(b);
     const roomOpen = ACTIVE.includes(b.status) && now >= opensAt && now < closesAt;
-    const late = input.kind === 'word' || input.kind === 'mistake';
+    const late = input.kind === 'word' || input.kind === 'mistake' || input.kind === 'board';
     const editableUntil = new Date(closesAt.getTime() + RULES.lessonNotes.editHoursAfter * HOUR);
     const cancelled = b.status.startsWith('cancelled');
     if (cancelled || now < opensAt || (!roomOpen && !(late && now < editableUntil))) {
       throw new ApiError(422, 'lesson_not_editable', 'The lesson cannot be marked now', { closesAt: closesAt.toISOString() });
+    }
+    // A board saved again (autosave while drawing): replace that board, keep its first moment.
+    if (input.kind === 'board') {
+      const boards = await this.db.select().from(lessonNotes).where(and(eq(lessonNotes.bookingId, bookingId), eq(lessonNotes.kind, 'board')));
+      const same = boards.find((r) => (r.data as { board: number }).board === input.board);
+      if (same) {
+        const [row] = await this.db.update(lessonNotes).set({ data: dataOf(input) }).where(eq(lessonNotes.id, same.id)).returning();
+        return view(row!);
+      }
     }
     const [{ n } = { n: 0 }] = await this.db.select({ n: count() }).from(lessonNotes).where(eq(lessonNotes.bookingId, bookingId));
     if (n >= RULES.lessonNotes.maxPerLesson) throw new ApiError(422, 'limit_reached', 'Too many notes in one lesson', { max: RULES.lessonNotes.maxPerLesson });

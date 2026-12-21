@@ -1,0 +1,2 @@
+ALTER TABLE "lesson_notes" DROP CONSTRAINT "lesson_notes_kind_ck";--> statement-breakpoint
+ALTER TABLE "lesson_notes" ADD CONSTRAINT "lesson_notes_kind_ck" CHECK ("lesson_notes"."kind" in ('word','mistake','slide','stage','game','board'));

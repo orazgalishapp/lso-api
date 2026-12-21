@@ -1183,7 +1183,7 @@ paths:
       operationId: listLessonNotes
       summary: «Конспект урока» — what the tutor marked, each with its moment
       description: |
-        Words, mistakes, slides shown, stage changes and game rounds, oldest first. `at` minus a recording's
+        Words, mistakes, slides shown, stage changes, game rounds and whiteboards, oldest first. `at` minus a recording's
         `startedAt` gives the bookmark in that recording. Student and tutor only; someone else's lesson → 404.
       security:
         - sessionCookie: []
@@ -1206,10 +1206,10 @@ paths:
     post:
       tags: [lessons]
       operationId: addLessonNote
-      summary: The tutor marks a word, mistake, slide, stage or game round
+      summary: The tutor marks a word, mistake, slide, stage or game round, or saves the whiteboard
       description: |
-        Only the lesson's tutor (the student → 403). Slides, stages and games only while the room is open; words and
-        mistakes also up to `RULES.lessonNotes.editHoursAfter` (24 h) after it closes; otherwise
+        Only the lesson's tutor (the student → 403). Slides, stages and games only while the room is open; words,
+        mistakes and boards also up to `RULES.lessonNotes.editHoursAfter` (24 h) after it closes; otherwise
         `422 lesson_not_editable`. A word is also added to the student's «Мои слова» (source `lesson`), a mistake to
         «Мои ошибки» (marked by the tutor). The same word twice in one lesson returns the first note.
         At most 300 notes per lesson (`422 limit_reached`).
@@ -5519,7 +5519,7 @@ components:
         sizeBytes: { type: [integer, 'null'] }
         deleteAfter: { type: string, format: date-time }
     LessonNoteInput:
-      description: One of five shapes, told apart by `kind`. Unknown fields → 400.
+      description: One of six shapes, told apart by `kind`. Unknown fields → 400.
       oneOf:
         - type: object
           required: [kind, en, tr]
@@ -5552,6 +5552,42 @@ components:
             game: { type: string, enum: [translate, reverse, timed, spell, sentence, pairs] }
             prompt: { type: string, minLength: 1, maxLength: 300 }
             correct: { type: boolean }
+        - type: object
+          required: [kind, board, items]
+          description: |
+            The whiteboard. `board` numbers the boards of this lesson; saving the same number again replaces it
+            (autosave). Coordinates are on a 1600 × 900 board. At most 400 items, 200 000 characters in all.
+          properties:
+            kind: { const: board }
+            board: { type: integer, minimum: 0, maximum: 19 }
+            items:
+              type: array
+              maxItems: 400
+              items: { $ref: '#/components/schemas/BoardItem' }
+    BoardItem:
+      oneOf:
+        - type: object
+          additionalProperties: false
+          required: [id, t, c, w, p]
+          description: A pen or highlighter line
+          properties:
+            id: { type: string, pattern: '^[A-Za-z0-9_-]{1,24}$' }
+            t: { type: string, enum: [pen, hl] }
+            c: { type: string, pattern: '^#[0-9a-f]{6}$' }
+            w: { type: integer, minimum: 1, maximum: 60 }
+            p: { type: array, minItems: 2, maxItems: 4000, items: { type: integer, minimum: -50, maximum: 1650 }, description: 'x,y,x,y…' }
+        - type: object
+          additionalProperties: false
+          required: [id, t, c, x, y, s, v]
+          description: Typed text, top-left at x,y
+          properties:
+            id: { type: string, pattern: '^[A-Za-z0-9_-]{1,24}$' }
+            t: { const: text }
+            c: { type: string, pattern: '^#[0-9a-f]{6}$' }
+            x: { type: integer, minimum: 0, maximum: 1600 }
+            y: { type: integer, minimum: 0, maximum: 900 }
+            s: { type: integer, minimum: 12, maximum: 160 }
+            v: { type: string, minLength: 1, maxLength: 300 }
     LessonNote:
       description: A marked moment of a lesson (one of the `LessonNoteInput` shapes) plus its id and time.
       allOf:
