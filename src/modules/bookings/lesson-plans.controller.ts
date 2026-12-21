@@ -2,7 +2,8 @@ import { Body, Controller, Delete, Get, HttpCode, Inject, Param, Post, Put, Req,
 import type { AppRequest } from '../../common/http.js';
 import { parseBody } from '../../common/validation.js';
 import { SessionGuard } from '../auth/session.guard.js';
-import { generatePlanSchema, LessonPlanGeneratorService } from './lesson-plan-generator.service.js';
+import { assistSchema } from './lesson-plan-assist.js';
+import { generatePlanSchema, LessonPlanGeneratorService, lessonIdeasSchema } from './lesson-plan-generator.service.js';
 import { lessonPlanInputSchema, LessonPlansService } from './lesson-plans.service.js';
 
 @Controller('v1/lesson-plans')
@@ -18,6 +19,20 @@ export class LessonPlansController {
   @HttpCode(201)
   generate(@Body() body: unknown, @Req() req: AppRequest) {
     return this.generator.generate(req.auth!.userId, parseBody(generatePlanSchema, body));
+  }
+
+  /** One «ИИ» button in the editor: fills one part of the plan the tutor is writing (nothing is saved). */
+  @Post('assist')
+  @HttpCode(200)
+  assist(@Body() body: unknown, @Req() req: AppRequest) {
+    return this.generator.assist(req.auth!.userId, parseBody(assistSchema, body));
+  }
+
+  /** Step 1: three ways of presenting the lesson, from a topic or photos of the tutor's material. */
+  @Post('ideas')
+  @HttpCode(200)
+  ideas(@Body() body: unknown, @Req() req: AppRequest) {
+    return this.generator.ideas(req.auth!.userId, parseBody(lessonIdeasSchema, body));
   }
 
   @Get()

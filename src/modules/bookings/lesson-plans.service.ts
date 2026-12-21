@@ -88,6 +88,7 @@ export interface LessonPlanSummary {
   title: string;
   level: string | null;
   counts: { slides: number; words: number };
+  aiMade: boolean;
   createdAt: string;
   updatedAt: string;
 }
@@ -108,6 +109,7 @@ export function planSummary(row: PlanRow): LessonPlanSummary {
     title: row.title,
     level: row.level,
     counts: { slides: c.slides.length, words: c.vocab.length },
+    aiMade: row.aiMade,
     createdAt: row.createdAt.toISOString(),
     updatedAt: row.updatedAt.toISOString(),
   };
@@ -158,7 +160,7 @@ export class LessonPlansService {
     return rows.map(planSummary);
   }
 
-  async create(tutorId: string, input: LessonPlanInput): Promise<LessonPlanView> {
+  async create(tutorId: string, input: LessonPlanInput, opts: { aiMade?: boolean } = {}): Promise<LessonPlanView> {
     await this.writeLimit(tutorId);
     await this.mustBeTutor(tutorId);
     const [{ n } = { n: 0 }] = await this.db.select({ n: count() }).from(lessonPlans).where(eq(lessonPlans.tutorId, tutorId));
@@ -168,7 +170,7 @@ export class LessonPlansService {
     const now = this.clock.now();
     const [row] = await this.db
       .insert(lessonPlans)
-      .values({ tutorId, title: input.title, level: input.level, content: input.content, createdAt: now, updatedAt: now })
+      .values({ tutorId, title: input.title, level: input.level, content: input.content, aiMade: opts.aiMade ?? false, createdAt: now, updatedAt: now })
       .returning();
     return planView(row!, 'tutor');
   }

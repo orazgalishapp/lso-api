@@ -197,6 +197,13 @@
       "when": 1797885595161,
       "tag": "0027_lesson_notes_board",
       "breakpoints": true
+    },
+    {
+      "idx": 28,
+      "version": "7",
+      "when": 1797887509598,
+      "tag": "0028_lesson_plans_ai_made",
+      "breakpoints": true
     }
   ]
 }

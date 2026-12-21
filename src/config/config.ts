@@ -192,6 +192,8 @@ export const RULES = {
     /** Daily AI lesson plans per tutor when the tariff table has no row (`teacher` tariff, feature ai_lesson_plans_per_day). */
     lessonPlansPerDay: 10,
     lessonPlansPerHour: 20,
+    /** «Сделать урок с ИИ» from photos: at most this many per request, each at most this many base64 characters (~1.1 MB). */
+    lessonPhotos: { max: 3, maxBase64Chars: 1_500_000 },
     /** Speaking club: AI turns per person per hour (the daily cap is the tariff's club_turns_per_day). */
     clubTurnsPerHour: 120,
     maxOutputTokens: 16_000,

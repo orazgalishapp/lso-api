@@ -1,0 +1,1 @@
+ALTER TABLE "lesson_plans" ADD COLUMN "ai_made" boolean DEFAULT false NOT NULL;

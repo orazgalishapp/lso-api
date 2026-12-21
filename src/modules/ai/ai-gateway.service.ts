@@ -14,7 +14,7 @@ import { LegalService } from '../legal/legal.service.js';
 
 /** Decision 1B (2026-12-12): data goes to the AI abroad only after this consent (scrubbed, pseudonym). */
 export const AI_CONSENT = 'ai_external_processing';
-import { type AiProvider, AiProviderError, type AiSystemBlock, aiProviderFor } from './ai-provider.js';
+import { type AiImage, type AiProvider, AiProviderError, type AiSystemBlock, aiProviderFor } from './ai-provider.js';
 import { scrubPii } from './pii.js';
 
 export type AiFeature = 'lesson_plan' | 'chat' | 'game' | 'story' | 'club';
@@ -44,6 +44,10 @@ export interface AiCall<T> {
    * and not counted against the daily limit, so one game is one game for the student.
    */
   extra?: boolean;
+  /** The fake provider's answer for this call, when one feature has several kinds of extra calls. */
+  task?: string;
+  /** Pictures for the model (only with the person's consent, like any text). */
+  images?: AiImage[];
 }
 
 /** What a feature may do for this person right now: the local fake AI, real AI, or real AI waiting for consent. */
@@ -104,13 +108,14 @@ export class AiGatewayService {
 
     const started = Date.now();
     const req = {
-      task: call.extra ? `${call.feature}_extra` : call.feature,
+      task: call.task ?? (call.extra ? `${call.feature}_extra` : call.feature),
       system: call.system,
       prompt: scrubPii(call.prompt),
       schema: call.schema,
       pseudonym: this.pseudonym(call.userId),
       hints: call.hints,
       effort: call.effort,
+      images: call.images,
     };
     const record = async (ok: boolean, model: string, inTok: number, outTok: number, error: string | null) => {
       const p = RULES.ai.priceByModel[model] ?? RULES.ai.priceUsdPerMTok;

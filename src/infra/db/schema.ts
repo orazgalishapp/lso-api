@@ -549,6 +549,8 @@ export const lessonPlans = pgTable(
     content: jsonb('content').notNull(),
     /** Made from this platform library lesson («Сделать мой план»). After the lesson the tutor marks it in the student's course path. */
     courseLessonId: text('course_lesson_id').references((): AnyPgColumn => courseLessons.id, { onDelete: 'set null' }),
+    /** Drafted by «Сделать урок с ИИ» (the tutor may have edited it since): shown as «Сделано ИИ». */
+    aiMade: boolean('ai_made').notNull().default(false),
     ...timestamps,
   },
   (t) => [

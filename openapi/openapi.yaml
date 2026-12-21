@@ -2084,11 +2084,118 @@ paths:
         '422': { $ref: '#/components/responses/Unprocessable' }
         '429': { $ref: '#/components/responses/TooManyRequests' }
 
+  /v1/lesson-plans/assist:
+    post:
+      tags: [lessons]
+      operationId: lessonPlanAssist
+      summary: One «ИИ» button in the plan editor — the AI fills one part of the plan the tutor is writing
+      description: |
+        The tutor writes the plan by hand and asks the AI for one part: the goal, one stage (`stage` 0–4), slides,
+        words (with Kazakh and Russian glosses), grammar, an exercise, or the checklist and homework (`wrapup`).
+        Send what is written so far (`plan`); the answer has the fields of that part only. Nothing is saved: the editor
+        puts it into the form. Same subscription, consent and hourly rules as `generate`; not counted against the
+        daily plan limit.
+      security:
+        - sessionCookie: []
+      parameters:
+        - $ref: '#/components/parameters/XLsoClient'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [part, plan]
+              properties:
+                part: { type: string, enum: [goal, stage, slides, words, grammar, exercises, wrapup] }
+                stage: { type: integer, minimum: 0, maximum: 4, description: 'Required for `part: stage`' }
+                ask: { type: string, maxLength: 200, description: 'An optional wish for this part' }
+                explainLang: { type: string, enum: [kk, ru], default: ru }
+                plan:
+                  type: object
+                  additionalProperties: false
+                  required: [title]
+                  properties:
+                    title: { type: string, minLength: 3, maxLength: 120 }
+                    level: { type: [string, 'null'], enum: [A1, A2, B1, B2, C1, null] }
+                    goal: { type: string, maxLength: 300 }
+                    durationMin: { type: [integer, 'null'], minimum: 15, maximum: 120 }
+                    stages: { type: array, maxItems: 5, items: { type: array, maxItems: 10, items: { type: string, maxLength: 300 } }, description: 'What the tutor says in each stage so far' }
+                    words: { type: array, maxItems: 60, items: { type: string, maxLength: 60 }, description: 'Words already in the plan (English)' }
+                    grammar: { type: string, maxLength: 120 }
+      responses:
+        '200':
+          description: The part, with the fields of that part
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/LessonPlanAssist' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '422': { $ref: '#/components/responses/Unprocessable' }
+  /v1/lesson-plans/ideas:
+    post:
+      tags: [lessons]
+      operationId: lessonPlanIdeas
+      summary: Step 1 of «Сделать урок с ИИ» — three ways of presenting a lesson, from a topic or photos
+      description: |
+        Give a topic (and what it should teach), or 1–3 photos of the tutor's own material (a textbook page, a
+        worksheet, notes; JPEG/PNG/WebP as base64 without the `data:` prefix, the site shrinks them first), or both.
+        The AI answers with a topic, what it read from the photos (`material`, empty without photos) and exactly 3
+        different ways of presenting the lesson. Then `generate` with the chosen `idea` and `material`.
+        Same subscription, consent and hourly rules as `generate`, but not counted against the daily plan limit (the
+        plan made next is). This route takes bodies up to 5 MB. Takes 5–30 seconds with a real model.
+      security:
+        - sessionCookie: []
+      parameters:
+        - $ref: '#/components/parameters/XLsoClient'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [level]
+              properties:
+                topic: { type: string, maxLength: 200, description: 'At least 3 characters, unless photos are given' }
+                teaches: { type: string, maxLength: 300 }
+                level: { type: string, enum: [A1, A2, B1, B2, C1] }
+                durationMin: { type: integer, enum: [30, 45, 50, 60], default: 50 }
+                explainLang: { type: string, enum: [kk, ru], default: ru }
+                photos:
+                  type: array
+                  maxItems: 3
+                  items:
+                    type: object
+                    additionalProperties: false
+                    required: [mediaType, data]
+                    properties:
+                      mediaType: { type: string, enum: [image/jpeg, image/png, image/webp] }
+                      data: { type: string, minLength: 100, maxLength: 1500000 }
+      responses:
+        '200':
+          description: The ideas
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required: [topic, material, ideas]
+                properties:
+                  topic: { type: string }
+                  material: { type: string }
+                  ideas: { type: array, minItems: 3, maxItems: 3, items: { $ref: '#/components/schemas/LessonIdea' } }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '422': { $ref: '#/components/responses/Unprocessable' }
   /v1/lesson-plans/generate:
     post:
       tags: [lessons]
       operationId: generateLessonPlan
-      summary: AI drafts a lesson plan from a topic; it is saved as the tutor's own plan to edit
+      summary: AI drafts a lesson plan from a topic (and the chosen idea); it is saved as the tutor's own plan to edit
       description: |
         Part of the teacher subscription (`403 subscription_required` when it has ended). Daily limit from the `teacher`
         tariff (`422 limit_reached`, `params.max`), at most 20 an hour (`429`). The AI never gets the tutor's name or
@@ -2111,6 +2218,9 @@ paths:
                 topic: { type: string, minLength: 3, maxLength: 200 }
                 level: { type: string, enum: [A1, A2, B1, B2, C1] }
                 goal: { type: string, maxLength: 300 }
+                teaches: { type: string, maxLength: 300, description: 'What the lesson should teach, in the tutor''s words' }
+                material: { type: string, maxLength: 4000, description: 'What `ideas` read from the tutor''s photos (so the photos are sent once)' }
+                idea: { $ref: '#/components/schemas/LessonIdea' }
                 durationMin: { type: integer, enum: [30, 45, 50, 60], default: 50 }
                 explainLang: { type: string, enum: [kk, ru], default: ru }
       responses:
@@ -6029,9 +6139,42 @@ components:
                       displayName: { type: string }
               mine: { type: boolean }
               createdAt: { type: string, format: date-time }
+    LessonPlanAssist:
+      type: object
+      additionalProperties: false
+      required: [part]
+      description: 'Only the fields of the asked part: goal → goal; stage → say, student, keys; slides → slides; words → words; grammar → title, explain_kk, explain_ru, examples; exercises → exercises; wrapup → checklist, homework.'
+      properties:
+        part: { type: string, enum: [goal, stage, slides, words, grammar, exercises, wrapup] }
+        goal: { type: string }
+        say: { type: array, items: { type: string } }
+        student: { type: string }
+        keys: { type: array, items: { type: string } }
+        slides: { type: array, items: { type: object, additionalProperties: false, required: [title, lines], properties: { title: { type: string }, lines: { type: array, items: { type: string } } } } }
+        words: { type: array, items: { type: object, additionalProperties: false, required: [en, kk, ru, example], properties: { en: { type: string }, kk: { type: string }, ru: { type: string }, example: { type: string } } } }
+        title: { type: string }
+        explain_kk: { type: string }
+        explain_ru: { type: string }
+        examples: { type: array, items: { type: string } }
+        exercises: { type: array, items: { type: object, additionalProperties: false, required: [instruction, items], properties: { instruction: { type: string }, items: { type: array, items: { type: object, additionalProperties: false, required: [prompt, answer], properties: { prompt: { type: string }, answer: { type: string } } } } } } }
+        checklist: { type: array, items: { type: string } }
+        homework: { type: array, items: { type: string } }
+
+    LessonIdea:
+      type: object
+      additionalProperties: false
+      required: [title, approach, summary, activities]
+      description: One way of presenting a lesson (from `ideas`); send it back to `generate` to follow it.
+      properties:
+        title: { type: string, minLength: 1, maxLength: 120 }
+        approach: { type: string, minLength: 1, maxLength: 200 }
+        summary: { type: string, minLength: 1, maxLength: 500 }
+        activities: { type: array, minItems: 1, maxItems: 6, items: { type: string, minLength: 1, maxLength: 200 } }
+        words: { type: array, maxItems: 12, items: { type: string, minLength: 1, maxLength: 60 } }
+
     LessonPlanSummary:
       type: object
-      required: [id, title, level, counts, createdAt, updatedAt]
+      required: [id, title, level, counts, aiMade, createdAt, updatedAt]
       properties:
         id: { type: string, format: uuid }
         title: { type: string }
@@ -6042,6 +6185,7 @@ components:
           properties:
             slides: { type: integer }
             words: { type: integer }
+        aiMade: { type: boolean, description: 'Drafted by «Сделать урок с ИИ» (shown as «Сделано ИИ»)' }
         createdAt: { type: string, format: date-time }
         updatedAt: { type: string, format: date-time }
 

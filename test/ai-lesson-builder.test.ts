@@ -77,6 +77,120 @@ describe('AI lesson builder (fake provider)', () => {
     expect(req.pseudonym).toMatch(/^u_[0-9a-f]{24}$/);
   });
 
+  it('ideas: three ways from a topic, then the plan follows the chosen one and is marked «Сделано ИИ»', async () => {
+    const tu = await tutor();
+    const spy = spyProvider();
+    let r;
+    try {
+      r = await tu.post('/v1/lesson-plans/ideas', { topic: 'Weekend', teaches: 'Past Simple, irregular verbs', level: 'A2', explainLang: 'ru' });
+    } finally {
+      spy.restore();
+    }
+    expect(r.status, JSON.stringify(r.body)).toBe(200);
+    expectContract(r, 'post', '/v1/lesson-plans/ideas');
+    expect(r.body.ideas).toHaveLength(3);
+    expect(r.body.material).toBe('');
+    expect(spy.seen[0]!.prompt).toContain('Past Simple, irregular verbs');
+
+    const idea = r.body.ideas[1];
+    const spy2 = spyProvider();
+    let plan;
+    try {
+      plan = await tu.post('/v1/lesson-plans/generate', { topic: r.body.topic, teaches: 'Past Simple, irregular verbs', level: 'A2', idea });
+    } finally {
+      spy2.restore();
+    }
+    expect(plan.status, JSON.stringify(plan.body)).toBe(201);
+    expect(plan.body.aiMade).toBe(true);
+    expect(spy2.seen[0]!.prompt).toContain(idea.title);
+    const list = (await tu.get('/v1/lesson-plans')).body.items;
+    expect(list.find((p: { id: string }) => p.id === plan.body.id).aiMade).toBe(true);
+    // A plan written by hand is not.
+    const own = await tu.post('/v1/lesson-plans', { title: 'Mine', content: plan.body.content });
+    expect(own.body.aiMade).toBe(false);
+    // Ideas do not count against the daily limit; the plan does.
+    const usage = await t.db.select().from(aiUsage).where(eq(aiUsage.userId, tu.userId));
+    expect(usage.map((u) => u.feature).sort()).toEqual(['lesson_plan', 'lesson_plan_extra']);
+  });
+
+  it('ideas from photos: the pictures go to the model before the text; what it read comes back as material', async () => {
+    const tu = await tutor();
+    const photo = { mediaType: 'image/jpeg', data: 'A'.repeat(400) };
+    const spy = spyProvider();
+    let r;
+    try {
+      r = await tu.post('/v1/lesson-plans/ideas', { level: 'B1', photos: [photo, photo] });
+    } finally {
+      spy.restore();
+    }
+    expect(r.status, JSON.stringify(r.body)).toBe(200);
+    expect(r.body.material).toContain('2 photo');
+    expect(spy.seen[0]!.images).toHaveLength(2);
+    expect(spy.seen[0]!.prompt).toContain('take it from the photos');
+    const [u] = await t.db.select().from(aiUsage).where(eq(aiUsage.userId, tu.userId));
+    expect(u!.inputTokens).toBeGreaterThan(3000);
+    // The plan made from it gets the material, not the photos again.
+    const spy2 = spyProvider();
+    try {
+      const plan = await tu.post('/v1/lesson-plans/generate', { topic: r.body.topic, level: 'B1', material: r.body.material, idea: r.body.ideas[0] });
+      expect(plan.status).toBe(201);
+    } finally {
+      spy2.restore();
+    }
+    expect(spy2.seen[0]!.prompt).toContain(r.body.material);
+    expect(spy2.seen[0]!.images).toBeUndefined();
+
+    // Neither topic nor photos, too many photos, not base64, a data: prefix → 400. Not a tutor → 403.
+    for (const bad of [{ level: 'A2' }, { level: 'A2', photos: [photo, photo, photo, photo] }, { level: 'A2', photos: [{ ...photo, data: 'data:image/jpeg;base64,' + photo.data }] }, { level: 'A2', photos: [{ ...photo, mediaType: 'image/gif' }] }]) {
+      expect((await tu.post('/v1/lesson-plans/ideas', bad)).status).toBe(400);
+    }
+    expect((await (await person()).post('/v1/lesson-plans/ideas', { topic: 'Food', level: 'A1' })).status).toBe(403);
+  });
+
+  it('a big photo body (up to 5 MB) is accepted on this route', async () => {
+    const tu = await tutor();
+    const big = { mediaType: 'image/jpeg', data: 'A'.repeat(1_400_000) };
+    const r = await tu.post('/v1/lesson-plans/ideas', { level: 'A2', topic: 'Food', photos: [big, big] });
+    expect(r.status, JSON.stringify(r.body).slice(0, 200)).toBe(200);
+  });
+
+  it('editor helpers: each part comes back in its own shape, from what the tutor wrote; nothing is saved', async () => {
+    const tu = await tutor();
+    const plan = { title: 'Food and cafes', level: 'A2', goal: '', stages: [['What do you like to eat?'], [], [], [], []], words: ['menu'] };
+    const spy = spyProvider();
+    const got: Record<string, Record<string, unknown>> = {};
+    try {
+      for (const part of ['goal', 'stage', 'slides', 'words', 'grammar', 'exercises', 'wrapup']) {
+        const r = await tu.post('/v1/lesson-plans/assist', { part, stage: part === 'stage' ? 2 : undefined, plan, explainLang: 'kk', ask: part === 'words' ? 'drinks too' : undefined });
+        expect(r.status, `${part}: ${JSON.stringify(r.body)}`).toBe(200);
+        expectContract(r, 'post', '/v1/lesson-plans/assist');
+        got[part] = r.body;
+      }
+    } finally {
+      spy.restore();
+    }
+    expect(got.goal!.goal).toContain('Food and cafes');
+    expect(got.stage).toMatchObject({ part: 'stage', student: expect.any(String) });
+    expect((got.words!.words as { kk: string }[])[0]!.kk).toBeTruthy();
+    expect(got.wrapup!.homework).toHaveLength(1);
+    // The AI got what the tutor wrote, which stage, and the wish; never the name.
+    const stageReq = spy.seen[1]!;
+    expect(stageReq.prompt).toContain('3 Practice');
+    expect(stageReq.prompt).toContain('What do you like to eat?');
+    expect(spy.seen[3]!.prompt).toContain('Words already in the plan: menu');
+    expect(spy.seen[3]!.prompt).toContain('drinks too');
+    expect(JSON.stringify(spy.seen)).not.toContain('Данияр');
+    // Not saved, and logged as extra calls (not the daily plan limit).
+    expect((await tu.get('/v1/lesson-plans')).body.items).toHaveLength(0);
+    const usage = await t.db.select().from(aiUsage).where(eq(aiUsage.userId, tu.userId));
+    expect(usage.map((u) => u.feature)).toEqual(Array(7).fill('lesson_plan_extra'));
+
+    // A title is needed; a stage needs its number; unknown parts are refused; tutors with a subscription only.
+    for (const bad of [{ part: 'goal', plan: { title: 'ab' } }, { part: 'stage', plan }, { part: 'poem', plan }]) expect((await tu.post('/v1/lesson-plans/assist', bad)).status).toBe(400);
+    const unpaid = await tutor(null);
+    expect((await unpaid.post('/v1/lesson-plans/assist', { part: 'goal', plan })).body.error.code).toBe('subscription_required');
+  });
+
   it('subscription and tutor role required; daily limit from the teacher tariff', async () => {
     const lapsed = await tutor(new Date('2026-01-01T00:00:00Z'));
     const r1 = await lapsed.post('/v1/lesson-plans/generate', ask);

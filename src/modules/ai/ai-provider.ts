@@ -24,6 +24,13 @@ export interface AiJsonRequest {
   hints?: Record<string, unknown>;
   /** Thinking effort; default medium. */
   effort?: 'low' | 'medium';
+  /** Pictures sent before the prompt (a textbook page, a worksheet). Base64 without the data: prefix. */
+  images?: AiImage[];
+}
+
+export interface AiImage {
+  mediaType: 'image/jpeg' | 'image/png' | 'image/webp';
+  data: string;
 }
 
 export interface AiJsonResult {
@@ -64,7 +71,9 @@ export class FakeAiProvider implements AiProvider {
     const fn = this.tasks.get(req.task);
     if (!fn) throw new AiProviderError('unavailable', `fake provider has no task ${req.task}`);
     const json = fn(req);
-    return { json, model: 'fake', inputTokens: Math.ceil((systemText(req.system).length + req.prompt.length) / 4), outputTokens: Math.ceil(JSON.stringify(json).length / 4) };
+    // A picture costs roughly (width/28)·(height/28) tokens; ~1500 for a page photo.
+    const imageTokens = (req.images?.length ?? 0) * 1500;
+    return { json, model: 'fake', inputTokens: Math.ceil((systemText(req.system).length + req.prompt.length) / 4) + imageTokens, outputTokens: Math.ceil(JSON.stringify(json).length / 4) };
   }
 }
 
@@ -98,7 +107,17 @@ export class AnthropicAiProvider implements AiProvider {
           typeof req.system === 'string'
             ? req.system
             : req.system.map((b) => ({ type: 'text' as const, text: b.text, ...(b.cache ? { cache_control: { type: 'ephemeral' as const } } : {}) })),
-        messages: [{ role: 'user', content: req.prompt }],
+        messages: [
+          {
+            role: 'user',
+            content: req.images?.length
+              ? [
+                  ...req.images.map((im) => ({ type: 'image' as const, source: { type: 'base64' as const, media_type: im.mediaType, data: im.data } })),
+                  { type: 'text' as const, text: req.prompt },
+                ]
+              : req.prompt,
+          },
+        ],
       });
       res = await stream.finalMessage();
     } catch (err) {
