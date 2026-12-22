@@ -10,11 +10,14 @@
  */
 import { existsSync, readdirSync, readFileSync, statSync, unlinkSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { isEnglishOnly } from '../src/modules/course/levels.js';
 
 const root = process.argv[2];
 if (!root) throw new Error('usage: import-course.ts <vault>/06 ИИ-учитель [lso-web]');
 
 type Text = { ru: string; kk: string };
+/** Intermediate and higher are taught in English only (decision 2026-12-22): both site languages get the same text. */
+const english = (s: string): Text => ({ ru: s, kk: s });
 /** Levels in the order a student goes through them. `lesson_number` runs on across levels (Elementary 1–66, then 67…). */
 const COURSES: Array<{ id: string; dir: string; prefix: string; title: Text; modules: Record<string, Text> }> = [
   {
@@ -66,21 +69,21 @@ const COURSES: Array<{ id: string; dir: string; prefix: string; title: Text; mod
     prefix: 'IN',
     title: { ru: 'Intermediate (B1 → B1+)', kk: 'Intermediate (B1 → B1+)' },
     modules: {
-      'IN-00': { ru: 'Новая глава', kk: 'Жаңа тарау' },
-      'IN-01': { ru: 'Три поколения', kk: 'Үш буын' },
-      'IN-02': { ru: 'Свободное время', kk: 'Бос уақыт' },
-      'IN-R1': { ru: 'Повторение 1: блоки 0–2', kk: '1-қайталау: 0–2 блоктар' },
-      'IN-03': { ru: 'Тело и здоровье', kk: 'Дене және денсаулық' },
-      'IN-04': { ru: 'Свой дом', kk: 'Өз үйің' },
-      'IN-R2': { ru: 'Повторение 2: блоки 3–4', kk: '2-қайталау: 3–4 блоктар' },
-      'IN-05': { ru: 'Технологии', kk: 'Технологиялар' },
-      'IN-06': { ru: 'Люди, которые вдохновляют', kk: 'Шабыттандыратын адамдар' },
-      'IN-R3': { ru: 'Повторение 3: блоки 5–6', kk: '3-қайталау: 5–6 блоктар' },
-      'IN-07': { ru: 'Искусство вокруг нас', kk: 'Айналадағы өнер' },
-      'IN-08': { ru: 'Сообщения', kk: 'Хабарламалар' },
-      'IN-09': { ru: 'Путешествие Элли и Тома', kk: 'Элли мен Томның саяхаты' },
-      'IN-R4': { ru: 'Повторение 4: блоки 7–9', kk: '4-қайталау: 7–9 блоктар' },
-      'IN-R5': { ru: 'Повторение 5: итог уровня', kk: '5-қайталау: деңгей қорытындысы' },
+      'IN-00': english('A New Chapter'),
+      'IN-01': english('Three Generations'),
+      'IN-02': english('Free Time'),
+      'IN-R1': english('Review 1: topics 0–2'),
+      'IN-03': english('Body and Health'),
+      'IN-04': english('A Home of Your Own'),
+      'IN-R2': english('Review 2: topics 3–4'),
+      'IN-05': english('Technology'),
+      'IN-06': english('People Who Inspire Us'),
+      'IN-R3': english('Review 3: topics 5–6'),
+      'IN-07': english('Art Around Us'),
+      'IN-08': english('Messages'),
+      'IN-09': english("Ellie and Tom's Trip"),
+      'IN-R4': english('Review 4: topics 7–9'),
+      'IN-R5': english('Review 5: the whole level'),
     },
   },
   {
@@ -89,21 +92,21 @@ const COURSES: Array<{ id: string; dir: string; prefix: string; title: Text; mod
     prefix: 'UP',
     title: { ru: 'Upper-Intermediate (B1+ → B2)', kk: 'Upper-Intermediate (B1+ → B2)' },
     modules: {
-      'UP-00': { ru: 'Снова вместе', kk: 'Қайта бірге' },
-      'UP-01': { ru: 'Слава и блоги', kk: 'Атақ және блогтар' },
-      'UP-02': { ru: 'Нервы и стресс', kk: 'Жүйке және стресс' },
-      'UP-R1': { ru: 'Повторение 1: блоки 0–2', kk: '1-қайталау: 0–2 блоктар' },
-      'UP-03': { ru: 'Обычаи и этикет', kk: 'Салт-дәстүр және әдеп' },
-      'UP-04': { ru: 'Туризм Ерика', kk: 'Еріктің туризмі' },
-      'UP-R2': { ru: 'Повторение 2: блоки 3–4', kk: '2-қайталау: 3–4 блоктар' },
-      'UP-05': { ru: 'Отношения', kk: 'Қарым-қатынас' },
-      'UP-06': { ru: 'Здоровье и спорт', kk: 'Денсаулық және спорт' },
-      'UP-R3': { ru: 'Повторение 3: блоки 5–6', kk: '3-қайталау: 5–6 блоктар' },
-      'UP-07': { ru: 'Правда и выдумки', kk: 'Шындық пен өтірік' },
-      'UP-08': { ru: 'Изменить мир — рядом с домом', kk: 'Әлемді өзгерту — үйдің жанында' },
-      'UP-09': { ru: 'Деньги и реклама', kk: 'Ақша және жарнама' },
-      'UP-R4': { ru: 'Повторение 4: блоки 7–9', kk: '4-қайталау: 7–9 блоктар' },
-      'UP-R5': { ru: 'Повторение 5: итог уровня', kk: '5-қайталау: деңгей қорытындысы' },
+      'UP-00': english('Together Again'),
+      'UP-01': english('Fame and Blogs'),
+      'UP-02': english('Nerves and Stress'),
+      'UP-R1': english('Review 1: topics 0–2'),
+      'UP-03': english('Customs and Manners'),
+      'UP-04': english("Erik's Tours"),
+      'UP-R2': english('Review 2: topics 3–4'),
+      'UP-05': english('Relationships'),
+      'UP-06': english('Health and Sport'),
+      'UP-R3': english('Review 3: topics 5–6'),
+      'UP-07': english('Truth and Fiction'),
+      'UP-08': english('Changing the World Close to Home'),
+      'UP-09': english('Money and Advertising'),
+      'UP-R4': english('Review 4: topics 7–9'),
+      'UP-R5': english('Review 5: the whole level'),
     },
   },
   {
@@ -112,21 +115,21 @@ const COURSES: Array<{ id: string; dir: string; prefix: string; title: Text; mod
     prefix: 'AD',
     title: { ru: 'Advanced (B2 → C1)', kk: 'Advanced (B2 → C1)' },
     modules: {
-      'AD-01': { ru: 'Память и истоки', kk: 'Жад және тамырлар' },
-      'AD-02': { ru: 'Истории на экране и в книгах', kk: 'Экран мен кітаптағы әңгімелер' },
-      'AD-R1': { ru: 'Повторение 1: блоки 1–2', kk: '1-қайталау: 1–2 блоктар' },
-      'AD-03': { ru: 'Люди рядом', kk: 'Жанымыздағы адамдар' },
-      'AD-04': { ru: 'Перемены', kk: 'Өзгерістер' },
-      'AD-R2': { ru: 'Повторение 2: блоки 3–4', kk: '2-қайталау: 3–4 блоктар' },
-      'AD-05': { ru: 'Спор без ссоры', kk: 'Ұрыссыз дау' },
-      'AD-06': { ru: 'Будущее и мечты', kk: 'Болашақ пен арман' },
-      'AD-R3': { ru: 'Повторение 3: блоки 5–6', kk: '3-қайталау: 5–6 блоктар' },
-      'AD-07': { ru: 'Путешествия с умом', kk: 'Ақылмен саяхат' },
-      'AD-08': { ru: 'Мода, еда, поколения', kk: 'Сән, тағам, ұрпақтар' },
-      'AD-R4': { ru: 'Повторение 4: блоки 7–8', kk: '4-қайталау: 7–8 блоктар' },
-      'AD-09': { ru: 'Слухи и доверие', kk: 'Өсек және сенім' },
-      'AD-10': { ru: 'Наука и вечные вопросы', kk: 'Ғылым және мәңгілік сұрақтар' },
-      'AD-R5': { ru: 'Повторение 5: итог уровня', kk: '5-қайталау: деңгей қорытындысы' },
+      'AD-01': english('Memory and Roots'),
+      'AD-02': english('Stories on Screen and in Books'),
+      'AD-R1': english('Review 1: topics 1–2'),
+      'AD-03': english('People Close to Us'),
+      'AD-04': english('Change'),
+      'AD-R2': english('Review 2: topics 3–4'),
+      'AD-05': english('Disagreeing Without a Fight'),
+      'AD-06': english('The Future and Dreams'),
+      'AD-R3': english('Review 3: topics 5–6'),
+      'AD-07': english('Smart Travel'),
+      'AD-08': english('Fashion, Food, Generations'),
+      'AD-R4': english('Review 4: topics 7–8'),
+      'AD-09': english('Rumours and Trust'),
+      'AD-10': english('Science and Eternal Questions'),
+      'AD-R5': english('Review 5: the whole level'),
     },
   },
 ];
@@ -147,6 +150,14 @@ for (const c of COURSES) {
       delete d.lso_source;
       delete d.lso_story?.characters;
       if (d.metadata) delete d.metadata.changes;
+      if (isEnglishOnly(c.id)) {
+        if (!d.objective_en || !d.preview_next_en) throw new Error(`${d.lso_lesson}: objective_en and preview_next_en are required at this level`);
+        // What the student sees in either site language. The Russian originals stay in the vault.
+        d.objective_ru = d.objective_kk = d.objective_en;
+        d.preview_next_ru = d.preview_next_kk = d.preview_next_en;
+      }
+      delete d.objective_en;
+      delete d.preview_next_en;
       d.lso_course = c.id;
       d.lso_module_title = c.modules[d.lso_module];
       lessons.push(d);

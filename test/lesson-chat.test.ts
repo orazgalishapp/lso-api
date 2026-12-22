@@ -115,6 +115,26 @@ describe('lesson chat: Асель teaches a course lesson through the AI gateway
     }
   });
 
+  it('from Intermediate up Асель is told to speak only English; Elementary keeps the student\'s language', async () => {
+    const s = await student();
+    await allowAi(s);
+    const ai = realAi();
+    try {
+      for (const id of ['IN-00-02', 'UP-05-02', 'AD-04-02', 'EL-02-02']) expect((await s.post(`/v1/course/me/lessons/${id}/turn`, {})).body.source, id).toBe('ai');
+      const [inter, upper, adv, el] = ai.seen.map((r) => systemText(r.system));
+      for (const sys of [inter!, upper!, adv!]) {
+        expect(sys).toContain('Your name is Assel**');
+        expect(sys).toContain('native language is **English**');
+        expect(sys.trimEnd()).toMatch(/## ENGLISH ONLY AT THIS LEVEL[\s\S]*use the language the student is writing in\.$/);
+        expect(sys).not.toMatch(/\{\{\w+\}\}/);
+      }
+      expect(el).toContain('native language is **Kazakh**');
+      expect(el).not.toContain('ENGLISH ONLY AT THIS LEVEL');
+    } finally {
+      ai.restore();
+    }
+  });
+
   it('a completed lesson is marked done in the course path; the teacher topic reaches Асель', async () => {
     const s = await student();
     await allowAi(s);

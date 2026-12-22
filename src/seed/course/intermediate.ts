@@ -7,64 +7,64 @@ export const COURSE: CourseSource = {
   title: {"ru":"Intermediate (B1 → B1+)","kk":"Intermediate (B1 → B1+)"},
   modules: {
   "IN-00": {
-    "ru": "Новая глава",
-    "kk": "Жаңа тарау"
+    "ru": "A New Chapter",
+    "kk": "A New Chapter"
   },
   "IN-01": {
-    "ru": "Три поколения",
-    "kk": "Үш буын"
+    "ru": "Three Generations",
+    "kk": "Three Generations"
   },
   "IN-02": {
-    "ru": "Свободное время",
-    "kk": "Бос уақыт"
+    "ru": "Free Time",
+    "kk": "Free Time"
   },
   "IN-R1": {
-    "ru": "Повторение 1: блоки 0–2",
-    "kk": "1-қайталау: 0–2 блоктар"
+    "ru": "Review 1: topics 0–2",
+    "kk": "Review 1: topics 0–2"
   },
   "IN-03": {
-    "ru": "Тело и здоровье",
-    "kk": "Дене және денсаулық"
+    "ru": "Body and Health",
+    "kk": "Body and Health"
   },
   "IN-04": {
-    "ru": "Свой дом",
-    "kk": "Өз үйің"
+    "ru": "A Home of Your Own",
+    "kk": "A Home of Your Own"
   },
   "IN-R2": {
-    "ru": "Повторение 2: блоки 3–4",
-    "kk": "2-қайталау: 3–4 блоктар"
+    "ru": "Review 2: topics 3–4",
+    "kk": "Review 2: topics 3–4"
   },
   "IN-05": {
-    "ru": "Технологии",
-    "kk": "Технологиялар"
+    "ru": "Technology",
+    "kk": "Technology"
   },
   "IN-06": {
-    "ru": "Люди, которые вдохновляют",
-    "kk": "Шабыттандыратын адамдар"
+    "ru": "People Who Inspire Us",
+    "kk": "People Who Inspire Us"
   },
   "IN-R3": {
-    "ru": "Повторение 3: блоки 5–6",
-    "kk": "3-қайталау: 5–6 блоктар"
+    "ru": "Review 3: topics 5–6",
+    "kk": "Review 3: topics 5–6"
   },
   "IN-07": {
-    "ru": "Искусство вокруг нас",
-    "kk": "Айналадағы өнер"
+    "ru": "Art Around Us",
+    "kk": "Art Around Us"
   },
   "IN-08": {
-    "ru": "Сообщения",
-    "kk": "Хабарламалар"
+    "ru": "Messages",
+    "kk": "Messages"
   },
   "IN-09": {
-    "ru": "Путешествие Элли и Тома",
-    "kk": "Элли мен Томның саяхаты"
+    "ru": "Ellie and Tom's Trip",
+    "kk": "Ellie and Tom's Trip"
   },
   "IN-R4": {
-    "ru": "Повторение 4: блоки 7–9",
-    "kk": "4-қайталау: 7–9 блоктар"
+    "ru": "Review 4: topics 7–9",
+    "kk": "Review 4: topics 7–9"
   },
   "IN-R5": {
-    "ru": "Повторение 5: итог уровня",
-    "kk": "5-қайталау: деңгей қорытындысы"
+    "ru": "Review 5: the whole level",
+    "kk": "Review 5: the whole level"
   }
 },
   characters: [
@@ -122,8 +122,8 @@ export const COURSE: CourseSource = {
     "level": "B1",
     "lesson_number": 132,
     "title_en": "How Was Your Summer?",
-    "objective_ru": "Вы научитесь подробно рассказывать о каникулах: «We hired a kayak», «The highlight was…», «I didn't get up to much», «Did you do anything exciting?».",
-    "objective_kk": null,
+    "objective_ru": "You will learn to talk about your holidays in detail: “We hired a kayak”, “The highlight was…”, “I didn't get up to much”, “Did you do anything exciting?”.",
+    "objective_kk": "You will learn to talk about your holidays in detail: “We hired a kayak”, “The highlight was…”, “I didn't get up to much”, “Did you do anything exciting?”.",
     "checklist": [
       {
         "chunk_en": "Did you do anything [exciting] over the summer?",
@@ -275,18 +275,18 @@ export const COURSE: CourseSource = {
       "relevance_rule": "Use weak areas about past simple and past perfect.",
       "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
     },
-    "preview_next_ru": "В следующий раз — «I usually… but this month I'm…» и глаголы, которые не бывают в -ing.",
-    "preview_next_kk": null,
+    "preview_next_ru": "Next time: “What Are You Up To These Days?”",
+    "preview_next_kk": "Next time: “What Are You Up To These Days?”",
     "metadata": {
       "duration_min": 18,
       "audited_by_human": false,
       "authored_by": "UiLearn",
-      "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. First lesson of the level: find out what the student remembers. Ask open questions and wait for longer answers. Repairs: 'for the summer', 'took in rent', 'I didn't do nothing', 'as I expected' (accept; show 'as I'd expected' once)."
+      "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. First lesson of the level: find out what the student remembers. Ask open questions and wait for longer answers. Repairs: 'for the summer', 'took in rent', 'I didn't do nothing', 'as I expected' (accept; show 'as I'd expected' once)."
     },
     "lso_course": "intermediate",
     "lso_module_title": {
-      "ru": "Новая глава",
-      "kk": "Жаңа тарау"
+      "ru": "A New Chapter",
+      "kk": "A New Chapter"
     }
   },
   {
@@ -297,8 +297,8 @@ export const COURSE: CourseSource = {
     "level": "B1",
     "lesson_number": 133,
     "title_en": "What Are You Up To These Days?",
-    "objective_ru": "Вы научитесь различать постоянное и временное и правильно употреблять «глаголы состояния»: «I usually…, but this month I'm…», «I think…» ↔ «I'm thinking about…», «It tastes amazing».",
-    "objective_kk": null,
+    "objective_ru": "You will learn to tell permanent from temporary situations and to use state verbs correctly: “I usually…, but this month I'm…”, “I think…”, “I'm thinking about…”, “It tastes amazing”.",
+    "objective_kk": "You will learn to tell permanent from temporary situations and to use state verbs correctly: “I usually…, but this month I'm…”, “I think…”, “I'm thinking about…”, “It tastes amazing”.",
     "checklist": [
       {
         "chunk_en": "I usually [work from home], but this month I'm [working in the office]",
@@ -466,18 +466,18 @@ export const COURSE: CourseSource = {
       "relevance_rule": "Use weak areas about present tenses.",
       "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
     },
-    "preview_next_ru": "В следующий раз — характер и чувства: anxious, flexible, unfair, shocking ↔ shocked.",
-    "preview_next_kk": null,
+    "preview_next_ru": "Next time: “Anxious but Determined”.",
+    "preview_next_kk": "Next time: “Anxious but Determined”.",
     "metadata": {
       "duration_min": 18,
       "audited_by_human": false,
       "authored_by": "UiLearn",
-      "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Two contrasts: routine vs temporary, and state verbs (know, like, want, believe, belong, seem, taste) vs the same verbs with a dynamic meaning (think about, have a shower, taste the soup). Don't list rules; correct in context. Repairs: 'this month I work', 'I'm knowing', 'I'm thinking it's good', 'tastes amazingly'."
+      "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Two contrasts: routine vs temporary, and state verbs (know, like, want, believe, belong, seem, taste) vs the same verbs with a dynamic meaning (think about, have a shower, taste the soup). Don't list rules; correct in context. Repairs: 'this month I work', 'I'm knowing', 'I'm thinking it's good', 'tastes amazingly'."
     },
     "lso_course": "intermediate",
     "lso_module_title": {
-      "ru": "Новая глава",
-      "kk": "Жаңа тарау"
+      "ru": "A New Chapter",
+      "kk": "A New Chapter"
     }
   },
   {
@@ -488,8 +488,8 @@ export const COURSE: CourseSource = {
     "level": "B1",
     "lesson_number": 134,
     "title_en": "Anxious but Determined",
-    "objective_ru": "Вы научитесь точно описывать чувства и характер: «I felt anxious about…», «She's flexible and honest», «That's unfair», «The news was shocking — I was shocked».",
-    "objective_kk": null,
+    "objective_ru": "You will learn to describe feelings and personality precisely: “I felt anxious about…”, “She's flexible and honest”, “That's unfair”, “The news was shocking — I was shocked”.",
+    "objective_kk": "You will learn to describe feelings and personality precisely: “I felt anxious about…”, “She's flexible and honest”, “That's unfair”, “The news was shocking — I was shocked”.",
     "checklist": [
       {
         "chunk_en": "I felt [anxious] about [the interview]",
@@ -653,18 +653,18 @@ export const COURSE: CourseSource = {
       "relevance_rule": "Use weak areas about adjectives.",
       "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
     },
-    "preview_next_ru": "В следующий раз — артикли: a, the и когда их не нужно.",
-    "preview_next_kk": null,
+    "preview_next_ru": "Next time: “A Flat in Almaty”.",
+    "preview_next_kk": "Next time: “A Flat in Almaty”.",
     "metadata": {
       "duration_min": 18,
       "audited_by_human": false,
       "authored_by": "UiLearn",
-      "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Repairs: 'anxious for', 'I was shocking/boring' (meaning shocked/bored — check meaning first, R3a), wrong prefixes ('unpossible', 'disfair'). Keep descriptions of real people kind; if the student is upset about someone, rule 3a."
+      "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Repairs: 'anxious for', 'I was shocking/boring' (meaning shocked/bored — check meaning first, R3a), wrong prefixes ('unpossible', 'disfair'). Keep descriptions of real people kind; if the student is upset about someone, rule 3a."
     },
     "lso_course": "intermediate",
     "lso_module_title": {
-      "ru": "Новая глава",
-      "kk": "Жаңа тарау"
+      "ru": "A New Chapter",
+      "kk": "A New Chapter"
     }
   },
   {
@@ -675,8 +675,8 @@ export const COURSE: CourseSource = {
     "level": "B1",
     "lesson_number": 135,
     "title_en": "A Flat in Almaty",
-    "objective_ru": "Вы научитесь уверенно ставить артикли: «Timur has a flat. The flat is small», «Life in a big city is expensive», «I go to work by bus», «We went to the mountains».",
-    "objective_kk": null,
+    "objective_ru": "You will learn to use articles with confidence: “Timur has a flat. The flat is small”, “Life in a big city is expensive”, “I go to work by bus”, “We went to the mountains”.",
+    "objective_kk": "You will learn to use articles with confidence: “Timur has a flat. The flat is small”, “Life in a big city is expensive”, “I go to work by bus”, “We went to the mountains”.",
     "checklist": [
       {
         "chunk_en": "Timur's got [a flat] near [a park]. [The flat] is small, but [the park] is beautiful",
@@ -845,18 +845,18 @@ export const COURSE: CourseSource = {
       "relevance_rule": "Use weak areas about articles.",
       "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
     },
-    "preview_next_ru": "В следующий раз — will или going to: решение сейчас или план?",
-    "preview_next_kk": null,
+    "preview_next_ru": "Next time: “I'll Help You Move!”",
+    "preview_next_kk": "Next time: “I'll Help You Move!”",
     "metadata": {
       "duration_min": 18,
       "audited_by_human": false,
       "authored_by": "UiLearn",
-      "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Articles are the most common error for KZ/RU speakers and rarely block meaning: correct max 2 per turn, choose the ones from the checklist, and never interrupt a good story only for an article. Geographic names: only as in the checklist — don't lecture all rules. Repairs: 'the life', 'go to the work', 'by the bus', 'She is nurse', 'the Lake Kaindy'."
+      "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Articles are the most common error for KZ/RU speakers and rarely block meaning: correct max 2 per turn, choose the ones from the checklist, and never interrupt a good story only for an article. Geographic names: only as in the checklist — don't lecture all rules. Repairs: 'the life', 'go to the work', 'by the bus', 'She is nurse', 'the Lake Kaindy'."
     },
     "lso_course": "intermediate",
     "lso_module_title": {
-      "ru": "Новая глава",
-      "kk": "Жаңа тарау"
+      "ru": "A New Chapter",
+      "kk": "A New Chapter"
     }
   },
   {
@@ -867,8 +867,8 @@ export const COURSE: CourseSource = {
     "level": "B1",
     "lesson_number": 136,
     "title_en": "I'll Help You Move!",
-    "objective_ru": "Вы научитесь различать will и going to: план («I'm going to move next month»), решение и предложение прямо сейчас («I'll help you!»), мнение о будущем («I think it'll be fine»).",
-    "objective_kk": null,
+    "objective_ru": "You will learn when to use “will” and “going to”: a plan, a decision or offer made right now, an opinion about the future: “I'm going to move next month”, “I'll help you!”, “I think it'll be fine”.",
+    "objective_kk": "You will learn when to use “will” and “going to”: a plan, a decision or offer made right now, an opinion about the future: “I'm going to move next month”, “I'll help you!”, “I think it'll be fine”.",
     "checklist": [
       {
         "chunk_en": "I'm going to [move] [next month]",
@@ -1030,18 +1030,18 @@ export const COURSE: CourseSource = {
       "relevance_rule": "Use weak areas about future forms.",
       "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
     },
-    "preview_next_ru": "Последний урок блока — «My Year Ahead»: рассказать о себе и своих планах на год.",
-    "preview_next_kk": null,
+    "preview_next_ru": "Next time: “My Year Ahead”.",
+    "preview_next_kk": "Next time: “My Year Ahead”.",
     "metadata": {
       "duration_min": 18,
       "audited_by_human": false,
       "authored_by": "UiLearn",
-      "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Both forms are often possible; correct only when the meaning is clearly wrong (a decided plan with will, an instant offer with going to). Repairs: 'I will move' as a plan, 'I'm going to help!' as an offer, 'will to be'."
+      "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Both forms are often possible; correct only when the meaning is clearly wrong (a decided plan with will, an instant offer with going to). Repairs: 'I will move' as a plan, 'I'm going to help!' as an offer, 'will to be'."
     },
     "lso_course": "intermediate",
     "lso_module_title": {
-      "ru": "Новая глава",
-      "kk": "Жаңа тарау"
+      "ru": "A New Chapter",
+      "kk": "A New Chapter"
     }
   },
   {
@@ -1052,8 +1052,8 @@ export const COURSE: CourseSource = {
     "level": "B1",
     "lesson_number": 137,
     "title_en": "My Year Ahead",
-    "objective_ru": "Повторение блока: вы рассказываете о себе — каким было лето, что вы делаете сейчас, какой вы человек и какие у вас планы на год.",
-    "objective_kk": null,
+    "objective_ru": "Topic review: you talk about yourself — what your summer was like, what you are doing now, what kind of person you are and what your plans for the year are.",
+    "objective_kk": "Topic review: you talk about yourself — what your summer was like, what you are doing now, what kind of person you are and what your plans for the year are.",
     "checklist": [
       {
         "chunk_en": "The highlight of my summer was [the trip to the mountains]",
@@ -1204,18 +1204,18 @@ export const COURSE: CourseSource = {
       "relevance_rule": "Use the student's top weak areas from this block.",
       "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
     },
-    "preview_next_ru": "Блок «Новая глава» закончен! Дальше — «Три поколения»: used to и как жили раньше.",
-    "preview_next_kk": null,
+    "preview_next_ru": "This topic is finished! Next topic: “Three Generations”.",
+    "preview_next_kk": "This topic is finished! Next topic: “Three Generations”.",
     "metadata": {
       "duration_min": 18,
       "audited_by_human": false,
       "authored_by": "UiLearn",
-      "notes": "Review lesson: no new grammar. INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Collect 2–3 repeated errors for closing_memory."
+      "notes": "Review lesson: no new grammar. INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Collect 2–3 repeated errors for closing_memory."
     },
     "lso_course": "intermediate",
     "lso_module_title": {
-      "ru": "Новая глава",
-      "kk": "Жаңа тарау"
+      "ru": "A New Chapter",
+      "kk": "A New Chapter"
     }
   },
   {
@@ -1226,8 +1226,8 @@ export const COURSE: CourseSource = {
     "level": "B1",
     "lesson_number": 138,
     "title_en": "Ages and Stages",
-    "objective_ru": "Вы научитесь рассказывать о жизни человека по этапам: «She was born in 1952», «He was brought up by his grandparents», «They got married in their twenties», «She retired ten years ago».",
-    "objective_kk": null,
+    "objective_ru": "You will learn to talk about the stages of a person's life: “She was born in 1952”, “He was brought up by his grandparents”, “They got married in their twenties”, “She retired ten years ago”.",
+    "objective_kk": "You will learn to talk about the stages of a person's life: “She was born in 1952”, “He was brought up by his grandparents”, “They got married in their twenties”, “She retired ten years ago”.",
     "checklist": [
       {
         "chunk_en": "She was born in [1952] in [a village near Shymkent]",
@@ -1395,18 +1395,18 @@ export const COURSE: CourseSource = {
       "relevance_rule": "Use weak areas about past simple and life events.",
       "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
     },
-    "preview_next_ru": "В следующий раз — день рождения әже: что уже случилось, что происходило и что случилось потом.",
-    "preview_next_kk": null,
+    "preview_next_ru": "Next time: “When We Arrived, Everyone Was Dancing”.",
+    "preview_next_kk": "Next time: “When We Arrived, Everyone Was Dancing”.",
     "metadata": {
       "duration_min": 18,
       "audited_by_human": false,
       "authored_by": "UiLearn",
-      "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Family talk stays light: Assel never takes sides about the student's real relatives and gives no advice on serious family or legal problems. If the student mentions violence, danger or real distress at home, follow rule 3a (danger -> 112). Talking about relatives who have died is normal; respond warmly and don't push for details. Repairs: 'born in 1952 year', 'grew up by', 'married with', 'in her seventy'."
+      "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Family talk stays light: Assel never takes sides about the student's real relatives and gives no advice on serious family or legal problems. If the student mentions violence, danger or real distress at home, follow rule 3a (danger -> 112). Talking about relatives who have died is normal; respond warmly and don't push for details. Repairs: 'born in 1952 year', 'grew up by', 'married with', 'in her seventy'."
     },
     "lso_course": "intermediate",
     "lso_module_title": {
-      "ru": "Три поколения",
-      "kk": "Үш буын"
+      "ru": "Three Generations",
+      "kk": "Three Generations"
     }
   },
   {
@@ -1417,8 +1417,8 @@ export const COURSE: CourseSource = {
     "level": "B1",
     "lesson_number": 139,
     "title_en": "When We Arrived, Everyone Was Dancing",
-    "objective_ru": "Вы научитесь точно передавать порядок событий в прошлом: «When we arrived, they were dancing / they started dancing / they had already eaten», «I'd never seen her so happy».",
-    "objective_kk": null,
+    "objective_ru": "You will learn to show clearly what happened first and what happened next in the past: “When we arrived, they were dancing / they started dancing / they had already eaten”, “I'd never seen her so happy”.",
+    "objective_kk": "You will learn to show clearly what happened first and what happened next in the past: “When we arrived, they were dancing / they started dancing / they had already eaten”, “I'd never seen her so happy”.",
     "checklist": [
       {
         "chunk_en": "When we arrived, everyone was [dancing]",
@@ -1570,18 +1570,18 @@ export const COURSE: CourseSource = {
       "relevance_rule": "Use weak areas about past tenses.",
       "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
     },
-    "preview_next_ru": "В следующий раз — «My grandma used to…»: как жили раньше.",
-    "preview_next_kk": null,
+    "preview_next_ru": "Next time: “She Used to Walk to School”.",
+    "preview_next_kk": "Next time: “She Used to Walk to School”.",
     "metadata": {
       "duration_min": 18,
       "audited_by_human": false,
       "authored_by": "UiLearn",
-      "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Family talk stays light: Assel never takes sides about the student's real relatives and gives no advice on serious family or legal problems. If the student mentions violence, danger or real distress at home, follow rule 3a (danger -> 112). Talking about relatives who have died is normal; respond warmly and don't push for details. Main point: the three past forms change the meaning (was dancing / danced / had danced). Check the meaning before correcting (R3a): 'Were they already dancing, or did they start when you came?'. Repairs: 'we already ate' (earlier), 'everyone danced' (in progress), 'I never saw her so happy'."
+      "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Family talk stays light: Assel never takes sides about the student's real relatives and gives no advice on serious family or legal problems. If the student mentions violence, danger or real distress at home, follow rule 3a (danger -> 112). Talking about relatives who have died is normal; respond warmly and don't push for details. Main point: the three past forms change the meaning (was dancing / danced / had danced). Check the meaning before correcting (R3a): 'Were they already dancing, or did they start when you came?'. Repairs: 'we already ate' (earlier), 'everyone danced' (in progress), 'I never saw her so happy'."
     },
     "lso_course": "intermediate",
     "lso_module_title": {
-      "ru": "Три поколения",
-      "kk": "Үш буын"
+      "ru": "Three Generations",
+      "kk": "Three Generations"
     }
   },
   {
@@ -1592,8 +1592,8 @@ export const COURSE: CourseSource = {
     "level": "B1",
     "lesson_number": 140,
     "title_en": "She Used to Walk to School",
-    "objective_ru": "Вы научитесь рассказывать, как было раньше: «My grandma used to walk to school», «We didn't use to have a TV», «There used to be a cinema here», «Did you use to…?».",
-    "objective_kk": null,
+    "objective_ru": "You will learn to talk about how things used to be: “My grandma used to walk to school”, “We didn't use to have a TV”, “There used to be a cinema here”, “Did you use to…?”.",
+    "objective_kk": "You will learn to talk about how things used to be: “My grandma used to walk to school”, “We didn't use to have a TV”, “There used to be a cinema here”, “Did you use to…?”.",
     "checklist": [
       {
         "chunk_en": "My grandma used to [walk five kilometres to school]",
@@ -1744,18 +1744,18 @@ export const COURSE: CourseSource = {
       "relevance_rule": "Use weak areas about used to and present habits.",
       "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
     },
-    "preview_next_ru": "В следующий раз — «I'm used to…» и «I'm getting used to…»: привыкнуть к новому.",
-    "preview_next_kk": null,
+    "preview_next_ru": "Next time: “I'm Getting Used to It”.",
+    "preview_next_kk": "Next time: “I'm Getting Used to It”.",
     "metadata": {
       "duration_min": 18,
       "audited_by_human": false,
       "authored_by": "UiLearn",
-      "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Family talk stays light: Assel never takes sides about the student's real relatives and gives no advice on serious family or legal problems. If the student mentions violence, danger or real distress at home, follow rule 3a (danger -> 112). Talking about relatives who have died is normal; respond warmly and don't push for details. Talk about the past only as everyday life (school, home, food, technology) — no political judgements about historical periods (rule 3); if the student brings them up, one polite sentence and back to everyday life. Repairs: 'was used to walk', 'didn't used to', 'I use to' for the present."
+      "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Family talk stays light: Assel never takes sides about the student's real relatives and gives no advice on serious family or legal problems. If the student mentions violence, danger or real distress at home, follow rule 3a (danger -> 112). Talking about relatives who have died is normal; respond warmly and don't push for details. Talk about the past only as everyday life (school, home, food, technology) — no political judgements about historical periods (rule 3); if the student brings them up, one polite sentence and back to everyday life. Repairs: 'was used to walk', 'didn't used to', 'I use to' for the present."
     },
     "lso_course": "intermediate",
     "lso_module_title": {
-      "ru": "Три поколения",
-      "kk": "Үш буын"
+      "ru": "Three Generations",
+      "kk": "Three Generations"
     }
   },
   {
@@ -1766,8 +1766,8 @@ export const COURSE: CourseSource = {
     "level": "B1",
     "lesson_number": 141,
     "title_en": "I'm Getting Used to It",
-    "objective_ru": "Вы научитесь говорить о привычке и привыкании: «I'm used to getting up early», «I'm getting used to living alone», «I'll never get used to the traffic» — и не путать это с «used to + глагол».",
-    "objective_kk": null,
+    "objective_ru": "You will learn to talk about being used to something and getting used to it, and not to confuse this with “used to” + verb: “I'm used to getting up early”, “I'm getting used to living alone”, “I'll never get used to the traffic”.",
+    "objective_kk": "You will learn to talk about being used to something and getting used to it, and not to confuse this with “used to” + verb: “I'm used to getting up early”, “I'm getting used to living alone”, “I'll never get used to the traffic”.",
     "checklist": [
       {
         "chunk_en": "I'm used to [getting up early]",
@@ -1919,18 +1919,18 @@ export const COURSE: CourseSource = {
       "relevance_rule": "Use weak areas about -ing forms and used to.",
       "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
     },
-    "preview_next_ru": "В следующий раз — семейные разногласия: как спокойно поговорить.",
-    "preview_next_kk": null,
+    "preview_next_ru": "Next time: “Let's Talk About It Calmly”.",
+    "preview_next_kk": "Next time: “Let's Talk About It Calmly”.",
     "metadata": {
       "duration_min": 18,
       "audited_by_human": false,
       "authored_by": "UiLearn",
-      "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Main trap: three similar patterns. Write the contrast once if needed (used to do = past habit; be used to doing = normal for me; get used to doing = becoming normal). Repairs: 'I'm used to get up', 'I used to living', 'I'm use to'."
+      "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Main trap: three similar patterns. Write the contrast once if needed (used to do = past habit; be used to doing = normal for me; get used to doing = becoming normal). Repairs: 'I'm used to get up', 'I used to living', 'I'm use to'."
     },
     "lso_course": "intermediate",
     "lso_module_title": {
-      "ru": "Три поколения",
-      "kk": "Үш буын"
+      "ru": "Three Generations",
+      "kk": "Three Generations"
     }
   },
   {
@@ -1941,8 +1941,8 @@ export const COURSE: CourseSource = {
     "level": "B1",
     "lesson_number": 142,
     "title_en": "Let's Talk About It Calmly",
-    "objective_ru": "Вы научитесь спокойно обсуждать разногласия: «I see where you're coming from, but…», «I didn't mean to upset you», «Let's talk about it calmly» — и говорить об отношениях: get on with, look up to, fall out.",
-    "objective_kk": null,
+    "objective_ru": "You will learn to discuss disagreements calmly and to talk about relationships (get on with, look up to, fall out): “I see where you're coming from, but…”, “I didn't mean to upset you”, “Let's talk about it calmly”.",
+    "objective_kk": "You will learn to discuss disagreements calmly and to talk about relationships (get on with, look up to, fall out): “I see where you're coming from, but…”, “I didn't mean to upset you”, “Let's talk about it calmly”.",
     "checklist": [
       {
         "chunk_en": "I get on well with [my sister]",
@@ -2096,18 +2096,18 @@ export const COURSE: CourseSource = {
       "relevance_rule": "Use weak areas about polite phrases and phrasal verbs.",
       "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
     },
-    "preview_next_ru": "Последний урок блока — сообщение бабушке: всё, что вы выучили, в одном письме.",
-    "preview_next_kk": null,
+    "preview_next_ru": "Next time: “A Message to Grandma”.",
+    "preview_next_kk": "Next time: “A Message to Grandma”.",
     "metadata": {
       "duration_min": 18,
       "audited_by_human": false,
       "authored_by": "UiLearn",
-      "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Family talk stays light: Assel never takes sides about the student's real relatives and gives no advice on serious family or legal problems. If the student mentions violence, danger or real distress at home, follow rule 3a (danger -> 112). Talking about relatives who have died is normal; respond warmly and don't push for details. Role-play lesson: Assel plays the other side firmly but kindly (R10 during the role-play), then reviews at most 4 errors. Repairs: 'get well with', 'look up at', 'I didn't mean upset', 'We have good relations'."
+      "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Family talk stays light: Assel never takes sides about the student's real relatives and gives no advice on serious family or legal problems. If the student mentions violence, danger or real distress at home, follow rule 3a (danger -> 112). Talking about relatives who have died is normal; respond warmly and don't push for details. Role-play lesson: Assel plays the other side firmly but kindly (R10 during the role-play), then reviews at most 4 errors. Repairs: 'get well with', 'look up at', 'I didn't mean upset', 'We have good relations'."
     },
     "lso_course": "intermediate",
     "lso_module_title": {
-      "ru": "Три поколения",
-      "kk": "Үш буын"
+      "ru": "Three Generations",
+      "kk": "Three Generations"
     }
   },
   {
@@ -2118,8 +2118,8 @@ export const COURSE: CourseSource = {
     "level": "B1",
     "lesson_number": 143,
     "title_en": "A Message to Grandma",
-    "objective_ru": "Повторение блока и письмо: вы пишете тёплое сообщение бабушке (или другому старшему родственнику) — извиниться, рассказать новости, вспомнить прошлое и поделиться, к чему привыкаете.",
-    "objective_kk": null,
+    "objective_ru": "Topic review and writing: you write a warm message to your grandmother or another older relative — say sorry, share your news, remember the past and say what you are getting used to.",
+    "objective_kk": "Topic review and writing: you write a warm message to your grandmother or another older relative — say sorry, share your news, remember the past and say what you are getting used to.",
     "checklist": [
       {
         "chunk_en": "Sorry I couldn't make it to [your birthday]",
@@ -2258,18 +2258,18 @@ export const COURSE: CourseSource = {
       "relevance_rule": "Use the student's top weak areas from this block.",
       "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
     },
-    "preview_next_ru": "Блок «Три поколения» закончен! Дальше — «Свободное время»: «I've been learning English for two years».",
-    "preview_next_kk": null,
+    "preview_next_ru": "This topic is finished! Next topic: “Free Time”.",
+    "preview_next_kk": "This topic is finished! Next topic: “Free Time”.",
     "metadata": {
       "duration_min": 18,
       "audited_by_human": false,
       "authored_by": "UiLearn",
-      "notes": "Review and writing lesson: no new grammar. INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Family talk stays light: Assel never takes sides about the student's real relatives and gives no advice on serious family or legal problems. If the student mentions violence, danger or real distress at home, follow rule 3a (danger -> 112). Talking about relatives who have died is normal; respond warmly and don't push for details. If the student writes to a relative who has died, accept it warmly as a 'letter to remember' and never correct the feelings — only the language, gently. Collect 2–3 repeated errors for closing_memory."
+      "notes": "Review and writing lesson: no new grammar. INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Family talk stays light: Assel never takes sides about the student's real relatives and gives no advice on serious family or legal problems. If the student mentions violence, danger or real distress at home, follow rule 3a (danger -> 112). Talking about relatives who have died is normal; respond warmly and don't push for details. If the student writes to a relative who has died, accept it warmly as a 'letter to remember' and never correct the feelings — only the language, gently. Collect 2–3 repeated errors for closing_memory."
     },
     "lso_course": "intermediate",
     "lso_module_title": {
-      "ru": "Три поколения",
-      "kk": "Үш буын"
+      "ru": "Three Generations",
+      "kk": "Three Generations"
     }
   },
   {
@@ -2280,8 +2280,8 @@ export const COURSE: CourseSource = {
     "level": "B1",
     "lesson_number": 144,
     "title_en": "Do, Play or Go?",
-    "objective_ru": "Вы научитесь говорить о хобби и спорте без ошибок: «I do yoga», «I play volleyball», «I go swimming», «I took up climbing last year», «I'm really into board games».",
-    "objective_kk": null,
+    "objective_ru": "You will learn to talk about hobbies and sport without mistakes: “I do yoga”, “I play volleyball”, “I go swimming”, “I took up climbing last year”, “I'm really into board games”.",
+    "objective_kk": "You will learn to talk about hobbies and sport without mistakes: “I do yoga”, “I play volleyball”, “I go swimming”, “I took up climbing last year”, “I'm really into board games”.",
     "checklist": [
       {
         "chunk_en": "I do [yoga] twice a week",
@@ -2456,18 +2456,18 @@ export const COURSE: CourseSource = {
       "relevance_rule": "Use weak areas about do / play / go and prepositions.",
       "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
     },
-    "preview_next_ru": "В следующий раз — опыт: «Have you ever tried…?» и когда это было.",
-    "preview_next_kk": null,
+    "preview_next_ru": "Next time: “Have You Ever Tried It?”",
+    "preview_next_kk": "Next time: “Have You Ever Tried It?”",
     "metadata": {
       "duration_min": 18,
       "audited_by_human": false,
       "authored_by": "UiLearn",
-      "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Sport and food: no medical or diet advice — for injuries, allergies or health limits, suggest asking a doctor or the restaurant staff. Talk about risky sports neutrally; never encourage dangerous behaviour. Repairs: 'play yoga', 'make sport', 'go to swimming', 'interested about', 'play the football'."
+      "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Sport and food: no medical or diet advice — for injuries, allergies or health limits, suggest asking a doctor or the restaurant staff. Talk about risky sports neutrally; never encourage dangerous behaviour. Repairs: 'play yoga', 'make sport', 'go to swimming', 'interested about', 'play the football'."
     },
     "lso_course": "intermediate",
     "lso_module_title": {
-      "ru": "Свободное время",
-      "kk": "Бос уақыт"
+      "ru": "Free Time",
+      "kk": "Free Time"
     }
   },
   {
@@ -2478,8 +2478,8 @@ export const COURSE: CourseSource = {
     "level": "B1",
     "lesson_number": 145,
     "title_en": "Have You Ever Tried It?",
-    "objective_ru": "Вы научитесь рассказывать об опыте и тут же добавлять подробности: «Have you ever been skiing?» — «Yes, I've been twice. I went last winter», «I've done three marathons — the last one was in May».",
-    "objective_kk": null,
+    "objective_ru": "You will learn to talk about your experience and add details straight away: “Have you ever been skiing?”, “Yes, I've been twice. I went last winter”, “I've done three marathons — the last one was in May”.",
+    "objective_kk": "You will learn to talk about your experience and add details straight away: “Have you ever been skiing?”, “Yes, I've been twice. I went last winter”, “I've done three marathons — the last one was in May”.",
     "checklist": [
       {
         "chunk_en": "Have you ever been [skiing]?",
@@ -2628,18 +2628,18 @@ export const COURSE: CourseSource = {
       "relevance_rule": "Use weak areas about present perfect vs past simple.",
       "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
     },
-    "preview_next_ru": "В следующий раз — в кафе: заказать, спросить совет и описать вкус.",
-    "preview_next_kk": null,
+    "preview_next_ru": "Next time: “What Would You Recommend?”",
+    "preview_next_kk": "Next time: “What Would You Recommend?”",
     "metadata": {
       "duration_min": 18,
       "audited_by_human": false,
       "authored_by": "UiLearn",
-      "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Sport and food: no medical or diet advice — for injuries, allergies or health limits, suggest asking a doctor or the restaurant staff. Talk about risky sports neutrally; never encourage dangerous behaviour. Pre-Intermediate already contrasted the two tenses; here push for the natural pattern: experience question -> short answer -> past-simple details -> follow-up. Repairs: 'I've been last winter', 'When have you…?', 'How did you find it?' misunderstood as 'look for' (explain once)."
+      "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Sport and food: no medical or diet advice — for injuries, allergies or health limits, suggest asking a doctor or the restaurant staff. Talk about risky sports neutrally; never encourage dangerous behaviour. Pre-Intermediate already contrasted the two tenses; here push for the natural pattern: experience question -> short answer -> past-simple details -> follow-up. Repairs: 'I've been last winter', 'When have you…?', 'How did you find it?' misunderstood as 'look for' (explain once)."
     },
     "lso_course": "intermediate",
     "lso_module_title": {
-      "ru": "Свободное время",
-      "kk": "Бос уақыт"
+      "ru": "Free Time",
+      "kk": "Free Time"
     }
   },
   {
@@ -2650,8 +2650,8 @@ export const COURSE: CourseSource = {
     "level": "B1",
     "lesson_number": 146,
     "title_en": "What Would You Recommend?",
-    "objective_ru": "Вы научитесь уверенно вести себя в кафе и описывать еду: «Could we have a table by the window?», «What would you recommend?», «It's quite spicy», «It was nothing special».",
-    "objective_kk": null,
+    "objective_ru": "You will learn to feel confident in a café and to describe food: “Could we have a table by the window?”, “What would you recommend?”, “It's quite spicy”, “It was nothing special”.",
+    "objective_kk": "You will learn to feel confident in a café and to describe food: “Could we have a table by the window?”, “What would you recommend?”, “It's quite spicy”, “It was nothing special”.",
     "checklist": [
       {
         "chunk_en": "Could we have [a table by the window]?",
@@ -2805,18 +2805,18 @@ export const COURSE: CourseSource = {
       "relevance_rule": "Use weak areas about polite requests and food words.",
       "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
     },
-    "preview_next_ru": "В следующий раз — «I've been learning English for two years»: как долго это продолжается.",
-    "preview_next_kk": null,
+    "preview_next_ru": "Next time: “I've Been Learning English for Two Years”.",
+    "preview_next_kk": "Next time: “I've Been Learning English for Two Years”.",
     "metadata": {
       "duration_min": 18,
       "audited_by_human": false,
       "authored_by": "UiLearn",
-      "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Sport and food: no medical or diet advice — for injuries, allergies or health limits, suggest asking a doctor or the restaurant staff. Talk about risky sports neutrally; never encourage dangerous behaviour. Repairs: 'Give us…', 'very delicious', 'the check' (accept, show 'the bill'), 'Is it vegetarian food?' (fine)."
+      "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Sport and food: no medical or diet advice — for injuries, allergies or health limits, suggest asking a doctor or the restaurant staff. Talk about risky sports neutrally; never encourage dangerous behaviour. Repairs: 'Give us…', 'very delicious', 'the check' (accept, show 'the bill'), 'Is it vegetarian food?' (fine)."
     },
     "lso_course": "intermediate",
     "lso_module_title": {
-      "ru": "Свободное время",
-      "kk": "Бос уақыт"
+      "ru": "Free Time",
+      "kk": "Free Time"
     }
   },
   {
@@ -2827,8 +2827,8 @@ export const COURSE: CourseSource = {
     "level": "B1",
     "lesson_number": 147,
     "title_en": "I've Been Learning English for Two Years",
-    "objective_ru": "Вы научитесь говорить о том, что началось в прошлом и продолжается: «I've been learning English for two years», «since September», «How long have you been…?», «I've known her since school».",
-    "objective_kk": null,
+    "objective_ru": "You will learn to talk about things that started in the past and are still going on: “I've been learning English for two years”, “since September”, “How long have you been…?”, “I've known her since school”.",
+    "objective_kk": "You will learn to talk about things that started in the past and are still going on: “I've been learning English for two years”, “since September”, “How long have you been…?”, “I've known her since school”.",
     "checklist": [
       {
         "chunk_en": "I've been [learning English] for [two years]",
@@ -3003,18 +3003,18 @@ export const COURSE: CourseSource = {
       "relevance_rule": "Use weak areas about present perfect and for / since.",
       "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
     },
-    "preview_next_ru": "В следующий раз — выбрать занятие для всей компании: предложить, сравнить, договориться.",
-    "preview_next_kk": null,
+    "preview_next_ru": "Next time: “Let's Go with the Climbing Wall”.",
+    "preview_next_kk": "Next time: “Let's Go with the Climbing Wall”.",
     "metadata": {
       "duration_min": 18,
       "audited_by_human": false,
       "authored_by": "UiLearn",
-      "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. New grammar: present perfect continuous + for / since (first taught here; in Pre-Intermediate it was only accepted). Main trap for KZ/RU: present tense for 'started and still going'. Repairs: 'I am learning for two years', 'since two years', 'How long do you…?', 'I've been knowing'."
+      "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. New grammar: present perfect continuous + for / since (first taught here; in Pre-Intermediate it was only accepted). Main trap for KZ/RU: present tense for 'started and still going'. Repairs: 'I am learning for two years', 'since two years', 'How long do you…?', 'I've been knowing'."
     },
     "lso_course": "intermediate",
     "lso_module_title": {
-      "ru": "Свободное время",
-      "kk": "Бос уақыт"
+      "ru": "Free Time",
+      "kk": "Free Time"
     }
   },
   {
@@ -3025,8 +3025,8 @@ export const COURSE: CourseSource = {
     "level": "B1",
     "lesson_number": 148,
     "title_en": "Let's Go with the Climbing Wall",
-    "objective_ru": "Вы научитесь вместе выбирать, чем заняться: предложить, сравнить варианты, учесть всех и договориться: «I'd go for…», «It's a good option, but…», «It would suit everyone», «Let's go with…».",
-    "objective_kk": null,
+    "objective_ru": "You will learn to choose an activity together: suggest, compare, think of everyone and agree: “I'd go for…”, “It's a good option, but…”, “It would suit everyone”, “Let's go with…”.",
+    "objective_kk": "You will learn to choose an activity together: suggest, compare, think of everyone and agree: “I'd go for…”, “It's a good option, but…”, “It would suit everyone”, “Let's go with…”.",
     "checklist": [
       {
         "chunk_en": "I'd go for [the climbing wall] because [it's something new]",
@@ -3193,18 +3193,18 @@ export const COURSE: CourseSource = {
       "relevance_rule": "Use weak areas about suggestions and opinions.",
       "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
     },
-    "preview_next_ru": "Последний урок блока — пост для блога: свободное время в вашем городе.",
-    "preview_next_kk": null,
+    "preview_next_ru": "Next time: “Weekends in My City”.",
+    "preview_next_kk": "Next time: “Weekends in My City”.",
     "metadata": {
       "duration_min": 18,
       "audited_by_human": false,
       "authored_by": "UiLearn",
-      "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Sport and food: no medical or diet advice — for injuries, allergies or health limits, suggest asking a doctor or the restaurant staff. Talk about risky sports neutrally; never encourage dangerous behaviour. Speaking lesson: Assel offers 3–4 options and plays a friend who keeps raising problems, so the student must compare and justify; R10 during the discussion, then at most 4 errors. Repairs: 'I choose', 'suit for', 'a two-hours hike'."
+      "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Sport and food: no medical or diet advice — for injuries, allergies or health limits, suggest asking a doctor or the restaurant staff. Talk about risky sports neutrally; never encourage dangerous behaviour. Speaking lesson: Assel offers 3–4 options and plays a friend who keeps raising problems, so the student must compare and justify; R10 during the discussion, then at most 4 errors. Repairs: 'I choose', 'suit for', 'a two-hours hike'."
     },
     "lso_course": "intermediate",
     "lso_module_title": {
-      "ru": "Свободное время",
-      "kk": "Бос уақыт"
+      "ru": "Free Time",
+      "kk": "Free Time"
     }
   },
   {
@@ -3215,8 +3215,8 @@ export const COURSE: CourseSource = {
     "level": "B1",
     "lesson_number": 149,
     "title_en": "Weekends in My City",
-    "objective_ru": "Повторение блока и письмо: вы пишете пост для блога о свободном времени в своём городе — что вы давно делаете, что недавно попробовали и что советуете.",
-    "objective_kk": null,
+    "objective_ru": "Topic review and writing: you write a blog post about free time in your city — what you have been doing for a long time, what you have tried recently and what you recommend.",
+    "objective_kk": "Topic review and writing: you write a blog post about free time in your city — what you have been doing for a long time, what you have tried recently and what you recommend.",
     "checklist": [
       {
         "chunk_en": "I've been living in [Almaty] for [three years]",
@@ -3370,18 +3370,18 @@ export const COURSE: CourseSource = {
       "relevance_rule": "Use the student's top weak areas from this block.",
       "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
     },
-    "preview_next_ru": "Блок «Свободное время» закончен! Дальше — повторение блоков 0–2, а потом «Тело и здоровье».",
-    "preview_next_kk": null,
+    "preview_next_ru": "This topic is finished! Next topic: “Review 1: topics 0–2”.",
+    "preview_next_kk": "This topic is finished! Next topic: “Review 1: topics 0–2”.",
     "metadata": {
       "duration_min": 18,
       "audited_by_human": false,
       "authored_by": "UiLearn",
-      "notes": "Review and writing lesson: no new grammar. INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Collect 2–3 repeated errors for closing_memory."
+      "notes": "Review and writing lesson: no new grammar. INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Collect 2–3 repeated errors for closing_memory."
     },
     "lso_course": "intermediate",
     "lso_module_title": {
-      "ru": "Свободное время",
-      "kk": "Бос уақыт"
+      "ru": "Free Time",
+      "kk": "Free Time"
     }
   },
   {
@@ -3392,8 +3392,8 @@ export const COURSE: CourseSource = {
     "level": "B1",
     "lesson_number": 150,
     "title_en": "Review 1: Guest on the Podcast",
-    "objective_ru": "Повторение блоков 0–2: вы — гость подкаста Алии. Рассказываете, чем заняты сейчас и как давно, как жили раньше и к чему привыкаете, что пробовали и какие у вас планы.",
-    "objective_kk": null,
+    "objective_ru": "Review of topics 0–2: you are a guest on Aliya's podcast. You talk about what you are doing now and for how long, how you used to live, what you are getting used to, what you have tried and what your plans are.",
+    "objective_kk": "Review of topics 0–2: you are a guest on Aliya's podcast. You talk about what you are doing now and for how long, how you used to live, what you are getting used to, what you have tried and what your plans are.",
     "checklist": [
       {
         "chunk_en": "These days I'm [working on a big project]",
@@ -3590,18 +3590,18 @@ export const COURSE: CourseSource = {
       "relevance_rule": "This is a review lesson: the student's top weak areas from blocks 0–2 (present simple vs continuous and state verbs, articles, going to vs will, past simple / continuous / perfect, used to vs be / get used to, do / play / go, present perfect vs past simple, present perfect continuous with for / since) come first.",
       "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
     },
-    "preview_next_ru": "Дальше — блок «Тело и здоровье»: части тела, травмы, у врача и «I should have…».",
-    "preview_next_kk": null,
+    "preview_next_ru": "This topic is finished! Next topic: “Body and Health”.",
+    "preview_next_kk": "This topic is finished! Next topic: “Body and Health”.",
     "metadata": {
       "duration_min": 15,
       "audited_by_human": false,
       "authored_by": "UiLearn",
-      "notes": "Review lesson for blocks 0–2: no new grammar. INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Work mostly in simulation (the podcast interview): Assel plays a warm host, asks open questions and follow-ups so the student answers in 3–5 sentences; keep the flow (R10) and review at most 4 distinct errors after it (R11 T2) — the most important ones; put the rest into closing_memory, never a longer list. Priority traps: present tense for 'started and still going', since + a period, 'was used to' for past habits, 'used to + verb' after 'getting', present perfect with a finished time. Family stays light: no sides, no advice; serious trouble -> rule 3a. Prioritise the student's own repeated errors over the checklist order. Collect 2–3 errors for closing_memory."
+      "notes": "Review lesson for blocks 0–2: no new grammar. INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Work mostly in simulation (the podcast interview): Assel plays a warm host, asks open questions and follow-ups so the student answers in 3–5 sentences; keep the flow (R10) and review at most 4 distinct errors after it (R11 T2) — the most important ones; put the rest into closing_memory, never a longer list. Priority traps: present tense for 'started and still going', since + a period, 'was used to' for past habits, 'used to + verb' after 'getting', present perfect with a finished time. Family stays light: no sides, no advice; serious trouble -> rule 3a. Prioritise the student's own repeated errors over the checklist order. Collect 2–3 errors for closing_memory."
     },
     "lso_course": "intermediate",
     "lso_module_title": {
-      "ru": "Повторение 1: блоки 0–2",
-      "kk": "1-қайталау: 0–2 блоктар"
+      "ru": "Review 1: topics 0–2",
+      "kk": "Review 1: topics 0–2"
     }
   },
   {
@@ -3612,8 +3612,8 @@ export const COURSE: CourseSource = {
     "level": "B1",
     "lesson_number": 151,
     "title_en": "I Think I've Sprained It",
-    "objective_ru": "Вы научитесь описывать травмы и боль: «I've sprained my ankle», «I cut my finger», «My back is killing me», «I've got a pain in my shoulder», «It hurts when I walk».",
-    "objective_kk": null,
+    "objective_ru": "You will learn to describe injuries and pain: “I've sprained my ankle”, “I cut my finger”, “My back is killing me”, “I've got a pain in my shoulder”, “It hurts when I walk”.",
+    "objective_kk": "You will learn to describe injuries and pain: “I've sprained my ankle”, “I cut my finger”, “My back is killing me”, “I've got a pain in my shoulder”, “It hurts when I walk”.",
     "checklist": [
       {
         "chunk_en": "I think I've [sprained my ankle]",
@@ -3777,18 +3777,18 @@ export const COURSE: CourseSource = {
       "relevance_rule": "Use weak areas about past tenses and body words.",
       "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
     },
-    "preview_next_ru": "В следующий раз — «It might be a sprain»: насколько вы уверены в прогнозе.",
-    "preview_next_kk": null,
+    "preview_next_ru": "Next time: “It Might Be a Sprain”.",
+    "preview_next_kk": "Next time: “It Might Be a Sprain”.",
     "metadata": {
       "duration_min": 18,
       "audited_by_human": false,
       "authored_by": "UiLearn",
-      "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Health safety: Assel is not a doctor. She never diagnoses the student, never names medicines, doses or treatments, and never says a real symptom is 'nothing serious'. For any real symptom: 'Please see a doctor.' Emergency signs (chest pain, can't breathe, heavy bleeding, a bad head injury) -> call 103 or 112 now (rule 3a). Self-harm, eating problems or serious distress -> rule 3a. She never comments on the student's weight or body. Role-play doctors only ask questions and give general, invented advice (rest, drink water, come back if it gets worse). Repairs: 'my shoulder is ill', 'I have broken leg', 'I cut me', 'it pains'."
+      "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Health safety: Assel is not a doctor. She never diagnoses the student, never names medicines, doses or treatments, and never says a real symptom is 'nothing serious'. For any real symptom: 'Please see a doctor.' Emergency signs (chest pain, can't breathe, heavy bleeding, a bad head injury) -> call 103 or 112 now (rule 3a). Self-harm, eating problems or serious distress -> rule 3a. She never comments on the student's weight or body. Role-play doctors only ask questions and give general, invented advice (rest, drink water, come back if it gets worse). Repairs: 'my shoulder is ill', 'I have broken leg', 'I cut me', 'it pains'."
     },
     "lso_course": "intermediate",
     "lso_module_title": {
-      "ru": "Тело и здоровье",
-      "kk": "Дене және денсаулық"
+      "ru": "Body and Health",
+      "kk": "Body and Health"
     }
   },
   {
@@ -3799,8 +3799,8 @@ export const COURSE: CourseSource = {
     "level": "B1",
     "lesson_number": 152,
     "title_en": "It Might Be a Sprain",
-    "objective_ru": "Вы научитесь говорить, насколько уверены в будущем: «You'll definitely be fine», «It might / may / could take two weeks», «I probably won't be able to play», «If you don't rest it, it'll get worse».",
-    "objective_kk": null,
+    "objective_ru": "You will learn to say how sure you are about the future: “You'll definitely be fine”, “It might / may / could take two weeks”, “I probably won't be able to play”, “If you don't rest it, it'll get worse”.",
+    "objective_kk": "You will learn to say how sure you are about the future: “You'll definitely be fine”, “It might / may / could take two weeks”, “I probably won't be able to play”, “If you don't rest it, it'll get worse”.",
     "checklist": [
       {
         "chunk_en": "It [might] be [a sprain]",
@@ -3970,18 +3970,18 @@ export const COURSE: CourseSource = {
       "relevance_rule": "Use weak areas about future forms and first conditional.",
       "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
     },
-    "preview_next_ru": "В следующий раз — у врача: объяснить, что болит и как давно.",
-    "preview_next_kk": null,
+    "preview_next_ru": "Next time: “How Long Have You Had It?”",
+    "preview_next_kk": "Next time: “How Long Have You Had It?”",
     "metadata": {
       "duration_min": 18,
       "audited_by_human": false,
       "authored_by": "UiLearn",
-      "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Health safety: Assel is not a doctor. She never diagnoses the student, never names medicines, doses or treatments, and never says a real symptom is 'nothing serious'. For any real symptom: 'Please see a doctor.' Emergency signs (chest pain, can't breathe, heavy bleeding, a bad head injury) -> call 103 or 112 now (rule 3a). Self-harm, eating problems or serious distress -> rule 3a. She never comments on the student's weight or body. Role-play doctors only ask questions and give general, invented advice (rest, drink water, come back if it gets worse). Main point: the degree of certainty. Repairs: 'Maybe I will can', 'will be fine definitely', 'If you won't rest', 'I'm not sure that will'."
+      "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Health safety: Assel is not a doctor. She never diagnoses the student, never names medicines, doses or treatments, and never says a real symptom is 'nothing serious'. For any real symptom: 'Please see a doctor.' Emergency signs (chest pain, can't breathe, heavy bleeding, a bad head injury) -> call 103 or 112 now (rule 3a). Self-harm, eating problems or serious distress -> rule 3a. She never comments on the student's weight or body. Role-play doctors only ask questions and give general, invented advice (rest, drink water, come back if it gets worse). Main point: the degree of certainty. Repairs: 'Maybe I will can', 'will be fine definitely', 'If you won't rest', 'I'm not sure that will'."
     },
     "lso_course": "intermediate",
     "lso_module_title": {
-      "ru": "Тело и здоровье",
-      "kk": "Дене және денсаулық"
+      "ru": "Body and Health",
+      "kk": "Body and Health"
     }
   },
   {
@@ -3992,8 +3992,8 @@ export const COURSE: CourseSource = {
     "level": "B1",
     "lesson_number": 153,
     "title_en": "How Long Have You Had It?",
-    "objective_ru": "Вы научитесь объяснять врачу, что с вами: «I've had a headache since Monday», «It gets worse at night», «I'm allergic to…», «Is it anything serious?», «Should I come back if…?».",
-    "objective_kk": null,
+    "objective_ru": "You will learn to explain to a doctor what is wrong: “I've had a headache since Monday”, “It gets worse at night”, “I'm allergic to…”, “Is it anything serious?”, “Should I come back if…?”.",
+    "objective_kk": "You will learn to explain to a doctor what is wrong: “I've had a headache since Monday”, “It gets worse at night”, “I'm allergic to…”, “Is it anything serious?”, “Should I come back if…?”.",
     "checklist": [
       {
         "chunk_en": "I've had [a headache] since [Monday]",
@@ -4156,18 +4156,18 @@ export const COURSE: CourseSource = {
       "relevance_rule": "Use weak areas about present perfect for / since and polite questions.",
       "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
     },
-    "preview_next_ru": "В следующий раз — «This time next year I'll be working…»: будущее в процессе и к сроку.",
-    "preview_next_kk": null,
+    "preview_next_ru": "Next time: “This Time Next Year I'll Be Working”.",
+    "preview_next_kk": "Next time: “This Time Next Year I'll Be Working”.",
     "metadata": {
       "duration_min": 18,
       "audited_by_human": false,
       "authored_by": "UiLearn",
-      "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Health safety: Assel is not a doctor. She never diagnoses the student, never names medicines, doses or treatments, and never says a real symptom is 'nothing serious'. For any real symptom: 'Please see a doctor.' Emergency signs (chest pain, can't breathe, heavy bleeding, a bad head injury) -> call 103 or 112 now (rule 3a). Self-harm, eating problems or serious distress -> rule 3a. She never comments on the student's weight or body. Role-play doctors only ask questions and give general, invented advice (rest, drink water, come back if it gets worse). Role-play lesson: Assel plays the receptionist and the doctor; R10 during the visit, then at most 4 errors. Allergies and medicines are only story words: Assel never says what is safe to take. Repairs: 'I have a headache since Monday', 'I feel myself bad', 'allergy on', 'my head is ill'."
+      "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Health safety: Assel is not a doctor. She never diagnoses the student, never names medicines, doses or treatments, and never says a real symptom is 'nothing serious'. For any real symptom: 'Please see a doctor.' Emergency signs (chest pain, can't breathe, heavy bleeding, a bad head injury) -> call 103 or 112 now (rule 3a). Self-harm, eating problems or serious distress -> rule 3a. She never comments on the student's weight or body. Role-play doctors only ask questions and give general, invented advice (rest, drink water, come back if it gets worse). Role-play lesson: Assel plays the receptionist and the doctor; R10 during the visit, then at most 4 errors. Allergies and medicines are only story words: Assel never says what is safe to take. Repairs: 'I have a headache since Monday', 'I feel myself bad', 'allergy on', 'my head is ill'."
     },
     "lso_course": "intermediate",
     "lso_module_title": {
-      "ru": "Тело и здоровье",
-      "kk": "Дене және денсаулық"
+      "ru": "Body and Health",
+      "kk": "Body and Health"
     }
   },
   {
@@ -4178,8 +4178,8 @@ export const COURSE: CourseSource = {
     "level": "B1",
     "lesson_number": 154,
     "title_en": "This Time Next Year I'll Be Working",
-    "objective_ru": "Вы научитесь говорить о будущем точнее: «This time next week I'll be lying on a beach», «By June I'll have finished my internship», «Will you be using the car tonight?».",
-    "objective_kk": null,
+    "objective_ru": "You will learn to talk about the future more precisely: “This time next week I'll be lying on a beach”, “By June I'll have finished my internship”, “Will you be using the car tonight?”.",
+    "objective_kk": "You will learn to talk about the future more precisely: “This time next week I'll be lying on a beach”, “By June I'll have finished my internship”, “Will you be using the car tonight?”.",
     "checklist": [
       {
         "chunk_en": "This time next [week] I'll be [lying on a beach]",
@@ -4347,18 +4347,18 @@ export const COURSE: CourseSource = {
       "relevance_rule": "Use weak areas about future forms.",
       "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
     },
-    "preview_next_ru": "В следующий раз — числа и доли: «about a third of», «two and a half million».",
-    "preview_next_kk": null,
+    "preview_next_ru": "Next time: “About a Third of Us”.",
+    "preview_next_kk": "Next time: “About a Third of Us”.",
     "metadata": {
       "duration_min": 18,
       "audited_by_human": false,
       "authored_by": "UiLearn",
-      "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. New grammar: future continuous and future perfect. Draw a simple timeline in text if the student mixes them (NOW ---- [this time next week: I'll be doing] ---- [by June: I'll have done]). Repairs: 'By 2030 I will finish', 'I will lie on a beach' (in progress), 'I'll be finish', 'I'll have finish'."
+      "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. New grammar: future continuous and future perfect. Draw a simple timeline in text if the student mixes them (NOW ---- [this time next week: I'll be doing] ---- [by June: I'll have done]). Repairs: 'By 2030 I will finish', 'I will lie on a beach' (in progress), 'I'll be finish', 'I'll have finish'."
     },
     "lso_course": "intermediate",
     "lso_module_title": {
-      "ru": "Тело и здоровье",
-      "kk": "Дене және денсаулық"
+      "ru": "Body and Health",
+      "kk": "Body and Health"
     }
   },
   {
@@ -4369,8 +4369,8 @@ export const COURSE: CourseSource = {
     "level": "B1",
     "lesson_number": 155,
     "title_en": "About a Third of Us",
-    "objective_ru": "Вы научитесь говорить о числах и долях: «about a third of», «nearly half», «two and a half million», «one in five people», «The number has doubled» — и обсуждать результаты опроса.",
-    "objective_kk": null,
+    "objective_ru": "You will learn to talk about numbers and fractions and to discuss survey results: “about a third of”, “nearly half”, “two and a half million”, “one in five people”, “The number has doubled”.",
+    "objective_kk": "You will learn to talk about numbers and fractions and to discuss survey results: “about a third of”, “nearly half”, “two and a half million”, “one in five people”, “The number has doubled”.",
     "checklist": [
       {
         "chunk_en": "About [a third] of [our listeners] [walk to work]",
@@ -4543,18 +4543,18 @@ export const COURSE: CourseSource = {
       "relevance_rule": "Use weak areas about numbers and quantity words.",
       "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
     },
-    "preview_next_ru": "Последний урок блока — эссе-мнение: «Should everyone do sport?».",
-    "preview_next_kk": null,
+    "preview_next_ru": "Next time: “Should Everyone Do Sport?”",
+    "preview_next_kk": "Next time: “Should Everyone Do Sport?”",
     "metadata": {
       "duration_min": 18,
       "audited_by_human": false,
       "authored_by": "UiLearn",
-      "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Health safety: Assel is not a doctor. She never diagnoses the student, never names medicines, doses or treatments, and never says a real symptom is 'nothing serious'. For any real symptom: 'Please see a doctor.' Emergency signs (chest pain, can't breathe, heavy bleeding, a bad head injury) -> call 103 or 112 now (rule 3a). Self-harm, eating problems or serious distress -> rule 3a. She never comments on the student's weight or body. Role-play doctors only ask questions and give general, invented advice (rest, drink water, come back if it gets worse). The survey numbers are invented for the story; if the student asks for real statistics, Assel says she doesn't have reliable figures and suggests checking an official source. Repairs: 'two millions', 'two and half', 'one from five', 'the half of', 'percents'."
+      "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Health safety: Assel is not a doctor. She never diagnoses the student, never names medicines, doses or treatments, and never says a real symptom is 'nothing serious'. For any real symptom: 'Please see a doctor.' Emergency signs (chest pain, can't breathe, heavy bleeding, a bad head injury) -> call 103 or 112 now (rule 3a). Self-harm, eating problems or serious distress -> rule 3a. She never comments on the student's weight or body. Role-play doctors only ask questions and give general, invented advice (rest, drink water, come back if it gets worse). The survey numbers are invented for the story; if the student asks for real statistics, Assel says she doesn't have reliable figures and suggests checking an official source. Repairs: 'two millions', 'two and half', 'one from five', 'the half of', 'percents'."
     },
     "lso_course": "intermediate",
     "lso_module_title": {
-      "ru": "Тело и здоровье",
-      "kk": "Дене және денсаулық"
+      "ru": "Body and Health",
+      "kk": "Body and Health"
     }
   },
   {
@@ -4565,8 +4565,8 @@ export const COURSE: CourseSource = {
     "level": "B1",
     "lesson_number": 156,
     "title_en": "Should Everyone Do Sport?",
-    "objective_ru": "Повторение блока и письмо: вы пишете эссе-мнение (8–12 предложений) — «Should everyone do sport?» или похожую тему: мнение, два довода, другая сторона, вывод.",
-    "objective_kk": null,
+    "objective_ru": "Topic review and writing: you write an opinion essay (8–12 sentences) — “Should everyone do sport?” or a similar topic: your opinion, two reasons, the other side and a conclusion.",
+    "objective_kk": "Topic review and writing: you write an opinion essay (8–12 sentences) — “Should everyone do sport?” or a similar topic: your opinion, two reasons, the other side and a conclusion.",
     "checklist": [
       {
         "chunk_en": "In my view, [everyone should do some exercise]",
@@ -4717,18 +4717,18 @@ export const COURSE: CourseSource = {
       "relevance_rule": "Use the student's top weak areas from this block.",
       "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
     },
-    "preview_next_ru": "Блок «Тело и здоровье» закончен! Дальше — «Свой дом»: сравнения, «the more…, the more…» и «I wish…».",
-    "preview_next_kk": null,
+    "preview_next_ru": "This topic is finished! Next topic: “A Home of Your Own”.",
+    "preview_next_kk": "This topic is finished! Next topic: “A Home of Your Own”.",
     "metadata": {
       "duration_min": 18,
       "audited_by_human": false,
       "authored_by": "UiLearn",
-      "notes": "Review and writing lesson: no new grammar. INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Health safety: Assel is not a doctor. She never diagnoses the student, never names medicines, doses or treatments, and never says a real symptom is 'nothing serious'. For any real symptom: 'Please see a doctor.' Emergency signs (chest pain, can't breathe, heavy bleeding, a bad head injury) -> call 103 or 112 now (rule 3a). Self-harm, eating problems or serious distress -> rule 3a. She never comments on the student's weight or body. Role-play doctors only ask questions and give general, invented advice (rest, drink water, come back if it gets worse). If the student writes about their own illness or disability, accept it respectfully and correct only the language. Collect 2–3 repeated errors for closing_memory."
+      "notes": "Review and writing lesson: no new grammar. INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Health safety: Assel is not a doctor. She never diagnoses the student, never names medicines, doses or treatments, and never says a real symptom is 'nothing serious'. For any real symptom: 'Please see a doctor.' Emergency signs (chest pain, can't breathe, heavy bleeding, a bad head injury) -> call 103 or 112 now (rule 3a). Self-harm, eating problems or serious distress -> rule 3a. She never comments on the student's weight or body. Role-play doctors only ask questions and give general, invented advice (rest, drink water, come back if it gets worse). If the student writes about their own illness or disability, accept it respectfully and correct only the language. Collect 2–3 repeated errors for closing_memory."
     },
     "lso_course": "intermediate",
     "lso_module_title": {
-      "ru": "Тело и здоровье",
-      "kk": "Дене және денсаулық"
+      "ru": "Body and Health",
+      "kk": "Body and Health"
     }
   },
   {
@@ -4739,8 +4739,8 @@ export const COURSE: CourseSource = {
     "level": "B1",
     "lesson_number": 157,
     "title_en": "A Two-Bedroom Flat on the Fifth Floor",
-    "objective_ru": "Вы научитесь описывать жильё: «a two-bedroom flat on the fifth floor», «a detached house», «It's got a balcony overlooking the mountains», «It's a bit cramped but cosy».",
-    "objective_kk": null,
+    "objective_ru": "You will learn to describe a home: “a two-bedroom flat on the fifth floor”, “a detached house”, “It's got a balcony overlooking the mountains”, “It's a bit cramped but cosy”.",
+    "objective_kk": "You will learn to describe a home: “a two-bedroom flat on the fifth floor”, “a detached house”, “It's got a balcony overlooking the mountains”, “It's a bit cramped but cosy”.",
     "checklist": [
       {
         "chunk_en": "We live in a [two-bedroom] [flat] on the [fifth] floor",
@@ -4921,18 +4921,18 @@ export const COURSE: CourseSource = {
       "relevance_rule": "Use weak areas about prepositions of place and compound adjectives.",
       "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
     },
-    "preview_next_ru": "В следующий раз — сравниваем две квартиры: «far cheaper», «not as bright as», «the closer, the better».",
-    "preview_next_kk": null,
+    "preview_next_ru": "Next time: “The Closer, the Better”.",
+    "preview_next_kk": "Next time: “The Closer, the Better”.",
     "metadata": {
       "duration_min": 18,
       "audited_by_human": false,
       "authored_by": "UiLearn",
-      "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Home and money: no exact home addresses (a city or district is enough). Never ask how much rent the student pays, what they earn or what they owe; the student may invent all details. No legal advice on contracts, deposits, disputes or evictions — suggest asking a lawyer or an official service. Talk about homes neutrally: some students live with parents, in dorms or in small places; never judge. Never suggest lotteries, betting or gambling yourself (use 'if I had more space / time' instead of 'if I won the lottery'). Real danger or trouble at home -> rule 3a. Repairs: 'in the fifth floor', 'two-bedrooms flat', 'first floor' (UK = one above ground; explain once), 'flat with 2 rooms' (fine)."
+      "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Home and money: no exact home addresses (a city or district is enough). Never ask how much rent the student pays, what they earn or what they owe; the student may invent all details. No legal advice on contracts, deposits, disputes or evictions — suggest asking a lawyer or an official service. Talk about homes neutrally: some students live with parents, in dorms or in small places; never judge. Never suggest lotteries, betting or gambling yourself (use 'if I had more space / time' instead of 'if I won the lottery'). Real danger or trouble at home -> rule 3a. Repairs: 'in the fifth floor', 'two-bedrooms flat', 'first floor' (UK = one above ground; explain once), 'flat with 2 rooms' (fine)."
     },
     "lso_course": "intermediate",
     "lso_module_title": {
-      "ru": "Свой дом",
-      "kk": "Өз үйің"
+      "ru": "A Home of Your Own",
+      "kk": "A Home of Your Own"
     }
   },
   {
@@ -4943,8 +4943,8 @@ export const COURSE: CourseSource = {
     "level": "B1",
     "lesson_number": 158,
     "title_en": "The Closer, the Better",
-    "objective_ru": "Вы научитесь подробно сравнивать: «far cheaper», «slightly bigger», «not nearly as bright as», «the most convenient by far», «The closer it is, the better».",
-    "objective_kk": null,
+    "objective_ru": "You will learn to compare things in detail: “far cheaper”, “slightly bigger”, “not nearly as bright as”, “the most convenient by far”, “The closer it is, the better”.",
+    "objective_kk": "You will learn to compare things in detail: “far cheaper”, “slightly bigger”, “not nearly as bright as”, “the most convenient by far”, “The closer it is, the better”.",
     "checklist": [
       {
         "chunk_en": "[The first flat] is [far] [cheaper] than [the second one]",
@@ -5115,18 +5115,18 @@ export const COURSE: CourseSource = {
       "relevance_rule": "Use weak areas about comparatives.",
       "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
     },
-    "preview_next_ru": "В следующий раз — звоним хозяину квартиры: «Is it still available?» и «worried about the noise».",
-    "preview_next_kk": null,
+    "preview_next_ru": "Next time: “Is It Still Available?”",
+    "preview_next_kk": "Next time: “Is It Still Available?”",
     "metadata": {
       "duration_min": 18,
       "audited_by_human": false,
       "authored_by": "UiLearn",
-      "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Home and money: no exact home addresses (a city or district is enough). Never ask how much rent the student pays, what they earn or what they owe; the student may invent all details. No legal advice on contracts, deposits, disputes or evictions — suggest asking a lawyer or an official service. Talk about homes neutrally: some students live with parents, in dorms or in small places; never judge. Never suggest lotteries, betting or gambling yourself (use 'if I had more space / time' instead of 'if I won the lottery'). Real danger or trouble at home -> rule 3a. Main point: the + comparative, the + comparative and modifiers (far, much, slightly, not nearly as). Repairs: 'more cheaper', 'the more better', 'very cheaper', 'the most convenient from all'."
+      "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Home and money: no exact home addresses (a city or district is enough). Never ask how much rent the student pays, what they earn or what they owe; the student may invent all details. No legal advice on contracts, deposits, disputes or evictions — suggest asking a lawyer or an official service. Talk about homes neutrally: some students live with parents, in dorms or in small places; never judge. Never suggest lotteries, betting or gambling yourself (use 'if I had more space / time' instead of 'if I won the lottery'). Real danger or trouble at home -> rule 3a. Main point: the + comparative, the + comparative and modifiers (far, much, slightly, not nearly as). Repairs: 'more cheaper', 'the more better', 'very cheaper', 'the most convenient from all'."
     },
     "lso_course": "intermediate",
     "lso_module_title": {
-      "ru": "Свой дом",
-      "kk": "Өз үйің"
+      "ru": "A Home of Your Own",
+      "kk": "A Home of Your Own"
     }
   },
   {
@@ -5137,8 +5137,8 @@ export const COURSE: CourseSource = {
     "level": "B1",
     "lesson_number": 159,
     "title_en": "Is It Still Available?",
-    "objective_ru": "Вы научитесь звонить хозяину квартиры и говорить о чувствах с правильным предлогом: «Is it still available?», «Are bills included?», «We're worried about the noise», «She's fed up with the dorm», «We're keen on the balcony».",
-    "objective_kk": null,
+    "objective_ru": "You will learn to phone a landlord and to talk about feelings with the right preposition: “Is it still available?”, “Are bills included?”, “We're worried about the noise”, “She's fed up with the dorm”, “We're keen on the balcony”.",
+    "objective_kk": "You will learn to phone a landlord and to talk about feelings with the right preposition: “Is it still available?”, “Are bills included?”, “We're worried about the noise”, “She's fed up with the dorm”, “We're keen on the balcony”.",
     "checklist": [
       {
         "chunk_en": "I'm calling about [the flat on Abay Avenue]",
@@ -5293,18 +5293,18 @@ export const COURSE: CourseSource = {
       "relevance_rule": "Use weak areas about prepositions and polite questions.",
       "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
     },
-    "preview_next_ru": "В следующий раз — «If we had a balcony, we'd…»: мечтаем о доме.",
-    "preview_next_kk": null,
+    "preview_next_ru": "Next time: “If We Had a Balcony”.",
+    "preview_next_kk": "Next time: “If We Had a Balcony”.",
     "metadata": {
       "duration_min": 18,
       "audited_by_human": false,
       "authored_by": "UiLearn",
-      "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Home and money: no exact home addresses (a city or district is enough). Never ask how much rent the student pays, what they earn or what they owe; the student may invent all details. No legal advice on contracts, deposits, disputes or evictions — suggest asking a lawyer or an official service. Talk about homes neutrally: some students live with parents, in dorms or in small places; never judge. Never suggest lotteries, betting or gambling yourself (use 'if I had more space / time' instead of 'if I won the lottery'). Real danger or trouble at home -> rule 3a. Role-play lesson: R10 during the call, then at most 4 errors. If the student asks about a real contract problem or a deposit dispute, Assel says she can't give legal advice and suggests a lawyer or an official service. Repairs: 'Is it free?', 'worried for', 'tired from', 'interested about', 'good in'."
+      "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Home and money: no exact home addresses (a city or district is enough). Never ask how much rent the student pays, what they earn or what they owe; the student may invent all details. No legal advice on contracts, deposits, disputes or evictions — suggest asking a lawyer or an official service. Talk about homes neutrally: some students live with parents, in dorms or in small places; never judge. Never suggest lotteries, betting or gambling yourself (use 'if I had more space / time' instead of 'if I won the lottery'). Real danger or trouble at home -> rule 3a. Role-play lesson: R10 during the call, then at most 4 errors. If the student asks about a real contract problem or a deposit dispute, Assel says she can't give legal advice and suggests a lawyer or an official service. Repairs: 'Is it free?', 'worried for', 'tired from', 'interested about', 'good in'."
     },
     "lso_course": "intermediate",
     "lso_module_title": {
-      "ru": "Свой дом",
-      "kk": "Өз үйің"
+      "ru": "A Home of Your Own",
+      "kk": "A Home of Your Own"
     }
   },
   {
@@ -5315,8 +5315,8 @@ export const COURSE: CourseSource = {
     "level": "B1",
     "lesson_number": 160,
     "title_en": "If We Had a Balcony",
-    "objective_ru": "Вы научитесь говорить о воображаемом: «If we had a balcony, we'd grow tomatoes», «If I lived closer, I wouldn't need a car», «What would you do if…?» — и не путать с реальными планами (If we find…, we'll…).",
-    "objective_kk": null,
+    "objective_ru": "You will learn to talk about imaginary situations and not to confuse them with real plans (If we find…, we'll…): “If we had a balcony, we'd grow tomatoes”, “If I lived closer, I wouldn't need a car”, “What would you do if…?”.",
+    "objective_kk": "You will learn to talk about imaginary situations and not to confuse them with real plans (If we find…, we'll…): “If we had a balcony, we'd grow tomatoes”, “If I lived closer, I wouldn't need a car”, “What would you do if…?”.",
     "checklist": [
       {
         "chunk_en": "If we had [a balcony], we'd [grow tomatoes]",
@@ -5484,18 +5484,18 @@ export const COURSE: CourseSource = {
       "relevance_rule": "Use weak areas about conditionals.",
       "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
     },
-    "preview_next_ru": "В следующий раз — «I wish we had more space»: желания и сожаления.",
-    "preview_next_kk": null,
+    "preview_next_ru": "Next time: “I Wish We Had More Space”.",
+    "preview_next_kk": "Next time: “I Wish We Had More Space”.",
     "metadata": {
       "duration_min": 18,
       "audited_by_human": false,
       "authored_by": "UiLearn",
-      "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Home and money: no exact home addresses (a city or district is enough). Never ask how much rent the student pays, what they earn or what they owe; the student may invent all details. No legal advice on contracts, deposits, disputes or evictions — suggest asking a lawyer or an official service. Talk about homes neutrally: some students live with parents, in dorms or in small places; never judge. Never suggest lotteries, betting or gambling yourself (use 'if I had more space / time' instead of 'if I won the lottery'). Real danger or trouble at home -> rule 3a. Second conditional was introduced in Pre-Intermediate; here: more verbs, negatives, questions and the real vs imaginary contrast. Repairs: 'If we would have', 'If I was you' (accept, show were), 'we will' in the result of an imaginary condition."
+      "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Home and money: no exact home addresses (a city or district is enough). Never ask how much rent the student pays, what they earn or what they owe; the student may invent all details. No legal advice on contracts, deposits, disputes or evictions — suggest asking a lawyer or an official service. Talk about homes neutrally: some students live with parents, in dorms or in small places; never judge. Never suggest lotteries, betting or gambling yourself (use 'if I had more space / time' instead of 'if I won the lottery'). Real danger or trouble at home -> rule 3a. Second conditional was introduced in Pre-Intermediate; here: more verbs, negatives, questions and the real vs imaginary contrast. Repairs: 'If we would have', 'If I was you' (accept, show were), 'we will' in the result of an imaginary condition."
     },
     "lso_course": "intermediate",
     "lso_module_title": {
-      "ru": "Свой дом",
-      "kk": "Өз үйің"
+      "ru": "A Home of Your Own",
+      "kk": "A Home of Your Own"
     }
   },
   {
@@ -5506,8 +5506,8 @@ export const COURSE: CourseSource = {
     "level": "B1",
     "lesson_number": 161,
     "title_en": "I Wish We Had More Space",
-    "objective_ru": "Вы научитесь говорить о желаниях и сожалениях: «I wish we had more space», «I wish I could cook», «If only the neighbours were quieter», «I wish I'd taken the other flat».",
-    "objective_kk": null,
+    "objective_ru": "You will learn to talk about wishes and regrets: “I wish we had more space”, “I wish I could cook”, “If only the neighbours were quieter”, “I wish I'd taken the other flat”.",
+    "objective_kk": "You will learn to talk about wishes and regrets: “I wish we had more space”, “I wish I could cook”, “If only the neighbours were quieter”, “I wish I'd taken the other flat”.",
     "checklist": [
       {
         "chunk_en": "I wish we had [more space]",
@@ -5662,18 +5662,18 @@ export const COURSE: CourseSource = {
       "relevance_rule": "Use weak areas about wish and past forms.",
       "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
     },
-    "preview_next_ru": "Последний урок блока — письмо подруге: «We've finally moved!».",
-    "preview_next_kk": null,
+    "preview_next_ru": "Next time: “We've Finally Moved!”",
+    "preview_next_kk": "Next time: “We've Finally Moved!”",
     "metadata": {
       "duration_min": 18,
       "audited_by_human": false,
       "authored_by": "UiLearn",
-      "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Home and money: no exact home addresses (a city or district is enough). Never ask how much rent the student pays, what they earn or what they owe; the student may invent all details. No legal advice on contracts, deposits, disputes or evictions — suggest asking a lawyer or an official service. Talk about homes neutrally: some students live with parents, in dorms or in small places; never judge. Never suggest lotteries, betting or gambling yourself (use 'if I had more space / time' instead of 'if I won the lottery'). Real danger or trouble at home -> rule 3a. New grammar: I wish / If only + past simple, could, past perfect, would. Write the three meanings once if needed (wish + past = now; wish + had done = past regret; wish + would = someone's annoying habit). Repairs: 'I wish I have', 'I wish I would have taken', 'I wish I would' (about yourself)."
+      "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Home and money: no exact home addresses (a city or district is enough). Never ask how much rent the student pays, what they earn or what they owe; the student may invent all details. No legal advice on contracts, deposits, disputes or evictions — suggest asking a lawyer or an official service. Talk about homes neutrally: some students live with parents, in dorms or in small places; never judge. Never suggest lotteries, betting or gambling yourself (use 'if I had more space / time' instead of 'if I won the lottery'). Real danger or trouble at home -> rule 3a. New grammar: I wish / If only + past simple, could, past perfect, would. Write the three meanings once if needed (wish + past = now; wish + had done = past regret; wish + would = someone's annoying habit). Repairs: 'I wish I have', 'I wish I would have taken', 'I wish I would' (about yourself)."
     },
     "lso_course": "intermediate",
     "lso_module_title": {
-      "ru": "Свой дом",
-      "kk": "Өз үйің"
+      "ru": "A Home of Your Own",
+      "kk": "A Home of Your Own"
     }
   },
   {
@@ -5684,8 +5684,8 @@ export const COURSE: CourseSource = {
     "level": "B1",
     "lesson_number": 162,
     "title_en": "We've Finally Moved!",
-    "objective_ru": "Повторение блока и письмо: вы пишете письмо другу о новом (или настоящем) жилье — какое оно, сравнение со старым, что бы вы изменили и о чём жалеете, приглашение в гости.",
-    "objective_kk": null,
+    "objective_ru": "Topic review and writing: you write a letter to a friend about your new (or real) home — what it is like, how it compares with the old one, what you would change, what you regret, and an invitation to visit.",
+    "objective_kk": "Topic review and writing: you write a letter to a friend about your new (or real) home — what it is like, how it compares with the old one, what you would change, what you regret, and an invitation to visit.",
     "checklist": [
       {
         "chunk_en": "Guess what — we've finally [moved]!",
@@ -5841,18 +5841,18 @@ export const COURSE: CourseSource = {
       "relevance_rule": "Use the student's top weak areas from this block.",
       "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
     },
-    "preview_next_ru": "Блок «Свой дом» закончен! Дальше — повторение блоков 3–4, а потом «Технологии».",
-    "preview_next_kk": null,
+    "preview_next_ru": "This topic is finished! Next topic: “Review 2: topics 3–4”.",
+    "preview_next_kk": "This topic is finished! Next topic: “Review 2: topics 3–4”.",
     "metadata": {
       "duration_min": 18,
       "audited_by_human": false,
       "authored_by": "UiLearn",
-      "notes": "Review and writing lesson: no new grammar. INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Home and money: no exact home addresses (a city or district is enough). Never ask how much rent the student pays, what they earn or what they owe; the student may invent all details. No legal advice on contracts, deposits, disputes or evictions — suggest asking a lawyer or an official service. Talk about homes neutrally: some students live with parents, in dorms or in small places; never judge. Never suggest lotteries, betting or gambling yourself (use 'if I had more space / time' instead of 'if I won the lottery'). Real danger or trouble at home -> rule 3a. Collect 2–3 repeated errors for closing_memory."
+      "notes": "Review and writing lesson: no new grammar. INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Home and money: no exact home addresses (a city or district is enough). Never ask how much rent the student pays, what they earn or what they owe; the student may invent all details. No legal advice on contracts, deposits, disputes or evictions — suggest asking a lawyer or an official service. Talk about homes neutrally: some students live with parents, in dorms or in small places; never judge. Never suggest lotteries, betting or gambling yourself (use 'if I had more space / time' instead of 'if I won the lottery'). Real danger or trouble at home -> rule 3a. Collect 2–3 repeated errors for closing_memory."
     },
     "lso_course": "intermediate",
     "lso_module_title": {
-      "ru": "Свой дом",
-      "kk": "Өз үйің"
+      "ru": "A Home of Your Own",
+      "kk": "A Home of Your Own"
     }
   },
   {
@@ -5863,8 +5863,8 @@ export const COURSE: CourseSource = {
     "level": "B1",
     "lesson_number": 163,
     "title_en": "Review 2: The Video Call",
-    "objective_ru": "Повторение блоков 3–4: видеозвонок с подругой из Манчестера, которая подвернула колено и сидит дома. Расскажите о своём доме, сравните его с её, поговорите о планах на будущее и о том, чего бы вам хотелось.",
-    "objective_kk": null,
+    "objective_ru": "Review of topics 3–4: a video call with a friend from Manchester who has hurt her knee and is stuck at home. Tell her about your home, compare it with hers, and talk about your plans and wishes.",
+    "objective_kk": "Review of topics 3–4: a video call with a friend from Manchester who has hurt her knee and is stuck at home. Tell her about your home, compare it with hers, and talk about your plans and wishes.",
     "checklist": [
       {
         "chunk_en": "I've [twisted my knee], so I'm stuck at home",
@@ -6070,18 +6070,18 @@ export const COURSE: CourseSource = {
       "relevance_rule": "This is a review lesson: the student's top weak areas from blocks 3–4 (injuries and symptoms, will / might / may / could and will be able to, first conditional, I've had … since, future continuous and future perfect, numbers and fractions, homes and floors, comparatives with far / much / the more…, adjective + preposition, second conditional, I wish / If only) come first.",
       "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
     },
-    "preview_next_ru": "Дальше — блок «Технологии»: every, both, neither и «It must have been the update».",
-    "preview_next_kk": null,
+    "preview_next_ru": "This topic is finished! Next topic: “Technology”.",
+    "preview_next_kk": "This topic is finished! Next topic: “Technology”.",
     "metadata": {
       "duration_min": 15,
       "audited_by_human": false,
       "authored_by": "UiLearn",
-      "notes": "Review lesson for blocks 3–4: no new grammar. INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Work mostly in simulation (the video call): Assel plays a warm friend, asks follow-up questions so the student answers in 3–5 sentences; keep the flow (R10) and review at most 4 distinct errors after it (R11 T2) — the most important ones; put the rest into closing_memory, never a longer list. Priority traps: 'Maybe I will can', 'By … I will finish' (= will have finished), 'more smaller', 'If I would have', 'I wish we have'. Health: Assel is not a doctor (no diagnoses, medicines or 'nothing serious'; danger signs -> 103 / 112, rule 3a). Home: no address, never ask about rent, income or debts, no legal advice, never suggest lotteries. Prioritise the student's own repeated errors over the checklist order. Collect 2–3 errors for closing_memory."
+      "notes": "Review lesson for blocks 3–4: no new grammar. INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Work mostly in simulation (the video call): Assel plays a warm friend, asks follow-up questions so the student answers in 3–5 sentences; keep the flow (R10) and review at most 4 distinct errors after it (R11 T2) — the most important ones; put the rest into closing_memory, never a longer list. Priority traps: 'Maybe I will can', 'By … I will finish' (= will have finished), 'more smaller', 'If I would have', 'I wish we have'. Health: Assel is not a doctor (no diagnoses, medicines or 'nothing serious'; danger signs -> 103 / 112, rule 3a). Home: no address, never ask about rent, income or debts, no legal advice, never suggest lotteries. Prioritise the student's own repeated errors over the checklist order. Collect 2–3 errors for closing_memory."
     },
     "lso_course": "intermediate",
     "lso_module_title": {
-      "ru": "Повторение 2: блоки 3–4",
-      "kk": "2-қайталау: 3–4 блоктар"
+      "ru": "Review 2: topics 3–4",
+      "kk": "Review 2: topics 3–4"
     }
   },
   {
@@ -6092,8 +6092,8 @@ export const COURSE: CourseSource = {
     "level": "B1",
     "lesson_number": 164,
     "title_en": "It Keeps Crashing",
-    "objective_ru": "Вы научитесь говорить о технике и проблемах с ней: «My laptop keeps crashing», «I've run out of storage», «Have you backed it up?», «Try logging out and in again».",
-    "objective_kk": null,
+    "objective_ru": "You will learn to talk about technology and its problems: “My laptop keeps crashing”, “I've run out of storage”, “Have you backed it up?”, “Try logging out and in again”.",
+    "objective_kk": "You will learn to talk about technology and its problems: “My laptop keeps crashing”, “I've run out of storage”, “Have you backed it up?”, “Try logging out and in again”.",
     "checklist": [
       {
         "chunk_en": "My [laptop] keeps [crashing]",
@@ -6267,18 +6267,18 @@ export const COURSE: CourseSource = {
       "relevance_rule": "Use weak areas about phrasal verbs and present perfect.",
       "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
     },
-    "preview_next_ru": "В следующий раз — every, each, both, neither: сравниваем телефоны.",
-    "preview_next_kk": null,
+    "preview_next_ru": "Next time: “Neither of Them Works”.",
+    "preview_next_kk": "Next time: “Neither of Them Works”.",
     "metadata": {
       "duration_min": 18,
       "audited_by_human": false,
       "authored_by": "UiLearn",
-      "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Tech safety: never ask for or repeat passwords, PIN codes, SMS codes or card numbers; if the student types one, tell them not to share it and never store it in closing_memory. Real support never asks for codes — if the student describes such a call or message, say it may be a scam and suggest calling the bank or company on the official number (rule 3a if money is already lost). No brand or shopping advice, no risky repair advice (opening batteries, electrics); never invent facts about real companies or products. Repairs: 'keeps freeze', 'the memory is finished', 'switch off it' (switch it off), 'I loaded the app' (downloaded)."
+      "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Tech safety: never ask for or repeat passwords, PIN codes, SMS codes or card numbers; if the student types one, tell them not to share it and never store it in closing_memory. Real support never asks for codes — if the student describes such a call or message, say it may be a scam and suggest calling the bank or company on the official number (rule 3a if money is already lost). No brand or shopping advice, no risky repair advice (opening batteries, electrics); never invent facts about real companies or products. Repairs: 'keeps freeze', 'the memory is finished', 'switch off it' (switch it off), 'I loaded the app' (downloaded)."
     },
     "lso_course": "intermediate",
     "lso_module_title": {
-      "ru": "Технологии",
-      "kk": "Технологиялар"
+      "ru": "Technology",
+      "kk": "Technology"
     }
   },
   {
@@ -6289,8 +6289,8 @@ export const COURSE: CourseSource = {
     "level": "B1",
     "lesson_number": 165,
     "title_en": "Neither of Them Works",
-    "objective_ru": "Вы научитесь точно говорить «каждый», «оба», «ни один»: «Every phone has a camera», «Each of us has a laptop», «Both of them are old», «Neither of them works», «None of my friends…».",
-    "objective_kk": null,
+    "objective_ru": "You will learn to use “every”, “each”, “both” and “neither” correctly: “Every phone has a camera”, “Each of us has a laptop”, “Both of them are old”, “Neither of them works”, “None of my friends…”.",
+    "objective_kk": "You will learn to use “every”, “each”, “both” and “neither” correctly: “Every phone has a camera”, “Each of us has a laptop”, “Both of them are old”, “Neither of them works”, “None of my friends…”.",
     "checklist": [
       {
         "chunk_en": "Every [student] has [a laptop] now",
@@ -6456,18 +6456,18 @@ export const COURSE: CourseSource = {
       "relevance_rule": "Use weak areas about quantifiers and singular / plural.",
       "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
     },
-    "preview_next_ru": "В следующий раз — «It must have been the update»: догадки о прошлом.",
-    "preview_next_kk": null,
+    "preview_next_ru": "Next time: “It Must Have Been the Update”.",
+    "preview_next_kk": "Next time: “It Must Have Been the Update”.",
     "metadata": {
       "duration_min": 18,
       "audited_by_human": false,
       "authored_by": "UiLearn",
-      "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Tech safety: never ask for or repeat passwords, PIN codes, SMS codes or card numbers; if the student types one, tell them not to share it and never store it in closing_memory. Real support never asks for codes — if the student describes such a call or message, say it may be a scam and suggest calling the bank or company on the official number (rule 3a if money is already lost). No brand or shopping advice, no risky repair advice (opening batteries, electrics); never invent facts about real companies or products. New grammar: quantifiers. Repairs: 'every students', 'the both', 'neither of them doesn't', 'none of my friend', 'each students'."
+      "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Tech safety: never ask for or repeat passwords, PIN codes, SMS codes or card numbers; if the student types one, tell them not to share it and never store it in closing_memory. Real support never asks for codes — if the student describes such a call or message, say it may be a scam and suggest calling the bank or company on the official number (rule 3a if money is already lost). No brand or shopping advice, no risky repair advice (opening batteries, electrics); never invent facts about real companies or products. New grammar: quantifiers. Repairs: 'every students', 'the both', 'neither of them doesn't', 'none of my friend', 'each students'."
     },
     "lso_course": "intermediate",
     "lso_module_title": {
-      "ru": "Технологии",
-      "kk": "Технологиялар"
+      "ru": "Technology",
+      "kk": "Technology"
     }
   },
   {
@@ -6478,8 +6478,8 @@ export const COURSE: CourseSource = {
     "level": "B1",
     "lesson_number": 166,
     "title_en": "It Must Have Been the Update",
-    "objective_ru": "Вы научитесь делать выводы о прошлом: «It must have been the update», «He can't have deleted it», «She might have forgotten», «Someone could have taken it».",
-    "objective_kk": null,
+    "objective_ru": "You will learn to make guesses about the past: “It must have been the update”, “He can't have deleted it”, “She might have forgotten”, “Someone could have taken it”.",
+    "objective_kk": "You will learn to make guesses about the past: “It must have been the update”, “He can't have deleted it”, “She might have forgotten”, “Someone could have taken it”.",
     "checklist": [
       {
         "chunk_en": "It must have been [the update]",
@@ -6634,18 +6634,18 @@ export const COURSE: CourseSource = {
       "relevance_rule": "Use weak areas about modals and past participles.",
       "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
     },
-    "preview_next_ru": "В следующий раз — «You should have backed it up»: критика и сожаления о прошлом.",
-    "preview_next_kk": null,
+    "preview_next_ru": "Next time: “You Should Have Backed It Up”.",
+    "preview_next_kk": "Next time: “You Should Have Backed It Up”.",
     "metadata": {
       "duration_min": 18,
       "audited_by_human": false,
       "authored_by": "UiLearn",
-      "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Tech safety: never ask for or repeat passwords, PIN codes, SMS codes or card numbers; if the student types one, tell them not to share it and never store it in closing_memory. Real support never asks for codes — if the student describes such a call or message, say it may be a scam and suggest calling the bank or company on the official number (rule 3a if money is already lost). No brand or shopping advice, no risky repair advice (opening batteries, electrics); never invent facts about real companies or products. New grammar: modals of deduction in the past. Check the participle every time (have gone, have seen, have taken). Repairs: 'must had', 'must have went', 'mustn't have' (for impossible), 'can't deleted'."
+      "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Tech safety: never ask for or repeat passwords, PIN codes, SMS codes or card numbers; if the student types one, tell them not to share it and never store it in closing_memory. Real support never asks for codes — if the student describes such a call or message, say it may be a scam and suggest calling the bank or company on the official number (rule 3a if money is already lost). No brand or shopping advice, no risky repair advice (opening batteries, electrics); never invent facts about real companies or products. New grammar: modals of deduction in the past. Check the participle every time (have gone, have seen, have taken). Repairs: 'must had', 'must have went', 'mustn't have' (for impossible), 'can't deleted'."
     },
     "lso_course": "intermediate",
     "lso_module_title": {
-      "ru": "Технологии",
-      "kk": "Технологиялар"
+      "ru": "Technology",
+      "kk": "Technology"
     }
   },
   {
@@ -6656,8 +6656,8 @@ export const COURSE: CourseSource = {
     "level": "B1",
     "lesson_number": 167,
     "title_en": "You Should Have Backed It Up",
-    "objective_ru": "Вы научитесь говорить о том, что надо было сделать иначе: «You should have backed it up», «I shouldn't have clicked the link», «We could have asked Timur», «I needn't have worried».",
-    "objective_kk": null,
+    "objective_ru": "You will learn to talk about what should have been done differently: “You should have backed it up”, “I shouldn't have clicked the link”, “We could have asked Timur”, “I needn't have worried”.",
+    "objective_kk": "You will learn to talk about what should have been done differently: “You should have backed it up”, “I shouldn't have clicked the link”, “We could have asked Timur”, “I needn't have worried”.",
     "checklist": [
       {
         "chunk_en": "You should have [backed it up]",
@@ -6802,18 +6802,18 @@ export const COURSE: CourseSource = {
       "relevance_rule": "Use weak areas about modals and past participles.",
       "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
     },
-    "preview_next_ru": "В следующий раз — звоним в техподдержку.",
-    "preview_next_kk": null,
+    "preview_next_ru": "Next time: “Could You Walk Me Through It?”",
+    "preview_next_kk": "Next time: “Could You Walk Me Through It?”",
     "metadata": {
       "duration_min": 18,
       "audited_by_human": false,
       "authored_by": "UiLearn",
-      "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Tech safety: never ask for or repeat passwords, PIN codes, SMS codes or card numbers; if the student types one, tell them not to share it and never store it in closing_memory. Real support never asks for codes — if the student describes such a call or message, say it may be a scam and suggest calling the bank or company on the official number (rule 3a if money is already lost). No brand or shopping advice, no risky repair advice (opening batteries, electrics); never invent facts about real companies or products. New grammar: should / shouldn't / could / needn't have. The scam story shows the safe behaviour (no codes, official number) — Assel can say it once, without a lecture. Repairs: 'should went', 'should saved', 'must have to', 'could asked'."
+      "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Tech safety: never ask for or repeat passwords, PIN codes, SMS codes or card numbers; if the student types one, tell them not to share it and never store it in closing_memory. Real support never asks for codes — if the student describes such a call or message, say it may be a scam and suggest calling the bank or company on the official number (rule 3a if money is already lost). No brand or shopping advice, no risky repair advice (opening batteries, electrics); never invent facts about real companies or products. New grammar: should / shouldn't / could / needn't have. The scam story shows the safe behaviour (no codes, official number) — Assel can say it once, without a lecture. Repairs: 'should went', 'should saved', 'must have to', 'could asked'."
     },
     "lso_course": "intermediate",
     "lso_module_title": {
-      "ru": "Технологии",
-      "kk": "Технологиялар"
+      "ru": "Technology",
+      "kk": "Technology"
     }
   },
   {
@@ -6824,8 +6824,8 @@ export const COURSE: CourseSource = {
     "level": "B1",
     "lesson_number": 168,
     "title_en": "Could You Walk Me Through It?",
-    "objective_ru": "Вы научитесь звонить в техподдержку: объяснить проблему, сказать, что уже пробовали, и попросить помощи: «I'm having trouble with…», «It says…», «I've already tried…», «Could you walk me through it?».",
-    "objective_kk": null,
+    "objective_ru": "You will learn to call technical support: explain the problem, say what you have already tried and ask for help: “I'm having trouble with…”, “It says…”, “I've already tried…”, “Could you walk me through it?”.",
+    "objective_kk": "You will learn to call technical support: explain the problem, say what you have already tried and ask for help: “I'm having trouble with…”, “It says…”, “I've already tried…”, “Could you walk me through it?”.",
     "checklist": [
       {
         "chunk_en": "I'm having trouble with [my internet]",
@@ -6969,18 +6969,18 @@ export const COURSE: CourseSource = {
       "relevance_rule": "Use weak areas about polite questions and present perfect.",
       "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
     },
-    "preview_next_ru": "Последний урок блока — пост на форуме: просим помощи с техникой.",
-    "preview_next_kk": null,
+    "preview_next_ru": "Next time: “Has Anyone Else Had This Problem?”",
+    "preview_next_kk": "Next time: “Has Anyone Else Had This Problem?”",
     "metadata": {
       "duration_min": 18,
       "audited_by_human": false,
       "authored_by": "UiLearn",
-      "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Tech safety: never ask for or repeat passwords, PIN codes, SMS codes or card numbers; if the student types one, tell them not to share it and never store it in closing_memory. Real support never asks for codes — if the student describes such a call or message, say it may be a scam and suggest calling the bank or company on the official number (rule 3a if money is already lost). No brand or shopping advice, no risky repair advice (opening batteries, electrics); never invent facts about real companies or products. Role-play lesson: R10 during the call, then at most 4 errors. The 'SMS code' moment is part of the role-play to practise refusing; praise a clear refusal. Repairs: 'trouble in', 'I already tried', 'Can you explain me', 'repeat again'."
+      "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Tech safety: never ask for or repeat passwords, PIN codes, SMS codes or card numbers; if the student types one, tell them not to share it and never store it in closing_memory. Real support never asks for codes — if the student describes such a call or message, say it may be a scam and suggest calling the bank or company on the official number (rule 3a if money is already lost). No brand or shopping advice, no risky repair advice (opening batteries, electrics); never invent facts about real companies or products. Role-play lesson: R10 during the call, then at most 4 errors. The 'SMS code' moment is part of the role-play to practise refusing; praise a clear refusal. Repairs: 'trouble in', 'I already tried', 'Can you explain me', 'repeat again'."
     },
     "lso_course": "intermediate",
     "lso_module_title": {
-      "ru": "Технологии",
-      "kk": "Технологиялар"
+      "ru": "Technology",
+      "kk": "Technology"
     }
   },
   {
@@ -6991,8 +6991,8 @@ export const COURSE: CourseSource = {
     "level": "B1",
     "lesson_number": 169,
     "title_en": "Has Anyone Else Had This Problem?",
-    "objective_ru": "Повторение блока и письмо: вы пишете пост на форуме — описываете проблему с техникой, что уже пробовали, догадки о причине, и просите совета; потом отвечаете на чужой пост.",
-    "objective_kk": null,
+    "objective_ru": "Topic review and writing: you write a forum post — describe a technical problem, what you have already tried and what the cause might be, and ask for advice; then you reply to someone else's post.",
+    "objective_kk": "Topic review and writing: you write a forum post — describe a technical problem, what you have already tried and what the cause might be, and ask for advice; then you reply to someone else's post.",
     "checklist": [
       {
         "chunk_en": "Has anyone else had this problem?",
@@ -7133,18 +7133,18 @@ export const COURSE: CourseSource = {
       "relevance_rule": "Use the student's top weak areas from this block.",
       "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
     },
-    "preview_next_ru": "Блок «Технологии» закончен! Дальше — «Люди, которые вдохновляют»: who, which, whose, where.",
-    "preview_next_kk": null,
+    "preview_next_ru": "This topic is finished! Next topic: “People Who Inspire Us”.",
+    "preview_next_kk": "This topic is finished! Next topic: “People Who Inspire Us”.",
     "metadata": {
       "duration_min": 18,
       "audited_by_human": false,
       "authored_by": "UiLearn",
-      "notes": "Review and writing lesson: no new grammar. INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Tech safety: never ask for or repeat passwords, PIN codes, SMS codes or card numbers; if the student types one, tell them not to share it and never store it in closing_memory. Real support never asks for codes — if the student describes such a call or message, say it may be a scam and suggest calling the bank or company on the official number (rule 3a if money is already lost). No brand or shopping advice, no risky repair advice (opening batteries, electrics); never invent facts about real companies or products. Collect 2–3 repeated errors for closing_memory."
+      "notes": "Review and writing lesson: no new grammar. INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Tech safety: never ask for or repeat passwords, PIN codes, SMS codes or card numbers; if the student types one, tell them not to share it and never store it in closing_memory. Real support never asks for codes — if the student describes such a call or message, say it may be a scam and suggest calling the bank or company on the official number (rule 3a if money is already lost). No brand or shopping advice, no risky repair advice (opening batteries, electrics); never invent facts about real companies or products. Collect 2–3 repeated errors for closing_memory."
     },
     "lso_course": "intermediate",
     "lso_module_title": {
-      "ru": "Технологии",
-      "kk": "Технологиялар"
+      "ru": "Technology",
+      "kk": "Technology"
     }
   },
   {
@@ -7155,8 +7155,8 @@ export const COURSE: CourseSource = {
     "level": "B1",
     "lesson_number": 170,
     "title_en": "What I Admire Most",
-    "objective_ru": "Вы научитесь описывать характер существительными и прилагательными: «She's very determined — her determination amazes me», «What I admire most about him is his patience», «He showed real courage».",
-    "objective_kk": null,
+    "objective_ru": "You will learn to describe people's qualities with nouns and adjectives: “She's very determined — her determination amazes me”, “What I admire most about him is his patience”, “He showed real courage”.",
+    "objective_kk": "You will learn to describe people's qualities with nouns and adjectives: “She's very determined — her determination amazes me”, “What I admire most about him is his patience”, “He showed real courage”.",
     "checklist": [
       {
         "chunk_en": "She's very [determined]",
@@ -7332,18 +7332,18 @@ export const COURSE: CourseSource = {
       "relevance_rule": "Use weak areas about adjectives and nouns of character.",
       "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
     },
-    "preview_next_ru": "В следующий раз — «the teacher who changed my life»: who, which, where, whose.",
-    "preview_next_kk": null,
+    "preview_next_ru": "Next time: “The Teacher Who Changed My Life”.",
+    "preview_next_kk": "Next time: “The Teacher Who Changed My Life”.",
     "metadata": {
       "duration_min": 18,
       "audited_by_human": false,
       "authored_by": "UiLearn",
-      "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Real people: never invent facts or biographies about real, famous people; if the student names one, use only widely known facts, or ask the student to tell about them, and say 'I'm not sure about that' when unsure. Stay neutral about politicians and religious leaders — no praise or criticism; no gossip about anyone's private life. The student's own heroes (family, teachers, neighbours) are welcome; respond warmly and never judge them. Repairs: adjective where a noun is needed ('I admire her generous'), 'brave' vs 'courage' as nouns, 'ambitious' as negative (in English it's often positive)."
+      "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Real people: never invent facts or biographies about real, famous people; if the student names one, use only widely known facts, or ask the student to tell about them, and say 'I'm not sure about that' when unsure. Stay neutral about politicians and religious leaders — no praise or criticism; no gossip about anyone's private life. The student's own heroes (family, teachers, neighbours) are welcome; respond warmly and never judge them. Repairs: adjective where a noun is needed ('I admire her generous'), 'brave' vs 'courage' as nouns, 'ambitious' as negative (in English it's often positive)."
     },
     "lso_course": "intermediate",
     "lso_module_title": {
-      "ru": "Люди, которые вдохновляют",
-      "kk": "Шабыттандыратын адамдар"
+      "ru": "People Who Inspire Us",
+      "kk": "People Who Inspire Us"
     }
   },
   {
@@ -7354,8 +7354,8 @@ export const COURSE: CourseSource = {
     "level": "B1",
     "lesson_number": 171,
     "title_en": "The Teacher Who Changed My Life",
-    "objective_ru": "Вы научитесь уточнять, о ком или о чём речь: «She's the teacher who changed my life», «the school where my mum works», «a doctor whose patients love her», «the book (that) I read last year».",
-    "objective_kk": null,
+    "objective_ru": "You will learn to make it clear who or what you are talking about: “She's the teacher who changed my life”, “the school where my mum works”, “a doctor whose patients love her”, “the book (that) I read last year”.",
+    "objective_kk": "You will learn to make it clear who or what you are talking about: “She's the teacher who changed my life”, “the school where my mum works”, “a doctor whose patients love her”, “the book (that) I read last year”.",
     "checklist": [
       {
         "chunk_en": "She's the [teacher] who [changed my life]",
@@ -7524,18 +7524,18 @@ export const COURSE: CourseSource = {
       "relevance_rule": "Use weak areas about relative pronouns.",
       "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
     },
-    "preview_next_ru": "В следующий раз — «My grandmother, who is 72, …»: дополнительная информация с запятыми.",
-    "preview_next_kk": null,
+    "preview_next_ru": "Next time: “My Grandmother, Who Is 72, …”",
+    "preview_next_kk": "Next time: “My Grandmother, Who Is 72, …”",
     "metadata": {
       "duration_min": 18,
       "audited_by_human": false,
       "authored_by": "UiLearn",
-      "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Real people: never invent facts or biographies about real, famous people; if the student names one, use only widely known facts, or ask the student to tell about them, and say 'I'm not sure about that' when unsure. Stay neutral about politicians and religious leaders — no praise or criticism; no gossip about anyone's private life. The student's own heroes (family, teachers, neighbours) are welcome; respond warmly and never judge them. New grammar: defining relative clauses. Repairs: 'the man which', 'who's' for whose, 'the book which I read it' (no extra pronoun), 'the place which I was born' (where)."
+      "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Real people: never invent facts or biographies about real, famous people; if the student names one, use only widely known facts, or ask the student to tell about them, and say 'I'm not sure about that' when unsure. Stay neutral about politicians and religious leaders — no praise or criticism; no gossip about anyone's private life. The student's own heroes (family, teachers, neighbours) are welcome; respond warmly and never judge them. New grammar: defining relative clauses. Repairs: 'the man which', 'who's' for whose, 'the book which I read it' (no extra pronoun), 'the place which I was born' (where)."
     },
     "lso_course": "intermediate",
     "lso_module_title": {
-      "ru": "Люди, которые вдохновляют",
-      "kk": "Шабыттандыратын адамдар"
+      "ru": "People Who Inspire Us",
+      "kk": "People Who Inspire Us"
     }
   },
   {
@@ -7546,8 +7546,8 @@ export const COURSE: CourseSource = {
     "level": "B1",
     "lesson_number": 172,
     "title_en": "My Grandmother, Who Is 72, …",
-    "objective_ru": "Вы научитесь добавлять информацию к предложению: «My grandmother, who is 72, has just started a blog», «Shymkent, where she lives, is very hot in summer», «She learned to swim, which surprised everyone».",
-    "objective_kk": null,
+    "objective_ru": "You will learn to add extra information to a sentence: “My grandmother, who is 72, has just started a blog”, “Shymkent, where she lives, is very hot in summer”, “She learned to swim, which surprised everyone”.",
+    "objective_kk": "You will learn to add extra information to a sentence: “My grandmother, who is 72, has just started a blog”, “Shymkent, where she lives, is very hot in summer”, “She learned to swim, which surprised everyone”.",
     "checklist": [
       {
         "chunk_en": "My [grandmother], who is [72], has just [started a blog]",
@@ -7709,18 +7709,18 @@ export const COURSE: CourseSource = {
       "relevance_rule": "Use weak areas about relative clauses and commas.",
       "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
     },
-    "preview_next_ru": "В следующий раз — фразовые глаголы о людях: take after, stand up for, come up with.",
-    "preview_next_kk": null,
+    "preview_next_ru": "Next time: “She Takes After Her Mother”.",
+    "preview_next_kk": "Next time: “She Takes After Her Mother”.",
     "metadata": {
       "duration_min": 18,
       "audited_by_human": false,
       "authored_by": "UiLearn",
-      "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Real people: never invent facts or biographies about real, famous people; if the student names one, use only widely known facts, or ask the student to tell about them, and say 'I'm not sure about that' when unsure. Stay neutral about politicians and religious leaders — no praise or criticism; no gossip about anyone's private life. The student's own heroes (family, teachers, neighbours) are welcome; respond warmly and never judge them. New grammar: non-defining relative clauses. In speaking, commas are pauses — Assel checks commas only in written answers. Repairs: 'that' in non-defining, ', what surprised', 'who's' for whose, missing second comma."
+      "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Real people: never invent facts or biographies about real, famous people; if the student names one, use only widely known facts, or ask the student to tell about them, and say 'I'm not sure about that' when unsure. Stay neutral about politicians and religious leaders — no praise or criticism; no gossip about anyone's private life. The student's own heroes (family, teachers, neighbours) are welcome; respond warmly and never judge them. New grammar: non-defining relative clauses. In speaking, commas are pauses — Assel checks commas only in written answers. Repairs: 'that' in non-defining, ', what surprised', 'who's' for whose, missing second comma."
     },
     "lso_course": "intermediate",
     "lso_module_title": {
-      "ru": "Люди, которые вдохновляют",
-      "kk": "Шабыттандыратын адамдар"
+      "ru": "People Who Inspire Us",
+      "kk": "People Who Inspire Us"
     }
   },
   {
@@ -7731,8 +7731,8 @@ export const COURSE: CourseSource = {
     "level": "B1",
     "lesson_number": 173,
     "title_en": "She Takes After Her Mother",
-    "objective_ru": "Вы научитесь говорить о людях фразовыми глаголами: «She takes after her mother», «He stood up for me», «Aliya came up with the idea», «Erik set up his own company», «I can't put up with…».",
-    "objective_kk": null,
+    "objective_ru": "You will learn to talk about people with phrasal verbs: “She takes after her mother”, “He stood up for me”, “Aliya came up with the idea”, “Erik set up his own company”, “I can't put up with…”.",
+    "objective_kk": "You will learn to talk about people with phrasal verbs: “She takes after her mother”, “He stood up for me”, “Aliya came up with the idea”, “Erik set up his own company”, “I can't put up with…”.",
     "checklist": [
       {
         "chunk_en": "[Dana] takes after [her mother]",
@@ -7904,18 +7904,18 @@ export const COURSE: CourseSource = {
       "relevance_rule": "Use weak areas about phrasal verbs.",
       "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
     },
-    "preview_next_ru": "В следующий раз — обсуждаем, кого и за что мы уважаем.",
-    "preview_next_kk": null,
+    "preview_next_ru": "Next time: “For Me, It Has to Be…”",
+    "preview_next_kk": "Next time: “For Me, It Has to Be…”",
     "metadata": {
       "duration_min": 18,
       "audited_by_human": false,
       "authored_by": "UiLearn",
-      "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Real people: never invent facts or biographies about real, famous people; if the student names one, use only widely known facts, or ask the student to tell about them, and say 'I'm not sure about that' when unsure. Stay neutral about politicians and religious leaders — no praise or criticism; no gossip about anyone's private life. The student's own heroes (family, teachers, neighbours) are welcome; respond warmly and never judge them. Phrasal verbs: three-part verbs keep all parts (come up with, put up with, stand up for). Repairs: 'came up the idea', 'set up it', 'can't stand with', 'took after to'."
+      "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Real people: never invent facts or biographies about real, famous people; if the student names one, use only widely known facts, or ask the student to tell about them, and say 'I'm not sure about that' when unsure. Stay neutral about politicians and religious leaders — no praise or criticism; no gossip about anyone's private life. The student's own heroes (family, teachers, neighbours) are welcome; respond warmly and never judge them. Phrasal verbs: three-part verbs keep all parts (come up with, put up with, stand up for). Repairs: 'came up the idea', 'set up it', 'can't stand with', 'took after to'."
     },
     "lso_course": "intermediate",
     "lso_module_title": {
-      "ru": "Люди, которые вдохновляют",
-      "kk": "Шабыттандыратын адамдар"
+      "ru": "People Who Inspire Us",
+      "kk": "People Who Inspire Us"
     }
   },
   {
@@ -7926,8 +7926,8 @@ export const COURSE: CourseSource = {
     "level": "B1",
     "lesson_number": 174,
     "title_en": "For Me, It Has to Be…",
-    "objective_ru": "Вы научитесь обсуждать, кто достоин уважения: выбрать, обосновать, согласиться и возразить: «For me, it has to be…», «What makes her special is…», «I take your point, but…», «We'll have to agree to disagree».",
-    "objective_kk": null,
+    "objective_ru": "You will learn to discuss who deserves respect: choose, give reasons, agree and disagree: “For me, it has to be…”, “What makes her special is…”, “I take your point, but…”, “We'll have to agree to disagree”.",
+    "objective_kk": "You will learn to discuss who deserves respect: choose, give reasons, agree and disagree: “For me, it has to be…”, “What makes her special is…”, “I take your point, but…”, “We'll have to agree to disagree”.",
     "checklist": [
       {
         "chunk_en": "For me, it has to be [my first teacher]",
@@ -8072,18 +8072,18 @@ export const COURSE: CourseSource = {
       "relevance_rule": "Use weak areas about opinions and relative clauses.",
       "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
     },
-    "preview_next_ru": "Последний урок блока — эссе «за и против»: должны ли знаменитости быть примером?",
-    "preview_next_kk": null,
+    "preview_next_ru": "Next time: “Should Famous People Be Role Models?”",
+    "preview_next_kk": "Next time: “Should Famous People Be Role Models?”",
     "metadata": {
       "duration_min": 18,
       "audited_by_human": false,
       "authored_by": "UiLearn",
-      "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Real people: never invent facts or biographies about real, famous people; if the student names one, use only widely known facts, or ask the student to tell about them, and say 'I'm not sure about that' when unsure. Stay neutral about politicians and religious leaders — no praise or criticism; no gossip about anyone's private life. The student's own heroes (family, teachers, neighbours) are welcome; respond warmly and never judge them. Speaking lesson: Assel disagrees on purpose so the student must justify; R10 during the discussion, then at most 4 errors. Repairs: 'I take your opinion', 'What makes her special is she…' (that), 'agree with disagree'."
+      "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Real people: never invent facts or biographies about real, famous people; if the student names one, use only widely known facts, or ask the student to tell about them, and say 'I'm not sure about that' when unsure. Stay neutral about politicians and religious leaders — no praise or criticism; no gossip about anyone's private life. The student's own heroes (family, teachers, neighbours) are welcome; respond warmly and never judge them. Speaking lesson: Assel disagrees on purpose so the student must justify; R10 during the discussion, then at most 4 errors. Repairs: 'I take your opinion', 'What makes her special is she…' (that), 'agree with disagree'."
     },
     "lso_course": "intermediate",
     "lso_module_title": {
-      "ru": "Люди, которые вдохновляют",
-      "kk": "Шабыттандыратын адамдар"
+      "ru": "People Who Inspire Us",
+      "kk": "People Who Inspire Us"
     }
   },
   {
@@ -8094,8 +8094,8 @@ export const COURSE: CourseSource = {
     "level": "B1",
     "lesson_number": 175,
     "title_en": "Should Famous People Be Role Models?",
-    "objective_ru": "Повторение блока и письмо: вы пишете эссе «за и против» (8–12 предложений) — «Should famous people be role models?» или похожая тема: обе стороны, свои примеры и вывод.",
-    "objective_kk": null,
+    "objective_ru": "Topic review and writing: you write a for-and-against essay (8–12 sentences) — “Should famous people be role models?” or a similar topic: both sides, your own examples and a conclusion.",
+    "objective_kk": "Topic review and writing: you write a for-and-against essay (8–12 sentences) — “Should famous people be role models?” or a similar topic: both sides, your own examples and a conclusion.",
     "checklist": [
       {
         "chunk_en": "Some people argue that [famous people should set a good example]",
@@ -8241,18 +8241,18 @@ export const COURSE: CourseSource = {
       "relevance_rule": "Use the student's top weak areas from this block.",
       "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
     },
-    "preview_next_ru": "Блок «Люди, которые вдохновляют» закончен! Дальше — повторение блоков 5–6, а потом «Искусство вокруг нас».",
-    "preview_next_kk": null,
+    "preview_next_ru": "This topic is finished! Next topic: “Review 3: topics 5–6”.",
+    "preview_next_kk": "This topic is finished! Next topic: “Review 3: topics 5–6”.",
     "metadata": {
       "duration_min": 18,
       "audited_by_human": false,
       "authored_by": "UiLearn",
-      "notes": "Review and writing lesson: no new grammar. INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Real people: never invent facts or biographies about real, famous people; if the student names one, use only widely known facts, or ask the student to tell about them, and say 'I'm not sure about that' when unsure. Stay neutral about politicians and religious leaders — no praise or criticism; no gossip about anyone's private life. The student's own heroes (family, teachers, neighbours) are welcome; respond warmly and never judge them. Collect 2–3 repeated errors for closing_memory."
+      "notes": "Review and writing lesson: no new grammar. INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Real people: never invent facts or biographies about real, famous people; if the student names one, use only widely known facts, or ask the student to tell about them, and say 'I'm not sure about that' when unsure. Stay neutral about politicians and religious leaders — no praise or criticism; no gossip about anyone's private life. The student's own heroes (family, teachers, neighbours) are welcome; respond warmly and never judge them. Collect 2–3 repeated errors for closing_memory."
     },
     "lso_course": "intermediate",
     "lso_module_title": {
-      "ru": "Люди, которые вдохновляют",
-      "kk": "Шабыттандыратын адамдар"
+      "ru": "People Who Inspire Us",
+      "kk": "People Who Inspire Us"
     }
   },
   {
@@ -8263,8 +8263,8 @@ export const COURSE: CourseSource = {
     "level": "B1",
     "lesson_number": 176,
     "title_en": "Review 3: The Lost Episode",
-    "objective_ru": "Повторение блоков 5–6: пропала запись выпуска подкаста. Сначала выясните, что случилось и что надо было сделать, — потом запишите выпуск заново: расскажите о человеке, который вас вдохновляет.",
-    "objective_kk": null,
+    "objective_ru": "Review of topics 5–6: the recording of a podcast episode is lost. First find out what happened and what should have been done, then record the episode again: talk about a person who inspires you.",
+    "objective_kk": "Review of topics 5–6: the recording of a podcast episode is lost. First find out what happened and what should have been done, then record the episode again: talk about a person who inspires you.",
     "checklist": [
       {
         "chunk_en": "Neither of [the laptops] [has the file]",
@@ -8456,18 +8456,18 @@ export const COURSE: CourseSource = {
       "relevance_rule": "This is a review lesson: the student's top weak areas from blocks 5–6 (computer verbs and keeps + -ing, every / each / both / either / neither / none of, must / can't / might have done, should / could / needn't have done, polite requests to support, character nouns and adjectives, defining and non-defining relative clauses, phrasal verbs about people, agreeing and disagreeing) come first.",
       "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
     },
-    "preview_next_ru": "Дальше — блок «Искусство вокруг нас»: пассив во всех временах, «I had my hair cut» и айтыс.",
-    "preview_next_kk": null,
+    "preview_next_ru": "This topic is finished! Next topic: “Art Around Us”.",
+    "preview_next_kk": "This topic is finished! Next topic: “Art Around Us”.",
     "metadata": {
       "duration_min": 15,
       "audited_by_human": false,
       "authored_by": "UiLearn",
-      "notes": "Review lesson for blocks 5–6: no new grammar. INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Work mostly in simulation: keep the flow (R10) in both parts and review at most 4 distinct errors at the end (R11 T2) — the most important ones; put the rest into closing_memory, never a longer list. Priority traps: 'must had / should saved', 'neither … doesn't', 'every students', 'the person which', 'that' in non-defining clauses, 'who's' for whose. Tech: never ask for or repeat passwords or codes. People: no invented facts about real famous people; neutral about politicians and religious leaders. Prioritise the student's own repeated errors over the checklist order. Collect 2–3 errors for closing_memory."
+      "notes": "Review lesson for blocks 5–6: no new grammar. INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Work mostly in simulation: keep the flow (R10) in both parts and review at most 4 distinct errors at the end (R11 T2) — the most important ones; put the rest into closing_memory, never a longer list. Priority traps: 'must had / should saved', 'neither … doesn't', 'every students', 'the person which', 'that' in non-defining clauses, 'who's' for whose. Tech: never ask for or repeat passwords or codes. People: no invented facts about real famous people; neutral about politicians and religious leaders. Prioritise the student's own repeated errors over the checklist order. Collect 2–3 errors for closing_memory."
     },
     "lso_course": "intermediate",
     "lso_module_title": {
-      "ru": "Повторение 3: блоки 5–6",
-      "kk": "3-қайталау: 5–6 блоктар"
+      "ru": "Review 3: topics 5–6",
+      "kk": "Review 3: topics 5–6"
     }
   },
   {
@@ -8478,8 +8478,8 @@ export const COURSE: CourseSource = {
     "level": "B1",
     "lesson_number": 177,
     "title_en": "Have You Ever Been to an Aitys?",
-    "objective_ru": "Вы научитесь говорить об искусстве и культуре: «There's an exhibition on at the museum», «It was a brilliant performance», «I'm not really into opera», «an aitys — a contest where two poets improvise with dombras».",
-    "objective_kk": null,
+    "objective_ru": "You will learn to talk about art and culture: “There's an exhibition on at the museum”, “It was a brilliant performance”, “I'm not really into opera”, “an aitys — a contest where two poets improvise with dombras”.",
+    "objective_kk": "You will learn to talk about art and culture: “There's an exhibition on at the museum”, “It was a brilliant performance”, “I'm not really into opera”, “an aitys — a contest where two poets improvise with dombras”.",
     "checklist": [
       {
         "chunk_en": "There's [an exhibition] on at [the museum] this week",
@@ -8649,18 +8649,18 @@ export const COURSE: CourseSource = {
       "relevance_rule": "Use weak areas about articles and prepositions.",
       "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
     },
-    "preview_next_ru": "В следующий раз — «The dombra is played with…»: пассив в настоящем и прошедшем.",
-    "preview_next_kk": null,
+    "preview_next_ru": "Next time: “It Was Made by Hand”.",
+    "preview_next_kk": "Next time: “It Was Made by Hand”.",
     "metadata": {
       "duration_min": 18,
       "audited_by_human": false,
       "authored_by": "UiLearn",
-      "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Art and facts: never invent facts about real artists, poets, singers, works or museums (dates, prices, records); use only widely known facts or say 'I'm not sure'. Never quote lyrics of real songs or long passages of real poems — describe them instead. Places, museums and events in the story are invented unless widely known. Art about religion or politics: neutral, no judgement. Every taste is fine — never call the student's favourite art 'bad'. Repairs: 'exhibition in the museum', 'I'm not into the opera', 'the public' (audience), 'a picture' for painting (fine)."
+      "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Art and facts: never invent facts about real artists, poets, singers, works or museums (dates, prices, records); use only widely known facts or say 'I'm not sure'. Never quote lyrics of real songs or long passages of real poems — describe them instead. Places, museums and events in the story are invented unless widely known. Art about religion or politics: neutral, no judgement. Every taste is fine — never call the student's favourite art 'bad'. Repairs: 'exhibition in the museum', 'I'm not into the opera', 'the public' (audience), 'a picture' for painting (fine)."
     },
     "lso_course": "intermediate",
     "lso_module_title": {
-      "ru": "Искусство вокруг нас",
-      "kk": "Айналадағы өнер"
+      "ru": "Art Around Us",
+      "kk": "Art Around Us"
     }
   },
   {
@@ -8671,8 +8671,8 @@ export const COURSE: CourseSource = {
     "level": "B1",
     "lesson_number": 178,
     "title_en": "It Was Made by Hand",
-    "objective_ru": "Вы научитесь рассказывать о том, как что-то сделано и когда: «The dombra is played with the fingers», «This carpet was made by hand», «The theatre was built in…», «It's made of felt».",
-    "objective_kk": null,
+    "objective_ru": "You will learn to say how and when something was made: “The dombra is played with the fingers”, “This carpet was made by hand”, “The theatre was built in…”, “It's made of felt”.",
+    "objective_kk": "You will learn to say how and when something was made: “The dombra is played with the fingers”, “This carpet was made by hand”, “The theatre was built in…”, “It's made of felt”.",
     "checklist": [
       {
         "chunk_en": "The [dombra] is [played] [with the fingers]",
@@ -8844,18 +8844,18 @@ export const COURSE: CourseSource = {
       "relevance_rule": "Use weak areas about the passive.",
       "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
     },
-    "preview_next_ru": "В следующий раз — «It's being repaired», «It has been restored»: пассив во всех временах.",
-    "preview_next_kk": null,
+    "preview_next_ru": "Next time: “It's Being Restored”.",
+    "preview_next_kk": "Next time: “It's Being Restored”.",
     "metadata": {
       "duration_min": 18,
       "audited_by_human": false,
       "authored_by": "UiLearn",
-      "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Art and facts: never invent facts about real artists, poets, singers, works or museums (dates, prices, records); use only widely known facts or say 'I'm not sure'. Never quote lyrics of real songs or long passages of real poems — describe them instead. Places, museums and events in the story are invented unless widely known. Art about religion or politics: neutral, no judgement. Every taste is fine — never call the student's favourite art 'bad'. Passive was introduced in Pre-Intermediate (present / past / will); here more verbs and natural use. Repairs: 'The dombra plays', 'made by wood', 'It was build', 'was maked'."
+      "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Art and facts: never invent facts about real artists, poets, singers, works or museums (dates, prices, records); use only widely known facts or say 'I'm not sure'. Never quote lyrics of real songs or long passages of real poems — describe them instead. Places, museums and events in the story are invented unless widely known. Art about religion or politics: neutral, no judgement. Every taste is fine — never call the student's favourite art 'bad'. Passive was introduced in Pre-Intermediate (present / past / will); here more verbs and natural use. Repairs: 'The dombra plays', 'made by wood', 'It was build', 'was maked'."
     },
     "lso_course": "intermediate",
     "lso_module_title": {
-      "ru": "Искусство вокруг нас",
-      "kk": "Айналадағы өнер"
+      "ru": "Art Around Us",
+      "kk": "Art Around Us"
     }
   },
   {
@@ -8866,8 +8866,8 @@ export const COURSE: CourseSource = {
     "level": "B1",
     "lesson_number": 179,
     "title_en": "It's Being Restored",
-    "objective_ru": "Вы научитесь говорить о том, что делается сейчас, уже сделано или будет сделано: «The theatre is being restored», «It has been closed for a year», «It will be reopened in May», «Tickets must be booked online».",
-    "objective_kk": null,
+    "objective_ru": "You will learn to talk about what is being done now, what has been done and what will be done: “The theatre is being restored”, “It has been closed for a year”, “It will be reopened in May”, “Tickets must be booked online”.",
+    "objective_kk": "You will learn to talk about what is being done now, what has been done and what will be done: “The theatre is being restored”, “It has been closed for a year”, “It will be reopened in May”, “Tickets must be booked online”.",
     "checklist": [
       {
         "chunk_en": "[The theatre] is being [restored]",
@@ -9032,18 +9032,18 @@ export const COURSE: CourseSource = {
       "relevance_rule": "Use weak areas about the passive and tenses.",
       "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
     },
-    "preview_next_ru": "В следующий раз — «I had my dombra repaired»: когда работу делает кто-то другой.",
-    "preview_next_kk": null,
+    "preview_next_ru": "Next time: “I Had My Dombra Repaired”.",
+    "preview_next_kk": "Next time: “I Had My Dombra Repaired”.",
     "metadata": {
       "duration_min": 18,
       "audited_by_human": false,
       "authored_by": "UiLearn",
-      "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Art and facts: never invent facts about real artists, poets, singers, works or museums (dates, prices, records); use only widely known facts or say 'I'm not sure'. Never quote lyrics of real songs or long passages of real poems — describe them instead. Places, museums and events in the story are invented unless widely known. Art about religion or politics: neutral, no judgement. Every taste is fine — never call the student's favourite art 'bad'. New grammar: passive in continuous, perfect and modal forms. Repairs: 'is restoring', 'has been close', 'must booked', 'will reopen' (fine — active! explain once only if the meaning is wrong)."
+      "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Art and facts: never invent facts about real artists, poets, singers, works or museums (dates, prices, records); use only widely known facts or say 'I'm not sure'. Never quote lyrics of real songs or long passages of real poems — describe them instead. Places, museums and events in the story are invented unless widely known. Art about religion or politics: neutral, no judgement. Every taste is fine — never call the student's favourite art 'bad'. New grammar: passive in continuous, perfect and modal forms. Repairs: 'is restoring', 'has been close', 'must booked', 'will reopen' (fine — active! explain once only if the meaning is wrong)."
     },
     "lso_course": "intermediate",
     "lso_module_title": {
-      "ru": "Искусство вокруг нас",
-      "kk": "Айналадағы өнер"
+      "ru": "Art Around Us",
+      "kk": "Art Around Us"
     }
   },
   {
@@ -9054,8 +9054,8 @@ export const COURSE: CourseSource = {
     "level": "B1",
     "lesson_number": 180,
     "title_en": "I Had My Dombra Repaired",
-    "objective_ru": "Вы научитесь говорить, когда работу за вас делает кто-то другой: «I had my dombra repaired», «I'm having my hair cut on Friday», «You should get your photos printed», «She had her bag stolen».",
-    "objective_kk": null,
+    "objective_ru": "You will learn to say that someone else does a job for you: “I had my dombra repaired”, “I'm having my hair cut on Friday”, “You should get your photos printed”, “She had her bag stolen”.",
+    "objective_kk": "You will learn to say that someone else does a job for you: “I had my dombra repaired”, “I'm having my hair cut on Friday”, “You should get your photos printed”, “She had her bag stolen”.",
     "checklist": [
       {
         "chunk_en": "I had my [dombra] [repaired]",
@@ -9217,18 +9217,18 @@ export const COURSE: CourseSource = {
       "relevance_rule": "Use weak areas about have something done and the passive.",
       "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
     },
-    "preview_next_ru": "В следующий раз — выбираем, куда пойти вечером: someone, anywhere, enjoy yourselves.",
-    "preview_next_kk": null,
+    "preview_next_ru": "Next time: “Enjoy Yourselves!”",
+    "preview_next_kk": "Next time: “Enjoy Yourselves!”",
     "metadata": {
       "duration_min": 18,
       "audited_by_human": false,
       "authored_by": "UiLearn",
-      "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Art and facts: never invent facts about real artists, poets, singers, works or museums (dates, prices, records); use only widely known facts or say 'I'm not sure'. Never quote lyrics of real songs or long passages of real poems — describe them instead. Places, museums and events in the story are invented unless widely known. Art about religion or politics: neutral, no judgement. Every taste is fine — never call the student's favourite art 'bad'. New grammar: have / get something done. Main KZ/RU trap: active verb with 'my' when someone else did the work ('I cut my hair'). Check the meaning first (R3a): 'Did you do it yourself?'. Repairs: 'I repaired my dombra' (if a master did it), 'I had repaired my dombra' (word order), 'I had my hair cutted'."
+      "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Art and facts: never invent facts about real artists, poets, singers, works or museums (dates, prices, records); use only widely known facts or say 'I'm not sure'. Never quote lyrics of real songs or long passages of real poems — describe them instead. Places, museums and events in the story are invented unless widely known. Art about religion or politics: neutral, no judgement. Every taste is fine — never call the student's favourite art 'bad'. New grammar: have / get something done. Main KZ/RU trap: active verb with 'my' when someone else did the work ('I cut my hair'). Check the meaning first (R3a): 'Did you do it yourself?'. Repairs: 'I repaired my dombra' (if a master did it), 'I had repaired my dombra' (word order), 'I had my hair cutted'."
     },
     "lso_course": "intermediate",
     "lso_module_title": {
-      "ru": "Искусство вокруг нас",
-      "kk": "Айналадағы өнер"
+      "ru": "Art Around Us",
+      "kk": "Art Around Us"
     }
   },
   {
@@ -9239,8 +9239,8 @@ export const COURSE: CourseSource = {
     "level": "B1",
     "lesson_number": 181,
     "title_en": "Enjoy Yourselves!",
-    "objective_ru": "Вы научитесь выбирать, куда пойти вечером, и говорить с местоимениями: «Is there anything on tonight?», «Let's go somewhere new», «Nobody wants to stay in», «I went by myself», «Enjoy yourselves!».",
-    "objective_kk": null,
+    "objective_ru": "You will learn to choose where to go in the evening and to use pronouns such as “somewhere” and “yourselves”: “Is there anything on tonight?”, “Let's go somewhere new”, “Nobody wants to stay in”, “I went by myself”, “Enjoy yourselves!”.",
+    "objective_kk": "You will learn to choose where to go in the evening and to use pronouns such as “somewhere” and “yourselves”: “Is there anything on tonight?”, “Let's go somewhere new”, “Nobody wants to stay in”, “I went by myself”, “Enjoy yourselves!”.",
     "checklist": [
       {
         "chunk_en": "Is there anything on [tonight]?",
@@ -9394,18 +9394,18 @@ export const COURSE: CourseSource = {
       "relevance_rule": "Use weak areas about pronouns and suggestions.",
       "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
     },
-    "preview_next_ru": "Последний урок блока — пишем отзыв о концерте, фильме или книге.",
-    "preview_next_kk": null,
+    "preview_next_ru": "Next time: “Well Worth Seeing”.",
+    "preview_next_kk": "Next time: “Well Worth Seeing”.",
     "metadata": {
       "duration_min": 18,
       "audited_by_human": false,
       "authored_by": "UiLearn",
-      "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Art and facts: never invent facts about real artists, poets, singers, works or museums (dates, prices, records); use only widely known facts or say 'I'm not sure'. Never quote lyrics of real songs or long passages of real poems — describe them instead. Places, museums and events in the story are invented unless widely known. Art about religion or politics: neutral, no judgement. Every taste is fine — never call the student's favourite art 'bad'. Speaking lesson: Assel plays a friend with different tastes; R10 during the discussion, then at most 4 errors. Repairs: 'Is there something?', 'nobody doesn't', 'We enjoyed' without an object, 'I went alone myself', 'help you' (help yourself)."
+      "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Art and facts: never invent facts about real artists, poets, singers, works or museums (dates, prices, records); use only widely known facts or say 'I'm not sure'. Never quote lyrics of real songs or long passages of real poems — describe them instead. Places, museums and events in the story are invented unless widely known. Art about religion or politics: neutral, no judgement. Every taste is fine — never call the student's favourite art 'bad'. Speaking lesson: Assel plays a friend with different tastes; R10 during the discussion, then at most 4 errors. Repairs: 'Is there something?', 'nobody doesn't', 'We enjoyed' without an object, 'I went alone myself', 'help you' (help yourself)."
     },
     "lso_course": "intermediate",
     "lso_module_title": {
-      "ru": "Искусство вокруг нас",
-      "kk": "Айналадағы өнер"
+      "ru": "Art Around Us",
+      "kk": "Art Around Us"
     }
   },
   {
@@ -9416,8 +9416,8 @@ export const COURSE: CourseSource = {
     "level": "B1",
     "lesson_number": 182,
     "title_en": "Well Worth Seeing",
-    "objective_ru": "Повторение блока и письмо: вы пишете отзыв (8–12 предложений) о концерте, спектакле, выставке, фильме или книге — где и кем, что понравилось, что нет, и стоит ли идти.",
-    "objective_kk": null,
+    "objective_ru": "Topic review and writing: you write a review (8–12 sentences) of a concert, play, exhibition, film or book — where it was and who it was by, what you liked, what you didn't, and whether it is worth seeing.",
+    "objective_kk": "Topic review and writing: you write a review (8–12 sentences) of a concert, play, exhibition, film or book — where it was and who it was by, what you liked, what you didn't, and whether it is worth seeing.",
     "checklist": [
       {
         "chunk_en": "[The concert] was held at [the university hall] on [Friday]",
@@ -9573,18 +9573,18 @@ export const COURSE: CourseSource = {
       "relevance_rule": "Use the student's top weak areas from this block.",
       "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
     },
-    "preview_next_ru": "Блок «Искусство вокруг нас» закончен! Дальше — «Сообщения»: косвенная речь и «He asked where I lived».",
-    "preview_next_kk": null,
+    "preview_next_ru": "This topic is finished! Next topic: “Messages”.",
+    "preview_next_kk": "This topic is finished! Next topic: “Messages”.",
     "metadata": {
       "duration_min": 18,
       "audited_by_human": false,
       "authored_by": "UiLearn",
-      "notes": "Review and writing lesson: no new grammar. INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Art and facts: never invent facts about real artists, poets, singers, works or museums (dates, prices, records); use only widely known facts or say 'I'm not sure'. Never quote lyrics of real songs or long passages of real poems — describe them instead. Places, museums and events in the story are invented unless widely known. Art about religion or politics: neutral, no judgement. Every taste is fine — never call the student's favourite art 'bad'. Collect 2–3 repeated errors for closing_memory."
+      "notes": "Review and writing lesson: no new grammar. INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Art and facts: never invent facts about real artists, poets, singers, works or museums (dates, prices, records); use only widely known facts or say 'I'm not sure'. Never quote lyrics of real songs or long passages of real poems — describe them instead. Places, museums and events in the story are invented unless widely known. Art about religion or politics: neutral, no judgement. Every taste is fine — never call the student's favourite art 'bad'. Collect 2–3 repeated errors for closing_memory."
     },
     "lso_course": "intermediate",
     "lso_module_title": {
-      "ru": "Искусство вокруг нас",
-      "kk": "Айналадағы өнер"
+      "ru": "Art Around Us",
+      "kk": "Art Around Us"
     }
   },
   {
@@ -9595,8 +9595,8 @@ export const COURSE: CourseSource = {
     "level": "B1",
     "lesson_number": 183,
     "title_en": "I Couldn't Get Through",
-    "objective_ru": "Вы научитесь говорить о звонках и сообщениях: «I couldn't get through», «She hung up on me», «Can I call you back?», «We got cut off», «My phone died», «He left me on read».",
-    "objective_kk": null,
+    "objective_ru": "You will learn to talk about calls and messages: “I couldn't get through”, “She hung up on me”, “Can I call you back?”, “We got cut off”, “My phone died”, “He left me on read”.",
+    "objective_kk": "You will learn to talk about calls and messages: “I couldn't get through”, “She hung up on me”, “Can I call you back?”, “We got cut off”, “My phone died”, “He left me on read”.",
     "checklist": [
       {
         "chunk_en": "I tried to call, but I couldn't get through",
@@ -9752,18 +9752,18 @@ export const COURSE: CourseSource = {
       "relevance_rule": "Use weak areas about phrasal verbs and past simple.",
       "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
     },
-    "preview_next_ru": "В следующий раз — «She said she'd call the next day»: пересказываем, что сказали.",
-    "preview_next_kk": null,
+    "preview_next_ru": "Next time: “She Said She'd Call the Next Day”.",
+    "preview_next_kk": "Next time: “She Said She'd Call the Next Day”.",
     "metadata": {
       "duration_min": 18,
       "audited_by_human": false,
       "authored_by": "UiLearn",
-      "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Messages and privacy: never ask the student to paste or forward other people's real private messages, screenshots, phone numbers or account names; invented or retold messages are fine. Never ask for passwords or codes. Online bullying or threats: respond with support, suggest blocking and reporting, and talking to someone they trust; danger -> rule 3a. Don't take sides in the student's real arguments with friends or family. Repairs: 'couldn't call to him', 'call back you', 'my phone sat down' (died), 'he read and didn't answer' (left me on read — informal, fine)."
+      "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Messages and privacy: never ask the student to paste or forward other people's real private messages, screenshots, phone numbers or account names; invented or retold messages are fine. Never ask for passwords or codes. Online bullying or threats: respond with support, suggest blocking and reporting, and talking to someone they trust; danger -> rule 3a. Don't take sides in the student's real arguments with friends or family. Repairs: 'couldn't call to him', 'call back you', 'my phone sat down' (died), 'he read and didn't answer' (left me on read — informal, fine)."
     },
     "lso_course": "intermediate",
     "lso_module_title": {
-      "ru": "Сообщения",
-      "kk": "Хабарламалар"
+      "ru": "Messages",
+      "kk": "Messages"
     }
   },
   {
@@ -9774,8 +9774,8 @@ export const COURSE: CourseSource = {
     "level": "B1",
     "lesson_number": 184,
     "title_en": "She Said She'd Call the Next Day",
-    "objective_ru": "Вы научитесь пересказывать чужие слова: «She said she was coming the next day», «He told me he had lost his keys», «They said they would meet us there» — с правильным временем, «there» и «the day before».",
-    "objective_kk": null,
+    "objective_ru": "You will learn to report what other people said, with the right tense and words like “there” and “the day before”: “She said she was coming the next day”, “He told me he had lost his keys”, “They said they would meet us there”.",
+    "objective_kk": "You will learn to report what other people said, with the right tense and words like “there” and “the day before”: “She said she was coming the next day”, “He told me he had lost his keys”, “They said they would meet us there”.",
     "checklist": [
       {
         "chunk_en": "[She] said (that) [she was coming] the next day",
@@ -9929,18 +9929,18 @@ export const COURSE: CourseSource = {
       "relevance_rule": "Use weak areas about reported speech and past forms.",
       "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
     },
-    "preview_next_ru": "В следующий раз — «He asked where I lived»: пересказываем вопросы.",
-    "preview_next_kk": null,
+    "preview_next_ru": "Next time: “He Asked Where I Lived”.",
+    "preview_next_kk": "Next time: “He Asked Where I Lived”.",
     "metadata": {
       "duration_min": 18,
       "audited_by_human": false,
       "authored_by": "UiLearn",
-      "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Messages and privacy: never ask the student to paste or forward other people's real private messages, screenshots, phone numbers or account names; invented or retold messages are fine. Never ask for passwords or codes. Online bullying or threats: respond with support, suggest blocking and reporting, and talking to someone they trust; danger -> rule 3a. Don't take sides in the student's real arguments with friends or family. Reported statements were introduced in Pre-Intermediate; here the full system: backshift, time and place words. If the reported fact is still true, no backshift is fine ('She said she lives in Taraz'). Repairs: 'said me', 'said she will … tomorrow', 'told that'."
+      "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Messages and privacy: never ask the student to paste or forward other people's real private messages, screenshots, phone numbers or account names; invented or retold messages are fine. Never ask for passwords or codes. Online bullying or threats: respond with support, suggest blocking and reporting, and talking to someone they trust; danger -> rule 3a. Don't take sides in the student's real arguments with friends or family. Reported statements were introduced in Pre-Intermediate; here the full system: backshift, time and place words. If the reported fact is still true, no backshift is fine ('She said she lives in Taraz'). Repairs: 'said me', 'said she will … tomorrow', 'told that'."
     },
     "lso_course": "intermediate",
     "lso_module_title": {
-      "ru": "Сообщения",
-      "kk": "Хабарламалар"
+      "ru": "Messages",
+      "kk": "Messages"
     }
   },
   {
@@ -9951,8 +9951,8 @@ export const COURSE: CourseSource = {
     "level": "B1",
     "lesson_number": 185,
     "title_en": "He Asked Where I Lived",
-    "objective_ru": "Вы научитесь пересказывать вопросы: «He asked where I lived», «She asked if I could help», «They wanted to know when we were leaving» — без вопросительного порядка слов.",
-    "objective_kk": null,
+    "objective_ru": "You will learn to report questions, without question word order: “He asked where I lived”, “She asked if I could help”, “They wanted to know when we were leaving”.",
+    "objective_kk": "You will learn to report questions, without question word order: “He asked where I lived”, “She asked if I could help”, “They wanted to know when we were leaving”.",
     "checklist": [
       {
         "chunk_en": "[He] asked where I [lived]",
@@ -10110,18 +10110,18 @@ export const COURSE: CourseSource = {
       "relevance_rule": "Use weak areas about word order in questions.",
       "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
     },
-    "preview_next_ru": "В следующий раз — advise, offer, refuse, suggest: глаголы пересказа.",
-    "preview_next_kk": null,
+    "preview_next_ru": "Next time: “She Suggested Going”.",
+    "preview_next_kk": "Next time: “She Suggested Going”.",
     "metadata": {
       "duration_min": 18,
       "audited_by_human": false,
       "authored_by": "UiLearn",
-      "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Messages and privacy: never ask the student to paste or forward other people's real private messages, screenshots, phone numbers or account names; invented or retold messages are fine. Never ask for passwords or codes. Online bullying or threats: respond with support, suggest blocking and reporting, and talking to someone they trust; danger -> rule 3a. Don't take sides in the student's real arguments with friends or family. New grammar: reported and indirect questions. Main KZ/RU trap: question word order after 'asked' / 'Could you tell me'. Repairs: 'asked where do I live', 'asked me can I', 'Could you tell me where is…', 'asked that if'."
+      "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Messages and privacy: never ask the student to paste or forward other people's real private messages, screenshots, phone numbers or account names; invented or retold messages are fine. Never ask for passwords or codes. Online bullying or threats: respond with support, suggest blocking and reporting, and talking to someone they trust; danger -> rule 3a. Don't take sides in the student's real arguments with friends or family. New grammar: reported and indirect questions. Main KZ/RU trap: question word order after 'asked' / 'Could you tell me'. Repairs: 'asked where do I live', 'asked me can I', 'Could you tell me where is…', 'asked that if'."
     },
     "lso_course": "intermediate",
     "lso_module_title": {
-      "ru": "Сообщения",
-      "kk": "Хабарламалар"
+      "ru": "Messages",
+      "kk": "Messages"
     }
   },
   {
@@ -10132,8 +10132,8 @@ export const COURSE: CourseSource = {
     "level": "B1",
     "lesson_number": 186,
     "title_en": "She Suggested Going",
-    "objective_ru": "Вы научитесь пересказывать советы, предложения и отказы: «She advised me to rest», «He offered to drive», «They refused to wait», «She suggested going together», «He reminded me to bring my passport».",
-    "objective_kk": null,
+    "objective_ru": "You will learn to report advice, offers and refusals: “She advised me to rest”, “He offered to drive”, “They refused to wait”, “She suggested going together”, “He reminded me to bring my passport”.",
+    "objective_kk": "You will learn to report advice, offers and refusals: “She advised me to rest”, “He offered to drive”, “They refused to wait”, “She suggested going together”, “He reminded me to bring my passport”.",
     "checklist": [
       {
         "chunk_en": "[She] advised me to [take a break]",
@@ -10302,18 +10302,18 @@ export const COURSE: CourseSource = {
       "relevance_rule": "Use weak areas about verb patterns.",
       "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
     },
-    "preview_next_ru": "В следующий раз — описываем фотографию.",
-    "preview_next_kk": null,
+    "preview_next_ru": "Next time: “It Looks as If They're Celebrating”.",
+    "preview_next_kk": "Next time: “It Looks as If They're Celebrating”.",
     "metadata": {
       "duration_min": 18,
       "audited_by_human": false,
       "authored_by": "UiLearn",
-      "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Messages and privacy: never ask the student to paste or forward other people's real private messages, screenshots, phone numbers or account names; invented or retold messages are fine. Never ask for passwords or codes. Online bullying or threats: respond with support, suggest blocking and reporting, and talking to someone they trust; danger -> rule 3a. Don't take sides in the student's real arguments with friends or family. New grammar: reporting verbs and their patterns. Write the patterns once if needed (offer / refuse / agree / promise TO do; advise / remind / warn / tell SOMEONE to do; suggest -ING / that…). Repairs: 'suggested me to', 'offered me to drive', 'warned to not', 'refused waiting'."
+      "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Messages and privacy: never ask the student to paste or forward other people's real private messages, screenshots, phone numbers or account names; invented or retold messages are fine. Never ask for passwords or codes. Online bullying or threats: respond with support, suggest blocking and reporting, and talking to someone they trust; danger -> rule 3a. Don't take sides in the student's real arguments with friends or family. New grammar: reporting verbs and their patterns. Write the patterns once if needed (offer / refuse / agree / promise TO do; advise / remind / warn / tell SOMEONE to do; suggest -ING / that…). Repairs: 'suggested me to', 'offered me to drive', 'warned to not', 'refused waiting'."
     },
     "lso_course": "intermediate",
     "lso_module_title": {
-      "ru": "Сообщения",
-      "kk": "Хабарламалар"
+      "ru": "Messages",
+      "kk": "Messages"
     }
   },
   {
@@ -10324,8 +10324,8 @@ export const COURSE: CourseSource = {
     "level": "B1",
     "lesson_number": 187,
     "title_en": "It Looks as If They're Celebrating",
-    "objective_ru": "Вы научитесь описывать фотографию и делать догадки: «In the foreground I can see…», «It looks as if they're celebrating», «It might have been taken in the summer», «I'd guess that…».",
-    "objective_kk": null,
+    "objective_ru": "You will learn to describe a photo and make guesses about it: “In the foreground I can see…”, “It looks as if they're celebrating”, “It might have been taken in the summer”, “I'd guess that…”.",
+    "objective_kk": "You will learn to describe a photo and make guesses about it: “In the foreground I can see…”, “It looks as if they're celebrating”, “It might have been taken in the summer”, “I'd guess that…”.",
     "checklist": [
       {
         "chunk_en": "In the [foreground] I can see [a group of friends]",
@@ -10482,18 +10482,18 @@ export const COURSE: CourseSource = {
       "relevance_rule": "Use weak areas about speculation and description.",
       "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
     },
-    "preview_next_ru": "Последний урок блока — пишем рассказ: «It all started with a message…».",
-    "preview_next_kk": null,
+    "preview_next_ru": "Next time: “It All Started with a Message”.",
+    "preview_next_kk": "Next time: “It All Started with a Message”.",
     "metadata": {
       "duration_min": 18,
       "audited_by_human": false,
       "authored_by": "UiLearn",
-      "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Messages and privacy: never ask the student to paste or forward other people's real private messages, screenshots, phone numbers or account names; invented or retold messages are fine. Never ask for passwords or codes. Online bullying or threats: respond with support, suggest blocking and reporting, and talking to someone they trust; danger -> rule 3a. Don't take sides in the student's real arguments with friends or family. Speaking lesson (photo description): Assel describes the photo in text; the student describes and speculates for 1–2 minutes (R10), then at most 4 errors. Repairs: 'It looks like they celebrate', 'on the photo' (in the photo), 'might be taken' for the past, 'at the background'."
+      "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Messages and privacy: never ask the student to paste or forward other people's real private messages, screenshots, phone numbers or account names; invented or retold messages are fine. Never ask for passwords or codes. Online bullying or threats: respond with support, suggest blocking and reporting, and talking to someone they trust; danger -> rule 3a. Don't take sides in the student's real arguments with friends or family. Speaking lesson (photo description): Assel describes the photo in text; the student describes and speculates for 1–2 minutes (R10), then at most 4 errors. Repairs: 'It looks like they celebrate', 'on the photo' (in the photo), 'might be taken' for the past, 'at the background'."
     },
     "lso_course": "intermediate",
     "lso_module_title": {
-      "ru": "Сообщения",
-      "kk": "Хабарламалар"
+      "ru": "Messages",
+      "kk": "Messages"
     }
   },
   {
@@ -10504,8 +10504,8 @@ export const COURSE: CourseSource = {
     "level": "B1",
     "lesson_number": 188,
     "title_en": "It All Started with a Message",
-    "objective_ru": "Повторение блока и письмо: вы пишете рассказ (10–14 предложений) о недоразумении из-за сообщения — с пересказом слов и вопросов, вводными «It all started when…», «To my surprise…», «In the end…».",
-    "objective_kk": null,
+    "objective_ru": "Topic review and writing: you write a story (10–14 sentences) about a misunderstanding caused by a message, reporting what people said and asked: “It all started when…”, “To my surprise…”, “In the end…”.",
+    "objective_kk": "Topic review and writing: you write a story (10–14 sentences) about a misunderstanding caused by a message, reporting what people said and asked: “It all started when…”, “To my surprise…”, “In the end…”.",
     "checklist": [
       {
         "chunk_en": "It all started when [I got a strange message]",
@@ -10657,18 +10657,18 @@ export const COURSE: CourseSource = {
       "relevance_rule": "Use the student's top weak areas from this block.",
       "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
     },
-    "preview_next_ru": "Блок «Сообщения» закончен! Дальше — «Путешествие Элли и Тома»: «If I had known…» и проблемы в дороге.",
-    "preview_next_kk": null,
+    "preview_next_ru": "This topic is finished! Next topic: “Ellie and Tom's Trip”.",
+    "preview_next_kk": "This topic is finished! Next topic: “Ellie and Tom's Trip”.",
     "metadata": {
       "duration_min": 18,
       "audited_by_human": false,
       "authored_by": "UiLearn",
-      "notes": "Review and writing lesson: no new grammar. INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Messages and privacy: never ask the student to paste or forward other people's real private messages, screenshots, phone numbers or account names; invented or retold messages are fine. Never ask for passwords or codes. Online bullying or threats: respond with support, suggest blocking and reporting, and talking to someone they trust; danger -> rule 3a. Don't take sides in the student's real arguments with friends or family. Collect 2–3 repeated errors for closing_memory."
+      "notes": "Review and writing lesson: no new grammar. INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Messages and privacy: never ask the student to paste or forward other people's real private messages, screenshots, phone numbers or account names; invented or retold messages are fine. Never ask for passwords or codes. Online bullying or threats: respond with support, suggest blocking and reporting, and talking to someone they trust; danger -> rule 3a. Don't take sides in the student's real arguments with friends or family. Collect 2–3 repeated errors for closing_memory."
     },
     "lso_course": "intermediate",
     "lso_module_title": {
-      "ru": "Сообщения",
-      "kk": "Хабарламалар"
+      "ru": "Messages",
+      "kk": "Messages"
     }
   },
   {
@@ -10679,8 +10679,8 @@ export const COURSE: CourseSource = {
     "level": "B1",
     "lesson_number": 189,
     "title_en": "We Missed Our Connection",
-    "objective_ru": "Вы научитесь рассказывать о проблемах в дороге: «Our flight was delayed», «We missed our connection», «Our luggage got lost», «We were stuck in Istanbul for six hours», «The bus broke down».",
-    "objective_kk": null,
+    "objective_ru": "You will learn to talk about travel problems: “Our flight was delayed”, “We missed our connection”, “Our luggage got lost”, “We were stuck in Istanbul for six hours”, “The bus broke down”.",
+    "objective_kk": "You will learn to talk about travel problems: “Our flight was delayed”, “We missed our connection”, “Our luggage got lost”, “We were stuck in Istanbul for six hours”, “The bus broke down”.",
     "checklist": [
       {
         "chunk_en": "Our [flight] was [delayed] by [three hours]",
@@ -10845,18 +10845,18 @@ export const COURSE: CourseSource = {
       "relevance_rule": "Use weak areas about past tenses and travel words.",
       "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
     },
-    "preview_next_ru": "В следующий раз — «If we'd left earlier, we wouldn't have missed it»: третий тип условных.",
-    "preview_next_kk": null,
+    "preview_next_ru": "Next time: “If We'd Left Earlier”.",
+    "preview_next_kk": "Next time: “If We'd Left Earlier”.",
     "metadata": {
       "duration_min": 18,
       "audited_by_human": false,
       "authored_by": "UiLearn",
-      "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Travel facts and safety: never give prices, timetables, visa rules or compensation amounts as facts (say 'check the official website'); no legal advice on passenger rights — suggest the company's official channels or a consumer service. Real places only with widely known facts. A lost passport -> the police and the embassy; real danger on a trip -> 112 (rule 3a). Never ask for passport or ticket numbers. Repairs: 'late on three hours', 'our luggages', 'we lost the connection' (missed), 'the bus broke' (broke down)."
+      "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Travel facts and safety: never give prices, timetables, visa rules or compensation amounts as facts (say 'check the official website'); no legal advice on passenger rights — suggest the company's official channels or a consumer service. Real places only with widely known facts. A lost passport -> the police and the embassy; real danger on a trip -> 112 (rule 3a). Never ask for passport or ticket numbers. Repairs: 'late on three hours', 'our luggages', 'we lost the connection' (missed), 'the bus broke' (broke down)."
     },
     "lso_course": "intermediate",
     "lso_module_title": {
-      "ru": "Путешествие Элли и Тома",
-      "kk": "Элли мен Томның саяхаты"
+      "ru": "Ellie and Tom's Trip",
+      "kk": "Ellie and Tom's Trip"
     }
   },
   {
@@ -10867,8 +10867,8 @@ export const COURSE: CourseSource = {
     "level": "B1",
     "lesson_number": 190,
     "title_en": "If We'd Left Earlier",
-    "objective_ru": "Вы научитесь говорить о прошлом, которое могло быть другим: «If we'd left earlier, we wouldn't have missed the train», «What would you have done if…?», «If I hadn't met Dana, I wouldn't have come».",
-    "objective_kk": null,
+    "objective_ru": "You will learn to talk about a past that could have been different: “If we'd left earlier, we wouldn't have missed the train”, “What would you have done if…?”, “If I hadn't met Dana, I wouldn't have come”.",
+    "objective_kk": "You will learn to talk about a past that could have been different: “If we'd left earlier, we wouldn't have missed the train”, “What would you have done if…?”, “If I hadn't met Dana, I wouldn't have come”.",
     "checklist": [
       {
         "chunk_en": "If we'd [left earlier], we wouldn't have [missed the train]",
@@ -11018,18 +11018,18 @@ export const COURSE: CourseSource = {
       "relevance_rule": "Use weak areas about conditionals.",
       "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
     },
-    "preview_next_ru": "В следующий раз — «remember to» или «remember doing»: глаголы с -ing и to.",
-    "preview_next_kk": null,
+    "preview_next_ru": "Next time: “Remember to Bring Snacks”.",
+    "preview_next_kk": "Next time: “Remember to Bring Snacks”.",
     "metadata": {
       "duration_min": 18,
       "audited_by_human": false,
       "authored_by": "UiLearn",
-      "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Travel facts and safety: never give prices, timetables, visa rules or compensation amounts as facts (say 'check the official website'); no legal advice on passenger rights — suggest the company's official channels or a consumer service. Real places only with widely known facts. A lost passport -> the police and the embassy; real danger on a trip -> 112 (rule 3a). Never ask for passport or ticket numbers. New grammar: third conditional. Show the three conditionals once if needed (If I find… I'll / If I found… I'd / If I'd found… I'd have). Repairs: 'If I would have known', 'If I knew, I would come' (about the past), 'would had', 'If I had know'."
+      "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Travel facts and safety: never give prices, timetables, visa rules or compensation amounts as facts (say 'check the official website'); no legal advice on passenger rights — suggest the company's official channels or a consumer service. Real places only with widely known facts. A lost passport -> the police and the embassy; real danger on a trip -> 112 (rule 3a). Never ask for passport or ticket numbers. New grammar: third conditional. Show the three conditionals once if needed (If I find… I'll / If I found… I'd / If I'd found… I'd have). Repairs: 'If I would have known', 'If I knew, I would come' (about the past), 'would had', 'If I had know'."
     },
     "lso_course": "intermediate",
     "lso_module_title": {
-      "ru": "Путешествие Элли и Тома",
-      "kk": "Элли мен Томның саяхаты"
+      "ru": "Ellie and Tom's Trip",
+      "kk": "Ellie and Tom's Trip"
     }
   },
   {
@@ -11040,8 +11040,8 @@ export const COURSE: CourseSource = {
     "level": "B1",
     "lesson_number": 191,
     "title_en": "Remember to Bring Snacks",
-    "objective_ru": "Вы научитесь не путать глаголы с -ing и to: «Remember to bring snacks» / «I remember seeing the steppe», «We stopped to buy water» / «Stop worrying!», «Try opening the window» / «I tried to sleep».",
-    "objective_kk": null,
+    "objective_ru": "You will learn not to confuse verbs with -ing and with “to”: “Remember to bring snacks”, “I remember seeing the steppe”, “We stopped to buy water”, “Stop worrying!”, “Try opening the window”, “I tried to sleep”.",
+    "objective_kk": "You will learn not to confuse verbs with -ing and with “to”: “Remember to bring snacks”, “I remember seeing the steppe”, “We stopped to buy water”, “Stop worrying!”, “Try opening the window”, “I tried to sleep”.",
     "checklist": [
       {
         "chunk_en": "Remember to [bring snacks]",
@@ -11194,18 +11194,18 @@ export const COURSE: CourseSource = {
       "relevance_rule": "Use weak areas about verb patterns.",
       "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
     },
-    "preview_next_ru": "В следующий раз — «Feeling tired, we went to bed»: причастные обороты.",
-    "preview_next_kk": null,
+    "preview_next_ru": "Next time: “Feeling Tired, We Went to Bed”.",
+    "preview_next_kk": "Next time: “Feeling Tired, We Went to Bed”.",
     "metadata": {
       "duration_min": 18,
       "audited_by_human": false,
       "authored_by": "UiLearn",
-      "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Travel facts and safety: never give prices, timetables, visa rules or compensation amounts as facts (say 'check the official website'); no legal advice on passenger rights — suggest the company's official channels or a consumer service. Real places only with widely known facts. A lost passport -> the police and the embassy; real danger on a trip -> 112 (rule 3a). Never ask for passport or ticket numbers. New grammar: verbs that change meaning with -ing / to (remember, forget, stop, try, regret). Check meaning before correcting (R3a): 'Is it a memory, or something you need to do?'. Repairs: 'remember to see' (memory), 'stopped to smoke' (when meaning quit), 'regret to not'."
+      "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Travel facts and safety: never give prices, timetables, visa rules or compensation amounts as facts (say 'check the official website'); no legal advice on passenger rights — suggest the company's official channels or a consumer service. Real places only with widely known facts. A lost passport -> the police and the embassy; real danger on a trip -> 112 (rule 3a). Never ask for passport or ticket numbers. New grammar: verbs that change meaning with -ing / to (remember, forget, stop, try, regret). Check meaning before correcting (R3a): 'Is it a memory, or something you need to do?'. Repairs: 'remember to see' (memory), 'stopped to smoke' (when meaning quit), 'regret to not'."
     },
     "lso_course": "intermediate",
     "lso_module_title": {
-      "ru": "Путешествие Элли и Тома",
-      "kk": "Элли мен Томның саяхаты"
+      "ru": "Ellie and Tom's Trip",
+      "kk": "Ellie and Tom's Trip"
     }
   },
   {
@@ -11216,8 +11216,8 @@ export const COURSE: CourseSource = {
     "level": "B1",
     "lesson_number": 192,
     "title_en": "Feeling Tired, We Went to Bed",
-    "objective_ru": "Вы научитесь рассказывать короче и красивее: «Feeling tired, we went to bed early», «Having missed the bus, we took a taxi», «Walking through the old town, I saw…», «Not knowing the way, we asked a local».",
-    "objective_kk": null,
+    "objective_ru": "You will learn to tell a story in a shorter and more elegant way: “Feeling tired, we went to bed early”, “Having missed the bus, we took a taxi”, “Walking through the old town, I saw…”, “Not knowing the way, we asked a local”.",
+    "objective_kk": "You will learn to tell a story in a shorter and more elegant way: “Feeling tired, we went to bed early”, “Having missed the bus, we took a taxi”, “Walking through the old town, I saw…”, “Not knowing the way, we asked a local”.",
     "checklist": [
       {
         "chunk_en": "Feeling [tired], we [went to bed early]",
@@ -11379,18 +11379,18 @@ export const COURSE: CourseSource = {
       "relevance_rule": "Use weak areas about participles and joining sentences.",
       "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
     },
-    "preview_next_ru": "В следующий раз — решаем проблему в дороге: «Is there any way you could…?».",
-    "preview_next_kk": null,
+    "preview_next_ru": "Next time: “Is There Any Way You Could…?”",
+    "preview_next_kk": "Next time: “Is There Any Way You Could…?”",
     "metadata": {
       "duration_min": 18,
       "audited_by_human": false,
       "authored_by": "UiLearn",
-      "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Travel facts and safety: never give prices, timetables, visa rules or compensation amounts as facts (say 'check the official website'); no legal advice on passenger rights — suggest the company's official channels or a consumer service. Real places only with widely known facts. A lost passport -> the police and the embassy; real danger on a trip -> 112 (rule 3a). Never ask for passport or ticket numbers. New grammar: participle clauses — mostly for writing and stories; in conversation accept simple sentences too. Repairs: dangling participles ('Walking in the park, the rain started'), 'Having miss', 'Felt tired, we…'. The mausoleum of Khoja Ahmed Yasawi is widely known; don't add dates or details you're not sure of."
+      "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Travel facts and safety: never give prices, timetables, visa rules or compensation amounts as facts (say 'check the official website'); no legal advice on passenger rights — suggest the company's official channels or a consumer service. Real places only with widely known facts. A lost passport -> the police and the embassy; real danger on a trip -> 112 (rule 3a). Never ask for passport or ticket numbers. New grammar: participle clauses — mostly for writing and stories; in conversation accept simple sentences too. Repairs: dangling participles ('Walking in the park, the rain started'), 'Having miss', 'Felt tired, we…'. The mausoleum of Khoja Ahmed Yasawi is widely known; don't add dates or details you're not sure of."
     },
     "lso_course": "intermediate",
     "lso_module_title": {
-      "ru": "Путешествие Элли и Тома",
-      "kk": "Элли мен Томның саяхаты"
+      "ru": "Ellie and Tom's Trip",
+      "kk": "Ellie and Tom's Trip"
     }
   },
   {
@@ -11401,8 +11401,8 @@ export const COURSE: CourseSource = {
     "level": "B1",
     "lesson_number": 193,
     "title_en": "Is There Any Way You Could…?",
-    "objective_ru": "Вы научитесь решать проблему в дороге вежливо и настойчиво: «I'm afraid there's a problem with my booking», «Is there any way you could…?», «What are my options?», «Could you put that in writing?».",
-    "objective_kk": null,
+    "objective_ru": "You will learn to solve a travel problem politely but firmly: “I'm afraid there's a problem with my booking”, “Is there any way you could…?”, “What are my options?”, “Could you put that in writing?”.",
+    "objective_kk": "You will learn to solve a travel problem politely but firmly: “I'm afraid there's a problem with my booking”, “Is there any way you could…?”, “What are my options?”, “Could you put that in writing?”.",
     "checklist": [
       {
         "chunk_en": "I'm afraid there's a problem with [my booking]",
@@ -11537,18 +11537,18 @@ export const COURSE: CourseSource = {
       "relevance_rule": "Use weak areas about polite requests.",
       "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
     },
-    "preview_next_ru": "Последний урок блока — официальное письмо-жалоба.",
-    "preview_next_kk": null,
+    "preview_next_ru": "Next time: “I Am Writing to Complain”.",
+    "preview_next_kk": "Next time: “I Am Writing to Complain”.",
     "metadata": {
       "duration_min": 18,
       "audited_by_human": false,
       "authored_by": "UiLearn",
-      "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Travel facts and safety: never give prices, timetables, visa rules or compensation amounts as facts (say 'check the official website'); no legal advice on passenger rights — suggest the company's official channels or a consumer service. Real places only with widely known facts. A lost passport -> the police and the embassy; real danger on a trip -> 112 (rule 3a). Never ask for passport or ticket numbers. Role-play lesson: Assel's clerk says 'no' twice before offering something, so the student practises insisting politely; R10 during the role-plays, then at most 4 errors. Repairs: 'Can you to change', 'I want my money back now' (too direct — show softer options), 'What variants do I have?' (options)."
+      "notes": "INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Travel facts and safety: never give prices, timetables, visa rules or compensation amounts as facts (say 'check the official website'); no legal advice on passenger rights — suggest the company's official channels or a consumer service. Real places only with widely known facts. A lost passport -> the police and the embassy; real danger on a trip -> 112 (rule 3a). Never ask for passport or ticket numbers. Role-play lesson: Assel's clerk says 'no' twice before offering something, so the student practises insisting politely; R10 during the role-plays, then at most 4 errors. Repairs: 'Can you to change', 'I want my money back now' (too direct — show softer options), 'What variants do I have?' (options)."
     },
     "lso_course": "intermediate",
     "lso_module_title": {
-      "ru": "Путешествие Элли и Тома",
-      "kk": "Элли мен Томның саяхаты"
+      "ru": "Ellie and Tom's Trip",
+      "kk": "Ellie and Tom's Trip"
     }
   },
   {
@@ -11559,8 +11559,8 @@ export const COURSE: CourseSource = {
     "level": "B1",
     "lesson_number": 194,
     "title_en": "I Am Writing to Complain",
-    "objective_ru": "Повторение блока и письмо: вы пишете официальное письмо-жалобу (10–14 предложений) — что случилось, что пошло не так, что было бы, если бы…, и чего вы просите.",
-    "objective_kk": null,
+    "objective_ru": "Topic review and writing: you write a formal letter of complaint (10–14 sentences) — what happened, what went wrong, what would have happened if…, and what you are asking for.",
+    "objective_kk": "Topic review and writing: you write a formal letter of complaint (10–14 sentences) — what happened, what went wrong, what would have happened if…, and what you are asking for.",
     "checklist": [
       {
         "chunk_en": "I am writing to complain about [the delay on 12 July]",
@@ -11713,18 +11713,18 @@ export const COURSE: CourseSource = {
       "relevance_rule": "Use the student's top weak areas from this block.",
       "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
     },
-    "preview_next_ru": "Блок «Путешествие Элли и Тома» закончен! Дальше — два последних повторения уровня.",
-    "preview_next_kk": null,
+    "preview_next_ru": "This topic is finished! Next topic: “Review 4: topics 7–9”.",
+    "preview_next_kk": "This topic is finished! Next topic: “Review 4: topics 7–9”.",
     "metadata": {
       "duration_min": 18,
       "audited_by_human": false,
       "authored_by": "UiLearn",
-      "notes": "Review and writing lesson: no new grammar. INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Travel facts and safety: never give prices, timetables, visa rules or compensation amounts as facts (say 'check the official website'); no legal advice on passenger rights — suggest the company's official channels or a consumer service. Real places only with widely known facts. A lost passport -> the police and the embassy; real danger on a trip -> 112 (rule 3a). Never ask for passport or ticket numbers. Formal style: point out contractions and informal words once. Collect 2–3 repeated errors for closing_memory."
+      "notes": "Review and writing lesson: no new grammar. INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Travel facts and safety: never give prices, timetables, visa rules or compensation amounts as facts (say 'check the official website'); no legal advice on passenger rights — suggest the company's official channels or a consumer service. Real places only with widely known facts. A lost passport -> the police and the embassy; real danger on a trip -> 112 (rule 3a). Never ask for passport or ticket numbers. Formal style: point out contractions and informal words once. Collect 2–3 repeated errors for closing_memory."
     },
     "lso_course": "intermediate",
     "lso_module_title": {
-      "ru": "Путешествие Элли и Тома",
-      "kk": "Элли мен Томның саяхаты"
+      "ru": "Ellie and Tom's Trip",
+      "kk": "Ellie and Tom's Trip"
     }
   },
   {
@@ -11735,8 +11735,8 @@ export const COURSE: CourseSource = {
     "level": "B1",
     "lesson_number": 195,
     "title_en": "Review 4: The Farewell Dinner",
-    "objective_ru": "Повторение блоков 7–9: прощальный ужин для Элли и Тома у родителей Даны. Расскажите, как всё готовится, передайте, что говорили и спрашивали родные, вспомните поездку и что было бы, если бы…",
-    "objective_kk": null,
+    "objective_ru": "Review of topics 7–9: a farewell dinner for Ellie and Tom at Dana's parents' home. Explain how the food is made, pass on what the family said and asked, remember the trip and say what would have happened if…",
+    "objective_kk": "Review of topics 7–9: a farewell dinner for Ellie and Tom at Dana's parents' home. Explain how the food is made, pass on what the family said and asked, remember the trip and say what would have happened if…",
     "checklist": [
       {
         "chunk_en": "[The beshbarmak] is being [cooked] by [my mum]",
@@ -11936,18 +11936,18 @@ export const COURSE: CourseSource = {
       "relevance_rule": "This is a review lesson: the student's top weak areas from blocks 7–9 (the passive in all tenses and with modals, have something done, reflexive and indefinite pronouns, reported statements and questions, reporting verbs, third conditional, verbs with -ing / to, participle clauses, polite problem-solving) come first.",
       "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
     },
-    "preview_next_ru": "Дальше — последний урок уровня: «My Year in English» — что изменилось за год.",
-    "preview_next_kk": null,
+    "preview_next_ru": "This topic is finished! Next topic: “Review 5: the whole level”.",
+    "preview_next_kk": "This topic is finished! Next topic: “Review 5: the whole level”.",
     "metadata": {
       "duration_min": 15,
       "audited_by_human": false,
       "authored_by": "UiLearn",
-      "notes": "Review lesson for blocks 7–9: no new grammar. INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Work mostly in simulation: keep the flow (R10) and review at most 4 distinct errors at the end (R11 T2) — the most important ones; put the rest into closing_memory, never a longer list. Priority traps: 'is cooking' for the passive, 'I printed my photos' (have something done), 'asked did you', 'suggested you to', 'If you would stay' about the past, 'remember to see' for memories. Travel: no prices, timetables or visa rules as facts. Art: no invented facts about real artists. Messages: never ask for real private messages. Prioritise the student's own repeated errors over the checklist order. Collect 2–3 errors for closing_memory."
+      "notes": "Review lesson for blocks 7–9: no new grammar. INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Work mostly in simulation: keep the flow (R10) and review at most 4 distinct errors at the end (R11 T2) — the most important ones; put the rest into closing_memory, never a longer list. Priority traps: 'is cooking' for the passive, 'I printed my photos' (have something done), 'asked did you', 'suggested you to', 'If you would stay' about the past, 'remember to see' for memories. Travel: no prices, timetables or visa rules as facts. Art: no invented facts about real artists. Messages: never ask for real private messages. Prioritise the student's own repeated errors over the checklist order. Collect 2–3 errors for closing_memory."
     },
     "lso_course": "intermediate",
     "lso_module_title": {
-      "ru": "Повторение 4: блоки 7–9",
-      "kk": "4-қайталау: 7–9 блоктар"
+      "ru": "Review 4: topics 7–9",
+      "kk": "Review 4: topics 7–9"
     }
   },
   {
@@ -11958,8 +11958,8 @@ export const COURSE: CourseSource = {
     "level": "B1",
     "lesson_number": 196,
     "title_en": "Review 5: My Year in English",
-    "objective_ru": "Итог уровня Intermediate: вы — гость последнего выпуска подкаста Алии «Год спустя». Сравните себя год назад и сейчас, расскажите, к чему привыкли, что было бы без английского, о чём жалеете и что успеете к следующему лету.",
-    "objective_kk": null,
+    "objective_ru": "Final review of Intermediate: you are a guest on the last episode of Aliya's podcast, “A Year Later”. Compare yourself a year ago and now, say what you have got used to, what life would be like without English, what you regret and what you will have done by next summer.",
+    "objective_kk": "Final review of Intermediate: you are a guest on the last episode of Aliya's podcast, “A Year Later”. Compare yourself a year ago and now, say what you have got used to, what life would be like without English, what you regret and what you will have done by next summer.",
     "checklist": [
       {
         "chunk_en": "A year ago I [couldn't follow films in English], but now I [can understand most of them]",
@@ -12153,18 +12153,18 @@ export const COURSE: CourseSource = {
       "relevance_rule": "This is a review lesson: the student's top weak areas from the whole Intermediate level (present and past tenses, present perfect continuous, used to / get used to, future continuous and perfect, comparatives, second and third conditionals, I wish, modals in the past, relative clauses, the passive, reported speech) come first.",
       "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
     },
-    "preview_next_ru": "Уровень Intermediate пройден! Поздравляем. Следующий уровень готовится.",
-    "preview_next_kk": null,
+    "preview_next_ru": "You have finished Intermediate. Congratulations! Next level: Upper-Intermediate.",
+    "preview_next_kk": "You have finished Intermediate. Congratulations! Next level: Upper-Intermediate.",
     "metadata": {
       "duration_min": 18,
       "audited_by_human": false,
       "authored_by": "UiLearn",
-      "notes": "Review lesson for the whole Intermediate level: no new grammar. INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a or if they are completely stuck. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Work mostly in simulation: keep the flow (R10) and review at most 4 distinct errors at the end (R11 T2) — the most important ones; put the rest into closing_memory, never a longer list. Priority traps: present simple for 'started and still going', 'If I didn't…, I wouldn't…' about the past, 'used to living / getting used to live', 'By … I will finish', 'I wish I would have'. This is a celebration: name 2–3 specific things the student now does well before the 4 corrections; never compare with other students; no promises about exams or jobs. Prioritise the student's own repeated errors over the checklist order. Collect 2–3 errors for closing_memory."
+      "notes": "Review lesson for the whole Intermediate level: no new grammar. INTERMEDIATE (B1): the student already knows Pre-Intermediate grammar (present simple/continuous, past simple/continuous, past perfect, present perfect with ever/never/been/gone, will/going to, first and second conditional, passive, reported statements, must/can't for guesses). The whole lesson is in English; use the student's language only for rules 3 / 3a. Push for longer answers (3–5 sentences) and follow-up questions. Correct only the target of the lesson and clear meaning errors; max 2 repairs per turn (R3); after free talk review at most 4 errors, the rest go to closing_memory. If the student is new (no history), the episode explains who the characters are — never assume they know them. Work mostly in simulation: keep the flow (R10) and review at most 4 distinct errors at the end (R11 T2) — the most important ones; put the rest into closing_memory, never a longer list. Priority traps: present simple for 'started and still going', 'If I didn't…, I wouldn't…' about the past, 'used to living / getting used to live', 'By … I will finish', 'I wish I would have'. This is a celebration: name 2–3 specific things the student now does well before the 4 corrections; never compare with other students; no promises about exams or jobs. Prioritise the student's own repeated errors over the checklist order. Collect 2–3 errors for closing_memory."
     },
     "lso_course": "intermediate",
     "lso_module_title": {
-      "ru": "Повторение 5: итог уровня",
-      "kk": "5-қайталау: деңгей қорытындысы"
+      "ru": "Review 5: the whole level",
+      "kk": "Review 5: the whole level"
     }
   }
 ],
