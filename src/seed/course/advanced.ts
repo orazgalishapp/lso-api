@@ -7,64 +7,64 @@ export const COURSE: CourseSource = {
   title: {"ru":"Advanced (B2 → C1)","kk":"Advanced (B2 → C1)"},
   modules: {
   "AD-01": {
-    "ru": "Память и истоки",
-    "kk": "Жад және тамырлар"
+    "ru": "Memory and Roots",
+    "kk": "Memory and Roots"
   },
   "AD-02": {
-    "ru": "Истории на экране и в книгах",
-    "kk": "Экран мен кітаптағы әңгімелер"
+    "ru": "Stories on Screen and in Books",
+    "kk": "Stories on Screen and in Books"
   },
   "AD-R1": {
-    "ru": "Повторение 1: блоки 1–2",
-    "kk": "1-қайталау: 1–2 блоктар"
+    "ru": "Review 1: topics 1–2",
+    "kk": "Review 1: topics 1–2"
   },
   "AD-03": {
-    "ru": "Люди рядом",
-    "kk": "Жанымыздағы адамдар"
+    "ru": "People Close to Us",
+    "kk": "People Close to Us"
   },
   "AD-04": {
-    "ru": "Перемены",
-    "kk": "Өзгерістер"
+    "ru": "Change",
+    "kk": "Change"
   },
   "AD-R2": {
-    "ru": "Повторение 2: блоки 3–4",
-    "kk": "2-қайталау: 3–4 блоктар"
+    "ru": "Review 2: topics 3–4",
+    "kk": "Review 2: topics 3–4"
   },
   "AD-05": {
-    "ru": "Спор без ссоры",
-    "kk": "Ұрыссыз дау"
+    "ru": "Disagreeing Without a Fight",
+    "kk": "Disagreeing Without a Fight"
   },
   "AD-06": {
-    "ru": "Будущее и мечты",
-    "kk": "Болашақ пен арман"
+    "ru": "The Future and Dreams",
+    "kk": "The Future and Dreams"
   },
   "AD-R3": {
-    "ru": "Повторение 3: блоки 5–6",
-    "kk": "3-қайталау: 5–6 блоктар"
+    "ru": "Review 3: topics 5–6",
+    "kk": "Review 3: topics 5–6"
   },
   "AD-07": {
-    "ru": "Путешествия с умом",
-    "kk": "Ақылмен саяхат"
+    "ru": "Smart Travel",
+    "kk": "Smart Travel"
   },
   "AD-08": {
-    "ru": "Мода, еда, поколения",
-    "kk": "Сән, тағам, ұрпақтар"
+    "ru": "Fashion, Food, Generations",
+    "kk": "Fashion, Food, Generations"
   },
   "AD-R4": {
-    "ru": "Повторение 4: блоки 7–8",
-    "kk": "4-қайталау: 7–8 блоктар"
+    "ru": "Review 4: topics 7–8",
+    "kk": "Review 4: topics 7–8"
   },
   "AD-09": {
-    "ru": "Слухи и доверие",
-    "kk": "Өсек және сенім"
+    "ru": "Rumours and Trust",
+    "kk": "Rumours and Trust"
   },
   "AD-10": {
-    "ru": "Наука и вечные вопросы",
-    "kk": "Ғылым және мәңгілік сұрақтар"
+    "ru": "Science and Eternal Questions",
+    "kk": "Science and Eternal Questions"
   },
   "AD-R5": {
-    "ru": "Повторение 5: итог уровня",
-    "kk": "5-қайталау: деңгей қорытындысы"
+    "ru": "Review 5: the whole level",
+    "kk": "Review 5: the whole level"
   }
 },
   characters: [
@@ -126,8 +126,8 @@ export const COURSE: CourseSource = {
     "level": "C1",
     "lesson_number": 262,
     "title_en": "It Brings Back Memories",
-    "objective_ru": "Вы научитесь говорить о воспоминаниях точными словами о чувствах: «I vividly remember…», «It brings back memories of…», «I was completely bewildered», «I felt overawed by…», «It seemed like a never-ending summer», «I feel nostalgic for…».",
-    "objective_kk": null,
+    "objective_ru": "You will learn to talk about memories with precise words for feelings: “I vividly remember…”, “It brings back memories of…”, “I was completely bewildered”, “I felt overawed by…”, “It seemed like a never-ending summer”, “I feel nostalgic for…”.",
+    "objective_kk": "You will learn to talk about memories with precise words for feelings: “I vividly remember…”, “It brings back memories of…”, “I was completely bewildered”, “I felt overawed by…”, “It seemed like a never-ending summer”, “I feel nostalgic for…”.",
     "checklist": [
       {
         "chunk_en": "I vividly remember [the smell of Grandma's kitchen]",
@@ -282,8 +282,8 @@ export const COURSE: CourseSource = {
       "relevance_rule": "Use weak areas from Upper-Intermediate: past habits, feelings words.",
       "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
     },
-    "preview_next_ru": "В следующий раз — привычки милые и раздражающие: «He'll sit there for hours», «She's forever losing her keys».",
-    "preview_next_kk": null,
+    "preview_next_ru": "Next time: “He'll Sit There for Hours”.",
+    "preview_next_kk": "Next time: “He'll Sit There for Hours”.",
     "metadata": {
       "duration_min": 20,
       "audited_by_human": false,
@@ -292,8 +292,8 @@ export const COURSE: CourseSource = {
     },
     "lso_course": "advanced",
     "lso_module_title": {
-      "ru": "Память и истоки",
-      "kk": "Жад және тамырлар"
+      "ru": "Memory and Roots",
+      "kk": "Memory and Roots"
     }
   },
   {
@@ -304,8 +304,8 @@ export const COURSE: CourseSource = {
     "level": "C1",
     "lesson_number": 263,
     "title_en": "He'll Sit There for Hours",
-    "objective_ru": "Вы научитесь естественно описывать привычки: «He'll sit there for hours…», «She would always…» (в прошлом), «He's forever losing his keys» (раздражает), «She keeps interrupting», «I tend to…», «As a rule,…».",
-    "objective_kk": null,
+    "objective_ru": "You will learn to describe habits naturally, including annoying ones: “He'll sit there for hours…”, “She would always…”, “He's forever losing his keys”, “She keeps interrupting”, “I tend to…”, “As a rule,…”.",
+    "objective_kk": "You will learn to describe habits naturally, including annoying ones: “He'll sit there for hours…”, “She would always…”, “He's forever losing his keys”, “She keeps interrupting”, “I tend to…”, “As a rule,…”.",
     "checklist": [
       {
         "chunk_en": "[My dad] will [sit there for hours] [fixing things]",
@@ -472,8 +472,8 @@ export const COURSE: CourseSource = {
       "relevance_rule": "Use weak areas about habits: would, used to, always + -ing.",
       "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
     },
-    "preview_next_ru": "В следующий раз — откуда берутся английские и казахские слова: «It was coined in…», «It's borrowed from…».",
-    "preview_next_kk": null,
+    "preview_next_ru": "Next time: “Where Words Come From”.",
+    "preview_next_kk": "Next time: “Where Words Come From”.",
     "metadata": {
       "duration_min": 20,
       "audited_by_human": false,
@@ -482,8 +482,8 @@ export const COURSE: CourseSource = {
     },
     "lso_course": "advanced",
     "lso_module_title": {
-      "ru": "Память и истоки",
-      "kk": "Жад және тамырлар"
+      "ru": "Memory and Roots",
+      "kk": "Memory and Roots"
     }
   },
   {
@@ -494,8 +494,8 @@ export const COURSE: CourseSource = {
     "level": "C1",
     "lesson_number": 264,
     "title_en": "Where Words Come From",
-    "objective_ru": "Вы научитесь говорить о том, откуда берутся слова и как меняется язык: «The word … comes from…», «It was borrowed from…», «It was coined in…», «It's caught on», «It's fallen out of use», «It means something slightly different in…».",
-    "objective_kk": null,
+    "objective_ru": "You will learn to talk about where words come from and how a language changes: “The word … comes from…”, “It was borrowed from…”, “It was coined in…”, “It's caught on”, “It's fallen out of use”, “It means something slightly different in…”.",
+    "objective_kk": "You will learn to talk about where words come from and how a language changes: “The word … comes from…”, “It was borrowed from…”, “It was coined in…”, “It's caught on”, “It's fallen out of use”, “It means something slightly different in…”.",
     "checklist": [
       {
         "chunk_en": "The word [algebra] comes from [Arabic]",
@@ -659,8 +659,8 @@ export const COURSE: CourseSource = {
       "relevance_rule": "Use weak areas about vocabulary and present perfect.",
       "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
     },
-    "preview_next_ru": "В следующий раз — фразовые глаголы уровня C1: «I came across an old photo», «Look it up», «It's been passed down».",
-    "preview_next_kk": null,
+    "preview_next_ru": "Next time: “Passed Down Through Generations”.",
+    "preview_next_kk": "Next time: “Passed Down Through Generations”.",
     "metadata": {
       "duration_min": 20,
       "audited_by_human": false,
@@ -669,8 +669,8 @@ export const COURSE: CourseSource = {
     },
     "lso_course": "advanced",
     "lso_module_title": {
-      "ru": "Память и истоки",
-      "kk": "Жад және тамырлар"
+      "ru": "Memory and Roots",
+      "kk": "Memory and Roots"
     }
   },
   {
@@ -681,8 +681,8 @@ export const COURSE: CourseSource = {
     "level": "C1",
     "lesson_number": 265,
     "title_en": "Passed Down Through Generations",
-    "objective_ru": "Вы научитесь сложным фразовым глаголам, в том числе в пассиве и с инфинитивом: «I came across…», «Look it up», «I take after…», «It's been passed down…», «I was brought up by…», «The tradition seems to have died out».",
-    "objective_kk": null,
+    "objective_ru": "You will learn complex phrasal verbs, including passive and infinitive forms: “I came across…”, “Look it up”, “I take after…”, “It's been passed down…”, “I was brought up by…”, “The tradition seems to have died out”.",
+    "objective_kk": "You will learn complex phrasal verbs, including passive and infinitive forms: “I came across…”, “Look it up”, “I take after…”, “It's been passed down…”, “I was brought up by…”, “The tradition seems to have died out”.",
     "checklist": [
       {
         "chunk_en": "I came across [an old photo] in [Grandma's drawer]",
@@ -846,8 +846,8 @@ export const COURSE: CourseSource = {
       "relevance_rule": "Use weak areas about phrasal verbs and the passive.",
       "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
     },
-    "preview_next_ru": "В следующий раз — дискуссия: как отвечать, когда с вами не согласны.",
-    "preview_next_kk": null,
+    "preview_next_ru": "Next time: “That's a Fair Point”.",
+    "preview_next_kk": "Next time: “That's a Fair Point”.",
     "metadata": {
       "duration_min": 20,
       "audited_by_human": false,
@@ -856,8 +856,8 @@ export const COURSE: CourseSource = {
     },
     "lso_course": "advanced",
     "lso_module_title": {
-      "ru": "Память и истоки",
-      "kk": "Жад және тамырлар"
+      "ru": "Memory and Roots",
+      "kk": "Memory and Roots"
     }
   },
   {
@@ -868,8 +868,8 @@ export const COURSE: CourseSource = {
     "level": "C1",
     "lesson_number": 266,
     "title_en": "That's a Fair Point",
-    "objective_ru": "Вы научитесь вежливо и твёрдо отвечать на противоположное мнение в споре: «That's a fair point, I suppose. But in my view…», «I see where you're coming from, but…», «I'm not sure I'd go along with that», «You've got a point there», «With respect,…», «Let's agree to disagree».",
-    "objective_kk": null,
+    "objective_ru": "You will learn to respond politely but firmly to an opposing opinion: “That's a fair point, I suppose. But in my view…”, “I see where you're coming from, but…”, “I'm not sure I'd go along with that”, “You've got a point there”, “With respect,…”, “Let's agree to disagree”.",
+    "objective_kk": "You will learn to respond politely but firmly to an opposing opinion: “That's a fair point, I suppose. But in my view…”, “I see where you're coming from, but…”, “I'm not sure I'd go along with that”, “You've got a point there”, “With respect,…”, “Let's agree to disagree”.",
     "checklist": [
       {
         "chunk_en": "That's a fair point, I suppose. But in my view, [traditions need to change]",
@@ -1004,8 +1004,8 @@ export const COURSE: CourseSource = {
       "relevance_rule": "Use weak areas about agreeing and disagreeing.",
       "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
     },
-    "preview_next_ru": "В следующий раз — вы напишете о месте из детства (16–20 предложений).",
-    "preview_next_kk": null,
+    "preview_next_ru": "Next time: “A Place I Remember”.",
+    "preview_next_kk": "Next time: “A Place I Remember”.",
     "metadata": {
       "duration_min": 20,
       "audited_by_human": false,
@@ -1014,8 +1014,8 @@ export const COURSE: CourseSource = {
     },
     "lso_course": "advanced",
     "lso_module_title": {
-      "ru": "Память и истоки",
-      "kk": "Жад және тамырлар"
+      "ru": "Memory and Roots",
+      "kk": "Memory and Roots"
     }
   },
   {
@@ -1026,8 +1026,8 @@ export const COURSE: CourseSource = {
     "level": "C1",
     "lesson_number": 267,
     "title_en": "A Place I Remember",
-    "objective_ru": "Вы напишете текст-описание о месте из детства (16–20 предложений): «One of my earliest memories is…», «I can still picture…», «Whenever I smell…, I'm taken back to…», «Little did I realise…», «It's only now that I appreciate…», «Those days are long gone, but…».",
-    "objective_kk": null,
+    "objective_ru": "You will write a description of a place from your childhood (16–20 sentences): “One of my earliest memories is…”, “I can still picture…”, “Whenever I smell…, I'm taken back to…”, “Little did I realise…”, “It's only now that I appreciate…”, “Those days are long gone, but…”.",
+    "objective_kk": "You will write a description of a place from your childhood (16–20 sentences): “One of my earliest memories is…”, “I can still picture…”, “Whenever I smell…, I'm taken back to…”, “Little did I realise…”, “It's only now that I appreciate…”, “Those days are long gone, but…”.",
     "checklist": [
       {
         "chunk_en": "One of my earliest memories is [sitting on Grandma's porch]",
@@ -1175,8 +1175,8 @@ export const COURSE: CourseSource = {
       "relevance_rule": "Use weak areas from this block: feelings words, habits, phrasal verbs.",
       "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
     },
-    "preview_next_ru": "Дальше — новый блок: истории на экране и в книгах, «I was going to…».",
-    "preview_next_kk": null,
+    "preview_next_ru": "This topic is finished! Next topic: “Stories on Screen and in Books”.",
+    "preview_next_kk": "This topic is finished! Next topic: “Stories on Screen and in Books”.",
     "metadata": {
       "duration_min": 20,
       "audited_by_human": false,
@@ -1185,8 +1185,8 @@ export const COURSE: CourseSource = {
     },
     "lso_course": "advanced",
     "lso_module_title": {
-      "ru": "Память и истоки",
-      "kk": "Жад және тамырлар"
+      "ru": "Memory and Roots",
+      "kk": "Memory and Roots"
     }
   },
   {
@@ -1197,8 +1197,8 @@ export const COURSE: CourseSource = {
     "level": "C1",
     "lesson_number": 268,
     "title_en": "A Real Page-Turner",
-    "objective_ru": "Вы научитесь говорить о книгах и фильмах точными составными прилагательными: «It's a real page-turner», «It's thought-provoking», «The plot is a bit far-fetched», «a heart-warming ending», «The acting was over-the-top», «It's a must-see».",
-    "objective_kk": null,
+    "objective_ru": "You will learn to talk about books and films with precise compound adjectives: “It's a real page-turner”, “It's thought-provoking”, “The plot is a bit far-fetched”, “a heart-warming ending”, “The acting was over-the-top”, “It's a must-see”.",
+    "objective_kk": "You will learn to talk about books and films with precise compound adjectives: “It's a real page-turner”, “It's thought-provoking”, “The plot is a bit far-fetched”, “a heart-warming ending”, “The acting was over-the-top”, “It's a must-see”.",
     "checklist": [
       {
         "chunk_en": "It's a real page-turner — I [read it in two days]",
@@ -1337,8 +1337,8 @@ export const COURSE: CourseSource = {
       "relevance_rule": "Use weak areas about adjectives and opinions.",
       "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
     },
-    "preview_next_ru": "В следующий раз — «I was going to…», «I was about to…»: будущее в прошлом.",
-    "preview_next_kk": null,
+    "preview_next_ru": "Next time: “I Was Going to Call You”.",
+    "preview_next_kk": "Next time: “I Was Going to Call You”.",
     "metadata": {
       "duration_min": 20,
       "audited_by_human": false,
@@ -1347,8 +1347,8 @@ export const COURSE: CourseSource = {
     },
     "lso_course": "advanced",
     "lso_module_title": {
-      "ru": "Истории на экране и в книгах",
-      "kk": "Экран мен кітаптағы әңгімелер"
+      "ru": "Stories on Screen and in Books",
+      "kk": "Stories on Screen and in Books"
     }
   },
   {
@@ -1359,8 +1359,8 @@ export const COURSE: CourseSource = {
     "level": "C1",
     "lesson_number": 269,
     "title_en": "I Was Going to Call You",
-    "objective_ru": "Вы научитесь говорить о планах в прошлом, которые не сбылись или сбылись: «I was going to…, but…», «I was about to…, when…», «I knew I would…», «We were supposed to…», «By the time…, it had…».",
-    "objective_kk": null,
+    "objective_ru": "You will learn to talk about past plans that did or didn't come true: “I was going to…, but…”, “I was about to…, when…”, “I knew I would…”, “We were supposed to…”, “By the time…, it had…”.",
+    "objective_kk": "You will learn to talk about past plans that did or didn't come true: “I was going to…, but…”, “I was about to…, when…”, “I knew I would…”, “We were supposed to…”, “By the time…, it had…”.",
     "checklist": [
       {
         "chunk_en": "I was going to [call you], but [my phone died]",
@@ -1524,8 +1524,8 @@ export const COURSE: CourseSource = {
       "relevance_rule": "Use weak areas about narrative tenses.",
       "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
     },
-    "preview_next_ru": "В следующий раз — длинное и простое в рассказе: «We'd been walking for hours when…», «hang out», «skip school».",
-    "preview_next_kk": null,
+    "preview_next_ru": "Next time: “We'd Been Walking for Hours”.",
+    "preview_next_kk": "Next time: “We'd Been Walking for Hours”.",
     "metadata": {
       "duration_min": 20,
       "audited_by_human": false,
@@ -1534,8 +1534,8 @@ export const COURSE: CourseSource = {
     },
     "lso_course": "advanced",
     "lso_module_title": {
-      "ru": "Истории на экране и в книгах",
-      "kk": "Экран мен кітаптағы әңгімелер"
+      "ru": "Stories on Screen and in Books",
+      "kk": "Stories on Screen and in Books"
     }
   },
   {
@@ -1546,8 +1546,8 @@ export const COURSE: CourseSource = {
     "level": "C1",
     "lesson_number": 270,
     "title_en": "We'd Been Walking for Hours",
-    "objective_ru": "Вы научитесь строить живой рассказ: длительные и простые времена, «We'd been walking for hours when…», «She was standing by the window, watching…» и разговорные сочетания: «hang out with», «skip school», «get kicked out of».",
-    "objective_kk": null,
+    "objective_ru": "You will learn to build a lively story with continuous and simple tenses and informal collocations (hang out with, skip school, get kicked out of): “We'd been walking for hours when…”, “She was standing by the window, watching…”.",
+    "objective_kk": "You will learn to build a lively story with continuous and simple tenses and informal collocations (hang out with, skip school, get kicked out of): “We'd been walking for hours when…”, “She was standing by the window, watching…”.",
     "checklist": [
       {
         "chunk_en": "We'd been [walking] for [hours] when [we saw the lights]",
@@ -1726,8 +1726,8 @@ export const COURSE: CourseSource = {
       "relevance_rule": "Use weak areas about narrative tenses and phrasal verbs.",
       "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
     },
-    "preview_next_ru": "В следующий раз — сериалы и ТВ: «Unlike my parents, I…», «Like most people…», «binge-watch».",
-    "preview_next_kk": null,
+    "preview_next_ru": "Next time: “Unlike My Parents”.",
+    "preview_next_kk": "Next time: “Unlike My Parents”.",
     "metadata": {
       "duration_min": 20,
       "audited_by_human": false,
@@ -1736,8 +1736,8 @@ export const COURSE: CourseSource = {
     },
     "lso_course": "advanced",
     "lso_module_title": {
-      "ru": "Истории на экране и в книгах",
-      "kk": "Экран мен кітаптағы әңгімелер"
+      "ru": "Stories on Screen and in Books",
+      "kk": "Stories on Screen and in Books"
     }
   },
   {
@@ -1748,8 +1748,8 @@ export const COURSE: CourseSource = {
     "level": "C1",
     "lesson_number": 271,
     "title_en": "Unlike My Parents",
-    "objective_ru": "Вы научитесь сравнивать привычки — свои и чужие: «Unlike my parents, I…», «Like most people my age,…», «As a teacher, I…», «I binge-watched…», «There's nothing worth watching», «It's my guilty pleasure».",
-    "objective_kk": null,
+    "objective_ru": "You will learn to compare habits — your own and other people's: “Unlike my parents, I…”, “Like most people my age,…”, “As a teacher, I…”, “I binge-watched…”, “There's nothing worth watching”, “It's my guilty pleasure”.",
+    "objective_kk": "You will learn to compare habits — your own and other people's: “Unlike my parents, I…”, “Like most people my age,…”, “As a teacher, I…”, “I binge-watched…”, “There's nothing worth watching”, “It's my guilty pleasure”.",
     "checklist": [
       {
         "chunk_en": "Unlike [my parents], I [never watch live TV]",
@@ -1909,8 +1909,8 @@ export const COURSE: CourseSource = {
       "relevance_rule": "Use weak areas about comparing and habits.",
       "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
     },
-    "preview_next_ru": "В следующий раз — сравнение фото: «It looks as if…», «They could well be…», «Judging by…».",
-    "preview_next_kk": null,
+    "preview_next_ru": "Next time: “Judging by Their Faces”.",
+    "preview_next_kk": "Next time: “Judging by Their Faces”.",
     "metadata": {
       "duration_min": 20,
       "audited_by_human": false,
@@ -1919,8 +1919,8 @@ export const COURSE: CourseSource = {
     },
     "lso_course": "advanced",
     "lso_module_title": {
-      "ru": "Истории на экране и в книгах",
-      "kk": "Экран мен кітаптағы әңгімелер"
+      "ru": "Stories on Screen and in Books",
+      "kk": "Stories on Screen and in Books"
     }
   },
   {
@@ -1931,8 +1931,8 @@ export const COURSE: CourseSource = {
     "level": "C1",
     "lesson_number": 272,
     "title_en": "Judging by Their Faces",
-    "objective_ru": "Вы научитесь сравнивать два фото и строить догадки: «It looks as if…», «They could well be…», «I'd imagine…», «Judging by…», «It's hard to tell, but…», «The first photo conveys…, while the second…».",
-    "objective_kk": null,
+    "objective_ru": "You will learn to compare two photos and speculate about them: “It looks as if…”, “They could well be…”, “I'd imagine…”, “Judging by…”, “It's hard to tell, but…”, “The first photo conveys…, while the second…”.",
+    "objective_kk": "You will learn to compare two photos and speculate about them: “It looks as if…”, “They could well be…”, “I'd imagine…”, “Judging by…”, “It's hard to tell, but…”, “The first photo conveys…, while the second…”.",
     "checklist": [
       {
         "chunk_en": "It looks as if [they're filming a scene]",
@@ -2082,8 +2082,8 @@ export const COURSE: CourseSource = {
       "relevance_rule": "Use weak areas about speculating and comparing.",
       "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
     },
-    "preview_next_ru": "В следующий раз — вы напишете рецензию на фильм или книгу (16–20 предложений).",
-    "preview_next_kk": null,
+    "preview_next_ru": "Next time: “Well Worth Watching”.",
+    "preview_next_kk": "Next time: “Well Worth Watching”.",
     "metadata": {
       "duration_min": 20,
       "audited_by_human": false,
@@ -2092,8 +2092,8 @@ export const COURSE: CourseSource = {
     },
     "lso_course": "advanced",
     "lso_module_title": {
-      "ru": "Истории на экране и в книгах",
-      "kk": "Экран мен кітаптағы әңгімелер"
+      "ru": "Stories on Screen and in Books",
+      "kk": "Stories on Screen and in Books"
     }
   },
   {
@@ -2104,8 +2104,8 @@ export const COURSE: CourseSource = {
     "level": "C1",
     "lesson_number": 273,
     "title_en": "Well Worth Watching",
-    "objective_ru": "Вы напишете рецензию на фильм, сериал или книгу (16–20 предложений): «… is a moving drama set in…», «The story centres on…», «What makes it stand out is…», «If I had one criticism, it would be that…», «It's well worth watching», «I'd recommend it to anyone who…».",
-    "objective_kk": null,
+    "objective_ru": "You will write a review of a film, series or book (16–20 sentences): “… is a moving drama set in…”, “The story centres on…”, “What makes it stand out is…”, “If I had one criticism, it would be that…”, “It's well worth watching”, “I'd recommend it to anyone who…”.",
+    "objective_kk": "You will write a review of a film, series or book (16–20 sentences): “… is a moving drama set in…”, “The story centres on…”, “What makes it stand out is…”, “If I had one criticism, it would be that…”, “It's well worth watching”, “I'd recommend it to anyone who…”.",
     "checklist": [
       {
         "chunk_en": "[The Long Road] is a [moving] [drama] set in [1990s Almaty]",
@@ -2258,8 +2258,8 @@ export const COURSE: CourseSource = {
       "relevance_rule": "Use weak areas from this block: narrative tenses, compound adjectives, comparing.",
       "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
     },
-    "preview_next_ru": "Дальше — повторение блоков 1–2.",
-    "preview_next_kk": null,
+    "preview_next_ru": "This topic is finished! Next topic: “Review 1: topics 1–2”.",
+    "preview_next_kk": "This topic is finished! Next topic: “Review 1: topics 1–2”.",
     "metadata": {
       "duration_min": 20,
       "audited_by_human": false,
@@ -2268,8 +2268,8 @@ export const COURSE: CourseSource = {
     },
     "lso_course": "advanced",
     "lso_module_title": {
-      "ru": "Истории на экране и в книгах",
-      "kk": "Экран мен кітаптағы әңгімелер"
+      "ru": "Stories on Screen and in Books",
+      "kk": "Stories on Screen and in Books"
     }
   },
   {
@@ -2280,8 +2280,8 @@ export const COURSE: CourseSource = {
     "level": "C1",
     "lesson_number": 274,
     "title_en": "Review 1: The Film Club",
-    "objective_ru": "Повторение блоков 1–2: первый вечер киноклуба в бюро Зарины. Вспомните фильм из детства, опишите привычки, расскажите историю с «I was going to…» и вежливо поспорьте о том, что смотреть дальше.",
-    "objective_kk": null,
+    "objective_ru": "Review of topics 1–2: the first evening of the film club at Zarina's studio. Remember a film from your childhood, describe habits, tell a story with “I was going to…” and argue politely about what to watch next.",
+    "objective_kk": "Review of topics 1–2: the first evening of the film club at Zarina's studio. Remember a film from your childhood, describe habits, tell a story with “I was going to…” and argue politely about what to watch next.",
     "checklist": [
       {
         "chunk_en": "[This film] brings back memories of [watching TV with my grandma]",
@@ -2462,8 +2462,8 @@ export const COURSE: CourseSource = {
       "relevance_rule": "This is a review lesson: the student's top weak areas from blocks 1–2 (feelings words, will / would / forever / keep for habits, phrasal verbs incl. passive and infinitive forms, reacting to an opposing view, future in the past, narrative tenses, compound adjectives, like / unlike / as, speculating about photos) come first.",
       "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
     },
-    "preview_next_ru": "Дальше — новый блок: люди рядом — дружба и «I've read» vs «I've been reading».",
-    "preview_next_kk": null,
+    "preview_next_ru": "This topic is finished! Next topic: “People Close to Us”.",
+    "preview_next_kk": "This topic is finished! Next topic: “People Close to Us”.",
     "metadata": {
       "duration_min": 15,
       "audited_by_human": false,
@@ -2472,8 +2472,8 @@ export const COURSE: CourseSource = {
     },
     "lso_course": "advanced",
     "lso_module_title": {
-      "ru": "Повторение 1: блоки 1–2",
-      "kk": "1-қайталау: 1–2 блоктар"
+      "ru": "Review 1: topics 1–2",
+      "kk": "Review 1: topics 1–2"
     }
   },
   {
@@ -2484,8 +2484,8 @@ export const COURSE: CourseSource = {
     "level": "C1",
     "lesson_number": 275,
     "title_en": "We Struck Up a Friendship",
-    "objective_ru": "Вы научитесь говорить о дружбе точными сочетаниями: «We struck up a friendship…», «We formed a close bond», «We've grown apart», «She's been a tower of strength», «We're on the same wavelength», «We hit it off straight away».",
-    "objective_kk": null,
+    "objective_ru": "You will learn to talk about friendship with precise collocations: “We struck up a friendship…”, “We formed a close bond”, “We've grown apart”, “She's been a tower of strength”, “We're on the same wavelength”, “We hit it off straight away”.",
+    "objective_kk": "You will learn to talk about friendship with precise collocations: “We struck up a friendship…”, “We formed a close bond”, “We've grown apart”, “She's been a tower of strength”, “We're on the same wavelength”, “We hit it off straight away”.",
     "checklist": [
       {
         "chunk_en": "We struck up a friendship [on a train to Astana]",
@@ -2630,8 +2630,8 @@ export const COURSE: CourseSource = {
       "relevance_rule": "Use weak areas about relationships vocabulary.",
       "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
     },
-    "preview_next_ru": "В следующий раз — «I've read» или «I've been reading»: результат или процесс.",
-    "preview_next_kk": null,
+    "preview_next_ru": "Next time: “I've Been Meaning to Tell You”.",
+    "preview_next_kk": "Next time: “I've Been Meaning to Tell You”.",
     "metadata": {
       "duration_min": 20,
       "audited_by_human": false,
@@ -2640,8 +2640,8 @@ export const COURSE: CourseSource = {
     },
     "lso_course": "advanced",
     "lso_module_title": {
-      "ru": "Люди рядом",
-      "kk": "Жанымыздағы адамдар"
+      "ru": "People Close to Us",
+      "kk": "People Close to Us"
     }
   },
   {
@@ -2652,8 +2652,8 @@ export const COURSE: CourseSource = {
     "level": "C1",
     "lesson_number": 276,
     "title_en": "I've Been Meaning to Tell You",
-    "objective_ru": "Вы научитесь различать результат и процесс: «I've read three chapters» vs «I've been reading all morning», «You've been crying — what's wrong?», «How long have you been…?», «I've known her for…», «I've been meaning to…».",
-    "objective_kk": null,
+    "objective_ru": "You will learn to tell a result from a process: “I've read three chapters”, “I've been reading all morning”, “You've been crying — what's wrong?”, “How long have you been…?”, “I've known her for…”, “I've been meaning to…”.",
+    "objective_kk": "You will learn to tell a result from a process: “I've read three chapters”, “I've been reading all morning”, “You've been crying — what's wrong?”, “How long have you been…?”, “I've known her for…”, “I've been meaning to…”.",
     "checklist": [
       {
         "chunk_en": "I've been [reading] all [morning] and I've [finished three chapters]",
@@ -2826,8 +2826,8 @@ export const COURSE: CourseSource = {
       "relevance_rule": "Use weak areas about perfect tenses.",
       "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
     },
-    "preview_next_ru": "В следующий раз — сложные модели глаголов: «suggest doing», «regret telling», «stop to talk».",
-    "preview_next_kk": null,
+    "preview_next_ru": "Next time: “I Regret Not Telling Her”.",
+    "preview_next_kk": "Next time: “I Regret Not Telling Her”.",
     "metadata": {
       "duration_min": 20,
       "audited_by_human": false,
@@ -2836,8 +2836,8 @@ export const COURSE: CourseSource = {
     },
     "lso_course": "advanced",
     "lso_module_title": {
-      "ru": "Люди рядом",
-      "kk": "Жанымыздағы адамдар"
+      "ru": "People Close to Us",
+      "kk": "People Close to Us"
     }
   },
   {
@@ -2848,8 +2848,8 @@ export const COURSE: CourseSource = {
     "level": "C1",
     "lesson_number": 277,
     "title_en": "I Regret Not Telling Her",
-    "objective_ru": "Вы научитесь сложным моделям глаголов, где меняется смысл: «I regret not telling her» / «I regret to say», «I stopped to talk» / «stopped talking», «I'll never forget meeting…», «She suggested meeting…», «I can't help thinking…», «He made me promise…».",
-    "objective_kk": null,
+    "objective_ru": "You will learn complex verb patterns where the meaning changes: “I regret not telling her”, “I regret to say”, “I stopped to talk”, “stopped talking”, “I'll never forget meeting…”, “She suggested meeting…”, “I can't help thinking…”, “He made me promise…”.",
+    "objective_kk": "You will learn complex verb patterns where the meaning changes: “I regret not telling her”, “I regret to say”, “I stopped to talk”, “stopped talking”, “I'll never forget meeting…”, “She suggested meeting…”, “I can't help thinking…”, “He made me promise…”.",
     "checklist": [
       {
         "chunk_en": "I regret not [telling her the truth] sooner",
@@ -3006,8 +3006,8 @@ export const COURSE: CourseSource = {
       "relevance_rule": "Use weak areas about verb + -ing / to.",
       "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
     },
-    "preview_next_ru": "В следующий раз — переговоры: как вместе прийти к решению.",
-    "preview_next_kk": null,
+    "preview_next_ru": "Next time: “Have We Come to a Decision?”",
+    "preview_next_kk": "Next time: “Have We Come to a Decision?”",
     "metadata": {
       "duration_min": 20,
       "audited_by_human": false,
@@ -3016,8 +3016,8 @@ export const COURSE: CourseSource = {
     },
     "lso_course": "advanced",
     "lso_module_title": {
-      "ru": "Люди рядом",
-      "kk": "Жанымыздағы адамдар"
+      "ru": "People Close to Us",
+      "kk": "People Close to Us"
     }
   },
   {
@@ -3028,8 +3028,8 @@ export const COURSE: CourseSource = {
     "level": "C1",
     "lesson_number": 278,
     "title_en": "Have We Come to a Decision?",
-    "objective_ru": "Вы научитесь вести переговоры и приходить к решению: «Shall we weigh up the options?», «It's far more practical than…», «I'll go along with that», «Would you be willing to…?», «Let's meet halfway», «Have we come to a decision?».",
-    "objective_kk": null,
+    "objective_ru": "You will learn to negotiate and reach a decision: “Shall we weigh up the options?”, “It's far more practical than…”, “I'll go along with that”, “Would you be willing to…?”, “Let's meet halfway”, “Have we come to a decision?”.",
+    "objective_kk": "You will learn to negotiate and reach a decision: “Shall we weigh up the options?”, “It's far more practical than…”, “I'll go along with that”, “Would you be willing to…?”, “Let's meet halfway”, “Have we come to a decision?”.",
     "checklist": [
       {
         "chunk_en": "Shall we weigh up the options?",
@@ -3176,8 +3176,8 @@ export const COURSE: CourseSource = {
       "relevance_rule": "Use weak areas about comparing and negotiating.",
       "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
     },
-    "preview_next_ru": "В следующий раз — свадьбы и праздники: устойчивые сравнения («bone dry», «pitch black»).",
-    "preview_next_kk": null,
+    "preview_next_ru": "Next time: “Pitch Black and Freezing Cold”.",
+    "preview_next_kk": "Next time: “Pitch Black and Freezing Cold”.",
     "metadata": {
       "duration_min": 20,
       "audited_by_human": false,
@@ -3186,8 +3186,8 @@ export const COURSE: CourseSource = {
     },
     "lso_course": "advanced",
     "lso_module_title": {
-      "ru": "Люди рядом",
-      "kk": "Жанымыздағы адамдар"
+      "ru": "People Close to Us",
+      "kk": "People Close to Us"
     }
   },
   {
@@ -3198,8 +3198,8 @@ export const COURSE: CourseSource = {
     "level": "C1",
     "lesson_number": 279,
     "title_en": "Pitch Black and Freezing Cold",
-    "objective_ru": "Вы научитесь ярко описывать события устойчивыми сравнениями: «It was pitch black», «freezing cold», «I was wide awake», «The hall was packed», «brand new», «fast asleep» — и говорить о праздниках: «The celebrations went on till…».",
-    "objective_kk": null,
+    "objective_ru": "You will learn to describe events vividly with fixed intensifiers, and to talk about celebrations: “It was pitch black”, “freezing cold”, “I was wide awake”, “The hall was packed”, “brand new”, “fast asleep”, “The celebrations went on till…”.",
+    "objective_kk": "You will learn to describe events vividly with fixed intensifiers, and to talk about celebrations: “It was pitch black”, “freezing cold”, “I was wide awake”, “The hall was packed”, “brand new”, “fast asleep”, “The celebrations went on till…”.",
     "checklist": [
       {
         "chunk_en": "By the time we left, it was pitch black",
@@ -3344,8 +3344,8 @@ export const COURSE: CourseSource = {
       "relevance_rule": "Use weak areas about adjectives and describing events.",
       "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
     },
-    "preview_next_ru": "В следующий раз — вы напишете статью о дружбе (16–20 предложений).",
-    "preview_next_kk": null,
+    "preview_next_ru": "Next time: “What Makes a True Friend?”",
+    "preview_next_kk": "Next time: “What Makes a True Friend?”",
     "metadata": {
       "duration_min": 20,
       "audited_by_human": false,
@@ -3354,8 +3354,8 @@ export const COURSE: CourseSource = {
     },
     "lso_course": "advanced",
     "lso_module_title": {
-      "ru": "Люди рядом",
-      "kk": "Жанымыздағы адамдар"
+      "ru": "People Close to Us",
+      "kk": "People Close to Us"
     }
   },
   {
@@ -3366,8 +3366,8 @@ export const COURSE: CourseSource = {
     "level": "C1",
     "lesson_number": 280,
     "title_en": "What Makes a True Friend?",
-    "objective_ru": "Вы напишете статью для сайта (16–20 предложений) «What makes a true friend?»: «We all know someone who…», «At its heart, friendship is about…», «It goes without saying that…», «Take my friend…», «What really matters is…», «So, next time…».",
-    "objective_kk": null,
+    "objective_ru": "You will write an article for a website (16–20 sentences), “What makes a true friend?”: “We all know someone who…”, “At its heart, friendship is about…”, “It goes without saying that…”, “Take my friend…”, “What really matters is…”, “So, next time…”.",
+    "objective_kk": "You will write an article for a website (16–20 sentences), “What makes a true friend?”: “We all know someone who…”, “At its heart, friendship is about…”, “It goes without saying that…”, “Take my friend…”, “What really matters is…”, “So, next time…”.",
     "checklist": [
       {
         "chunk_en": "We all know someone who [only calls when they need something]",
@@ -3514,8 +3514,8 @@ export const COURSE: CourseSource = {
       "relevance_rule": "Use weak areas from this block: perfect tenses, verb patterns, collocations.",
       "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
     },
-    "preview_next_ru": "Дальше — новый блок: перемены и условные предложения без if («Had I known…»).",
-    "preview_next_kk": null,
+    "preview_next_ru": "This topic is finished! Next topic: “Change”.",
+    "preview_next_kk": "This topic is finished! Next topic: “Change”.",
     "metadata": {
       "duration_min": 20,
       "audited_by_human": false,
@@ -3524,8 +3524,8 @@ export const COURSE: CourseSource = {
     },
     "lso_course": "advanced",
     "lso_module_title": {
-      "ru": "Люди рядом",
-      "kk": "Жанымыздағы адамдар"
+      "ru": "People Close to Us",
+      "kk": "People Close to Us"
     }
   },
   {
@@ -3536,8 +3536,8 @@ export const COURSE: CourseSource = {
     "level": "C1",
     "lesson_number": 281,
     "title_en": "A Change for the Better",
-    "objective_ru": "Вы научитесь точно говорить о переменах: «The area has been transformed», «They've modified the plans», «It's a change for the better», «I had a change of heart», «It took me a while to adapt to…», «The street is unrecognisable».",
-    "objective_kk": null,
+    "objective_ru": "You will learn to talk precisely about change: “The area has been transformed”, “They've modified the plans”, “It's a change for the better”, “I had a change of heart”, “It took me a while to adapt to…”, “The street is unrecognisable”.",
+    "objective_kk": "You will learn to talk precisely about change: “The area has been transformed”, “They've modified the plans”, “It's a change for the better”, “I had a change of heart”, “It took me a while to adapt to…”, “The street is unrecognisable”.",
     "checklist": [
       {
         "chunk_en": "[The old factory area] has been completely transformed",
@@ -3684,8 +3684,8 @@ export const COURSE: CourseSource = {
       "relevance_rule": "Use weak areas about vocabulary for change.",
       "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
     },
-    "preview_next_ru": "В следующий раз — условные без if: «Had I known…», «Should you need…», «Were I you…».",
-    "preview_next_kk": null,
+    "preview_next_ru": "Next time: “Had I Known”.",
+    "preview_next_kk": "Next time: “Had I Known”.",
     "metadata": {
       "duration_min": 20,
       "audited_by_human": false,
@@ -3694,8 +3694,8 @@ export const COURSE: CourseSource = {
     },
     "lso_course": "advanced",
     "lso_module_title": {
-      "ru": "Перемены",
-      "kk": "Өзгерістер"
+      "ru": "Change",
+      "kk": "Change"
     }
   },
   {
@@ -3706,8 +3706,8 @@ export const COURSE: CourseSource = {
     "level": "C1",
     "lesson_number": 282,
     "title_en": "Had I Known",
-    "objective_ru": "Вы научитесь условным предложениям уровня C1, включая инверсию без if: «Had I known…, I'd have…», «Should you need…, …», «Were I in your shoes…», «Were it not for…», «Supposing…?», «But for…».",
-    "objective_kk": null,
+    "objective_ru": "You will learn C1 conditional sentences, including inversion without “if”: “Had I known…, I'd have…”, “Should you need…, …”, “Were I in your shoes…”, “Were it not for…”, “Supposing…?”, “But for…”.",
+    "objective_kk": "You will learn C1 conditional sentences, including inversion without “if”: “Had I known…, I'd have…”, “Should you need…, …”, “Were I in your shoes…”, “Were it not for…”, “Supposing…?”, “But for…”.",
     "checklist": [
       {
         "chunk_en": "Had I known [it would take so long], I'd have [started earlier]",
@@ -3873,8 +3873,8 @@ export const COURSE: CourseSource = {
       "relevance_rule": "Use weak areas about conditionals.",
       "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
     },
-    "preview_next_ru": "В следующий раз — сравнения уровня C1: «The more…, the more…», «a far cry from…».",
-    "preview_next_kk": null,
+    "preview_next_ru": "Next time: “The More, the Better”.",
+    "preview_next_kk": "Next time: “The More, the Better”.",
     "metadata": {
       "duration_min": 20,
       "audited_by_human": false,
@@ -3883,8 +3883,8 @@ export const COURSE: CourseSource = {
     },
     "lso_course": "advanced",
     "lso_module_title": {
-      "ru": "Перемены",
-      "kk": "Өзгерістер"
+      "ru": "Change",
+      "kk": "Change"
     }
   },
   {
@@ -3895,8 +3895,8 @@ export const COURSE: CourseSource = {
     "level": "C1",
     "lesson_number": 283,
     "title_en": "The More, the Better",
-    "objective_ru": "Вы научитесь сравнениям уровня C1: «The more I see of it, the more I like it», «It's getting more and more crowded», «It's by far the best…», «It's not nearly as green as it used to be», «It's considerably quieter than…», «It's a far cry from…».",
-    "objective_kk": null,
+    "objective_ru": "You will learn C1 comparisons: “The more I see of it, the more I like it”, “It's getting more and more crowded”, “It's by far the best…”, “It's not nearly as green as it used to be”, “It's considerably quieter than…”, “It's a far cry from…”.",
+    "objective_kk": "You will learn C1 comparisons: “The more I see of it, the more I like it”, “It's getting more and more crowded”, “It's by far the best…”, “It's not nearly as green as it used to be”, “It's considerably quieter than…”, “It's a far cry from…”.",
     "checklist": [
       {
         "chunk_en": "The more [I walk around here], the more [I like it]",
@@ -4059,8 +4059,8 @@ export const COURSE: CourseSource = {
       "relevance_rule": "Use weak areas about comparatives.",
       "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
     },
-    "preview_next_ru": "В следующий раз — короткие определения: «The house built in 1936», «people living nearby».",
-    "preview_next_kk": null,
+    "preview_next_ru": "Next time: “The House Built in 1936”.",
+    "preview_next_kk": "Next time: “The House Built in 1936”.",
     "metadata": {
       "duration_min": 20,
       "audited_by_human": false,
@@ -4069,8 +4069,8 @@ export const COURSE: CourseSource = {
     },
     "lso_course": "advanced",
     "lso_module_title": {
-      "ru": "Перемены",
-      "kk": "Өзгерістер"
+      "ru": "Change",
+      "kk": "Change"
     }
   },
   {
@@ -4081,8 +4081,8 @@ export const COURSE: CourseSource = {
     "level": "C1",
     "lesson_number": 284,
     "title_en": "The House Built in 1936",
-    "objective_ru": "Вы научитесь сокращать определительные придаточные: «The house built in 1936…», «People living near the park…», «Anyone wanting to help…», «The man standing by the door…», «The first woman to open…», «The plans approved last week…».",
-    "objective_kk": null,
+    "objective_ru": "You will learn to shorten relative clauses: “The house built in 1936…”, “People living near the park…”, “Anyone wanting to help…”, “The man standing by the door…”, “The first woman to open…”, “The plans approved last week…”.",
+    "objective_kk": "You will learn to shorten relative clauses: “The house built in 1936…”, “People living near the park…”, “Anyone wanting to help…”, “The man standing by the door…”, “The first woman to open…”, “The plans approved last week…”.",
     "checklist": [
       {
         "chunk_en": "The house built in [1936] is [Zarina's favourite]",
@@ -4254,8 +4254,8 @@ export const COURSE: CourseSource = {
       "relevance_rule": "Use weak areas about relative clauses and the passive.",
       "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
     },
-    "preview_next_ru": "В следующий раз — дискуссия о переменах в центре города: «To my mind,…», «It all boils down to…».",
-    "preview_next_kk": null,
+    "preview_next_ru": "Next time: “It All Boils Down To…”",
+    "preview_next_kk": "Next time: “It All Boils Down To…”",
     "metadata": {
       "duration_min": 20,
       "audited_by_human": false,
@@ -4264,8 +4264,8 @@ export const COURSE: CourseSource = {
     },
     "lso_course": "advanced",
     "lso_module_title": {
-      "ru": "Перемены",
-      "kk": "Өзгерістер"
+      "ru": "Change",
+      "kk": "Change"
     }
   },
   {
@@ -4276,8 +4276,8 @@ export const COURSE: CourseSource = {
     "level": "C1",
     "lesson_number": 285,
     "title_en": "It All Boils Down To…",
-    "objective_ru": "Вы научитесь уверенно выражать мнение в обсуждении: «To my mind,…», «The way I see it,…», «I'd argue that…», «It all boils down to…», «I take your point, but…», «That's how I see it, anyway».",
-    "objective_kk": null,
+    "objective_ru": "You will learn to express your opinion confidently in a discussion: “To my mind,…”, “The way I see it,…”, “I'd argue that…”, “It all boils down to…”, “I take your point, but…”, “That's how I see it, anyway”.",
+    "objective_kk": "You will learn to express your opinion confidently in a discussion: “To my mind,…”, “The way I see it,…”, “I'd argue that…”, “It all boils down to…”, “I take your point, but…”, “That's how I see it, anyway”.",
     "checklist": [
       {
         "chunk_en": "To my mind, [the centre should be for people, not cars]",
@@ -4415,8 +4415,8 @@ export const COURSE: CourseSource = {
       "relevance_rule": "Use weak areas about opinions and discussion.",
       "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
     },
-    "preview_next_ru": "В следующий раз — вы напишете предложение (proposal) для города (16–20 предложений).",
-    "preview_next_kk": null,
+    "preview_next_ru": "Next time: “A Proposal for Our Street”.",
+    "preview_next_kk": "Next time: “A Proposal for Our Street”.",
     "metadata": {
       "duration_min": 20,
       "audited_by_human": false,
@@ -4425,8 +4425,8 @@ export const COURSE: CourseSource = {
     },
     "lso_course": "advanced",
     "lso_module_title": {
-      "ru": "Перемены",
-      "kk": "Өзгерістер"
+      "ru": "Change",
+      "kk": "Change"
     }
   },
   {
@@ -4437,8 +4437,8 @@ export const COURSE: CourseSource = {
     "level": "C1",
     "lesson_number": 286,
     "title_en": "A Proposal for Our Street",
-    "objective_ru": "Вы напишете предложение для района (proposal, 16–20 предложений): «The purpose of this proposal is to…», «At present,…», «I propose that the street be…», «This would not only…, but also…», «Should the plan go ahead,…», «I strongly recommend…».",
-    "objective_kk": null,
+    "objective_ru": "You will write a proposal for your neighbourhood (16–20 sentences): “The purpose of this proposal is to…”, “At present,…”, “I propose that the street be…”, “This would not only…, but also…”, “Should the plan go ahead,…”, “I strongly recommend…”.",
+    "objective_kk": "You will write a proposal for your neighbourhood (16–20 sentences): “The purpose of this proposal is to…”, “At present,…”, “I propose that the street be…”, “This would not only…, but also…”, “Should the plan go ahead,…”, “I strongly recommend…”.",
     "checklist": [
       {
         "chunk_en": "The purpose of this proposal is to [suggest ways to make our street greener]",
@@ -4587,8 +4587,8 @@ export const COURSE: CourseSource = {
       "relevance_rule": "Use weak areas from this block: conditionals, inversion, comparatives, reduced relatives.",
       "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
     },
-    "preview_next_ru": "Дальше — повторение блоков 3–4.",
-    "preview_next_kk": null,
+    "preview_next_ru": "This topic is finished! Next topic: “Review 2: topics 3–4”.",
+    "preview_next_kk": "This topic is finished! Next topic: “Review 2: topics 3–4”.",
     "metadata": {
       "duration_min": 20,
       "audited_by_human": false,
@@ -4597,8 +4597,8 @@ export const COURSE: CourseSource = {
     },
     "lso_course": "advanced",
     "lso_module_title": {
-      "ru": "Перемены",
-      "kk": "Өзгерістер"
+      "ru": "Change",
+      "kk": "Change"
     }
   },
   {
@@ -4609,8 +4609,8 @@ export const COURSE: CourseSource = {
     "level": "C1",
     "lesson_number": 287,
     "title_en": "Review 2: Grandma's 75th",
-    "objective_ru": "Повторение блоков 3–4: юбилей бабушки Гульнар в Шымкенте. Расскажите, как вы познакомились с семьёй, что изменилось за годы, скажите тост и мягко договоритесь о планах.",
-    "objective_kk": null,
+    "objective_ru": "Review of topics 3–4: Grandma Gulnar's birthday party in Shymkent. Say how you met the family and what has changed over the years, make a toast and gently agree on plans.",
+    "objective_kk": "Review of topics 3–4: Grandma Gulnar's birthday party in Shymkent. Say how you met the family and what has changed over the years, make a toast and gently agree on plans.",
     "checklist": [
       {
         "chunk_en": "We hit it off straight away when [we met at Dana's graduation]",
@@ -4793,8 +4793,8 @@ export const COURSE: CourseSource = {
       "relevance_rule": "This is a review lesson: the student's top weak areas from blocks 3–4 (friendship collocations, present perfect simple vs continuous, verb patterns with a change of meaning, negotiating, set phrases like pitch black, words for change, conditionals with inversion, advanced comparatives, reduced relative clauses, giving opinions) come first.",
       "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
     },
-    "preview_next_ru": "Дальше — новый блок: спор без ссоры — «I'd love to», «It's important for him to…».",
-    "preview_next_kk": null,
+    "preview_next_ru": "This topic is finished! Next topic: “Disagreeing Without a Fight”.",
+    "preview_next_kk": "This topic is finished! Next topic: “Disagreeing Without a Fight”.",
     "metadata": {
       "duration_min": 15,
       "audited_by_human": false,
@@ -4803,8 +4803,8 @@ export const COURSE: CourseSource = {
     },
     "lso_course": "advanced",
     "lso_module_title": {
-      "ru": "Повторение 2: блоки 3–4",
-      "kk": "2-қайталау: 3–4 блоктар"
+      "ru": "Review 2: topics 3–4",
+      "kk": "Review 2: topics 3–4"
     }
   },
   {
@@ -4815,8 +4815,8 @@ export const COURSE: CourseSource = {
     "level": "C1",
     "lesson_number": 288,
     "title_en": "A Storm in a Teacup",
-    "objective_ru": "Вы научитесь говорить о ссорах и примирении точными выражениями: «We had a heated argument about…», «It was a storm in a teacup», «He dropped a bombshell», «We cleared the air», «We reached a compromise», «There's no point in holding a grudge».",
-    "objective_kk": null,
+    "objective_ru": "You will learn to talk about arguments and making up with precise expressions: “We had a heated argument about…”, “It was a storm in a teacup”, “He dropped a bombshell”, “We cleared the air”, “We reached a compromise”, “There's no point in holding a grudge”.",
+    "objective_kk": "You will learn to talk about arguments and making up with precise expressions: “We had a heated argument about…”, “It was a storm in a teacup”, “He dropped a bombshell”, “We cleared the air”, “We reached a compromise”, “There's no point in holding a grudge”.",
     "checklist": [
       {
         "chunk_en": "We had a heated argument about [where to spend the holidays]",
@@ -4957,8 +4957,8 @@ export const COURSE: CourseSource = {
       "relevance_rule": "Use weak areas about relationships and feelings.",
       "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
     },
-    "preview_next_ru": "В следующий раз — короткие ответы как у носителей: «I'd love to», «I didn't mean to», «I hope not».",
-    "preview_next_kk": null,
+    "preview_next_ru": "Next time: “I'd Love To, But…”",
+    "preview_next_kk": "Next time: “I'd Love To, But…”",
     "metadata": {
       "duration_min": 20,
       "audited_by_human": false,
@@ -4967,8 +4967,8 @@ export const COURSE: CourseSource = {
     },
     "lso_course": "advanced",
     "lso_module_title": {
-      "ru": "Спор без ссоры",
-      "kk": "Ұрыссыз дау"
+      "ru": "Disagreeing Without a Fight",
+      "kk": "Disagreeing Without a Fight"
     }
   },
   {
@@ -4979,8 +4979,8 @@ export const COURSE: CourseSource = {
     "level": "C1",
     "lesson_number": 289,
     "title_en": "I'd Love To, But…",
-    "objective_ru": "Вы научитесь сокращать ответы как носители (эллипсис): «I'd love to, but…», «I didn't mean to», «You don't have to if you don't want to», «He said he would, but he didn't», «I hope not / I'm afraid so», «I'd rather not».",
-    "objective_kk": null,
+    "objective_ru": "You will learn to shorten your answers the way native speakers do (ellipsis): “I'd love to, but…”, “I didn't mean to”, “You don't have to if you don't want to”, “He said he would, but he didn't”, “I hope not / I'm afraid so”, “I'd rather not”.",
+    "objective_kk": "You will learn to shorten your answers the way native speakers do (ellipsis): “I'd love to, but…”, “I didn't mean to”, “You don't have to if you don't want to”, “He said he would, but he didn't”, “I hope not / I'm afraid so”, “I'd rather not”.",
     "checklist": [
       {
         "chunk_en": "I'd love to, but [I'm working that day]",
@@ -5121,8 +5121,8 @@ export const COURSE: CourseSource = {
       "relevance_rule": "Use weak areas about short answers.",
       "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
     },
-    "preview_next_ru": "В следующий раз — «It's important for him to…», «There's no need for you to…».",
-    "preview_next_kk": null,
+    "preview_next_ru": "Next time: “There's No Need for You to Apologise”.",
+    "preview_next_kk": "Next time: “There's No Need for You to Apologise”.",
     "metadata": {
       "duration_min": 20,
       "audited_by_human": false,
@@ -5131,8 +5131,8 @@ export const COURSE: CourseSource = {
     },
     "lso_course": "advanced",
     "lso_module_title": {
-      "ru": "Спор без ссоры",
-      "kk": "Ұрыссыз дау"
+      "ru": "Disagreeing Without a Fight",
+      "kk": "Disagreeing Without a Fight"
     }
   },
   {
@@ -5143,8 +5143,8 @@ export const COURSE: CourseSource = {
     "level": "C1",
     "lesson_number": 290,
     "title_en": "There's No Need for You to Apologise",
-    "objective_ru": "Вы научитесь конструкции for + существительное + инфинитив: «It's important for kids to…», «It's not unusual for siblings to…», «The best thing is for both sides to…», «There's no need for you to…», «It's time for us to…», «It would be a mistake for him to…».",
-    "objective_kk": null,
+    "objective_ru": "You will learn structures with “for” + noun + infinitive: “It's important for kids to…”, “It's not unusual for siblings to…”, “The best thing is for both sides to…”, “There's no need for you to…”, “It's time for us to…”, “It would be a mistake for him to…”.",
+    "objective_kk": "You will learn structures with “for” + noun + infinitive: “It's important for kids to…”, “It's not unusual for siblings to…”, “The best thing is for both sides to…”, “There's no need for you to…”, “It's time for us to…”, “It would be a mistake for him to…”.",
     "checklist": [
       {
         "chunk_en": "It's important for [kids] to [feel heard]",
@@ -5308,8 +5308,8 @@ export const COURSE: CourseSource = {
       "relevance_rule": "Use weak areas about infinitives and advice.",
       "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
     },
-    "preview_next_ru": "В следующий раз — сочетания: «lose your temper», «take offence», «hold a grudge».",
-    "preview_next_kk": null,
+    "preview_next_ru": "Next time: “I Try Not to Lose My Temper”.",
+    "preview_next_kk": "Next time: “I Try Not to Lose My Temper”.",
     "metadata": {
       "duration_min": 20,
       "audited_by_human": false,
@@ -5318,8 +5318,8 @@ export const COURSE: CourseSource = {
     },
     "lso_course": "advanced",
     "lso_module_title": {
-      "ru": "Спор без ссоры",
-      "kk": "Ұрыссыз дау"
+      "ru": "Disagreeing Without a Fight",
+      "kk": "Disagreeing Without a Fight"
     }
   },
   {
@@ -5330,8 +5330,8 @@ export const COURSE: CourseSource = {
     "level": "C1",
     "lesson_number": 291,
     "title_en": "I Try Not to Lose My Temper",
-    "objective_ru": "Вы научитесь точным сочетаниям глагола и существительного: «lose your temper», «take offence at», «make a fuss about», «raise an objection to», «pay someone a compliment», «hold your tongue».",
-    "objective_kk": null,
+    "objective_ru": "You will learn precise verb and noun collocations: “lose your temper”, “take offence at”, “make a fuss about”, “raise an objection to”, “pay someone a compliment”, “hold your tongue”.",
+    "objective_kk": "You will learn precise verb and noun collocations: “lose your temper”, “take offence at”, “make a fuss about”, “raise an objection to”, “pay someone a compliment”, “hold your tongue”.",
     "checklist": [
       {
         "chunk_en": "I try not to lose my temper when [people are late]",
@@ -5483,8 +5483,8 @@ export const COURSE: CourseSource = {
       "relevance_rule": "Use weak areas about collocations and feelings.",
       "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
     },
-    "preview_next_ru": "В следующий раз — презентация: сменить тему, признать и отклонить чужой довод.",
-    "preview_next_kk": null,
+    "preview_next_ru": "Next time: “That Argument Doesn't Hold Water”.",
+    "preview_next_kk": "Next time: “That Argument Doesn't Hold Water”.",
     "metadata": {
       "duration_min": 20,
       "audited_by_human": false,
@@ -5493,8 +5493,8 @@ export const COURSE: CourseSource = {
     },
     "lso_course": "advanced",
     "lso_module_title": {
-      "ru": "Спор без ссоры",
-      "kk": "Ұрыссыз дау"
+      "ru": "Disagreeing Without a Fight",
+      "kk": "Disagreeing Without a Fight"
     }
   },
   {
@@ -5505,8 +5505,8 @@ export const COURSE: CourseSource = {
     "level": "C1",
     "lesson_number": 292,
     "title_en": "That Argument Doesn't Hold Water",
-    "objective_ru": "Вы научитесь вести короткую презентацию: «Turning now to…», «Some people argue that…, and I accept that…», «However, that argument doesn't hold water because…», «As I mentioned earlier,…», «Let me come back to…», «That brings me to my final point».",
-    "objective_kk": null,
+    "objective_ru": "You will learn to give a short presentation: “Turning now to…”, “Some people argue that…, and I accept that…”, “However, that argument doesn't hold water because…”, “As I mentioned earlier,…”, “Let me come back to…”, “That brings me to my final point”.",
+    "objective_kk": "You will learn to give a short presentation: “Turning now to…”, “Some people argue that…, and I accept that…”, “However, that argument doesn't hold water because…”, “As I mentioned earlier,…”, “Let me come back to…”, “That brings me to my final point”.",
     "checklist": [
       {
         "chunk_en": "Turning now to [the question of chores]",
@@ -5653,8 +5653,8 @@ export const COURSE: CourseSource = {
       "relevance_rule": "Use weak areas about presentations and linking.",
       "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
     },
-    "preview_next_ru": "В следующий раз — вы напишете эссе-мнение (16–20 предложений).",
-    "preview_next_kk": null,
+    "preview_next_ru": "Next time: “Is It Ever Right to Avoid an Argument?”",
+    "preview_next_kk": "Next time: “Is It Ever Right to Avoid an Argument?”",
     "metadata": {
       "duration_min": 20,
       "audited_by_human": false,
@@ -5663,8 +5663,8 @@ export const COURSE: CourseSource = {
     },
     "lso_course": "advanced",
     "lso_module_title": {
-      "ru": "Спор без ссоры",
-      "kk": "Ұрыссыз дау"
+      "ru": "Disagreeing Without a Fight",
+      "kk": "Disagreeing Without a Fight"
     }
   },
   {
@@ -5675,8 +5675,8 @@ export const COURSE: CourseSource = {
     "level": "C1",
     "lesson_number": 293,
     "title_en": "Is It Ever Right to Avoid an Argument?",
-    "objective_ru": "Вы напишете эссе-мнение (16–20 предложений) «Is it ever right to avoid an argument?»: «It could be argued that…», «While it is true that…,…», «This view overlooks the fact that…», «There is a strong case for…», «Ultimately,…», «On balance, the benefits outweigh the drawbacks».",
-    "objective_kk": null,
+    "objective_ru": "You will write an opinion essay (16–20 sentences), “Is it ever right to avoid an argument?”: “It could be argued that…”, “While it is true that…,…”, “This view overlooks the fact that…”, “There is a strong case for…”, “Ultimately,…”, “On balance, the benefits outweigh the drawbacks”.",
+    "objective_kk": "You will write an opinion essay (16–20 sentences), “Is it ever right to avoid an argument?”: “It could be argued that…”, “While it is true that…,…”, “This view overlooks the fact that…”, “There is a strong case for…”, “Ultimately,…”, “On balance, the benefits outweigh the drawbacks”.",
     "checklist": [
       {
         "chunk_en": "It could be argued that [avoiding arguments keeps the peace]",
@@ -5819,8 +5819,8 @@ export const COURSE: CourseSource = {
       "relevance_rule": "Use weak areas from this block: ellipsis, for + infinitive, collocations, essay linkers.",
       "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
     },
-    "preview_next_ru": "Дальше — новый блок: будущее и мечты, «She sighed that…» — как передать тон.",
-    "preview_next_kk": null,
+    "preview_next_ru": "This topic is finished! Next topic: “The Future and Dreams”.",
+    "preview_next_kk": "This topic is finished! Next topic: “The Future and Dreams”.",
     "metadata": {
       "duration_min": 20,
       "audited_by_human": false,
@@ -5829,8 +5829,8 @@ export const COURSE: CourseSource = {
     },
     "lso_course": "advanced",
     "lso_module_title": {
-      "ru": "Спор без ссоры",
-      "kk": "Ұрыссыз дау"
+      "ru": "Disagreeing Without a Fight",
+      "kk": "Disagreeing Without a Fight"
     }
   },
   {
@@ -5841,8 +5841,8 @@ export const COURSE: CourseSource = {
     "level": "C1",
     "lesson_number": 294,
     "title_en": "I've Set My Sights On…",
-    "objective_ru": "Вы научитесь говорить о планах и прогнозах точными выражениями: «I've set my sights on…», «in the foreseeable future», «I anticipate…», «I can't foresee…», «It's in the pipeline», «I'm toying with the idea of…».",
-    "objective_kk": null,
+    "objective_ru": "You will learn to talk about plans and predictions with precise expressions: “I've set my sights on…”, “in the foreseeable future”, “I anticipate…”, “I can't foresee…”, “It's in the pipeline”, “I'm toying with the idea of…”.",
+    "objective_kk": "You will learn to talk about plans and predictions with precise expressions: “I've set my sights on…”, “in the foreseeable future”, “I anticipate…”, “I can't foresee…”, “It's in the pipeline”, “I'm toying with the idea of…”.",
     "checklist": [
       {
         "chunk_en": "I've set my sights on [opening my own studio]",
@@ -5991,8 +5991,8 @@ export const COURSE: CourseSource = {
       "relevance_rule": "Use weak areas about the future.",
       "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
     },
-    "preview_next_ru": "В следующий раз — «is set to», «on the verge of», «is due to», «is bound to».",
-    "preview_next_kk": null,
+    "preview_next_ru": "Next time: “On the Verge of Something Big”.",
+    "preview_next_kk": "Next time: “On the Verge of Something Big”.",
     "metadata": {
       "duration_min": 20,
       "audited_by_human": false,
@@ -6001,8 +6001,8 @@ export const COURSE: CourseSource = {
     },
     "lso_course": "advanced",
     "lso_module_title": {
-      "ru": "Будущее и мечты",
-      "kk": "Болашақ пен арман"
+      "ru": "The Future and Dreams",
+      "kk": "The Future and Dreams"
     }
   },
   {
@@ -6013,8 +6013,8 @@ export const COURSE: CourseSource = {
     "level": "C1",
     "lesson_number": 295,
     "title_en": "On the Verge of Something Big",
-    "objective_ru": "Вы научитесь говорить о будущем разными формами: «… is set to…», «We're on the verge of…», «The train is due to…», «I'm bound to…», «… is about to…», «This time next year, I'll be…».",
-    "objective_kk": null,
+    "objective_ru": "You will learn to talk about the future with a range of forms: “… is set to…”, “We're on the verge of…”, “The train is due to…”, “I'm bound to…”, “… is about to…”, “This time next year, I'll be…”.",
+    "objective_kk": "You will learn to talk about the future with a range of forms: “… is set to…”, “We're on the verge of…”, “The train is due to…”, “I'm bound to…”, “… is about to…”, “This time next year, I'll be…”.",
     "checklist": [
       {
         "chunk_en": "[Sam's second book] is set to [come out in spring]",
@@ -6174,8 +6174,8 @@ export const COURSE: CourseSource = {
       "relevance_rule": "Use weak areas about future forms.",
       "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
     },
-    "preview_next_ru": "В следующий раз — как передать тон в пересказе: «She sighed that…», «He hinted that…».",
-    "preview_next_kk": null,
+    "preview_next_ru": "Next time: “She Sighed That She'd Never Finish”.",
+    "preview_next_kk": "Next time: “She Sighed That She'd Never Finish”.",
     "metadata": {
       "duration_min": 20,
       "audited_by_human": false,
@@ -6184,8 +6184,8 @@ export const COURSE: CourseSource = {
     },
     "lso_course": "advanced",
     "lso_module_title": {
-      "ru": "Будущее и мечты",
-      "kk": "Болашақ пен арман"
+      "ru": "The Future and Dreams",
+      "kk": "The Future and Dreams"
     }
   },
   {
@@ -6196,8 +6196,8 @@ export const COURSE: CourseSource = {
     "level": "C1",
     "lesson_number": 296,
     "title_en": "She Sighed That She'd Never Finish",
-    "objective_ru": "Вы научитесь пересказывать с тоном и эмоцией: «She sighed that…», «He insisted that…», «She grudgingly admitted…», «He hinted that…», «She went on and on about…», «In short, he said no» — и передавать смысл без точных слов.",
-    "objective_kk": null,
+    "objective_ru": "You will learn to report speech with tone and emotion, and to give the meaning without the exact words: “She sighed that…”, “He insisted that…”, “She grudgingly admitted…”, “He hinted that…”, “She went on and on about…”, “In short, he said no”.",
+    "objective_kk": "You will learn to report speech with tone and emotion, and to give the meaning without the exact words: “She sighed that…”, “He insisted that…”, “She grudgingly admitted…”, “He hinted that…”, “She went on and on about…”, “In short, he said no”.",
     "checklist": [
       {
         "chunk_en": "[She] sighed that [she'd never finish on time]",
@@ -6360,8 +6360,8 @@ export const COURSE: CourseSource = {
       "relevance_rule": "Use weak areas about reported speech and reporting verbs.",
       "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
     },
-    "preview_next_ru": "В следующий раз — сны и сон: «I drifted off», «I woke up with a start», «It wore off».",
-    "preview_next_kk": null,
+    "preview_next_ru": "Next time: “I Drifted Off”.",
+    "preview_next_kk": "Next time: “I Drifted Off”.",
     "metadata": {
       "duration_min": 20,
       "audited_by_human": false,
@@ -6370,8 +6370,8 @@ export const COURSE: CourseSource = {
     },
     "lso_course": "advanced",
     "lso_module_title": {
-      "ru": "Будущее и мечты",
-      "kk": "Болашақ пен арман"
+      "ru": "The Future and Dreams",
+      "kk": "The Future and Dreams"
     }
   },
   {
@@ -6382,8 +6382,8 @@ export const COURSE: CourseSource = {
     "level": "C1",
     "lesson_number": 297,
     "title_en": "I Drifted Off",
-    "objective_ru": "Вы научитесь говорить о сне и снах и понимать частицы фразовых глаголов: «I drifted off…», «I woke up with a start», «I dreamt that…», «I've been short of sleep all week», «I need to catch up on sleep», «The feeling wore off».",
-    "objective_kk": null,
+    "objective_ru": "You will learn to talk about sleep and dreams and to understand phrasal verb particles: “I drifted off…”, “I woke up with a start”, “I dreamt that…”, “I've been short of sleep all week”, “I need to catch up on sleep”, “The feeling wore off”.",
+    "objective_kk": "You will learn to talk about sleep and dreams and to understand phrasal verb particles: “I drifted off…”, “I woke up with a start”, “I dreamt that…”, “I've been short of sleep all week”, “I need to catch up on sleep”, “The feeling wore off”.",
     "checklist": [
       {
         "chunk_en": "I drifted off in the middle of [the film]",
@@ -6533,8 +6533,8 @@ export const COURSE: CourseSource = {
       "relevance_rule": "Use weak areas about phrasal verbs.",
       "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
     },
-    "preview_next_ru": "В следующий раз — сравнение фото: «over the moon», «Granted,…», «All the same,…».",
-    "preview_next_kk": null,
+    "preview_next_ru": "Next time: “Over the Moon”.",
+    "preview_next_kk": "Next time: “Over the Moon”.",
     "metadata": {
       "duration_min": 20,
       "audited_by_human": false,
@@ -6543,8 +6543,8 @@ export const COURSE: CourseSource = {
     },
     "lso_course": "advanced",
     "lso_module_title": {
-      "ru": "Будущее и мечты",
-      "kk": "Болашақ пен арман"
+      "ru": "The Future and Dreams",
+      "kk": "The Future and Dreams"
     }
   },
   {
@@ -6555,8 +6555,8 @@ export const COURSE: CourseSource = {
     "level": "C1",
     "lesson_number": 298,
     "title_en": "Over the Moon",
-    "objective_ru": "Вы научитесь сравнивать фото с яркими выражениями радости и уступки: «She looks over the moon», «They must be thrilled to bits», «Granted,…, but…», «All the same,…», «Mind you,…», «Both photos capture…».",
-    "objective_kk": null,
+    "objective_ru": "You will learn to compare photos with vivid expressions of joy and concession: “She looks over the moon”, “They must be thrilled to bits”, “Granted,…, but…”, “All the same,…”, “Mind you,…”, “Both photos capture…”.",
+    "objective_kk": "You will learn to compare photos with vivid expressions of joy and concession: “She looks over the moon”, “They must be thrilled to bits”, “Granted,…, but…”, “All the same,…”, “Mind you,…”, “Both photos capture…”.",
     "checklist": [
       {
         "chunk_en": "[She] looks over the moon",
@@ -6709,8 +6709,8 @@ export const COURSE: CourseSource = {
       "relevance_rule": "Use weak areas about comparing photos and idioms.",
       "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
     },
-    "preview_next_ru": "В следующий раз — вы напишете статью «Мой день в 2040 году» (16–20 предложений).",
-    "preview_next_kk": null,
+    "preview_next_ru": "Next time: “A Day in 2040”.",
+    "preview_next_kk": "Next time: “A Day in 2040”.",
     "metadata": {
       "duration_min": 20,
       "audited_by_human": false,
@@ -6719,8 +6719,8 @@ export const COURSE: CourseSource = {
     },
     "lso_course": "advanced",
     "lso_module_title": {
-      "ru": "Будущее и мечты",
-      "kk": "Болашақ пен арман"
+      "ru": "The Future and Dreams",
+      "kk": "The Future and Dreams"
     }
   },
   {
@@ -6731,8 +6731,8 @@ export const COURSE: CourseSource = {
     "level": "C1",
     "lesson_number": 299,
     "title_en": "A Day in 2040",
-    "objective_ru": "Вы напишете статью-прогноз «A day in my life in 2040» (16–20 предложений): «By 2040, we will have…», «In all likelihood,…», «It's highly likely that…», «I can't help wondering whether…», «Who knows, perhaps…», «One thing is certain:…».",
-    "objective_kk": null,
+    "objective_ru": "You will write a prediction article (16–20 sentences), “A day in my life in 2040”: “By 2040, we will have…”, “In all likelihood,…”, “It's highly likely that…”, “I can't help wondering whether…”, “Who knows, perhaps…”, “One thing is certain:…”.",
+    "objective_kk": "You will write a prediction article (16–20 sentences), “A day in my life in 2040”: “By 2040, we will have…”, “In all likelihood,…”, “It's highly likely that…”, “I can't help wondering whether…”, “Who knows, perhaps…”, “One thing is certain:…”.",
     "checklist": [
       {
         "chunk_en": "By 2040, we will have [stopped using cash]",
@@ -6876,8 +6876,8 @@ export const COURSE: CourseSource = {
       "relevance_rule": "Use weak areas from this block: future forms, reporting with tone, phrasal verbs.",
       "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
     },
-    "preview_next_ru": "Дальше — повторение блоков 5–6.",
-    "preview_next_kk": null,
+    "preview_next_ru": "This topic is finished! Next topic: “Review 3: topics 5–6”.",
+    "preview_next_kk": "This topic is finished! Next topic: “Review 3: topics 5–6”.",
     "metadata": {
       "duration_min": 20,
       "audited_by_human": false,
@@ -6886,8 +6886,8 @@ export const COURSE: CourseSource = {
     },
     "lso_course": "advanced",
     "lso_module_title": {
-      "ru": "Будущее и мечты",
-      "kk": "Болашақ пен арман"
+      "ru": "The Future and Dreams",
+      "kk": "The Future and Dreams"
     }
   },
   {
@@ -6898,8 +6898,8 @@ export const COURSE: CourseSource = {
     "level": "C1",
     "lesson_number": 300,
     "title_en": "Review 3: Live on the Podcast",
-    "objective_ru": "Повторение блоков 5–6: вы гость в подкасте Алии «Disagree Better». Расскажите о небольшом споре и примирении, перескажите, кто что сказал и каким тоном, и поговорите о планах на будущее.",
-    "objective_kk": null,
+    "objective_ru": "Review of topics 5–6: you are a guest on Aliya's podcast “Disagree Better”. Talk about a small argument and making up, report who said what and in what tone, and talk about your plans for the future.",
+    "objective_kk": "Review of topics 5–6: you are a guest on Aliya's podcast “Disagree Better”. Talk about a small argument and making up, report who said what and in what tone, and talk about your plans for the future.",
     "checklist": [
       {
         "chunk_en": "We had a heated argument about [the holidays], but we cleared the air",
@@ -7074,8 +7074,8 @@ export const COURSE: CourseSource = {
       "relevance_rule": "This is a review lesson: the student's top weak areas from blocks 5–6 (idioms for arguments and making up, ellipsis and reduced infinitives, for + noun + infinitive, verb–noun collocations like lose your temper, presentation phrases, future vocabulary, be set to / on the verge of / due to, reporting with tone, phrasal verbs with off, joy idioms and concession) come first.",
       "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
     },
-    "preview_next_ru": "Дальше — новый блок: путешествия с умом — «Strange as it may seem…», «It's worth -ing».",
-    "preview_next_kk": null,
+    "preview_next_ru": "This topic is finished! Next topic: “Smart Travel”.",
+    "preview_next_kk": "This topic is finished! Next topic: “Smart Travel”.",
     "metadata": {
       "duration_min": 15,
       "audited_by_human": false,
@@ -7084,8 +7084,8 @@ export const COURSE: CourseSource = {
     },
     "lso_course": "advanced",
     "lso_module_title": {
-      "ru": "Повторение 3: блоки 5–6",
-      "kk": "3-қайталау: 5–6 блоктар"
+      "ru": "Review 3: topics 5–6",
+      "kk": "Review 3: topics 5–6"
     }
   },
   {
@@ -7096,8 +7096,8 @@ export const COURSE: CourseSource = {
     "level": "C1",
     "lesson_number": 301,
     "title_en": "More of a Pilgrimage Than a Holiday",
-    "objective_ru": "Вы научитесь точно говорить о поездках — от нейтрального до разговорного: «It was more of a pilgrimage than a holiday», «an expedition to…», «a whistle-stop tour of…», «a seasoned traveller», «The station was heaving», «Stop whingeing about…».",
-    "objective_kk": null,
+    "objective_ru": "You will learn to talk precisely about travel, from neutral to informal: “It was more of a pilgrimage than a holiday”, “an expedition to…”, “a whistle-stop tour of…”, “a seasoned traveller”, “The station was heaving”, “Stop whingeing about…”.",
+    "objective_kk": "You will learn to talk precisely about travel, from neutral to informal: “It was more of a pilgrimage than a holiday”, “an expedition to…”, “a whistle-stop tour of…”, “a seasoned traveller”, “The station was heaving”, “Stop whingeing about…”.",
     "checklist": [
       {
         "chunk_en": "It was more of a [pilgrimage] than a holiday",
@@ -7247,8 +7247,8 @@ export const COURSE: CourseSource = {
       "relevance_rule": "Use weak areas about travel vocabulary.",
       "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
     },
-    "preview_next_ru": "В следующий раз — фразовые глаголы в дороге: «drop me off», «see me off», «run into».",
-    "preview_next_kk": null,
+    "preview_next_ru": "Next time: “They Came to See Me Off”.",
+    "preview_next_kk": "Next time: “They Came to See Me Off”.",
     "metadata": {
       "duration_min": 20,
       "audited_by_human": false,
@@ -7257,8 +7257,8 @@ export const COURSE: CourseSource = {
     },
     "lso_course": "advanced",
     "lso_module_title": {
-      "ru": "Путешествия с умом",
-      "kk": "Ақылмен саяхат"
+      "ru": "Smart Travel",
+      "kk": "Smart Travel"
     }
   },
   {
@@ -7269,8 +7269,8 @@ export const COURSE: CourseSource = {
     "level": "C1",
     "lesson_number": 302,
     "title_en": "They Came to See Me Off",
-    "objective_ru": "Вы научитесь фразовым глаголам о поездках: «Could you drop me off at…?», «The whole family came to see me off», «I'll stop by…», «We ran out of…», «We ran into…», «He walked out on…».",
-    "objective_kk": null,
+    "objective_ru": "You will learn phrasal verbs about travel: “Could you drop me off at…?”, “The whole family came to see me off”, “I'll stop by…”, “We ran out of…”, “We ran into…”, “He walked out on…”.",
+    "objective_kk": "You will learn phrasal verbs about travel: “Could you drop me off at…?”, “The whole family came to see me off”, “I'll stop by…”, “We ran out of…”, “We ran into…”, “He walked out on…”.",
     "checklist": [
       {
         "chunk_en": "Could you drop me off at [the station]?",
@@ -7436,8 +7436,8 @@ export const COURSE: CourseSource = {
       "relevance_rule": "Use weak areas about phrasal verbs.",
       "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
     },
-    "preview_next_ru": "В следующий раз — «It's no use…», «It's well worth…», «It was a nightmare finding…».",
-    "preview_next_kk": null,
+    "preview_next_ru": "Next time: “It's Well Worth Getting Up For”.",
+    "preview_next_kk": "Next time: “It's Well Worth Getting Up For”.",
     "metadata": {
       "duration_min": 20,
       "audited_by_human": false,
@@ -7446,8 +7446,8 @@ export const COURSE: CourseSource = {
     },
     "lso_course": "advanced",
     "lso_module_title": {
-      "ru": "Путешествия с умом",
-      "kk": "Ақылмен саяхат"
+      "ru": "Smart Travel",
+      "kk": "Smart Travel"
     }
   },
   {
@@ -7458,8 +7458,8 @@ export const COURSE: CourseSource = {
     "level": "C1",
     "lesson_number": 303,
     "title_en": "It's Well Worth Getting Up For",
-    "objective_ru": "Вы научитесь конструкциям с it и -ing: «It's no use…», «It's well worth…», «It's pointless…», «It was a nightmare finding…», «It's a waste of time…», «It felt strange being…».",
-    "objective_kk": null,
+    "objective_ru": "You will learn structures with “it” and -ing: “It's no use…”, “It's well worth…”, “It's pointless…”, “It was a nightmare finding…”, “It's a waste of time…”, “It felt strange being…”.",
+    "objective_kk": "You will learn structures with “it” and -ing: “It's no use…”, “It's well worth…”, “It's pointless…”, “It was a nightmare finding…”, “It's a waste of time…”, “It felt strange being…”.",
     "checklist": [
       {
         "chunk_en": "It's no use [complaining about the weather]",
@@ -7607,8 +7607,8 @@ export const COURSE: CourseSource = {
       "relevance_rule": "Use weak areas about -ing and infinitives.",
       "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
     },
-    "preview_next_ru": "В следующий раз — выделение: «Strange as it may seem…», «Much as I love…», «I did warn you!».",
-    "preview_next_kk": null,
+    "preview_next_ru": "Next time: “Strange as It May Seem”.",
+    "preview_next_kk": "Next time: “Strange as It May Seem”.",
     "metadata": {
       "duration_min": 20,
       "audited_by_human": false,
@@ -7617,8 +7617,8 @@ export const COURSE: CourseSource = {
     },
     "lso_course": "advanced",
     "lso_module_title": {
-      "ru": "Путешествия с умом",
-      "kk": "Ақылмен саяхат"
+      "ru": "Smart Travel",
+      "kk": "Smart Travel"
     }
   },
   {
@@ -7629,8 +7629,8 @@ export const COURSE: CourseSource = {
     "level": "C1",
     "lesson_number": 304,
     "title_en": "Strange as It May Seem",
-    "objective_ru": "Вы научитесь выделять главное и подчёркивать эмоцию: «Strange as it may seem,…», «Much as I love…,…», «Try as I might,…», «I did warn you!», «I do love…», «The thing that struck me most was…».",
-    "objective_kk": null,
+    "objective_ru": "You will learn to highlight the main point and emphasise emotion: “Strange as it may seem,…”, “Much as I love…,…”, “Try as I might,…”, “I did warn you!”, “I do love…”, “The thing that struck me most was…”.",
+    "objective_kk": "You will learn to highlight the main point and emphasise emotion: “Strange as it may seem,…”, “Much as I love…,…”, “Try as I might,…”, “I did warn you!”, “I do love…”, “The thing that struck me most was…”.",
     "checklist": [
       {
         "chunk_en": "Strange as it may seem, [I prefer trains to planes]",
@@ -7783,8 +7783,8 @@ export const COURSE: CourseSource = {
       "relevance_rule": "Use weak areas about emphasis and cleft sentences.",
       "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
     },
-    "preview_next_ru": "В следующий раз — презентация об эко-туризме: «a detrimental effect», «of mutual benefit», «by and large».",
-    "preview_next_kk": null,
+    "preview_next_ru": "Next time: “Of Mutual Benefit”.",
+    "preview_next_kk": "Next time: “Of Mutual Benefit”.",
     "metadata": {
       "duration_min": 20,
       "audited_by_human": false,
@@ -7793,8 +7793,8 @@ export const COURSE: CourseSource = {
     },
     "lso_course": "advanced",
     "lso_module_title": {
-      "ru": "Путешествия с умом",
-      "kk": "Ақылмен саяхат"
+      "ru": "Smart Travel",
+      "kk": "Smart Travel"
     }
   },
   {
@@ -7805,8 +7805,8 @@ export const COURSE: CourseSource = {
     "level": "C1",
     "lesson_number": 305,
     "title_en": "Of Mutual Benefit",
-    "objective_ru": "Вы научитесь выступать о плюсах и минусах (эко-туризм): «… can have a detrimental effect on…», «… is of mutual benefit to…», «This inevitably leads to…», «with a view to…», «By and large,…», «To a great extent,…».",
-    "objective_kk": null,
+    "objective_ru": "You will learn to present advantages and disadvantages (ecotourism): “… can have a detrimental effect on…”, “… is of mutual benefit to…”, “This inevitably leads to…”, “with a view to…”, “By and large,…”, “To a great extent,…”.",
+    "objective_kk": "You will learn to present advantages and disadvantages (ecotourism): “… can have a detrimental effect on…”, “… is of mutual benefit to…”, “This inevitably leads to…”, “with a view to…”, “By and large,…”, “To a great extent,…”.",
     "checklist": [
       {
         "chunk_en": "Mass tourism can have a detrimental effect on [the lakes]",
@@ -7956,8 +7956,8 @@ export const COURSE: CourseSource = {
       "relevance_rule": "Use weak areas about presentations and cause and result.",
       "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
     },
-    "preview_next_ru": "В следующий раз — вы напишете статью о путешествии для журнала (16–20 предложений).",
-    "preview_next_kk": null,
+    "preview_next_ru": "Next time: “Tucked Away in the Mountains”.",
+    "preview_next_kk": "Next time: “Tucked Away in the Mountains”.",
     "metadata": {
       "duration_min": 20,
       "audited_by_human": false,
@@ -7966,8 +7966,8 @@ export const COURSE: CourseSource = {
     },
     "lso_course": "advanced",
     "lso_module_title": {
-      "ru": "Путешествия с умом",
-      "kk": "Ақылмен саяхат"
+      "ru": "Smart Travel",
+      "kk": "Smart Travel"
     }
   },
   {
@@ -7978,8 +7978,8 @@ export const COURSE: CourseSource = {
     "level": "C1",
     "lesson_number": 306,
     "title_en": "Tucked Away in the Mountains",
-    "objective_ru": "Вы напишете статью о месте для журнала путешествий (16–20 предложений): «Tucked away in… lies…», «Whether you're… or…,…», «No trip to… would be complete without…», «If it's… you're after,…», «Be warned:…», «Take it from me:…».",
-    "objective_kk": null,
+    "objective_ru": "You will write an article about a place for a travel magazine (16–20 sentences): “Tucked away in… lies…”, “Whether you're… or…,…”, “No trip to… would be complete without…”, “If it's… you're after,…”, “Be warned:…”, “Take it from me:…”.",
+    "objective_kk": "You will write an article about a place for a travel magazine (16–20 sentences): “Tucked away in… lies…”, “Whether you're… or…,…”, “No trip to… would be complete without…”, “If it's… you're after,…”, “Be warned:…”, “Take it from me:…”.",
     "checklist": [
       {
         "chunk_en": "Tucked away in [the mountains] lies [a tiny village]",
@@ -8137,8 +8137,8 @@ export const COURSE: CourseSource = {
       "relevance_rule": "Use weak areas from this block: travel words, phrasal verbs, emphasis.",
       "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
     },
-    "preview_next_ru": "Дальше — новый блок: мода, еда и поколения — модальные глаголы и графики.",
-    "preview_next_kk": null,
+    "preview_next_ru": "This topic is finished! Next topic: “Fashion, Food, Generations”.",
+    "preview_next_kk": "This topic is finished! Next topic: “Fashion, Food, Generations”.",
     "metadata": {
       "duration_min": 20,
       "audited_by_human": false,
@@ -8147,8 +8147,8 @@ export const COURSE: CourseSource = {
     },
     "lso_course": "advanced",
     "lso_module_title": {
-      "ru": "Путешествия с умом",
-      "kk": "Ақылмен саяхат"
+      "ru": "Smart Travel",
+      "kk": "Smart Travel"
     }
   },
   {
@@ -8159,8 +8159,8 @@ export const COURSE: CourseSource = {
     "level": "C1",
     "lesson_number": 307,
     "title_en": "It's Making a Comeback",
-    "objective_ru": "Вы научитесь говорить о моде и трендах: «It's gone out of fashion», «It's making a comeback», «It's all the rage among…», «She has a great sense of style», «It's a bit over the top for…», «I try to steer clear of…».",
-    "objective_kk": null,
+    "objective_ru": "You will learn to talk about fashion and trends: “It's gone out of fashion”, “It's making a comeback”, “It's all the rage among…”, “She has a great sense of style”, “It's a bit over the top for…”, “I try to steer clear of…”.",
+    "objective_kk": "You will learn to talk about fashion and trends: “It's gone out of fashion”, “It's making a comeback”, “It's all the rage among…”, “She has a great sense of style”, “It's a bit over the top for…”, “I try to steer clear of…”.",
     "checklist": [
       {
         "chunk_en": "[Flared jeans] went out of fashion [years ago]",
@@ -8314,8 +8314,8 @@ export const COURSE: CourseSource = {
       "relevance_rule": "Use weak areas about vocabulary and opinions.",
       "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
     },
-    "preview_next_ru": "В следующий раз — модальные глаголы уровня C1: «It can't have been easy», «You should have seen his face!».",
-    "preview_next_kk": null,
+    "preview_next_ru": "Next time: “You Should Have Seen His Face!”",
+    "preview_next_kk": "Next time: “You Should Have Seen His Face!”",
     "metadata": {
       "duration_min": 20,
       "audited_by_human": false,
@@ -8324,8 +8324,8 @@ export const COURSE: CourseSource = {
     },
     "lso_course": "advanced",
     "lso_module_title": {
-      "ru": "Мода, еда, поколения",
-      "kk": "Сән, тағам, ұрпақтар"
+      "ru": "Fashion, Food, Generations",
+      "kk": "Fashion, Food, Generations"
     }
   },
   {
@@ -8336,8 +8336,8 @@ export const COURSE: CourseSource = {
     "level": "C1",
     "lesson_number": 308,
     "title_en": "You Should Have Seen His Face!",
-    "objective_ru": "Вы повторите все модальные глаголы на уровне C1: «It can't have been easy», «He must have been joking», «They may well have…», «You should have seen his face!», «You're not supposed to…», «That'll be the delivery».",
-    "objective_kk": null,
+    "objective_ru": "You will review all the modal verbs at C1 level: “It can't have been easy”, “He must have been joking”, “They may well have…”, “You should have seen his face!”, “You're not supposed to…”, “That'll be the delivery”.",
+    "objective_kk": "You will review all the modal verbs at C1 level: “It can't have been easy”, “He must have been joking”, “They may well have…”, “You should have seen his face!”, “You're not supposed to…”, “That'll be the delivery”.",
     "checklist": [
       {
         "chunk_en": "It can't have been easy [cooking for forty people]",
@@ -8499,8 +8499,8 @@ export const COURSE: CourseSource = {
       "relevance_rule": "Use weak areas about modals in the past.",
       "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
     },
-    "preview_next_ru": "В следующий раз — все значения would: «She wouldn't listen», «I wish you wouldn't…».",
-    "preview_next_kk": null,
+    "preview_next_ru": "Next time: “I Wish You Wouldn't Do That”.",
+    "preview_next_kk": "Next time: “I Wish You Wouldn't Do That”.",
     "metadata": {
       "duration_min": 20,
       "audited_by_human": false,
@@ -8509,8 +8509,8 @@ export const COURSE: CourseSource = {
     },
     "lso_course": "advanced",
     "lso_module_title": {
-      "ru": "Мода, еда, поколения",
-      "kk": "Сән, тағам, ұрпақтар"
+      "ru": "Fashion, Food, Generations",
+      "kk": "Fashion, Food, Generations"
     }
   },
   {
@@ -8521,8 +8521,8 @@ export const COURSE: CourseSource = {
     "level": "C1",
     "lesson_number": 309,
     "title_en": "I Wish You Wouldn't Do That",
-    "objective_ru": "Вы научитесь всем значениям would: «Would you mind if I…?», «She wouldn't listen» (отказ), «That would be…» (догадка), «I would have thought…», «If only they would…», «I wish you wouldn't…».",
-    "objective_kk": null,
+    "objective_ru": "You will learn all the meanings of “would”, including refusals and guesses: “Would you mind if I…?”, “She wouldn't listen”, “That would be…”, “I would have thought…”, “If only they would…”, “I wish you wouldn't…”.",
+    "objective_kk": "You will learn all the meanings of “would”, including refusals and guesses: “Would you mind if I…?”, “She wouldn't listen”, “That would be…”, “I would have thought…”, “If only they would…”, “I wish you wouldn't…”.",
     "checklist": [
       {
         "chunk_en": "Would you mind if I [opened the window]?",
@@ -8676,8 +8676,8 @@ export const COURSE: CourseSource = {
       "relevance_rule": "Use weak areas about would and wish.",
       "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
     },
-    "preview_next_ru": "В следующий раз — поколения: «In my parents' day…», «It's a sign of the times».",
-    "preview_next_kk": null,
+    "preview_next_ru": "Next time: “A Sign of the Times”.",
+    "preview_next_kk": "Next time: “A Sign of the Times”.",
     "metadata": {
       "duration_min": 20,
       "audited_by_human": false,
@@ -8686,8 +8686,8 @@ export const COURSE: CourseSource = {
     },
     "lso_course": "advanced",
     "lso_module_title": {
-      "ru": "Мода, еда, поколения",
-      "kk": "Сән, тағам, ұрпақтар"
+      "ru": "Fashion, Food, Generations",
+      "kk": "Fashion, Food, Generations"
     }
   },
   {
@@ -8698,8 +8698,8 @@ export const COURSE: CourseSource = {
     "level": "C1",
     "lesson_number": 310,
     "title_en": "A Sign of the Times",
-    "objective_ru": "Вы научитесь говорить о поколениях без стереотипов: «In my parents' day,…», «They grew up with…», «The generation gap is narrowing», «It's a sign of the times», «Each generation has its own…», «It's unfair to lump everyone together».",
-    "objective_kk": null,
+    "objective_ru": "You will learn to talk about generations without stereotypes: “In my parents' day,…”, “They grew up with…”, “The generation gap is narrowing”, “It's a sign of the times”, “Each generation has its own…”, “It's unfair to lump everyone together”.",
+    "objective_kk": "You will learn to talk about generations without stereotypes: “In my parents' day,…”, “They grew up with…”, “The generation gap is narrowing”, “It's a sign of the times”, “Each generation has its own…”, “It's unfair to lump everyone together”.",
     "checklist": [
       {
         "chunk_en": "In my parents' day, [people stayed in one job for life]",
@@ -8848,8 +8848,8 @@ export const COURSE: CourseSource = {
       "relevance_rule": "Use weak areas about comparing past and present.",
       "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
     },
-    "preview_next_ru": "В следующий раз — графики и статистика: «have rocketed», «slumped», «in the region of».",
-    "preview_next_kk": null,
+    "preview_next_ru": "Next time: “Sales Have Rocketed”.",
+    "preview_next_kk": "Next time: “Sales Have Rocketed”.",
     "metadata": {
       "duration_min": 20,
       "audited_by_human": false,
@@ -8858,8 +8858,8 @@ export const COURSE: CourseSource = {
     },
     "lso_course": "advanced",
     "lso_module_title": {
-      "ru": "Мода, еда, поколения",
-      "kk": "Сән, тағам, ұрпақтар"
+      "ru": "Fashion, Food, Generations",
+      "kk": "Fashion, Food, Generations"
     }
   },
   {
@@ -8870,8 +8870,8 @@ export const COURSE: CourseSource = {
     "level": "C1",
     "lesson_number": 311,
     "title_en": "Sales Have Rocketed",
-    "objective_ru": "Вы научитесь описывать графики и статистику: «… have rocketed», «… has slumped», «The figure stands at…», «in the region of…», «There was a slight dip in…», «It has levelled off».",
-    "objective_kk": null,
+    "objective_ru": "You will learn to describe charts and statistics: “… have rocketed”, “… has slumped”, “The figure stands at…”, “in the region of…”, “There was a slight dip in…”, “It has levelled off”.",
+    "objective_kk": "You will learn to describe charts and statistics: “… have rocketed”, “… has slumped”, “The figure stands at…”, “in the region of…”, “There was a slight dip in…”, “It has levelled off”.",
     "checklist": [
       {
         "chunk_en": "[Sales of plant milk] have rocketed since [2020]",
@@ -9023,8 +9023,8 @@ export const COURSE: CourseSource = {
       "relevance_rule": "Use weak areas about numbers and trends.",
       "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
     },
-    "preview_next_ru": "В следующий раз — вы напишете отчёт по опросу (16–20 предложений).",
-    "preview_next_kk": null,
+    "preview_next_ru": "Next time: “Three Generations at the Table”.",
+    "preview_next_kk": "Next time: “Three Generations at the Table”.",
     "metadata": {
       "duration_min": 20,
       "audited_by_human": false,
@@ -9033,8 +9033,8 @@ export const COURSE: CourseSource = {
     },
     "lso_course": "advanced",
     "lso_module_title": {
-      "ru": "Мода, еда, поколения",
-      "kk": "Сән, тағам, ұрпақтар"
+      "ru": "Fashion, Food, Generations",
+      "kk": "Fashion, Food, Generations"
     }
   },
   {
@@ -9045,8 +9045,8 @@ export const COURSE: CourseSource = {
     "level": "C1",
     "lesson_number": 312,
     "title_en": "Three Generations at the Table",
-    "objective_ru": "Вы напишете отчёт по опросу (16–20 предложений) «Food habits of three generations»: «According to the survey,…», «A significant proportion of…», «Just under half of…», «Compared with…,…», «It is worth noting that…», «It would therefore seem that…».",
-    "objective_kk": null,
+    "objective_ru": "You will write a survey report (16–20 sentences), “Food habits of three generations”: “According to the survey,…”, “A significant proportion of…”, “Just under half of…”, “Compared with…,…”, “It is worth noting that…”, “It would therefore seem that…”.",
+    "objective_kk": "You will write a survey report (16–20 sentences), “Food habits of three generations”: “According to the survey,…”, “A significant proportion of…”, “Just under half of…”, “Compared with…,…”, “It is worth noting that…”, “It would therefore seem that…”.",
     "checklist": [
       {
         "chunk_en": "According to the survey, [most families still eat together at weekends]",
@@ -9200,8 +9200,8 @@ export const COURSE: CourseSource = {
       "relevance_rule": "Use weak areas from this block: modals, would, trends, report language.",
       "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
     },
-    "preview_next_ru": "Дальше — повторение блоков 7–8.",
-    "preview_next_kk": null,
+    "preview_next_ru": "This topic is finished! Next topic: “Review 4: topics 7–8”.",
+    "preview_next_kk": "This topic is finished! Next topic: “Review 4: topics 7–8”.",
     "metadata": {
       "duration_min": 20,
       "audited_by_human": false,
@@ -9210,8 +9210,8 @@ export const COURSE: CourseSource = {
     },
     "lso_course": "advanced",
     "lso_module_title": {
-      "ru": "Мода, еда, поколения",
-      "kk": "Сән, тағам, ұрпақтар"
+      "ru": "Fashion, Food, Generations",
+      "kk": "Fashion, Food, Generations"
     }
   },
   {
@@ -9222,8 +9222,8 @@ export const COURSE: CourseSource = {
     "level": "C1",
     "lesson_number": 313,
     "title_en": "Review 4: The Eco-Tour",
-    "objective_ru": "Повторение блоков 7–8: эко-тур Ерика с ночёвкой в горной деревне. Расскажите о поездке с выразительными оборотами, догадайтесь, что случилось, и опишите (выдуманные) цифры о туризме.",
-    "objective_kk": null,
+    "objective_ru": "Review of topics 7–8: Erik's eco-tour with a night in a mountain village. Talk about the trip with expressive structures, guess what happened and describe (made-up) figures about tourism.",
+    "objective_kk": "Review of topics 7–8: Erik's eco-tour with a night in a mountain village. Talk about the trip with expressive structures, guess what happened and describe (made-up) figures about tourism.",
     "checklist": [
       {
         "chunk_en": "It was more of an [expedition] than a holiday",
@@ -9399,8 +9399,8 @@ export const COURSE: CourseSource = {
       "relevance_rule": "This is a review lesson: the student's top weak areas from blocks 7–8 (travel words formal and informal, travel phrasal verbs, it + -ing structures, fronting and do / did for emphasis, benefits and drawbacks, fashion and trend words, modals of deduction in the past, uses of would, generations, describing trends and figures) come first.",
       "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
     },
-    "preview_next_ru": "Дальше — новый блок: слухи и доверие — «He is believed to have been…».",
-    "preview_next_kk": null,
+    "preview_next_ru": "This topic is finished! Next topic: “Rumours and Trust”.",
+    "preview_next_kk": "This topic is finished! Next topic: “Rumours and Trust”.",
     "metadata": {
       "duration_min": 15,
       "audited_by_human": false,
@@ -9409,8 +9409,8 @@ export const COURSE: CourseSource = {
     },
     "lso_course": "advanced",
     "lso_module_title": {
-      "ru": "Повторение 4: блоки 7–8",
-      "kk": "4-қайталау: 7–8 блоктар"
+      "ru": "Review 4: topics 7–8",
+      "kk": "Review 4: topics 7–8"
     }
   },
   {
@@ -9421,8 +9421,8 @@ export const COURSE: CourseSource = {
     "level": "C1",
     "lesson_number": 314,
     "title_en": "Word Has It…",
-    "objective_ru": "Вы научитесь говорить о слухах и секретах: «Word has it that…», «I heard it on the grapevine», «She told me in confidence», «Keep it under your hat», «Don't spread it around», «It's just idle gossip».",
-    "objective_kk": null,
+    "objective_ru": "You will learn to talk about rumours and secrets: “Word has it that…”, “I heard it on the grapevine”, “She told me in confidence”, “Keep it under your hat”, “Don't spread it around”, “It's just idle gossip”.",
+    "objective_kk": "You will learn to talk about rumours and secrets: “Word has it that…”, “I heard it on the grapevine”, “She told me in confidence”, “Keep it under your hat”, “Don't spread it around”, “It's just idle gossip”.",
     "checklist": [
       {
         "chunk_en": "Word has it that [Erik is opening a new office]",
@@ -9561,8 +9561,8 @@ export const COURSE: CourseSource = {
       "relevance_rule": "Use weak areas about rumours and reporting.",
       "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
     },
-    "preview_next_ru": "В следующий раз — сложный пассив: «He is thought to have left…», «There are believed to be…».",
-    "preview_next_kk": null,
+    "preview_next_ru": "Next time: “He Is Thought to Have Left”.",
+    "preview_next_kk": "Next time: “He Is Thought to Have Left”.",
     "metadata": {
       "duration_min": 20,
       "audited_by_human": false,
@@ -9571,8 +9571,8 @@ export const COURSE: CourseSource = {
     },
     "lso_course": "advanced",
     "lso_module_title": {
-      "ru": "Слухи и доверие",
-      "kk": "Өсек және сенім"
+      "ru": "Rumours and Trust",
+      "kk": "Rumours and Trust"
     }
   },
   {
@@ -9583,8 +9583,8 @@ export const COURSE: CourseSource = {
     "level": "C1",
     "lesson_number": 315,
     "title_en": "He Is Thought to Have Left",
-    "objective_ru": "Вы научитесь сложному пассиву для слухов и новостей: «He is thought to have left…», «She is said to be writing…», «There are believed to be…», «It was claimed that…», «The story appears to have been made up», «He is rumoured to be…».",
-    "objective_kk": null,
+    "objective_ru": "You will learn complex passives for rumours and news: “He is thought to have left…”, “She is said to be writing…”, “There are believed to be…”, “It was claimed that…”, “The story appears to have been made up”, “He is rumoured to be…”.",
+    "objective_kk": "You will learn complex passives for rumours and news: “He is thought to have left…”, “She is said to be writing…”, “There are believed to be…”, “It was claimed that…”, “The story appears to have been made up”, “He is rumoured to be…”.",
     "checklist": [
       {
         "chunk_en": "[The owner] is thought to have [left the country]",
@@ -9738,8 +9738,8 @@ export const COURSE: CourseSource = {
       "relevance_rule": "Use weak areas about the passive.",
       "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
     },
-    "preview_next_ru": "В следующий раз — критическое мышление: «Where's the evidence?», «I'd take that with a pinch of salt».",
-    "preview_next_kk": null,
+    "preview_next_ru": "Next time: “I'd Take That with a Pinch of Salt”.",
+    "preview_next_kk": "Next time: “I'd Take That with a Pinch of Salt”.",
     "metadata": {
       "duration_min": 20,
       "audited_by_human": false,
@@ -9748,8 +9748,8 @@ export const COURSE: CourseSource = {
     },
     "lso_course": "advanced",
     "lso_module_title": {
-      "ru": "Слухи и доверие",
-      "kk": "Өсек және сенім"
+      "ru": "Rumours and Trust",
+      "kk": "Rumours and Trust"
     }
   },
   {
@@ -9760,8 +9760,8 @@ export const COURSE: CourseSource = {
     "level": "C1",
     "lesson_number": 316,
     "title_en": "I'd Take That with a Pinch of Salt",
-    "objective_ru": "Вы научитесь критически проверять утверждения: «Where's the evidence for that?», «That's a sweeping generalisation», «It doesn't stand up to scrutiny», «That's a coincidence, not proof», «Who benefits if people believe it?», «I'd take that with a pinch of salt».",
-    "objective_kk": null,
+    "objective_ru": "You will learn to question claims critically: “Where's the evidence for that?”, “That's a sweeping generalisation”, “It doesn't stand up to scrutiny”, “That's a coincidence, not proof”, “Who benefits if people believe it?”, “I'd take that with a pinch of salt”.",
+    "objective_kk": "You will learn to question claims critically: “Where's the evidence for that?”, “That's a sweeping generalisation”, “It doesn't stand up to scrutiny”, “That's a coincidence, not proof”, “Who benefits if people believe it?”, “I'd take that with a pinch of salt”.",
     "checklist": [
       {
         "chunk_en": "Where's the evidence for that?",
@@ -9898,8 +9898,8 @@ export const COURSE: CourseSource = {
       "relevance_rule": "Use weak areas about doubt and evidence.",
       "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
     },
-    "preview_next_ru": "В следующий раз — причастные обороты: «Not knowing what to say…», «Having heard the rumour…».",
-    "preview_next_kk": null,
+    "preview_next_ru": "Next time: “Not Knowing What to Say”.",
+    "preview_next_kk": "Next time: “Not Knowing What to Say”.",
     "metadata": {
       "duration_min": 20,
       "audited_by_human": false,
@@ -9908,8 +9908,8 @@ export const COURSE: CourseSource = {
     },
     "lso_course": "advanced",
     "lso_module_title": {
-      "ru": "Слухи и доверие",
-      "kk": "Өсек және сенім"
+      "ru": "Rumours and Trust",
+      "kk": "Rumours and Trust"
     }
   },
   {
@@ -9920,8 +9920,8 @@ export const COURSE: CourseSource = {
     "level": "C1",
     "lesson_number": 317,
     "title_en": "Not Knowing What to Say",
-    "objective_ru": "Вы научитесь причастным оборотам в рассказе: «Not knowing what to say, I…», «Having heard the rumour, she…», «Asked about the photo, he…», «Having been told in confidence, I…», «Seen from a distance, it…», «Feeling guilty, he…».",
-    "objective_kk": null,
+    "objective_ru": "You will learn participle clauses for storytelling: “Not knowing what to say, I…”, “Having heard the rumour, she…”, “Asked about the photo, he…”, “Having been told in confidence, I…”, “Seen from a distance, it…”, “Feeling guilty, he…”.",
+    "objective_kk": "You will learn participle clauses for storytelling: “Not knowing what to say, I…”, “Having heard the rumour, she…”, “Asked about the photo, he…”, “Having been told in confidence, I…”, “Seen from a distance, it…”, “Feeling guilty, he…”.",
     "checklist": [
       {
         "chunk_en": "Not knowing what to say, I [just laughed]",
@@ -10083,8 +10083,8 @@ export const COURSE: CourseSource = {
       "relevance_rule": "Use weak areas about participle clauses.",
       "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
     },
-    "preview_next_ru": "В следующий раз — делать выводы по фото: «It would appear that…», «All the evidence points to…».",
-    "preview_next_kk": null,
+    "preview_next_ru": "Next time: “All the Evidence Points To…”",
+    "preview_next_kk": "Next time: “All the Evidence Points To…”",
     "metadata": {
       "duration_min": 20,
       "audited_by_human": false,
@@ -10093,8 +10093,8 @@ export const COURSE: CourseSource = {
     },
     "lso_course": "advanced",
     "lso_module_title": {
-      "ru": "Слухи и доверие",
-      "kk": "Өсек және сенім"
+      "ru": "Rumours and Trust",
+      "kk": "Rumours and Trust"
     }
   },
   {
@@ -10105,8 +10105,8 @@ export const COURSE: CourseSource = {
     "level": "C1",
     "lesson_number": 318,
     "title_en": "All the Evidence Points To…",
-    "objective_ru": "Вы научитесь делать выводы и говорить приблизительно: «It would appear that…», «All the evidence points to…», «I'm inclined to think…», «There must be some explanation», «It was sort of blurry, or something», «twenty or so people».",
-    "objective_kk": null,
+    "objective_ru": "You will learn to draw conclusions and to speak approximately: “It would appear that…”, “All the evidence points to…”, “I'm inclined to think…”, “There must be some explanation”, “It was sort of blurry, or something”, “twenty or so people”.",
+    "objective_kk": "You will learn to draw conclusions and to speak approximately: “It would appear that…”, “All the evidence points to…”, “I'm inclined to think…”, “There must be some explanation”, “It was sort of blurry, or something”, “twenty or so people”.",
     "checklist": [
       {
         "chunk_en": "It would appear that [someone has edited the photo]",
@@ -10253,8 +10253,8 @@ export const COURSE: CourseSource = {
       "relevance_rule": "Use weak areas about speculating and conclusions.",
       "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
     },
-    "preview_next_ru": "В следующий раз — вы напишете эссе «за и против» о сплетнях (16–20 предложений).",
-    "preview_next_kk": null,
+    "preview_next_ru": "Next time: “Is Gossip Always Harmful?”",
+    "preview_next_kk": "Next time: “Is Gossip Always Harmful?”",
     "metadata": {
       "duration_min": 20,
       "audited_by_human": false,
@@ -10263,8 +10263,8 @@ export const COURSE: CourseSource = {
     },
     "lso_course": "advanced",
     "lso_module_title": {
-      "ru": "Слухи и доверие",
-      "kk": "Өсек және сенім"
+      "ru": "Rumours and Trust",
+      "kk": "Rumours and Trust"
     }
   },
   {
@@ -10275,8 +10275,8 @@ export const COURSE: CourseSource = {
     "level": "C1",
     "lesson_number": 319,
     "title_en": "Is Gossip Always Harmful?",
-    "objective_ru": "Вы напишете эссе «за и против» (16–20 предложений) «Is gossip always harmful?»: «Gossip is widely regarded as…», «Proponents of… maintain that…», «Critics, on the other hand, point out that…», «There is some truth in this, as…», «Weighing up both sides,…», «It is, therefore, a question of…».",
-    "objective_kk": null,
+    "objective_ru": "You will write a for-and-against essay (16–20 sentences), “Is gossip always harmful?”: “Gossip is widely regarded as…”, “Proponents of… maintain that…”, “Critics, on the other hand, point out that…”, “There is some truth in this, as…”, “Weighing up both sides,…”, “It is, therefore, a question of…”.",
+    "objective_kk": "You will write a for-and-against essay (16–20 sentences), “Is gossip always harmful?”: “Gossip is widely regarded as…”, “Proponents of… maintain that…”, “Critics, on the other hand, point out that…”, “There is some truth in this, as…”, “Weighing up both sides,…”, “It is, therefore, a question of…”.",
     "checklist": [
       {
         "chunk_en": "Gossip is widely regarded as [harmful]",
@@ -10419,8 +10419,8 @@ export const COURSE: CourseSource = {
       "relevance_rule": "Use weak areas from this block: passive structures, participle phrases, essay linkers.",
       "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
     },
-    "preview_next_ru": "Дальше — последний блок: наука и вечные вопросы, «the person to whom…».",
-    "preview_next_kk": null,
+    "preview_next_ru": "This topic is finished! Next topic: “Science and Eternal Questions”.",
+    "preview_next_kk": "This topic is finished! Next topic: “Science and Eternal Questions”.",
     "metadata": {
       "duration_min": 20,
       "audited_by_human": false,
@@ -10429,8 +10429,8 @@ export const COURSE: CourseSource = {
     },
     "lso_course": "advanced",
     "lso_module_title": {
-      "ru": "Слухи и доверие",
-      "kk": "Өсек және сенім"
+      "ru": "Rumours and Trust",
+      "kk": "Rumours and Trust"
     }
   },
   {
@@ -10441,8 +10441,8 @@ export const COURSE: CourseSource = {
     "level": "C1",
     "lesson_number": 320,
     "title_en": "A Breakthrough",
-    "objective_ru": "Вы научитесь говорить о науке и открытиях: «Scientists have made a breakthrough in…», «The findings suggest that…», «The research is still in its infancy», «It raises ethical questions», «It's a double-edged sword», «There's a long way to go before…».",
-    "objective_kk": null,
+    "objective_ru": "You will learn to talk about science and discoveries: “Scientists have made a breakthrough in…”, “The findings suggest that…”, “The research is still in its infancy”, “It raises ethical questions”, “It's a double-edged sword”, “There's a long way to go before…”.",
+    "objective_kk": "You will learn to talk about science and discoveries: “Scientists have made a breakthrough in…”, “The findings suggest that…”, “The research is still in its infancy”, “It raises ethical questions”, “It's a double-edged sword”, “There's a long way to go before…”.",
     "checklist": [
       {
         "chunk_en": "Scientists have made a breakthrough in [understanding sleep]",
@@ -10586,8 +10586,8 @@ export const COURSE: CourseSource = {
       "relevance_rule": "Use weak areas about science vocabulary.",
       "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
     },
-    "preview_next_ru": "В следующий раз — предлоги в придаточных: «the professor with whom…», «by which time…».",
-    "preview_next_kk": null,
+    "preview_next_ru": "Next time: “The Professor With Whom She Works”.",
+    "preview_next_kk": "Next time: “The Professor With Whom She Works”.",
     "metadata": {
       "duration_min": 20,
       "audited_by_human": false,
@@ -10596,8 +10596,8 @@ export const COURSE: CourseSource = {
     },
     "lso_course": "advanced",
     "lso_module_title": {
-      "ru": "Наука и вечные вопросы",
-      "kk": "Ғылым және мәңгілік сұрақтар"
+      "ru": "Science and Eternal Questions",
+      "kk": "Science and Eternal Questions"
     }
   },
   {
@@ -10608,8 +10608,8 @@ export const COURSE: CourseSource = {
     "level": "C1",
     "lesson_number": 321,
     "title_en": "The Professor With Whom She Works",
-    "objective_ru": "Вы научитесь формальным придаточным с предлогом: «the lab in which she works», «the professor with whom…», «the reason for which…», «by which time…», «all of whom…», «some of which…».",
-    "objective_kk": null,
+    "objective_ru": "You will learn formal relative clauses with a preposition: “the lab in which she works”, “the professor with whom…”, “the reason for which…”, “by which time…”, “all of whom…”, “some of which…”.",
+    "objective_kk": "You will learn formal relative clauses with a preposition: “the lab in which she works”, “the professor with whom…”, “the reason for which…”, “by which time…”, “all of whom…”, “some of which…”.",
     "checklist": [
       {
         "chunk_en": "The lab in which [she works] is [tiny]",
@@ -10771,8 +10771,8 @@ export const COURSE: CourseSource = {
       "relevance_rule": "Use weak areas about relative clauses.",
       "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
     },
-    "preview_next_ru": "В следующий раз — «which» о целом предложении, «whose», «whereby», «whoever».",
-    "preview_next_kk": null,
+    "preview_next_ru": "Next time: “Which Explains Why…”",
+    "preview_next_kk": "Next time: “Which Explains Why…”",
     "metadata": {
       "duration_min": 20,
       "audited_by_human": false,
@@ -10781,8 +10781,8 @@ export const COURSE: CourseSource = {
     },
     "lso_course": "advanced",
     "lso_module_title": {
-      "ru": "Наука и вечные вопросы",
-      "kk": "Ғылым және мәңгілік сұрақтар"
+      "ru": "Science and Eternal Questions",
+      "kk": "Science and Eternal Questions"
     }
   },
   {
@@ -10793,8 +10793,8 @@ export const COURSE: CourseSource = {
     "level": "C1",
     "lesson_number": 322,
     "title_en": "Which Explains Why…",
-    "objective_ru": "Вы научитесь сложным придаточным: «…, which explains why…» (о целом предложении), «a scientist whose work…», «a system whereby…», «the extent to which…», «Whoever invented this…», «Whatever happens,…».",
-    "objective_kk": null,
+    "objective_ru": "You will learn complex relative clauses, including ones about a whole sentence: “…, which explains why…”, “a scientist whose work…”, “a system whereby…”, “the extent to which…”, “Whoever invented this…”, “Whatever happens,…”.",
+    "objective_kk": "You will learn complex relative clauses, including ones about a whole sentence: “…, which explains why…”, “a scientist whose work…”, “a system whereby…”, “the extent to which…”, “Whoever invented this…”, “Whatever happens,…”.",
     "checklist": [
       {
         "chunk_en": "[She stayed up all night], which explains why [she's so tired]",
@@ -10943,8 +10943,8 @@ export const COURSE: CourseSource = {
       "relevance_rule": "Use weak areas about relative clauses and emphasis.",
       "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
     },
-    "preview_next_ru": "В следующий раз — дискуссия: «If people lived to 150…», «I'm in two minds about…».",
-    "preview_next_kk": null,
+    "preview_next_ru": "Next time: “If People Lived to 150”.",
+    "preview_next_kk": "Next time: “If People Lived to 150”.",
     "metadata": {
       "duration_min": 20,
       "audited_by_human": false,
@@ -10953,8 +10953,8 @@ export const COURSE: CourseSource = {
     },
     "lso_course": "advanced",
     "lso_module_title": {
-      "ru": "Наука и вечные вопросы",
-      "kk": "Ғылым және мәңгілік сұрақтар"
+      "ru": "Science and Eternal Questions",
+      "kk": "Science and Eternal Questions"
     }
   },
   {
@@ -10965,8 +10965,8 @@ export const COURSE: CourseSource = {
     "level": "C1",
     "lesson_number": 323,
     "title_en": "If People Lived to 150",
-    "objective_ru": "Вы научитесь обсуждать сложные этические вопросы спокойно и взвешенно: «It raises the question of whether…», «I'm in two minds about…», «On a philosophical level,…», «It could have unintended consequences», «If people lived to 150,…», «There's no easy answer».",
-    "objective_kk": null,
+    "objective_ru": "You will learn to discuss difficult ethical questions calmly and fairly: “It raises the question of whether…”, “I'm in two minds about…”, “On a philosophical level,…”, “It could have unintended consequences”, “If people lived to 150,…”, “There's no easy answer”.",
+    "objective_kk": "You will learn to discuss difficult ethical questions calmly and fairly: “It raises the question of whether…”, “I'm in two minds about…”, “On a philosophical level,…”, “It could have unintended consequences”, “If people lived to 150,…”, “There's no easy answer”.",
     "checklist": [
       {
         "chunk_en": "It raises the question of whether [we should]",
@@ -11109,8 +11109,8 @@ export const COURSE: CourseSource = {
       "relevance_rule": "Use weak areas about conditionals and opinions.",
       "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
     },
-    "preview_next_ru": "В следующий раз — презентация: перефразировать и поправить себя.",
-    "preview_next_kk": null,
+    "preview_next_ru": "Next time: “Or Rather…”",
+    "preview_next_kk": "Next time: “Or Rather…”",
     "metadata": {
       "duration_min": 20,
       "audited_by_human": false,
@@ -11119,8 +11119,8 @@ export const COURSE: CourseSource = {
     },
     "lso_course": "advanced",
     "lso_module_title": {
-      "ru": "Наука и вечные вопросы",
-      "kk": "Ғылым және мәңгілік сұрақтар"
+      "ru": "Science and Eternal Questions",
+      "kk": "Science and Eternal Questions"
     }
   },
   {
@@ -11131,8 +11131,8 @@ export const COURSE: CourseSource = {
     "level": "C1",
     "lesson_number": 324,
     "title_en": "Or Rather…",
-    "objective_ru": "Вы научитесь в выступлении перефразировать, поправлять себя и не повторяться: «What I mean is…», «To put it more simply,…», «…, or rather,…», «Sorry, let me rephrase that», «That is to say,…», «the former / the latter».",
-    "objective_kk": null,
+    "objective_ru": "You will learn to rephrase, correct yourself and avoid repetition when you speak in public: “What I mean is…”, “To put it more simply,…”, “…, or rather,…”, “Sorry, let me rephrase that”, “That is to say,…”, “the former / the latter”.",
+    "objective_kk": "You will learn to rephrase, correct yourself and avoid repetition when you speak in public: “What I mean is…”, “To put it more simply,…”, “…, or rather,…”, “Sorry, let me rephrase that”, “That is to say,…”, “the former / the latter”.",
     "checklist": [
       {
         "chunk_en": "What I mean is, [sleep is part of learning]",
@@ -11284,8 +11284,8 @@ export const COURSE: CourseSource = {
       "relevance_rule": "Use weak areas about presentations.",
       "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
     },
-    "preview_next_ru": "В следующий раз — последний письменный урок уровня: эссе (16–20 предложений).",
-    "preview_next_kk": null,
+    "preview_next_ru": "Next time: “Should We Try to Live Forever?”",
+    "preview_next_kk": "Next time: “Should We Try to Live Forever?”",
     "metadata": {
       "duration_min": 20,
       "audited_by_human": false,
@@ -11294,8 +11294,8 @@ export const COURSE: CourseSource = {
     },
     "lso_course": "advanced",
     "lso_module_title": {
-      "ru": "Наука и вечные вопросы",
-      "kk": "Ғылым және мәңгілік сұрақтар"
+      "ru": "Science and Eternal Questions",
+      "kk": "Science and Eternal Questions"
     }
   },
   {
@@ -11306,8 +11306,8 @@ export const COURSE: CourseSource = {
     "level": "C1",
     "lesson_number": 325,
     "title_en": "Should We Try to Live Forever?",
-    "objective_ru": "Вы напишете дискуссионное эссе (16–20 предложений) «Should science try to make us live much longer?»: «Throughout history, people have…», «Advances in… have made it possible to…», «Not only would…, but…», «the extent to which…», «Those who…, …», «Ultimately, what matters is not…, but…».",
-    "objective_kk": null,
+    "objective_ru": "You will write a discussion essay (16–20 sentences), “Should science try to make us live much longer?”: “Throughout history, people have…”, “Advances in… have made it possible to…”, “Not only would…, but…”, “the extent to which…”, “Those who…, …”, “Ultimately, what matters is not…, but…”.",
+    "objective_kk": "You will write a discussion essay (16–20 sentences), “Should science try to make us live much longer?”: “Throughout history, people have…”, “Advances in… have made it possible to…”, “Not only would…, but…”, “the extent to which…”, “Those who…, …”, “Ultimately, what matters is not…, but…”.",
     "checklist": [
       {
         "chunk_en": "Throughout history, people have [dreamed of living longer]",
@@ -11460,8 +11460,8 @@ export const COURSE: CourseSource = {
       "relevance_rule": "Use weak areas from the whole level: relative clauses, inversion, essay linkers.",
       "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
     },
-    "preview_next_ru": "Дальше — повторение блоков 9–10 и итог уровня.",
-    "preview_next_kk": null,
+    "preview_next_ru": "This topic is finished! Next topic: “Review 5: the whole level”.",
+    "preview_next_kk": "This topic is finished! Next topic: “Review 5: the whole level”.",
     "metadata": {
       "duration_min": 20,
       "audited_by_human": false,
@@ -11470,8 +11470,8 @@ export const COURSE: CourseSource = {
     },
     "lso_course": "advanced",
     "lso_module_title": {
-      "ru": "Наука и вечные вопросы",
-      "kk": "Ғылым және мәңгілік сұрақтар"
+      "ru": "Science and Eternal Questions",
+      "kk": "Science and Eternal Questions"
     }
   },
   {
@@ -11482,8 +11482,8 @@ export const COURSE: CourseSource = {
     "level": "C1",
     "lesson_number": 326,
     "title_en": "Review 5: The Book Launch Panel",
-    "objective_ru": "Итог уровня Advanced: вы — участник панельной дискуссии на презентации второй книги Сэма. Ответьте на вопросы о языке, переменах, правде и будущем: точно, взвешенно и в нужном регистре.",
-    "objective_kk": null,
+    "objective_ru": "Final review of Advanced: you are on a discussion panel at the launch of Sam's second book. Answer questions about language, change, truth and the future — precisely, fairly and in the right register.",
+    "objective_kk": "Final review of Advanced: you are on a discussion panel at the launch of Sam's second book. Answer questions about language, change, truth and the future — precisely, fairly and in the right register.",
     "checklist": [
       {
         "chunk_en": "[The story] is thought to have been [exaggerated]",
@@ -11664,8 +11664,8 @@ export const COURSE: CourseSource = {
       "relevance_rule": "This is a review lesson: the student's top weak areas from blocks 9–10 and the whole Advanced level (gossip and trust idioms, advanced passive with perfect and continuous infinitives, critical-thinking phrases, participle phrases, drawing conclusions, prepositions in relative clauses, which / whose / whereby / whoever, discussing ethics, rephrasing; plus habits with will / would, future in the past, conditionals with inversion, ellipsis, reporting with tone, fronting, modals in the past, register) come first.",
       "notes": "Adaptive review should feel like Assel remembers the student, not like a remedial block."
     },
-    "preview_next_ru": "Уровень Advanced пройден — вся программа UiLearn от Elementary до Advanced! Поздравляем.",
-    "preview_next_kk": null,
+    "preview_next_ru": "You have finished Advanced, the last level of the course. Congratulations!",
+    "preview_next_kk": "You have finished Advanced, the last level of the course. Congratulations!",
     "metadata": {
       "duration_min": 18,
       "audited_by_human": false,
@@ -11674,8 +11674,8 @@ export const COURSE: CourseSource = {
     },
     "lso_course": "advanced",
     "lso_module_title": {
-      "ru": "Повторение 5: итог уровня",
-      "kk": "5-қайталау: деңгей қорытындысы"
+      "ru": "Review 5: the whole level",
+      "kk": "Review 5: the whole level"
     }
   }
 ],

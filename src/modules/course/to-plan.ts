@@ -1,7 +1,9 @@
+import { isEnglishOnly } from './levels.js';
 import { type LessonPlanContent, lessonPlanContentSchema } from '../bookings/lesson-plans.service.js';
 
 /** The parts of a course lesson (AI-teacher format) that a tutor's plan is built from. */
 export interface CourseLessonBody {
+  lso_course?: string;
   title_en: string;
   objective_ru: string;
   objective_kk: string | null;
@@ -14,6 +16,40 @@ export interface CourseLessonBody {
   metadata?: { notes?: string };
 }
 
+/** The fixed lines of a plan. Intermediate and higher: English only, like the lessons themselves. */
+const PLAN_TEXT = {
+  ru: {
+    warmUp: 'Разминка: вспомним фразы прошлых уроков.',
+    warmUpFirst: 'Разминка: короткий разговор о дне ученика.',
+    warmUpStudent: 'Отвечает на 2–3 вопроса, используя фразы прошлых уроков.',
+    story: 'Короткая история урока.',
+    storyStudent: 'Слушает или читает историю и находит в ней новые фразы.',
+    phrasesStudent: 'Говорит каждую фразу два раза: по образцу, затем о себе, с другими словами.',
+    rolePlay: 'Ролевая игра на тему урока.',
+    rolePlayStudent: 'Разговор или ролевая игра: использует все фразы урока о своей жизни.',
+    idea: 'Идея',
+    recall: 'Какие фразы сегодня были новыми? Назовите 2–3.',
+    recallStudent: 'Называет новые фразы и получает домашнее задание.',
+    homework: 'Напишите 5 предложений о себе с фразами урока',
+    exercise: 'Составьте фразу с новым словом.',
+  },
+  en: {
+    warmUp: "Warm-up: let's remember the phrases from past lessons.",
+    warmUpFirst: "Warm-up: a short chat about the student's day.",
+    warmUpStudent: 'Answers 2–3 questions using phrases from past lessons.',
+    story: 'A short story for this lesson.',
+    storyStudent: 'Listens to or reads the story and finds the new phrases in it.',
+    phrasesStudent: 'Says each phrase twice: following the model, then about themselves with different words.',
+    rolePlay: 'A role-play on the topic of the lesson.',
+    rolePlayStudent: 'A conversation or role-play: uses all the phrases to talk about their own life.',
+    idea: 'Idea',
+    recall: 'Which phrases were new today? Name 2–3.',
+    recallStudent: 'Names the new phrases and gets the homework.',
+    homework: "Write 5 sentences about yourself with today's phrases",
+    exercise: 'Make the phrase with the new word.',
+  },
+};
+
 const cut = (s: string, n: number) => (s.length <= n ? s : `${s.slice(0, n - 1).trimEnd()}…`);
 /** "I really like [boxing]" → "I really like boxing" (the slot shows its first value). */
 export const phrase = (chunk: string) => chunk.replace(/\[([^\]]+)\]/g, '$1');
@@ -24,6 +60,8 @@ const take = <T>(xs: T[] | undefined, n: number) => (xs ?? []).slice(0, n);
  * so the tutor can teach it as is or edit it like any own plan.
  */
 export function lessonToPlan(l: CourseLessonBody): LessonPlanContent {
+  const en = isEnglishOnly(l.lso_course);
+  const t = PLAN_TEXT[en ? 'en' : 'ru'];
   const chunks = l.checklist.map((c) => phrase(c.chunk_en));
   const review = take(l.scheduled_review, 6).map((r) => phrase(r.chunk_en));
   const episode = l.lso_story?.episode_en ?? [];
@@ -43,28 +81,28 @@ export function lessonToPlan(l: CourseLessonBody): LessonPlanContent {
     goal: cut(l.objective_ru, 300),
     stages: [
       {
-        say: review.length ? ['Разминка: вспомним фразы прошлых уроков.', ...review.map((r) => cut(r, 300))] : ['Разминка: короткий разговор о дне ученика.'],
-        student: 'Отвечает на 2–3 вопроса, используя фразы прошлых уроков.',
+        say: review.length ? [t.warmUp, ...review.map((r) => cut(r, 300))] : [t.warmUpFirst],
+        student: t.warmUpStudent,
         keys: [],
       },
       {
-        say: [l.lso_story?.context_ru ? cut(l.lso_story.context_ru, 300) : 'Короткая история урока.', ...take(episode, 9).map((x) => cut(x, 300))],
-        student: 'Слушает или читает историю и находит в ней новые фразы.',
+        say: [!en && l.lso_story?.context_ru ? cut(l.lso_story.context_ru, 300) : t.story, ...take(episode, 9).map((x) => cut(x, 300))],
+        student: t.storyStudent,
         keys: l.metadata?.notes ? [cut(l.metadata.notes, 300)] : [],
       },
       {
         say: take(chunks, 10).map((c) => cut(c, 300)),
-        student: 'Говорит каждую фразу два раза: по образцу, затем о себе, с другими словами.',
+        student: t.phrasesStudent,
         keys: take(traps, 10),
       },
       {
-        say: l.teacher_freedom?.situation_constraint ? [cut(l.teacher_freedom.situation_constraint, 300)] : ['Ролевая игра на тему урока.'],
-        student: 'Разговор или ролевая игра: использует все фразы урока о своей жизни.',
-        keys: take(l.lso_examples_kz, 10).map((x) => cut(`Идея: ${x}`, 300)),
+        say: l.teacher_freedom?.situation_constraint ? [cut(l.teacher_freedom.situation_constraint, 300)] : [t.rolePlay],
+        student: t.rolePlayStudent,
+        keys: take(l.lso_examples_kz, 10).map((x) => cut(`${t.idea}: ${x}`, 300)),
       },
       {
-        say: ['Какие фразы сегодня были новыми? Назовите 2–3.', ...(l.preview_next_ru ? [cut(l.preview_next_ru, 300)] : [])],
-        student: 'Называет новые фразы и получает домашнее задание.',
+        say: [t.recall, ...(l.preview_next_ru ? [cut(l.preview_next_ru, 300)] : [])],
+        student: t.recallStudent,
         keys: [],
       },
     ],
@@ -76,9 +114,9 @@ export function lessonToPlan(l: CourseLessonBody): LessonPlanContent {
     ],
     vocab: [],
     checklist: take(chunks, 10).map((c) => cut(c, 200)),
-    homework: [cut(`Напишите 5 предложений о себе с фразами урока: ${take(chunks, 4).join('; ')}.`, 300)],
+    homework: [cut(`${t.homework}: ${take(chunks, 4).join('; ')}.`, 300)],
     grammar: { title: cut(l.title_en, 120), explain: { ru: cut(l.objective_ru, 600), kk: cut(l.objective_kk ?? '', 600) }, examples: take(chunks, 8).map((c) => cut(c, 200)) },
-    exercises: items.length ? [{ instruction: 'Составьте фразу с новым словом.', items: take(items, 12) }] : [],
+    exercises: items.length ? [{ instruction: t.exercise, items: take(items, 12) }] : [],
     images: [],
     durationMin: null,
   };

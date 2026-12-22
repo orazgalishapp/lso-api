@@ -4,7 +4,12 @@ import { courseLessons, studentProfiles, tutorAvailabilityRules, tutorProfiles, 
 import { LESSONS_FOR_TOPIC } from '../src/modules/course/student-profile.service.js';
 import { lessonPlanContentSchema } from '../src/modules/bookings/lesson-plans.service.js';
 import { lessonToPlan } from '../src/modules/course/to-plan.js';
+import { isEnglishOnly } from '../src/modules/course/levels.js';
+import { COURSE as ADVANCED } from '../src/seed/course/advanced.js';
 import { COURSE as ELEMENTARY } from '../src/seed/course/elementary.js';
+import { COURSE as INTERMEDIATE } from '../src/seed/course/intermediate.js';
+import { COURSE as PRE_INTERMEDIATE } from '../src/seed/course/pre-intermediate.js';
+import { COURSE as UPPER_INTERMEDIATE } from '../src/seed/course/upper-intermediate.js';
 const ELEMENTARY_LESSONS = ELEMENTARY.lessons;
 import { api, createTestApp, expectContract, freshPhone, lastCode, profile, sessionCookie, type TestApp } from './helpers.js';
 
@@ -60,6 +65,27 @@ describe('platform course', () => {
       expect(lessonPlanContentSchema.safeParse(plan).success).toBe(true);
       expect(plan.stages).toHaveLength(5);
       expect(plan.checklist.length).toBeGreaterThan(0);
+    }
+  });
+
+  it('from Intermediate up: goals, topic titles, previews and plans have no Russian or Kazakh; below they do', () => {
+    // «Әже» (grandma) is what the characters call her in the stories, so it is not a translation.
+    const cyrillic = (x: unknown) => /[а-яёәғқңөұүһі]/i.test(JSON.stringify(x).replace(/Әже/g, ''));
+    for (const c of [INTERMEDIATE, UPPER_INTERMEDIATE, ADVANCED]) {
+      expect(isEnglishOnly(c.id)).toBe(true);
+      expect(cyrillic(c.modules)).toBe(false);
+      for (const raw of c.lessons) {
+        const l = raw as unknown as Record<string, unknown> & { lso_lesson: string };
+        expect(cyrillic([l.objective_ru, l.objective_kk, l.preview_next_ru, l.preview_next_kk, l.lso_module_title]), l.lso_lesson).toBe(false);
+        const plan = lessonToPlan(l as never);
+        expect(lessonPlanContentSchema.safeParse(plan).success, l.lso_lesson).toBe(true);
+        // `keys` are the teacher's private notes: typical mistakes are explained through Russian and Kazakh.
+        expect(cyrillic({ ...plan, stages: plan.stages.map((s) => ({ ...s, keys: [] })) }), l.lso_lesson).toBe(false);
+      }
+    }
+    for (const c of [ELEMENTARY, PRE_INTERMEDIATE]) {
+      expect(isEnglishOnly(c.id)).toBe(false);
+      for (const l of c.lessons) expect(cyrillic(lessonToPlan(l as never).goal)).toBe(true);
     }
   });
 

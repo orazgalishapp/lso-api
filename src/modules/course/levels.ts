@@ -11,6 +11,14 @@ export const COURSE_LEVELS = [
 ] as const;
 
 export type CourseId = (typeof COURSE_LEVELS)[number]['id'];
+
+/**
+ * Levels taught in English only, without Russian or Kazakh (decision 2026-12-22): lesson screens, goals, topic titles,
+ * plans made from the lessons and Асель's chat. The website has the same list in `src/lib/lesson-lang.ts`.
+ */
+const ENGLISH_ONLY: readonly string[] = ['intermediate', 'upper-intermediate', 'advanced'];
+export const isEnglishOnly = (course: string | undefined) => !!course && ENGLISH_ONLY.includes(course);
+
 export const COURSE_IDS = COURSE_LEVELS.map((c) => c.id) as [CourseId, ...CourseId[]];
 
 /**
