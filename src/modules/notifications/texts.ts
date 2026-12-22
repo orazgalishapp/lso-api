@@ -7,6 +7,8 @@ import type { Lang } from '../../infra/messaging/senders.js';
 export interface NoticeVars {
   /** The other person's first name. */
   name?: string;
+  /** Admin emails only: the tutor's email, so the admin can write back. */
+  email?: string;
   /** Lesson start, Almaty time, e.g. "15.12, 19:00". */
   when?: string;
   /** Subscription end date, e.g. "15.12.2026". */
@@ -101,6 +103,10 @@ export const notice: Record<string, (lang: Lang, v: NoticeVars) => Text> = {
       ? { subject: 'UiLearn: шағым бойынша шешім', text: `${v.when} сабағы туралы шағым бойынша әкімші шешім қабылдады.${footer(lang, v.link)}` }
       : { subject: 'UiLearn: решение по жалобе', text: `Администратор принял решение по жалобе на урок ${v.when}.${footer(lang, v.link)}` },
   admin_complaint: (_lang, v) => ({ subject: 'UiLearn админ: новая жалоба', text: `Новая жалоба по уроку ${v.when}.\n\n${v.link}` }),
+  admin_subscription_urgent: (_lang, v) => ({
+    subject: 'UiLearn админ: СРОЧНО — преподаватель хочет оплатить подписку',
+    text: `${v.name} (${v.email}) нажал(а) «Срочно» на странице подписки: пришлите реквизиты и откройте доступ после оплаты.\n\n${v.link}`,
+  }),
   admin_tutor_strikes: (_lang, v) => ({
     subject: 'UiLearn админ: преподаватель пропускает уроки',
     text: `${v.name}: ${v.strikes} неявки или поздние отмены за 30 дней. Решение за вами (автоматически ничего не отключено).\n\n${v.link}`,

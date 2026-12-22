@@ -162,6 +162,27 @@ describe('notification emails', () => {
     expect((await s.get(`/v1/tutors/${tu.userId}`)).status).toBe(200);
   });
 
+  it('«Срочно» on the subscription page: every admin gets one email an hour; a paid tutor or a student gets none', async () => {
+    const boss = await person('Админ');
+    await t.db.insert(userRoles).values({ userId: boss.userId, role: 'admin' });
+    const tu = await tutor('Айнур');
+    await t.db.update(tutorProfiles).set({ subscriptionPaidUntil: null }).where(eq(tutorProfiles.userId, tu.userId));
+    const r = await tu.post('/v1/me/subscription-urgent');
+    expect(r.status).toBe(200);
+    expectContract(r, 'post', '/v1/me/subscription-urgent');
+    expect(r.body).toEqual({ sent: true });
+    expect((await tu.post('/v1/me/subscription-urgent')).body).toEqual({ sent: true });
+    await runJobs(t.app);
+    const mails = inbox(boss.email).filter((m) => m.subject.includes('СРОЧНО'));
+    expect(mails).toHaveLength(1);
+    expect(mails[0]!.text).toContain('Айнур');
+    expect(mails[0]!.text).toContain(tu.email);
+
+    const paid = await tutor('Ерлан');
+    expect((await paid.post('/v1/me/subscription-urgent')).body).toEqual({ sent: false });
+    expect((await (await person('Студент')).post('/v1/me/subscription-urgent')).status).toBe(403);
+  });
+
   it('retries a failing email with backoff, then gives up', async () => {
     const svc = t.app.get(NotificationsService);
     const p = await person('Сынақ');

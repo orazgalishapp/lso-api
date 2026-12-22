@@ -2174,6 +2174,11 @@ paths:
                     properties:
                       mediaType: { type: string, enum: [image/jpeg, image/png, image/webp] }
                       data: { type: string, minLength: 100, maxLength: 1500000 }
+                avoid:
+                  type: array
+                  maxItems: 12
+                  description: «Ещё варианты» — titles already shown; the AI offers other ones (it may repeat when it has no more)
+                  items: { type: string, minLength: 1, maxLength: 120 }
       responses:
         '200':
           description: The ideas
@@ -2493,6 +2498,66 @@ paths:
         '403': { $ref: '#/components/responses/Forbidden' }
         '404': { $ref: '#/components/responses/NotFound' }
 
+  /v1/me/tutor-photo:
+    put:
+      tags: [tutors]
+      operationId: setMyTutorPhoto
+      summary: Upload my profile photo (the raw image is the request body)
+      description: JPEG, PNG or WebP, ≤ 1 MB, checked by its first bytes. Students see it on the card and the CV.
+      security:
+        - sessionCookie: []
+      parameters:
+        - $ref: '#/components/parameters/XLsoClient'
+      requestBody:
+        required: true
+        content:
+          image/jpeg: { schema: { type: string, format: binary } }
+          image/png: { schema: { type: string, format: binary } }
+          image/webp: { schema: { type: string, format: binary } }
+      responses:
+        '200':
+          description: Profile with the new photo
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/MyTutorProfile' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+    delete:
+      tags: [tutors]
+      operationId: removeMyTutorPhoto
+      summary: Remove my profile photo
+      security:
+        - sessionCookie: []
+      parameters:
+        - $ref: '#/components/parameters/XLsoClient'
+      responses:
+        '200':
+          description: Profile without a photo
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/MyTutorProfile' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+  /v1/tutors/{tutorId}/photo:
+    get:
+      tags: [tutors]
+      operationId: getTutorPhoto
+      summary: A tutor's profile photo (for the tutor, and for anyone signed in while the tutor is in the catalogue)
+      security:
+        - sessionCookie: []
+      parameters:
+        - { name: tutorId, in: path, required: true, schema: { type: string, format: uuid } }
+        - { name: v, in: query, required: false, schema: { type: string }, description: Changes with each new photo }
+      responses:
+        '200':
+          description: The image
+          content:
+            image/jpeg: { schema: { type: string, format: binary } }
+            image/png: { schema: { type: string, format: binary } }
+            image/webp: { schema: { type: string, format: binary } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '404': { $ref: '#/components/responses/NotFound' }
   /v1/me/tutor-profile:
     get:
       tags: [tutors]
@@ -2511,9 +2576,10 @@ paths:
     put:
       tags: [tutors]
       operationId: setMyTutorProfile
-      summary: Save "about me", explanation languages, lesson price and Kaspi payment details
+      summary: Save the CV ("about me", certificates, …), explanation languages, lesson price and Kaspi payment details
       description: |
-        Every field is optional: left out → unchanged, `null` → cleared. `kaspiPhone` must be a Kazakh number
+        Every field is optional: left out → unchanged, `null` → cleared. The CV texts are shown to students and may not
+        carry a phone number, email, link or messenger handle (`contacts_not_allowed`). `kaspiPhone` must be a Kazakh number
         (`phone_invalid` otherwise); `kaspiPayUrl` must be https on kaspi.kz. The Kaspi details are shown only to
         the tutor's own students inside a booked lesson, and only after the tutor agreed to it: saving a number without the
         consent `tutor_payment_display` (`POST /v1/me/consents`) → `422 consent_required`.
@@ -2530,6 +2596,43 @@ paths:
               additionalProperties: false
               properties:
                 bio: { type: string, maxLength: 600 }
+                headline: { type: string, maxLength: 90 }
+                experienceYears: { type: [integer, 'null'], minimum: 0, maximum: 60 }
+                englishLevel: { type: [string, 'null'], enum: [b2, c1, c2, native, null] }
+                specialties: { type: array, maxItems: 8, uniqueItems: true, items: { $ref: '#/components/schemas/TutorSpecialty' } }
+                certificates:
+                  type: array
+                  maxItems: 8
+                  items:
+                    type: object
+                    additionalProperties: false
+                    required: [name]
+                    properties:
+                      name: { type: string, minLength: 2, maxLength: 60 }
+                      detail: { type: string, maxLength: 40 }
+                education:
+                  type: array
+                  maxItems: 3
+                  items:
+                    type: object
+                    additionalProperties: false
+                    required: [place]
+                    properties:
+                      place: { type: string, minLength: 2, maxLength: 80 }
+                      degree: { type: string, maxLength: 80 }
+                      year: { type: string, maxLength: 9 }
+                workHistory:
+                  type: array
+                  maxItems: 4
+                  items:
+                    type: object
+                    additionalProperties: false
+                    required: [place]
+                    properties:
+                      place: { type: string, minLength: 2, maxLength: 80 }
+                      role: { type: string, maxLength: 60 }
+                      years: { type: string, maxLength: 20 }
+                lessonStyle: { type: string, maxLength: 400 }
                 explainLanguages:
                   type: array
                   maxItems: 7
@@ -3305,6 +3408,31 @@ paths:
         '404': { $ref: '#/components/responses/NotFound' }
         '422': { $ref: '#/components/responses/Unprocessable' }
 
+  /v1/me/subscription-urgent:
+    post:
+      tags: [tutors]
+      operationId: subscriptionUrgent
+      summary: Tutor «Срочно» — ask the admins to send the subscription payment details now
+      description: |
+        Every active admin gets an email with the tutor's name and email (at most once an hour per tutor).
+        `sent: false` when the subscription is already paid. Only tutors (`403 forbidden` otherwise).
+      security:
+        - sessionCookie: []
+      parameters:
+        - $ref: '#/components/parameters/XLsoClient'
+      responses:
+        '200':
+          description: Done
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required: [sent]
+                properties:
+                  sent: { type: boolean }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
   /v1/me/notification-settings:
     get:
       tags: [me]
@@ -4772,6 +4900,7 @@ components:
       enum:
         - validation_failed
         - phone_invalid
+        - contacts_not_allowed
         - email_invalid
         - under_16
         - consent_required
@@ -6235,9 +6364,18 @@ components:
 
     TutorCard:
       type: object
-      required: [id, displayName, bio, explainLanguages, nextSlotAt, lessonPriceKzt, paymentMethods]
+      required: [id, displayName, bio, explainLanguages, nextSlotAt, lessonPriceKzt, paymentMethods, headline, experienceYears, englishLevel, specialties, certificates, education, workHistory, lessonStyle, photoUrl]
       description: Only approved tutors with a paid UiLearn subscription are listed. No Kaspi details here.
       properties:
+        headline: { type: string, description: 'One line under the name, e.g. «IELTS-тренер, 7 лет опыта»' }
+        experienceYears: { type: [integer, 'null'] }
+        englishLevel: { type: [string, 'null'], enum: [b2, c1, c2, native, null] }
+        specialties: { type: array, items: { $ref: '#/components/schemas/TutorSpecialty' } }
+        certificates: { type: array, items: { $ref: '#/components/schemas/TutorCertificate' } }
+        education: { type: array, items: { $ref: '#/components/schemas/TutorEducation' } }
+        workHistory: { type: array, items: { $ref: '#/components/schemas/TutorWorkPlace' } }
+        lessonStyle: { type: string, description: «Как проходят мои уроки» }
+        photoUrl: { type: [string, 'null'], description: 'API path of the photo (`/v1/tutors/{id}/photo?v=…`), null without one' }
         id: { type: string, format: uuid }
         displayName: { type: string, description: First name only }
         bio: { type: string }
@@ -6245,6 +6383,36 @@ components:
         nextSlotAt: { type: [string, 'null'], format: date-time, description: First free start in the next 14 days }
         lessonPriceKzt: { type: [integer, 'null'], description: Price of one lesson, paid to the tutor directly }
         paymentMethods: { type: array, items: { $ref: '#/components/schemas/TutorPaymentMethod' } }
+
+    TutorSpecialty:
+      type: string
+      enum: [general, speaking, grammar, beginners, ielts, toefl, cambridge, ent, business, it, kids, teens, interview, travel]
+
+    TutorCertificate:
+      type: object
+      additionalProperties: false
+      required: [name, detail]
+      properties:
+        name: { type: string, minLength: 2, maxLength: 60, description: 'CELTA, TKT, IELTS …' }
+        detail: { type: string, maxLength: 40, description: 'Score or year, e.g. «8.0» or «2021»' }
+
+    TutorEducation:
+      type: object
+      additionalProperties: false
+      required: [place, degree, year]
+      properties:
+        place: { type: string, minLength: 2, maxLength: 80 }
+        degree: { type: string, maxLength: 80 }
+        year: { type: string, maxLength: 9 }
+
+    TutorWorkPlace:
+      type: object
+      additionalProperties: false
+      required: [place, role, years]
+      properties:
+        place: { type: string, minLength: 2, maxLength: 80 }
+        role: { type: string, maxLength: 60 }
+        years: { type: string, maxLength: 20, description: 'e.g. «2018–2023»' }
 
     AvailabilityRule:
       type: object
@@ -6275,8 +6443,17 @@ components:
 
     MyTutorProfile:
       type: object
-      required: [status, bio, explainLanguages, lessonPriceKzt, kaspiPhone, kaspiPayUrl, kaspiPhoneShown, inviteCode, documentChecked, subscription]
+      required: [status, bio, explainLanguages, lessonPriceKzt, kaspiPhone, kaspiPayUrl, kaspiPhoneShown, inviteCode, documentChecked, subscription, headline, experienceYears, englishLevel, specialties, certificates, education, workHistory, lessonStyle, photoUrl]
       properties:
+        headline: { type: string, description: 'One line under the name, e.g. «IELTS-тренер, 7 лет опыта»' }
+        experienceYears: { type: [integer, 'null'] }
+        englishLevel: { type: [string, 'null'], enum: [b2, c1, c2, native, null] }
+        specialties: { type: array, items: { $ref: '#/components/schemas/TutorSpecialty' } }
+        certificates: { type: array, items: { $ref: '#/components/schemas/TutorCertificate' } }
+        education: { type: array, items: { $ref: '#/components/schemas/TutorEducation' } }
+        workHistory: { type: array, items: { $ref: '#/components/schemas/TutorWorkPlace' } }
+        lessonStyle: { type: string, description: «Как проходят мои уроки» }
+        photoUrl: { type: [string, 'null'], description: 'API path of the photo (`/v1/tutors/{id}/photo?v=…`), null without one' }
         status: { type: string, enum: [applicant, approved, suspended, disabled] }
         bio: { type: string }
         explainLanguages: { type: array, items: { $ref: '#/components/schemas/ExplainLanguage' } }

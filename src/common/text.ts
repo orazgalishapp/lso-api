@@ -83,3 +83,16 @@ export function isValidBirthDate(value: string, now: Date): boolean {
   if (Number.isNaN(d.getTime()) || d.toISOString().slice(0, 10) !== value) return false;
   return value >= '1900-01-01' && value <= localDate(now, RULES.timezone);
 }
+
+/**
+ * True when a profile text carries a way to reach the person off the platform: a phone number (7+ digits), an email,
+ * a link or a messenger handle. Tutors' CVs are shown to students; contacts stay inside UiLearn.
+ */
+export function hasContact(text: string): boolean {
+  const digits = text.replace(/[\s()+\-.]/g, '');
+  if (/\d{7,}/.test(digits)) return true;
+  if (/[^\s@]+@[^\s@]+\.[a-z]{2,}/i.test(text)) return true;
+  if (/(https?:\/\/|www\.|\b[a-z0-9-]+\.(kz|com|ru|me|org|net|io|link)\b|t\.me|wa\.me|instagram|whatsapp|telegram|ватсап|вотсап|телеграм|инстаграм)/i.test(text)) return true;
+  if (/(^|\s)@[a-z0-9_]{3,}/i.test(text)) return true;
+  return false;
+}

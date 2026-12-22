@@ -2,6 +2,7 @@
 export const ERROR_CODES = [
   'validation_failed',
   'phone_invalid',
+  'contacts_not_allowed',
   'email_invalid',
   'under_16',
   'consent_required',

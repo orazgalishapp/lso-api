@@ -1,7 +1,7 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { randomBytes } from 'node:crypto';
 import { and, asc, eq, gt, inArray, or, sql, type SQL } from 'drizzle-orm';
-import { normalizeKzPhone } from '../../common/text.js';
+import { hasContact, normalizeKzPhone } from '../../common/text.js';
 import { z } from 'zod';
 import type { Clock } from '../../common/clock.js';
 import { ApiError } from '../../common/errors.js';
@@ -9,7 +9,8 @@ import { RateLimitService } from '../../common/rate-limit.service.js';
 import { CLOCK, DB } from '../../common/tokens.js';
 import { RULES } from '../../config/config.js';
 import type { Db } from '../../infra/db/db.js';
-import { bookings, tutorAvailabilityRules, tutorProfiles, tutorTimeOff, userRoles, users } from '../../infra/db/schema.js';
+import { bookings, tutorAvailabilityRules, tutorPhotos, tutorProfiles, tutorTimeOff, userRoles, users } from '../../infra/db/schema.js';
+import { PICTURE_MAX, sniff } from '../../common/images.js';
 import { LegalService } from '../legal/legal.service.js';
 import { addDays, type Busy, freeSlots, localDate, type Rule, toHhmm, toMin } from './slots.js';
 
@@ -44,9 +45,88 @@ const kaspiPayUrl = z
 /** Languages a tutor can explain in: Kazakh, Russian, English only, Uzbek, Kyrgyz, Turkish, Chinese. */
 export const TUTOR_EXPLAIN_LANGS = ['kk', 'ru', 'en', 'uz', 'ky', 'tr', 'zh'] as const;
 export type ExplainLanguage = (typeof TUTOR_EXPLAIN_LANGS)[number];
+/** What a tutor teaches: shown as chips on the card and the CV. */
+export const TUTOR_SPECIALTIES = [
+  'general', 'speaking', 'grammar', 'beginners', 'ielts', 'toefl', 'cambridge', 'ent', 'business', 'it', 'kids', 'teens', 'interview', 'travel',
+] as const;
+export type Specialty = (typeof TUTOR_SPECIALTIES)[number];
+/** Profile text students see: no phone, email, link or messenger handle (contacts stay inside UiLearn). */
+const cvText = (max: number) =>
+  z
+    .string()
+    .trim()
+    .max(max)
+    .refine((v) => !hasContact(v), { message: 'No phone numbers, emails, links or messenger handles', params: { code: 'contacts_not_allowed' } });
+const certificateSchema = z.strictObject({ name: cvText(60).pipe(z.string().min(2)), detail: cvText(40).default('') });
+const educationSchema = z.strictObject({ place: cvText(80).pipe(z.string().min(2)), degree: cvText(80).default(''), year: z.string().trim().max(9).default('') });
+const workSchema = z.strictObject({ place: cvText(80).pipe(z.string().min(2)), role: cvText(60).default(''), years: z.string().trim().max(20).default('') });
+export type Certificate = z.output<typeof certificateSchema>;
+export type Education = z.output<typeof educationSchema>;
+export type WorkPlace = z.output<typeof workSchema>;
+const ENGLISH_LEVELS = ['b2', 'c1', 'c2', 'native'] as const;
+
+/** The CV part of a tutor, as students see it. */
+export interface TutorCv {
+  headline: string;
+  experienceYears: number | null;
+  englishLevel: (typeof ENGLISH_LEVELS)[number] | null;
+  specialties: Specialty[];
+  certificates: Certificate[];
+  education: Education[];
+  workHistory: WorkPlace[];
+  lessonStyle: string;
+  /** `/v1/tutors/{id}/photo?v=…`, or null without a photo. */
+  photoUrl: string | null;
+}
+type CvRow = {
+  headline: string | null;
+  experienceYears: number | null;
+  englishLevel: string | null;
+  specialties: string[];
+  certificates: unknown;
+  education: unknown;
+  workHistory: unknown;
+  lessonStyle: string | null;
+  photoUpdatedAt: Date | null;
+};
+export const cvOf = (id: string, p: CvRow | undefined): TutorCv => ({
+  headline: p?.headline ?? '',
+  experienceYears: p?.experienceYears ?? null,
+  englishLevel: (p?.englishLevel ?? null) as TutorCv['englishLevel'],
+  specialties: (p?.specialties ?? []) as Specialty[],
+  certificates: (p?.certificates ?? []) as Certificate[],
+  education: (p?.education ?? []) as Education[],
+  workHistory: (p?.workHistory ?? []) as WorkPlace[],
+  lessonStyle: p?.lessonStyle ?? '',
+  photoUrl: p?.photoUpdatedAt ? `/v1/tutors/${id}/photo?v=${p.photoUpdatedAt.getTime()}` : null,
+});
+const cvColumns = {
+  headline: tutorProfiles.headline,
+  experienceYears: tutorProfiles.experienceYears,
+  englishLevel: tutorProfiles.englishLevel,
+  specialties: tutorProfiles.specialties,
+  certificates: tutorProfiles.certificates,
+  education: tutorProfiles.education,
+  workHistory: tutorProfiles.workHistory,
+  lessonStyle: tutorProfiles.lessonStyle,
+  photoUpdatedAt: tutorProfiles.photoUpdatedAt,
+};
+
 /** Every field is optional: left out → unchanged, null → cleared. */
 export const tutorProfileSchema = z.strictObject({
-  bio: z.string().trim().max(600).optional(),
+  bio: cvText(600).optional(),
+  headline: cvText(90).optional(),
+  experienceYears: z.number().int().min(0).max(60).nullable().optional(),
+  englishLevel: z.enum(ENGLISH_LEVELS).nullable().optional(),
+  specialties: z
+    .array(z.enum(TUTOR_SPECIALTIES))
+    .max(8)
+    .refine((a) => new Set(a).size === a.length, 'No repeats')
+    .optional(),
+  certificates: z.array(certificateSchema).max(8).optional(),
+  education: z.array(educationSchema).max(3).optional(),
+  workHistory: z.array(workSchema).max(4).optional(),
+  lessonStyle: cvText(400).optional(),
   explainLanguages: z
     .array(z.enum(TUTOR_EXPLAIN_LANGS))
     .max(TUTOR_EXPLAIN_LANGS.length)
@@ -66,7 +146,7 @@ export interface ScheduleView {
   rules: { weekday: number; start: string; end: string }[];
   timeOff: { id: string; startsAt: string; endsAt: string }[];
 }
-export interface TutorCard {
+export interface TutorCard extends TutorCv {
   id: string;
   displayName: string;
   bio: string;
@@ -86,7 +166,7 @@ export const paymentMethodsOf = (p: { kaspiPhone: string | null; kaspiPayUrl: st
   ...(p.kaspiPayUrl ? (['kaspi_pay'] as const) : []),
 ];
 
-export interface MyTutorProfile {
+export interface MyTutorProfile extends TutorCv {
   status: string;
   bio: string;
   explainLanguages: ExplainLanguage[];
@@ -295,6 +375,7 @@ export class TutorsService {
           ? 'expiring'
           : 'active';
     return {
+      ...cvOf(tutorId, p),
       status: p?.status ?? 'applicant',
       bio: p?.bio ?? '',
       explainLanguages: (p?.explainLanguages ?? []) as ExplainLanguage[],
@@ -313,6 +394,14 @@ export class TutorsService {
     await this.mustBeTutor(tutorId);
     const set: Partial<typeof tutorProfiles.$inferInsert> = {};
     if (input.bio !== undefined) set.bio = input.bio || null;
+    if (input.headline !== undefined) set.headline = input.headline || null;
+    if (input.experienceYears !== undefined) set.experienceYears = input.experienceYears;
+    if (input.englishLevel !== undefined) set.englishLevel = input.englishLevel;
+    if (input.specialties !== undefined) set.specialties = input.specialties;
+    if (input.certificates !== undefined) set.certificates = input.certificates;
+    if (input.education !== undefined) set.education = input.education;
+    if (input.workHistory !== undefined) set.workHistory = input.workHistory;
+    if (input.lessonStyle !== undefined) set.lessonStyle = input.lessonStyle || null;
     if (input.explainLanguages !== undefined) set.explainLanguages = input.explainLanguages;
     if (input.lessonPriceKzt !== undefined) set.lessonPriceKzt = input.lessonPriceKzt;
     if (input.kaspiPayUrl !== undefined) set.kaspiPayUrl = input.kaspiPayUrl || null;
@@ -338,6 +427,44 @@ export class TutorsService {
     return this.myProfile(tutorId);
   }
 
+  /** The profile photo as the request body (JPEG, PNG or WebP, ≤ 1 MB; the site sends a square JPEG). */
+  async setPhoto(tutorId: string, body: unknown): Promise<MyTutorProfile> {
+    await this.writeLimit(tutorId);
+    await this.mustBeTutor(tutorId);
+    if (!Buffer.isBuffer(body) || body.length === 0) throw new ApiError(400, 'validation_failed', 'Send the photo as the request body (image/jpeg, image/png or image/webp)');
+    if (body.length > PICTURE_MAX) throw new ApiError(400, 'validation_failed', 'The photo is larger than 1 MB', { maxBytes: PICTURE_MAX });
+    const mime = sniff(body);
+    if (!mime) throw new ApiError(400, 'validation_failed', 'Only JPEG, PNG or WebP photos');
+    const now = this.clock.now();
+    await this.db.transaction(async (tx) => {
+      await tx
+        .insert(tutorPhotos)
+        .values({ userId: tutorId, mime, bytes: body, size: body.length, updatedAt: now })
+        .onConflictDoUpdate({ target: tutorPhotos.userId, set: { mime, bytes: body, size: body.length, updatedAt: now } });
+      await tx
+        .insert(tutorProfiles)
+        .values({ userId: tutorId, photoUpdatedAt: now, createdAt: now, updatedAt: now })
+        .onConflictDoUpdate({ target: tutorProfiles.userId, set: { photoUpdatedAt: now, updatedAt: now } });
+    });
+    return this.myProfile(tutorId);
+  }
+
+  async removePhoto(tutorId: string): Promise<MyTutorProfile> {
+    await this.mustBeTutor(tutorId);
+    await this.db.delete(tutorPhotos).where(eq(tutorPhotos.userId, tutorId));
+    await this.db.update(tutorProfiles).set({ photoUpdatedAt: null, updatedAt: this.clock.now() }).where(eq(tutorProfiles.userId, tutorId));
+    return this.myProfile(tutorId);
+  }
+
+  /** The photo: for the tutor, and for anyone signed in while the tutor is in the catalogue. */
+  async photo(viewerId: string, tutorId: string) {
+    if (!z.uuid().safeParse(tutorId).success) throw new ApiError(404, 'not_found', 'Photo not found');
+    if (viewerId !== tutorId) await this.approvedOne(tutorId);
+    const [p] = await this.db.select({ mime: tutorPhotos.mime, bytes: tutorPhotos.bytes }).from(tutorPhotos).where(eq(tutorPhotos.userId, tutorId));
+    if (!p) throw new ApiError(404, 'not_found', 'Photo not found');
+    return p;
+  }
+
   // ------------------------------------------------------------ helpers
 
   private slotsFor(rules: Rule[], busy: Busy[], from: string, days: number) {
@@ -356,10 +483,11 @@ export class TutorsService {
   }
 
   private card(
-    t: { id: string; displayName: string; bio: string | null; explainLanguages: string[]; lessonPriceKzt: number | null; kaspiPhone: string | null; kaspiPayUrl: string | null },
+    t: { id: string; displayName: string; bio: string | null; explainLanguages: string[]; lessonPriceKzt: number | null; kaspiPhone: string | null; kaspiPayUrl: string | null } & CvRow,
     nextSlotAt: string | null,
   ): TutorCard {
     return {
+      ...cvOf(t.id, t),
       id: t.id,
       displayName: firstName(t.displayName),
       bio: t.bio ?? '',
@@ -381,6 +509,7 @@ export class TutorsService {
         lessonPriceKzt: tutorProfiles.lessonPriceKzt,
         kaspiPhone: tutorProfiles.kaspiPhone,
         kaspiPayUrl: tutorProfiles.kaspiPayUrl,
+        ...cvColumns,
       })
       .from(users)
       .innerJoin(tutorProfiles, eq(tutorProfiles.userId, users.id))

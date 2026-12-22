@@ -102,9 +102,10 @@ export function api(t: TestApp, ip = freshIp()) {
       const r = request(server).get(path).set('X-Forwarded-For', ip);
       return cookie ? r.set('Cookie', cookie) : r;
     },
-    put: (path: string, body: unknown, opts: { cookie?: string } = {}) => {
+    put: (path: string, body: unknown, opts: { cookie?: string; headers?: Record<string, string> } = {}) => {
       let r = request(server).put(path).set('X-Forwarded-For', ip).set('X-LSO-Client', 'web');
       if (opts.cookie) r = r.set('Cookie', opts.cookie);
+      for (const [k, v] of Object.entries(opts.headers ?? {})) r = r.set(k, v);
       return r.send(body as object);
     },
     del: (path: string, cookie?: string) => {

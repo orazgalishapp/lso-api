@@ -52,7 +52,7 @@ import { ComplaintsController } from './modules/complaints/complaints.controller
 import { ComplaintsService } from './modules/complaints/complaints.service.js';
 import { ConsentsController } from './modules/consents/consents.controller.js';
 import { TutorStrikesService } from './modules/tutors/tutor-strikes.service.js';
-import { NotificationSettingsController } from './modules/notifications/notifications.controller.js';
+import { NotificationSettingsController, SubscriptionUrgentController } from './modules/notifications/notifications.controller.js';
 import { NotificationsService } from './modules/notifications/notifications.service.js';
 import { AdminGuard } from './modules/admin/admin.guard.js';
 import { AdminService } from './modules/admin/admin.service.js';
@@ -102,7 +102,7 @@ export class AppModule {
   static forRoot(deps: AppDeps): DynamicModule {
     return {
       module: AppModule,
-      controllers: [HealthController, LegalController, AuthController, MeController, SessionsController, OnboardingController, PrivacyController, TariffsController, LeadsController, VideoController, BookingsController, LessonPlansController, TutorsController, MyScheduleController, LiveKitWebhookController, AdminController, ComplaintsController, ConsentsController, NotificationSettingsController, LearningController, ContentController, ContentAdminController, ClubController, CourseController, StudySetsController, AnalyticsController],
+      controllers: [HealthController, LegalController, AuthController, MeController, SessionsController, OnboardingController, PrivacyController, TariffsController, LeadsController, VideoController, BookingsController, LessonPlansController, TutorsController, MyScheduleController, LiveKitWebhookController, AdminController, ComplaintsController, ConsentsController, NotificationSettingsController, SubscriptionUrgentController, LearningController, ContentController, ContentAdminController, ClubController, CourseController, StudySetsController, AnalyticsController],
       providers: [
         { provide: CONFIG, useValue: deps.config },
         { provide: DB, useValue: deps.db },

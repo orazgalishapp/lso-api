@@ -209,7 +209,7 @@ describe('finding a time and booking it', () => {
     expect(ids.indexOf(free.userId)).toBeLessThan(ids.indexOf(busy.userId));
     expect(list.body.items.find((x: { id: string }) => x.id === free.userId).explainLanguages).toEqual(['ru', 'en']);
     const card = list.body.items.find((x: { id: string }) => x.id === free.userId);
-    expect(card).toEqual({ id: free.userId, displayName: 'Мадина', bio: 'IELTS 8.0', explainLanguages: ['ru', 'en'], nextSlotAt: expect.any(String), lessonPriceKzt: null, paymentMethods: [] });
+    expect(card).toEqual({ id: free.userId, displayName: 'Мадина', bio: 'IELTS 8.0', explainLanguages: ['ru', 'en'], nextSlotAt: expect.any(String), lessonPriceKzt: null, paymentMethods: [], headline: '', experienceYears: null, englishLevel: null, specialties: [], certificates: [], education: [], workHistory: [], lessonStyle: '', photoUrl: null });
     expect(list.body.items.find((x: { id: string }) => x.id === busy.userId).nextSlotAt).toBeNull();
 
     // A tutor does not see themself; an applicant's page is not there.

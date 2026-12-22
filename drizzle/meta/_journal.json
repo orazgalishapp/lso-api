@@ -204,6 +204,13 @@
       "when": 1797887509598,
       "tag": "0028_lesson_plans_ai_made",
       "breakpoints": true
+    },
+    {
+      "idx": 29,
+      "version": "7",
+      "when": 1797956066852,
+      "tag": "0029_tutor_cv",
+      "breakpoints": true
     }
   ]
 }

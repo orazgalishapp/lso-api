@@ -183,9 +183,28 @@ export const tutorProfiles = pgTable(
     documentLast4: text('document_last4'),
     documentCheckedAt: timestamp('document_checked_at', { withTimezone: true }),
     documentCheckedBy: uuid('document_checked_by').references(() => users.id, { onDelete: 'set null' }),
+    /** The tutor's CV, shown to students: one line under the name, e.g. "IELTS-тренер, 7 лет опыта". */
+    headline: text('headline'),
+    experienceYears: integer('experience_years'),
+    /** b2 | c1 | c2 | native */
+    englishLevel: text('english_level'),
+    /** What the tutor teaches (TUTOR_SPECIALTIES), in the tutor's order. */
+    specialties: text('specialties').array().notNull().default(sql`'{}'::text[]`),
+    /** [{ name, detail }] — CELTA, TKT, IELTS 8.0 … */
+    certificates: jsonb('certificates').notNull().default([]),
+    /** [{ place, degree, year }] */
+    education: jsonb('education').notNull().default([]),
+    /** [{ place, role, years }] — where the tutor has taught. */
+    workHistory: jsonb('work_history').notNull().default([]),
+    /** «Как проходят мои уроки». */
+    lessonStyle: text('lesson_style'),
+    /** When the photo (tutor_photos) last changed; null → no photo. Part of the photo URL, so a new photo is not cached. */
+    photoUpdatedAt: timestamp('photo_updated_at', { withTimezone: true }),
     ...timestamps,
   },
   (t) => [
+    check('tutor_profiles_experience_ck', sql`${t.experienceYears} is null or ${t.experienceYears} between 0 and 60`),
+    check('tutor_profiles_english_ck', sql`${t.englishLevel} is null or ${t.englishLevel} in ('b2','c1','c2','native')`),
     uniqueIndex('tutor_profiles_invite_uq').on(t.inviteCode),
     check('tutor_profiles_document_ck', sql`${t.documentType} is null or (${t.documentType} in ('id_card','passport','residence_permit') and ${t.documentLast4} ~ '^[0-9A-Z]{4}$')`),
     check('tutor_profiles_status_ck', sql`${t.status} in ('applicant','approved','suspended','disabled')`),
@@ -804,6 +823,17 @@ export const lessonQuizResults = pgTable(
   },
   (t) => [index('lesson_quiz_results_student_ix').on(t.studentId), check('lesson_quiz_results_score_ck', sql`${t.score} between 0 and ${t.total}`)],
 );
+
+/** The tutor's profile photo, seen by everyone who sees the tutor. In the database, so it stays in Kazakhstan. */
+export const tutorPhotos = pgTable('tutor_photos', {
+  userId: uuid('user_id')
+    .primaryKey()
+    .references(() => users.id, { onDelete: 'cascade' }),
+  mime: text('mime').notNull(),
+  bytes: bytea('bytes').notNull(),
+  size: integer('size').notNull(),
+  updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
+});
 
 /**
  * A picture a tutor uploaded for a «labelled picture» set. Kept in the database (≤ 1 MB, JPEG/PNG/WebP, checked by

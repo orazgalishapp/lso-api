@@ -8,6 +8,7 @@ import { CLOCK, DB } from '../../common/tokens.js';
 import type { Db } from '../../infra/db/db.js';
 import { bookings, studyPictures, studySetAssignments, studySets, userRoles, users } from '../../infra/db/schema.js';
 import { NotificationsService } from '../notifications/notifications.service.js';
+import { PICTURE_MAX, sniff } from '../../common/images.js';
 
 const word = z.strictObject({ en: z.string().trim().min(1).max(60), tr: z.string().trim().min(1).max(80) });
 const label = z.strictObject({ x: z.number().min(0).max(100), y: z.number().min(0).max(100), en: z.string().trim().min(1).max(60), tr: z.string().trim().max(80).default('') });
@@ -32,15 +33,6 @@ export const assignSchema = z.strictObject({ studentId: z.uuid() });
 export const setResultSchema = z
   .strictObject({ score: z.number().int().min(0), total: z.number().int().min(1).max(60) })
   .refine((r) => r.score <= r.total, { message: 'score cannot be more than total', path: ['score'] });
-
-const PICTURE_MAX = 1024 * 1024;
-/** The picture's kind from its first bytes (never trust the declared type). */
-function sniff(b: Buffer): string | null {
-  if (b.length > 3 && b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff) return 'image/jpeg';
-  if (b.length > 8 && b.subarray(0, 8).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]))) return 'image/png';
-  if (b.length > 12 && b.subarray(0, 4).toString('latin1') === 'RIFF' && b.subarray(8, 12).toString('latin1') === 'WEBP') return 'image/webp';
-  return null;
-}
 
 type SetRow = typeof studySets.$inferSelect;
 const firstName = (displayName: string) => displayName.trim().split(/\s+/)[0] ?? '';

@@ -10,6 +10,7 @@ import type { EmailSender, Lang } from '../../infra/messaging/senders.js';
 import { type BookingEvent, BookingsService } from '../bookings/bookings.service.js';
 import { type ComplaintEvent, ComplaintsService } from '../complaints/complaints.service.js';
 import { notice } from './texts.js';
+import { ApiError } from '../../common/errors.js';
 
 const N = RULES.notifications;
 const MIN = 60_000;
@@ -44,6 +45,7 @@ const SETTING_OF: Record<string, keyof Settings | null> = {
   complaint_status: null,
   admin_complaint: null,
   admin_tutor_strikes: null,
+  admin_subscription_urgent: null,
 };
 interface Settings {
   lessonReminders: boolean;
@@ -125,6 +127,20 @@ export class NotificationsService implements OnModuleInit {
       .insert(notifications)
       .values({ userId, kind, dedupeKey, payload, sendAfter, createdAt: now, updatedAt: now })
       .onConflictDoNothing();
+  }
+
+  /**
+   * «Срочно»: a tutor whose subscription is not paid asks the admin to send the payment details now. Every admin gets
+   * an email (once an hour per tutor at most). Returns false when the tutor is already paid up.
+   */
+  async subscriptionUrgent(tutorId: string): Promise<{ sent: boolean }> {
+    const [p] = await this.db.select({ until: tutorProfiles.subscriptionPaidUntil }).from(tutorProfiles).where(eq(tutorProfiles.userId, tutorId));
+    if (!p) throw new ApiError(403, 'forbidden', 'Only tutors have a subscription');
+    const now = this.clock.now();
+    if (p.until && p.until > now) return { sent: false };
+    const hour = now.toISOString().slice(0, 13);
+    for (const a of await this.admins()) await this.enqueue(a, 'admin_subscription_urgent', `sub_urgent:${tutorId}:${hour}:${a}`, { tutorId });
+    return { sent: true };
   }
 
   private async admins(): Promise<string[]> {
@@ -330,6 +346,10 @@ export class NotificationsService implements OnModuleInit {
     if (row.kind === 'set_assigned' && p.setId && p.tutorId) {
       const [o] = await this.db.select({ displayName: users.displayName }).from(users).where(eq(users.id, p.tutorId));
       vars = { ...vars, name: firstName(o?.displayName ?? ''), link: `${site}/${lang}/app/lessons/practice?set=${p.setId}` };
+    }
+    if (row.kind === 'admin_subscription_urgent' && p.tutorId) {
+      const [o] = await this.db.select({ displayName: users.displayName, email: users.email }).from(users).where(eq(users.id, p.tutorId));
+      vars = { ...vars, name: o?.displayName ?? '', email: o?.email ?? '', link: `${site}/ru/admin` };
     }
     if (row.kind === 'admin_complaint') vars = { ...vars, link: `${site}/ru/admin` };
     const make = notice[row.kind];

@@ -59,6 +59,8 @@ export const lessonIdeasSchema = z
     durationMin: durationSchema,
     explainLang: explainLangSchema,
     photos: z.array(photoSchema).max(RULES.ai.lessonPhotos.max).default([]),
+    /** «Ещё варианты»: titles already shown, so the next three are different. */
+    avoid: z.array(z.string().trim().min(1).max(120)).max(12).default([]),
   })
   .refine((v) => v.topic.length >= 3 || v.photos.length > 0, { message: 'Give a topic or at least one photo', path: ['topic'] });
 export type LessonIdeasInput = z.output<typeof lessonIdeasSchema>;
@@ -208,18 +210,24 @@ export function fakeLessonPlan(topic: string, level: string): Generated {
   };
 }
 
-/** Built-in answer for `AI_PROVIDER=fake`: three ideas around the topic. */
-export function fakeLessonIdeas(topic: string, photos: number): IdeasGenerated {
+/** Built-in answer for `AI_PROVIDER=fake`: three ideas around the topic, skipping titles already shown (6 in all). */
+export function fakeLessonIdeas(topic: string, photos: number, avoid: string[] = []): IdeasGenerated {
   const t = topic.replace(/\s+/g, ' ').trim() || 'my weekend';
   const words = ['usually', 'often', 'sometimes', 'never', 'weekend'];
+  const all: LessonIdea[] = [
+    { title: `The story of ${t}`, approach: 'Через историю', summary: `Ученик слушает короткую историю про «${t}», находит новые слова и пересказывает её.`, activities: ['Listen to a short story', 'Find 5 new words', 'Retell the story'], words },
+    { title: `${t}: the challenge`, approach: 'Через игру', summary: 'Слова и грамматика в мини-соревновании: кто быстрее составит правильное предложение.', activities: ['Word race', 'Build the sentence', 'True or false?'], words },
+    { title: `My own ${t}`, approach: 'Через разговор о себе', summary: 'Ученик говорит о своей жизни, учитель задаёт вопросы и поправляет.', activities: ['Warm-up questions', 'Interview each other', 'Tell about yourself'], words },
+    { title: `${t}: a role-play`, approach: 'Через ролевую игру', summary: 'Ученик и учитель разыгрывают жизненную сцену, потом меняются ролями.', activities: ['Read the situation', 'Act it out', 'Swap roles'], words },
+    { title: `${t} in pictures`, approach: 'Через картинки', summary: 'Ученик описывает картинки и находит отличия, новые слова — сразу в речи.', activities: ['Describe the picture', 'Spot the difference', 'Guess what happens next'], words },
+    { title: `Plan your ${t}`, approach: 'Через задачу', summary: 'Ученик решает практическую задачу: составляет план и объясняет свой выбор.', activities: ['Read the task', 'Make a plan', 'Present your plan'], words },
+  ];
+  const seen = new Set(avoid.map((a) => a.toLowerCase()));
+  const fresh = all.filter((i) => !seen.has(i.title.toLowerCase()));
   return {
     topic: t,
     material: photos ? `From ${photos} photo(s): a short text about ${t} with frequency adverbs (usually, often, never) and 6 gap-fill sentences.` : '',
-    ideas: [
-      { title: `The story of ${t}`, approach: 'Через историю', summary: `Ученик слушает короткую историю про «${t}», находит новые слова и пересказывает её.`, activities: ['Listen to a short story', 'Find 5 new words', 'Retell the story'], words },
-      { title: `${t}: the challenge`, approach: 'Через игру', summary: 'Слова и грамматика в мини-соревновании: кто быстрее составит правильное предложение.', activities: ['Word race', 'Build the sentence', 'True or false?'], words },
-      { title: `My own ${t}`, approach: 'Через разговор о себе', summary: 'Ученик говорит о своей жизни, учитель задаёт вопросы и поправляет.', activities: ['Warm-up questions', 'Interview each other', 'Tell about yourself'], words },
-    ],
+    ideas: fresh.length >= 3 ? fresh.slice(0, 3) : all.slice(0, 3),
   };
 }
 
@@ -235,7 +243,7 @@ export class LessonPlanGeneratorService {
     if (ai.provider instanceof FakeAiProvider) {
       ai.provider.register('lesson_plan', (req) => fakeLessonPlan(String(req.hints?.topic ?? 'my day'), String(req.hints?.level ?? 'A2')));
       ai.provider.register('lesson_assist', (req) => fakeAssist(String(req.hints?.part) as AssistInput['part'], String(req.hints?.title ?? ''), Number(req.hints?.stage ?? 0)));
-      ai.provider.register('lesson_ideas', (req) => fakeLessonIdeas(String(req.hints?.topic ?? ''), req.images?.length ?? 0));
+      ai.provider.register('lesson_ideas', (req) => fakeLessonIdeas(String(req.hints?.topic ?? ''), req.images?.length ?? 0, Array.isArray(req.hints?.avoid) ? (req.hints.avoid as string[]) : []));
     }
   }
 
@@ -260,6 +268,9 @@ export class LessonPlanGeneratorService {
       `CEFR level: ${input.level}`,
       `Lesson length: ${input.durationMin} minutes`,
       `Explanation language (for "approach" and "summary"): ${input.explainLang === 'kk' ? 'Kazakh' : 'Russian'}`,
+      input.avoid.length
+        ? `The teacher has already seen these ideas and wants different ones. Use other ways of presenting it, with new titles:\n- ${input.avoid.join('\n- ')}`
+        : '',
     ]
       .filter(Boolean)
       .join('\n');
@@ -274,7 +285,7 @@ export class LessonPlanGeneratorService {
       validate: ideasGeneratedSchema,
       images: input.photos,
       effort: 'low',
-      hints: { topic: input.topic },
+      hints: { topic: input.topic, avoid: input.avoid },
     });
     return { topic: data.topic, material: input.photos.length ? data.material : '', ideas: data.ideas };
   }
