@@ -644,6 +644,31 @@ export const bookings = pgTable(
   ],
 );
 
+/** A lesson time a tutor suggested to their student. Accepted → an ordinary booking; the time is not held before that. */
+export const lessonOffers = pgTable(
+  'lesson_offers',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    tutorId: uuid('tutor_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    studentId: uuid('student_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    startsAt: timestamp('starts_at', { withTimezone: true }).notNull(),
+    /** pending | accepted | declined | withdrawn (by the tutor) | expired (also: the time went to someone else) */
+    status: text('status').notNull().default('pending'),
+    expiresAt: timestamp('expires_at', { withTimezone: true }).notNull(),
+    bookingId: uuid('booking_id').references(() => bookings.id, { onDelete: 'set null' }),
+    ...timestamps,
+  },
+  (t) => [
+    uniqueIndex('lesson_offers_open_uq').on(t.tutorId, t.studentId, t.startsAt).where(sql`${t.status} = 'pending'`),
+    index('lesson_offers_student_ix').on(t.studentId, t.status),
+    check('lesson_offers_status_ck', sql`${t.status} in ('pending','accepted','declined','withdrawn','expired')`),
+  ],
+);
+
 /** Each person's "yes"/"no" to recording one lesson. Recording starts only when both said yes. */
 export const recordingConsents = pgTable(
   'recording_consents',

@@ -287,6 +287,15 @@ export const RULES = {
     /** «Завершить урок» while the student never came: allowed only this long after the start (the tutor waited). */
     finishNoStudentWaitMin: 15,
   },
+  /** «Предложить урок»: a tutor suggests a time, the student accepts. */
+  lessonOffers: {
+    /** The student can answer this long (and never later than the booking lead time before the lesson). */
+    ttlHours: 24,
+    /** A time is offered only if the student has at least this long to answer. */
+    minAnswerMin: 30,
+    maxOpenPerStudent: 3,
+    perTutorPerHour: 40,
+  },
   /** Students rate finished lessons. */
   ratings: {
     /** The student can rate (and change the rating) this many days after the lesson. */
@@ -297,7 +306,7 @@ export const RULES = {
     commentMax: 500,
   },
   /** Notification emails. */
-  telegram: { linkTtlSec: 10 * 60, linksPerHour: 10, perChatPerMinute: 30, lessonsShown: 5 },
+  telegram: { linkTtlSec: 10 * 60, linksPerHour: 10, perChatPerMinute: 60, lessonsShown: 20, studentsPerPage: 8 },
   notifications: {
     /** Lesson reminders: this long before the start (each only if the lesson was booked earlier than that). */
     reminderHours: [24, 1],

@@ -58,6 +58,14 @@ export const notice: Record<string, (lang: Lang, v: NoticeVars) => Text> = {
     lang === 'kk'
       ? { subject: 'UiLearn: мұғалімнен жаңа тапсырма', text: `Мұғалім ${v.name} сізге жаттығу жиынын жіберді: карточкалар, үйрену режимі және квиз.${footer(lang, v.link)}` }
       : { subject: 'UiLearn: новое задание от преподавателя', text: `${v.name} отправил(а) вам набор для практики: карточки, режим «Учить» и квиз.${footer(lang, v.link)}` },
+  lesson_offer: (lang, v) =>
+    lang === 'kk'
+      ? { subject: `UiLearn: ${v.name} сабақ ұсынады — ${v.when}`, text: `Оқытушы ${v.name} сізге сабақ ұсынады: ${v.when}. Қабылдасаңыз, сабақ жазылады. Жауап беру мерзімі: ${v.until} дейін.${footer(lang, v.link)}` }
+      : { subject: `UiLearn: ${v.name} предлагает урок — ${v.when}`, text: `Преподаватель ${v.name} предлагает урок: ${v.when}. Урок запишется, когда вы его примете. Ответить можно до ${v.until}.${footer(lang, v.link)}` },
+  lesson_offer_declined: (lang, v) =>
+    lang === 'kk'
+      ? { subject: `UiLearn: ұсыныс қабылданбады — ${v.when}`, text: `${v.name} ${v.when} уақытындағы сабақтан бас тартты. Басқа уақыт ұсынуға болады.${footer(lang, v.link)}` }
+      : { subject: `UiLearn: предложение отклонено — ${v.when}`, text: `${v.name} не может на урок ${v.when}. Можно предложить другое время.${footer(lang, v.link)}` },
   booking_paid_marked: (lang, v) =>
     lang === 'kk'
       ? { subject: 'UiLearn: оқушы төлегенін белгіледі', text: `${v.name} ${v.when} сабағы үшін «Төледім» деп белгіледі. Kaspi-ді тексеріп, «Төлем алдым» басыңыз.${footer(lang, v.link)}` }
@@ -119,7 +127,7 @@ export const notice: Record<string, (lang: Lang, v: NoticeVars) => Text> = {
  */
 const TELEGRAM_KINDS = new Set([
   'booking_created', 'booking_confirmed', 'booking_cancelled', 'booking_cancelled_admin', 'booking_rescheduled', 'booking_paid_marked',
-  'lesson_reminder_24h', 'lesson_reminder_1h', 'lesson_room_open', 'lesson_test', 'lesson_homework', 'set_assigned',
+  'lesson_reminder_24h', 'lesson_reminder_1h', 'lesson_room_open', 'lesson_test', 'lesson_homework', 'set_assigned', 'lesson_offer', 'lesson_offer_declined',
   'subscription_7d', 'subscription_1d', 'subscription_ended',
 ]);
 

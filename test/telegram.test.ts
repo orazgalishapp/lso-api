@@ -227,6 +227,211 @@ describe('lesson messages', () => {
   });
 });
 
+describe('lesson desk', () => {
+  const at = (days: number, utcHour: number) => {
+    const d = new Date(t.clock.now().getTime() + days * 24 * HOUR * 1000);
+    d.setUTCHours(utcHour, 0, 0, 0);
+    return d;
+  };
+  const book = async (s: P, tu: P, start: Date) => {
+    const r = await s.post('/v1/bookings', { tutorId: tu.userId, startsAt: start.toISOString() });
+    expect(r.status).toBe(201);
+    return r.body.id as string;
+  };
+  const buttons = () => t.telegram.last.keyboard.flat();
+  const datas = () => buttons().map((b) => b.data ?? '');
+  const find = (prefix: string) => datas().find((d) => d.startsWith(prefix))!;
+  /** The tutor walks the menu: student → first day → last time of that day. Returns the pressed button. */
+  const suggest = async (tu: P, s: P) => {
+    await press(tu.chat, `od:${s.userId}`);
+    await press(tu.chat, find(`of:${s.userId}`));
+    const time = datas().filter((d) => d.startsWith('os:')).at(-1)!;
+    await press(tu.chat, time);
+    return time;
+  };
+  const upcoming = async (p: P) => (await p.get('/v1/bookings?when=upcoming')).body.items as { id: string; startsAt: string }[];
+  async function pair() {
+    const tu = await tutor('Данияр Серікұлы');
+    const s = await person('Дана Ким');
+    await link(tu);
+    await link(s);
+    const id = await book(s, tu, at(3, 14));
+    await runJobs(t.app); // the booking messages go first
+    return { tu, s, id };
+  }
+
+  it('menus follow the role; every lesson has its own way in; buttons fit Telegram', async () => {
+    const { tu, s, id } = await pair();
+    const second = await book(s, tu, at(4, 14));
+    await say(tu.chat, '/menu');
+    expect(datas()).toEqual(expect.arrayContaining(['today', 'week', 'students', 'offer', 'off']));
+    await say(s.chat, '/menu');
+    expect(datas()).not.toEqual(expect.arrayContaining(['students']));
+    for (const [p, room] of [[tu, (x: string) => `/ru/tutor/room/${x}`], [s, (x: string) => `/ru/app/room/${x}/check`]] as const) {
+      await press(p.chat, 'week');
+      expect(buttons().filter((b) => b.url?.includes('/room/')).map((b) => b.url)).toEqual([id, second].map((x) => `https://uilearn.kz${room(x)}`));
+      expect(t.telegram.last.text).not.toMatch(/Серікұлы|Ким/);
+    }
+    await press(tu.chat, 'today');
+    expect(t.telegram.last.text).toContain('Сегодня уроков больше нет');
+    // A student pressing a tutor's button (the button text comes from Telegram, so it can be anything).
+    for (const d of ['students', 'off', `st:${s.userId}`, `od:${s.userId}`]) {
+      await press(s.chat, d);
+      expect(t.telegram.last.text).toContain('Не получилось');
+    }
+    for (const m of [...toChat(tu), ...toChat(s)]) for (const b of m.keyboard.flat()) expect(Buffer.byteLength(b.data ?? '')).toBeLessThanOrEqual(64);
+  });
+
+  it('students: first name, lessons; the level only when the student connected Telegram', async () => {
+    const { tu, s } = await pair();
+    const quiet = await person('Олжас Бек');
+    await book(quiet, tu, at(5, 14));
+    await press(tu.chat, 'students');
+    expect(t.telegram.last.text).toContain('Ваши ученики: 2');
+    expect(datas()).toEqual(expect.arrayContaining([`st:${s.userId}`, `st:${quiet.userId}`]));
+    await press(tu.chat, `st:${s.userId}`);
+    expect(t.telegram.last.text).toContain('Уровень английского');
+    expect(t.telegram.last.text).toContain('Уроков с вами: 1');
+    expect(t.telegram.last.text).not.toContain('Ким');
+    await press(tu.chat, `st:${quiet.userId}`);
+    expect(t.telegram.last.text).toContain('👤 Олжас');
+    expect(t.telegram.last.text).not.toContain('Уровень английского');
+    // Someone else's student, and nonsense.
+    const other = await tutor('Ерлан');
+    await link(other);
+    for (const d of [`st:${s.userId}`, `od:${s.userId}`, `os:${s.userId}:abc`, 'st:nope', 'ow:nope', 'l:nope']) {
+      await press(other.chat, d);
+      expect(t.telegram.last.text).toContain('Не получилось');
+    }
+  });
+
+  it('suggest → accept: nothing is booked before the yes, one lesson after it', async () => {
+    const { tu, s } = await pair();
+    const time = await suggest(tu, s);
+    expect(t.telegram.last.text).toContain('✅ Предложили: Дана');
+    await press(tu.chat, time); // pressed twice: still one suggestion
+    expect(await upcoming(s)).toHaveLength(1);
+    const list = await s.get('/v1/lesson-offers');
+    expectContract(list, 'get', '/v1/lesson-offers');
+    expect(list.body.items).toHaveLength(1);
+    expect(list.body.items[0].tutor.displayName).toBe('Данияр');
+    const offerId = list.body.items[0].id as string;
+
+    await runJobs(t.app);
+    const m = toChat(s).at(-1)!;
+    expect(m.text).toContain('Преподаватель Данияр предлагает урок');
+    expect(m.text).not.toMatch(/https?:|Серікұлы/);
+    expect(m.keyboard.flat().map((b) => b.data)).toEqual([`oa:${offerId}`, `on:${offerId}`]);
+
+    const stranger = await person('Чужой');
+    await link(stranger);
+    await press(stranger.chat, `oa:${offerId}`);
+    await press(tu.chat, `oa:${offerId}`); // the tutor cannot accept for the student
+    expect(await upcoming(s)).toHaveLength(1);
+
+    await press(s.chat, `oa:${offerId}`);
+    expect(t.telegram.last.text).toContain('Урок записан');
+    await press(s.chat, `oa:${offerId}`);
+    expect(t.telegram.last.text).toContain('Урок записан');
+    const lessons = await upcoming(s);
+    expect(lessons).toHaveLength(2);
+    expect(lessons.map((l) => l.startsAt)).toContain(list.body.items[0].startsAt);
+    await runJobs(t.app);
+    expect(toChat(tu).at(-1)!.text).toMatch(/Дана/);
+  });
+
+  it('decline tells the tutor; withdrawn, late and taken suggestions cannot be accepted', async () => {
+    const { tu, s } = await pair();
+    const offers = async () => (await s.get('/v1/lesson-offers')).body.items as { id: string; startsAt: string }[];
+    await suggest(tu, s);
+    const first = (await offers())[0]!.id;
+    await press(s.chat, `on:${first}`);
+    await runJobs(t.app);
+    expect(toChat(tu).at(-1)!.text).toContain('Дана не может на урок');
+    expect(toChat(tu).at(-1)!.keyboard[0]![0]!.data).toBe(`od:${s.userId}`);
+
+    await suggest(tu, s);
+    const count = toChat(s).length;
+    const withdrawn = (await offers())[0]!.id;
+    await press(tu.chat, find('ow:'));
+    await runJobs(t.app);
+    expect(toChat(s)).toHaveLength(count); // withdrawn before it was sent: no message
+    await press(s.chat, `oa:${withdrawn}`);
+    expect(t.telegram.last.text).toContain('уже неактивно');
+
+    await suggest(tu, s);
+    const taken = (await offers())[0]!;
+    await book(await person('Быстрый'), tu, new Date(taken.startsAt));
+    await press(s.chat, `oa:${taken.id}`);
+    expect(t.telegram.last.text).toContain('Это время уже занято');
+    expect(await offers()).toHaveLength(0);
+
+    await suggest(tu, s);
+    const late = (await offers())[0]!.id;
+    t.clock.advance(25 * HOUR);
+    const res = await s.post(`/v1/lesson-offers/${late}/accept`);
+    expect(res.body.error.code).toBe('offer_closed');
+    expectContract(res, 'post', '/v1/lesson-offers/{offerId}/accept');
+    expect(await upcoming(s)).toHaveLength(1);
+  });
+
+  it('without Telegram the student gets an email and answers on the site; an unpaid tutor cannot suggest', async () => {
+    const tu = await tutor('Данияр');
+    const s = await person('Дана');
+    await link(tu);
+    await book(s, tu, at(3, 14));
+    await runJobs(t.app); // the booking messages go first
+    await suggest(tu, s);
+    await runJobs(t.app);
+    expect(mails(s).at(-1)!.subject).toContain('Данияр предлагает урок');
+    expect(mails(s).at(-1)!.text).toContain('/ru/app/lessons');
+    const id = (await s.get('/v1/lesson-offers')).body.items[0].id;
+    const no = await s.post(`/v1/lesson-offers/${id}/decline`);
+    expectContract(no, 'post', '/v1/lesson-offers/{offerId}/decline');
+    await suggest(tu, s);
+    const yes = await s.post(`/v1/lesson-offers/${(await s.get('/v1/lesson-offers')).body.items[0].id}/accept`);
+    expect(yes.status).toBe(200);
+    expectContract(yes, 'post', '/v1/lesson-offers/{offerId}/accept');
+    await t.db.update(tutorProfiles).set({ subscriptionPaidUntil: new Date('2020-01-01') }).where(eq(tutorProfiles.userId, tu.userId));
+    await press(tu.chat, `od:${s.userId}`);
+    expect(t.telegram.last.text).toContain('не могут записаться');
+  });
+
+  it('cancelling asks first and tells the other person', async () => {
+    const { tu, s, id } = await pair();
+    await runJobs(t.app);
+    await press(tu.chat, `c:${id}`);
+    expect(t.telegram.last.text).toContain('Отменить урок');
+    expect(await upcoming(s)).toHaveLength(1);
+    const other = await person('Чужой');
+    await link(other);
+    await press(other.chat, `c!:${id}`);
+    expect(await upcoming(s)).toHaveLength(1);
+    await press(tu.chat, `c!:${id}`);
+    expect(t.telegram.last.text).toContain('отменён');
+    expect(await upcoming(s)).toHaveLength(0);
+    await runJobs(t.app);
+    expect(toChat(s).at(-1)!.text).toContain('отменил(а) урок');
+    await press(tu.chat, `c!:${id}`);
+    expect(t.telegram.last.text).toContain('уже нельзя отменить');
+  });
+
+  it('days off: one press closes the day for students, another opens it; booked lessons stay', async () => {
+    const { tu, s } = await pair();
+    const day = new Date(at(3, 14).getTime() + 5 * HOUR * 1000).toISOString().slice(0, 10);
+    const free = async () => (await s.get(`/v1/tutors/${tu.userId}/slots?from=${day}&days=1`)).body.slots.length as number;
+    expect(await free()).toBeGreaterThan(0);
+    await press(tu.chat, `off:${day.replaceAll('-', '')}`);
+    expect(t.telegram.last.text).toContain('выходной');
+    expect(t.telegram.last.text).toContain('в этот день остались: 1');
+    expect(await free()).toBe(0);
+    expect(await upcoming(s)).toHaveLength(1);
+    await press(tu.chat, `off:${day.replaceAll('-', '')}`);
+    expect(t.telegram.last.text).toContain('снова открыт');
+    expect(await free()).toBeGreaterThan(0);
+  });
+});
+
 it('the poller moves past a message that fails, waits out an outage, and stops', async () => {
   const seen: number[] = [];
   const offsets: number[] = [];

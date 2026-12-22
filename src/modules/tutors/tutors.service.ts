@@ -254,8 +254,9 @@ export class TutorsService {
   }
 
   /** Free start times for this viewer: the tutor's free time that also does not clash with the viewer's own lessons. */
-  async slots(viewerId: string, tutorId: string, from: string | undefined, days: number) {
-    await this.limits.hit([{ key: `tutors:slots:${viewerId}`, max: 300, windowSec: 3600 }]);
+  /** `askedBy`: who is looking, when a tutor picks a time that also suits the student (`viewerId`). */
+  async slots(viewerId: string, tutorId: string, from: string | undefined, days: number, askedBy = viewerId) {
+    await this.limits.hit([{ key: `tutors:slots:${askedBy}`, max: 300, windowSec: 3600 }]);
     await this.approvedOne(tutorId);
     const today = localDate(this.clock.now().getTime(), L.tzOffsetMin);
     const start = from && from > today ? from : today;

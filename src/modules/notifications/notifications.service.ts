@@ -8,8 +8,11 @@ import type { Db } from '../../infra/db/db.js';
 import { bookings, lessonNotes, notifications, notificationSettings, tutorProfiles, userRoles, users } from '../../infra/db/schema.js';
 import type { EmailSender, Lang } from '../../infra/messaging/senders.js';
 import { type BookingEvent, BookingsService } from '../bookings/bookings.service.js';
+import { LessonOffersService, type OfferEvent } from '../bookings/lesson-offers.service.js';
 import { type ComplaintEvent, ComplaintsService } from '../complaints/complaints.service.js';
+import type { TgKeyboard } from '../../infra/telegram/telegram-client.js';
 import { TelegramService } from '../telegram/telegram.service.js';
+import { BOT, offerButtons } from '../telegram/telegram.texts.js';
 import { notice, telegramText } from './texts.js';
 import { localDay, localWhen } from './when.js';
 import { ApiError } from '../../common/errors.js';
@@ -34,6 +37,8 @@ const SETTING_OF: Record<string, keyof Settings | null> = {
   booking_paid_marked: 'lessonUpdates',
   lesson_homework: 'lessonUpdates',
   set_assigned: 'lessonUpdates',
+  lesson_offer: 'lessonUpdates',
+  lesson_offer_declined: 'lessonUpdates',
   booking_cancelled_admin: null,
   lesson_reminder_24h: 'lessonReminders',
   lesson_reminder_1h: 'lessonReminders',
@@ -78,11 +83,13 @@ export class NotificationsService implements OnModuleInit {
     @Inject(BookingsService) private readonly bookingsSvc: BookingsService,
     @Inject(ComplaintsService) private readonly complaintsSvc: ComplaintsService,
     @Inject(TelegramService) private readonly telegram: TelegramService,
+    @Inject(LessonOffersService) private readonly offers: LessonOffersService,
   ) {}
 
   onModuleInit() {
     this.bookingsSvc.onEvent = (e) => this.safe(() => this.onBooking(e));
     this.complaintsSvc.onEvent = (e) => this.safe(() => this.onComplaint(e));
+    this.offers.onEvent = (e) => this.safe(() => this.onOffer(e));
   }
 
   /** A failure to queue a message must never break the action that caused it. */
@@ -172,6 +179,12 @@ export class NotificationsService implements OnModuleInit {
       await this.enqueue(b.studentId, 'lesson_homework', `lesson_homework:${b.id}`, { bookingId: b.id }, later);
     }
     if (e.type === 'booking.paid_marked') await this.enqueue(b.tutorId, 'booking_paid_marked', `booking_paid_marked:${b.id}`, { bookingId: b.id });
+  }
+
+  private async onOffer(e: OfferEvent) {
+    // Accepted: the ordinary «new lesson» messages go out, so there is no separate one.
+    if (e.type === 'offer.created') await this.enqueue(e.studentId, 'lesson_offer', `lesson_offer:${e.offerId}`, { offerId: e.offerId });
+    else await this.enqueue(e.tutorId, 'lesson_offer_declined', `lesson_offer_declined:${e.offerId}`, { offerId: e.offerId });
   }
 
   private async onComplaint(e: ComplaintEvent) {
@@ -306,7 +319,7 @@ export class NotificationsService implements OnModuleInit {
     if (setting && !(await this.getSettings(u.id))[setting]) return null;
     const lang = u.uiLang as Lang;
     const site = this.config.SITE_URL.replace(/\/$/, '');
-    const p = row.payload as { bookingId?: string; fromId?: string; until?: string; tutorId?: string; strikes?: number; setId?: string };
+    const p = row.payload as { bookingId?: string; fromId?: string; until?: string; tutorId?: string; strikes?: number; setId?: string; offerId?: string };
     let vars: Parameters<(typeof notice)[string]>[1] = { link: `${site}/${lang}/app/lessons` };
     if (p.bookingId) {
       const [b] = await this.db.select().from(bookings).where(eq(bookings.id, p.bookingId));
@@ -334,6 +347,16 @@ export class NotificationsService implements OnModuleInit {
       if (from) vars = { ...vars, fromWhen: localWhen(from.startsAt) };
     }
     if (p.until) vars = { ...vars, until: localDay(new Date(p.until)), link: `${site}/${lang}/app/lessons/schedule` };
+    let buttons: TgKeyboard | undefined;
+    if (p.offerId) {
+      const offer = await this.offers.byId(p.offerId);
+      // Withdrawn, answered on the site or too old by now: nothing to say.
+      if (!offer || (row.kind === 'lesson_offer' && !this.offers.isOpen(offer))) return null;
+      const [o] = await this.db.select({ displayName: users.displayName }).from(users).where(eq(users.id, offer.studentId === u.id ? offer.tutorId : offer.studentId));
+      vars = { ...vars, name: firstName(o?.displayName ?? ''), when: localWhen(offer.startsAt), until: localWhen(offer.expiresAt) };
+      if (row.kind === 'lesson_offer') buttons = offerButtons(lang, offer.id);
+      else buttons = [[{ text: BOT[lang].offerAnother, data: `od:${offer.studentId}` }]];
+    }
     if (row.kind === 'admin_tutor_strikes' && p.tutorId) {
       const [o] = await this.db.select({ displayName: users.displayName }).from(users).where(eq(users.id, p.tutorId));
       vars = { ...vars, name: o?.displayName ?? '', strikes: p.strikes, link: `${site}/ru/admin` };
@@ -351,7 +374,7 @@ export class NotificationsService implements OnModuleInit {
     if (!make) return null;
     const { subject, text } = make(lang, vars);
     const short = telegramText(row.kind, lang, vars);
-    return { to: u.email, subject, text, telegram: short ? { text: short, url: vars.link, join: ROOM_LINK_KINDS.has(row.kind) } : null };
+    return { to: u.email, subject, text, telegram: short ? { text: short, url: vars.link, join: ROOM_LINK_KINDS.has(row.kind), buttons } : null };
   }
 
   /** One pass for the jobs runner. */

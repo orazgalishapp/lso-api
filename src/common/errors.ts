@@ -29,6 +29,7 @@ export const ERROR_CODES = [
   'internal_error',
   'service_unavailable',
   'slot_taken',
+  'offer_closed',
   'booking_time_invalid',
   'booking_not_cancellable',
   'room_not_open',

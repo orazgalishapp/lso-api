@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: LSO English API
-  version: 0.31.0
+  version: 0.32.0
   summary: Public API used by the LSO English website (Next.js).
   description: |
     Design-first contract between `lso-api` (NestJS) and `lso-web` (Next.js).
@@ -976,6 +976,71 @@ paths:
           content:
             application/json:
               schema: { $ref: '#/components/schemas/Booking' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '422': { $ref: '#/components/responses/Unprocessable' }
+
+  /v1/lesson-offers:
+    get:
+      tags: [lessons]
+      operationId: listLessonOffers
+      summary: Student — lesson times my tutors suggested, still waiting for my answer
+      description: |
+        A tutor suggests a time in the Telegram bot. Nothing is booked and the time is not held until the student accepts.
+      security:
+        - sessionCookie: []
+      responses:
+        '200':
+          description: Open suggestions, soonest first
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items:
+                    type: array
+                    items: { $ref: '#/components/schemas/LessonOffer' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+
+  /v1/lesson-offers/{offerId}/accept:
+    post:
+      tags: [lessons]
+      operationId: acceptLessonOffer
+      summary: Student — accept; the lesson is booked
+      description: |
+        Same checks as `POST /v1/bookings`. Pressing again returns the same lesson. Someone took the time first →
+        `409 slot_taken`; already answered, withdrawn or too old → `422 offer_closed`.
+      security:
+        - sessionCookie: []
+      parameters:
+        - $ref: '#/components/parameters/XLsoClient'
+        - $ref: '#/components/parameters/LessonOfferId'
+      responses:
+        '200':
+          description: The booked lesson
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Booking' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '422': { $ref: '#/components/responses/Unprocessable' }
+
+  /v1/lesson-offers/{offerId}/decline:
+    post:
+      tags: [lessons]
+      operationId: declineLessonOffer
+      summary: Student — decline; the tutor is told
+      security:
+        - sessionCookie: []
+      parameters:
+        - $ref: '#/components/parameters/XLsoClient'
+        - $ref: '#/components/parameters/LessonOfferId'
+      responses:
+        '204': { description: Declined }
         '401': { $ref: '#/components/responses/Unauthorized' }
         '403': { $ref: '#/components/responses/Forbidden' }
         '404': { $ref: '#/components/responses/NotFound' }
@@ -4406,6 +4471,11 @@ components:
       in: path
       required: true
       schema: { type: string, format: uuid }
+    LessonOfferId:
+      name: offerId
+      in: path
+      required: true
+      schema: { type: string, format: uuid }
     BookingId:
       name: bookingId
       in: path
@@ -5033,6 +5103,7 @@ components:
         - internal_error
         - service_unavailable
         - slot_taken
+        - offer_closed
         - booking_time_invalid
         - booking_not_cancellable
         - room_not_open
@@ -6653,6 +6724,22 @@ components:
           uniqueItems: true
           maxItems: 7
           items: { type: string, enum: [kk, ru, en, uz, ky, tr, zh] }
+
+    LessonOffer:
+      type: object
+      required: [id, tutor, startsAt, endsAt, expiresAt, priceKzt]
+      properties:
+        id: { type: string, format: uuid }
+        tutor:
+          type: object
+          required: [id, displayName]
+          properties:
+            id: { type: string, format: uuid }
+            displayName: { type: string, description: First name }
+        startsAt: { type: string, format: date-time }
+        endsAt: { type: string, format: date-time }
+        expiresAt: { type: string, format: date-time, description: The student can answer until then }
+        priceKzt: { type: [integer, 'null'], description: What the tutor charges for a lesson now }
 
     TelegramStatus:
       type: object

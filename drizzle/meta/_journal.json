@@ -218,6 +218,13 @@
       "when": 1797959614774,
       "tag": "0030_telegram_bot",
       "breakpoints": true
+    },
+    {
+      "idx": 31,
+      "version": "7",
+      "when": 1797966820365,
+      "tag": "0031_lesson_offers",
+      "breakpoints": true
     }
   ]
 }

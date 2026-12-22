@@ -9,6 +9,7 @@ import type { Db } from '../../infra/db/db.js';
 import {
   authSessions,
   bookings,
+  lessonOffers,
   lessonPlans,
   tutorAvailabilityRules,
   tutorProfiles,
@@ -272,6 +273,14 @@ export class DataExportService {
     files['reported_mistakes.json'] = json(reports.map((r) => ({ kind: r.kind, topic: r.topic, comment: r.comment, status: r.status, at: r.createdAt })));
     const [tg] = await this.db.select().from(telegramLinks).where(eq(telegramLinks.userId, userId));
     files['telegram.json'] = json(tg ? { chatId: tg.chatId, linkedAt: tg.linkedAt, notifications: tg.notifications } : null);
+    const offers = await this.db
+      .select()
+      .from(lessonOffers)
+      .where(or(eq(lessonOffers.studentId, userId), eq(lessonOffers.tutorId, userId)))
+      .orderBy(lessonOffers.createdAt);
+    files['lesson_offers.json'] = json(
+      offers.map((o) => ({ myRole: o.tutorId === userId ? 'tutor' : 'student', startsAt: o.startsAt, status: o.status, bookingId: o.bookingId, at: o.createdAt })),
+    );
     const zip = zipSync(files, { level: 6, mtime: now });
     await this.db.insert(dataRequests).values({ userId, kind: 'export', status: 'completed', completedAt: now, createdAt: now, updatedAt: now });
     return { filename: `lso-my-data-${now.toISOString().slice(0, 10)}.zip`, zip };
@@ -316,6 +325,7 @@ games_played.json      — сыгранные игры: тема, очки, ск
 reported_mistakes.json — ваши сообщения об ошибках в играх и историях.
 ai_usage.json          — когда вы пользовались ИИ (без текстов).
 telegram.json          — подключённый Telegram: номер чата с ботом и когда подключён.
+lesson_offers.json     — время уроков, которое предложил преподаватель, и ответы.
 
 Файлы .csv открываются в Excel, файлы .json — в любом текстовом редакторе.
 Пароль хранится только в виде необратимого отпечатка, поэтому его в выгрузке нет.
@@ -345,6 +355,8 @@ my_books.json          — кітаптарыңыз: әңгімелер мен �
 games_played.json      — ойналған ойындар: тақырып, ұпай, неше минут.
 reported_mistakes.json — ойындар мен әңгімелердегі қателер туралы хабарламаларыңыз.
 ai_usage.json          — ЖИ-ді қашан қолданғаныңыз (мәтінсіз).
+telegram.json          — қосылған Telegram: ботпен чат нөмірі және қашан қосылғаны.
+lesson_offers.json     — оқытушы ұсынған сабақ уақыттары және жауаптар.
 
 .csv файлдары Excel-де, .json файлдары кез келген мәтіндік редакторда ашылады.
 Құпиясөз тек қайтымсыз із түрінде сақталады, сондықтан ол мұнда жоқ.

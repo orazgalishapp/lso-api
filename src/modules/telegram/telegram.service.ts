@@ -1,6 +1,6 @@
 import { createHash, randomBytes } from 'node:crypto';
 import { Inject, Injectable, Logger } from '@nestjs/common';
-import { and, asc, eq, gt, inArray, not, like, or } from 'drizzle-orm';
+import { and, eq, or } from 'drizzle-orm';
 import { z } from 'zod';
 import type { Clock } from '../../common/clock.js';
 import { ApiError } from '../../common/errors.js';
@@ -8,12 +8,12 @@ import { RateLimitService } from '../../common/rate-limit.service.js';
 import { CLOCK, CONFIG, DB, KV, TELEGRAM } from '../../common/tokens.js';
 import { type AppConfig, RULES } from '../../config/config.js';
 import type { Db, DbOrTx } from '../../infra/db/db.js';
-import { bookings, studentProfiles, telegramLinks, tutorProfiles, userConsents, userRoles, users } from '../../infra/db/schema.js';
+import { studentProfiles, telegramLinks, tutorProfiles, userConsents, userRoles, users } from '../../infra/db/schema.js';
 import type { Kv } from '../../infra/kv/kv.js';
 import type { Lang } from '../../infra/messaging/senders.js';
 import { type TelegramClient, TelegramError, type TgButton, type TgKeyboard, type TgUpdate } from '../../infra/telegram/telegram-client.js';
 import { LegalService } from '../legal/legal.service.js';
-import { localWhen } from '../notifications/when.js';
+import { TelegramDeskService } from './telegram-desk.service.js';
 import { BOT, studentCard, tutorCard } from './telegram.texts.js';
 
 export const CONSENT_KIND = 'telegram_link';
@@ -26,7 +26,7 @@ const linkKey = (code: string) => `tg:link:${createHash('sha256').update(code).d
 
 /**
  * The UiLearn Telegram bot: one bot for students and teachers, linked from the website settings. It shows a small profile
- * card and the next lessons, and delivers the lesson messages (email when Telegram did not work).
+ * card and the lesson desk (telegram-desk.service.ts), and delivers the lesson messages (email when Telegram did not work).
  * Telegram's servers are abroad: only the first name, the learning profile, lesson times and links go there, and only
  * while the person's `telegram_link` consent stands. What people write to the bot is not stored or logged.
  */
@@ -42,6 +42,7 @@ export class TelegramService {
     @Inject(TELEGRAM) private readonly tg: TelegramClient | null,
     @Inject(LegalService) private readonly legal: LegalService,
     @Inject(RateLimitService) private readonly limits: RateLimitService,
+    @Inject(TelegramDeskService) private readonly desk: TelegramDeskService,
   ) {}
 
   // ------------------------------------------------------------ website
@@ -90,7 +91,7 @@ export class TelegramService {
   // ------------------------------------------------------------ notifications
 
   /** Sends one message to a linked person. False = not delivered, so the caller sends the email. Never throws. */
-  async notify(userId: string, text: string, link: { url: string; join: boolean }): Promise<boolean> {
+  async notify(userId: string, text: string, link: { url: string; join: boolean; buttons?: TgKeyboard }): Promise<boolean> {
     if (!this.tg) return false;
     try {
       const l = await this.linkOf(userId);
@@ -98,7 +99,7 @@ export class TelegramService {
       const [u] = await this.db.select().from(users).where(eq(users.id, userId));
       if (!u || u.status !== 'active' || !(await this.legal.granted(userId, CONSENT_KIND))) return false;
       const t = BOT[u.uiLang as Lang];
-      await this.tg.send(l.chatId, text, [[{ text: link.join ? t.join : t.open, url: link.url }]]);
+      await this.tg.send(l.chatId, text, link.buttons ?? [[{ text: link.join ? t.join : t.open, url: link.url }]]);
       return true;
     } catch (err) {
       if (err instanceof TelegramError && err.unreachable) {
@@ -131,7 +132,7 @@ export class TelegramService {
       const lang = user.uiLang as Lang;
       await reply(BOT[lang].linked(firstName(user.displayName)));
       const p = await this.profile(user);
-      return this.tg.send(chatId, p.text, [...p.buttons, ...this.menu(lang, true)]);
+      return this.tg.send(chatId, p.text, [...p.buttons, ...(await this.menu(user, true))]);
     }
 
     const known = await this.userOf(chatId);
@@ -149,22 +150,20 @@ export class TelegramService {
         const p = await this.profile(user);
         return reply(p.text, [...p.buttons, back]);
       }
-      case 'lessons':
-      case '/lessons': {
-        const l = await this.lessons(user);
-        return reply(l.text, [...l.buttons, back]);
-      }
       case 'notify':
         link = await this.patch(link, { notifications: !link.notifications });
-        return reply(t.menu, this.menu(lang, link.notifications));
+        return reply(t.menu, await this.menu(user, link.notifications));
       case 'stop':
       case '/stop':
         return reply(t.askDisconnect, [[{ text: t.yesDisconnect, data: 'stop!' }], back]);
       case 'stop!':
         await this.unlink(user.id);
         return reply(t.disconnected);
-      default:
-        return reply(t.menu, this.menu(lang, link.notifications));
+      default: {
+        const screen = await this.desk.open(user, u.callback_query?.data ?? command ?? '');
+        if (screen) return reply(screen.text, [...screen.buttons, back]);
+        return reply(t.menu, await this.menu(user, link.notifications));
+      }
     }
   }
 
@@ -210,11 +209,11 @@ export class TelegramService {
   private settingsButton(lang: Lang): TgButton {
     return { text: BOT[lang].openSettings, url: this.url(lang, '/app/settings?tab=notifications') };
   }
-  private menu(lang: Lang, notifications: boolean): TgKeyboard {
-    const t = BOT[lang];
+  private async menu(user: User, notifications: boolean): Promise<TgKeyboard> {
+    const t = BOT[user.uiLang as Lang];
     return [
-      [{ text: t.profile, data: 'profile' }, { text: t.lessons, data: 'lessons' }],
-      [{ text: notifications ? t.notifyOn : t.notifyOff, data: 'notify' }],
+      ...(await this.desk.menu(user)),
+      [{ text: t.profile, data: 'profile' }, { text: notifications ? t.notifyOn : t.notifyOff, data: 'notify' }],
       [{ text: t.disconnect, data: 'stop' }],
     ];
   }
@@ -240,35 +239,5 @@ export class TelegramService {
       buttons.push([{ text: t.edit, url: this.url(lang, '/app/settings?tab=profile') }]);
     }
     return { text: cards.join('\n\n') || t.noCard, buttons };
-  }
-
-  private async lessons(user: User): Promise<{ text: string; buttons: TgKeyboard }> {
-    const lang = user.uiLang as Lang;
-    const t = BOT[lang];
-    const now = this.clock.now();
-    const rows = await this.db
-      .select()
-      .from(bookings)
-      .where(
-        and(
-          or(eq(bookings.studentId, user.id), eq(bookings.tutorId, user.id)),
-          inArray(bookings.status, ['booked', 'in_progress']),
-          gt(bookings.endsAt, now),
-          not(like(bookings.roomName, 'lesson\\_test\\_%')),
-        ),
-      )
-      .orderBy(asc(bookings.startsAt))
-      .limit(RULES.telegram.lessonsShown);
-    const all: TgButton[] = [{ text: t.allLessons, url: this.url(lang, '/app/lessons') }];
-    const next = rows[0];
-    if (!next) return { text: t.noLessons, buttons: [all] };
-    const others = await this.db
-      .select({ id: users.id, displayName: users.displayName })
-      .from(users)
-      .where(inArray(users.id, rows.map((b) => (b.studentId === user.id ? b.tutorId : b.studentId))));
-    const nameOf = new Map(others.map((o) => [o.id, firstName(o.displayName)]));
-    const lines = rows.map((b) => t.lessonWith(localWhen(b.startsAt), nameOf.get(b.studentId === user.id ? b.tutorId : b.studentId) ?? ''));
-    const room = next.tutorId === user.id ? `/tutor/room/${next.id}` : `/app/room/${next.id}/check`;
-    return { text: [t.lessonsTitle, ...lines].join('\n'), buttons: [[{ text: t.enter(localWhen(next.startsAt)), url: this.url(lang, room) }], all] };
   }
 }
