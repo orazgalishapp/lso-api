@@ -306,7 +306,11 @@ export const RULES = {
     commentMax: 500,
   },
   /** Notification emails. */
-  telegram: { linkTtlSec: 10 * 60, linksPerHour: 10, perChatPerMinute: 60, lessonsShown: 20, studentsPerPage: 8 },
+  telegram: { linkTtlSec: 10 * 60, linksPerHour: 10, perChatPerMinute: 60, lessonsShown: 20, studentsPerPage: 8,
+    /** «Опоздаю на … минут» in the lesson message, from this long before the start. */
+    lateMinutes: [5, 10], lateFromMin: 70,
+    /** «Войти на урок» signs the person in: the signed address from Telegram is accepted this long, once. */
+    enterMaxAgeSec: 120, entersPerHour: 60 },
   notifications: {
     /** Lesson reminders: this long before the start (each only if the lesson was booked earlier than that). */
     reminderHours: [24, 1],

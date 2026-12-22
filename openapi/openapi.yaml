@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: LSO English API
-  version: 0.32.0
+  version: 0.33.0
   summary: Public API used by the LSO English website (Next.js).
   description: |
     Design-first contract between `lso-api` (NestJS) and `lso-web` (Next.js).
@@ -584,6 +584,23 @@ paths:
         '422': { $ref: '#/components/responses/Unprocessable' }
         '429': { $ref: '#/components/responses/TooManyRequests' }
         '503': { $ref: '#/components/responses/ServiceUnavailable' }
+
+  /v1/telegram/enter:
+    get:
+      tags: [auth]
+      operationId: enterFromTelegram
+      summary: «Join the lesson» in the Telegram bot; opened by the browser, not called by the site
+      description: |
+        Always answers with a redirect to the lesson's room page. When Telegram has added its signed proof of who
+        pressed the button (`id`, `auth_date`, `hash`, …), the linked student or tutor of that lesson also gets a
+        12-hour session. The proof is accepted for 2 minutes and once. An existing session is never replaced; staff
+        accounts are never signed in this way. Without a valid proof the room page asks to sign in.
+      parameters:
+        - { name: lesson, in: query, schema: { type: string, format: uuid } }
+        - { name: as, in: query, schema: { type: string, enum: [tutor, student] } }
+        - { name: lang, in: query, schema: { type: string, enum: [ru, kk] } }
+      responses:
+        '302': { description: 'To the room page (to «My lessons» when the address is broken)' }
 
   /v1/me/reauth:
     post:

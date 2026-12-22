@@ -8,13 +8,14 @@ import { RateLimitService } from '../../common/rate-limit.service.js';
 import { CLOCK, CONFIG, DB, KV, TELEGRAM } from '../../common/tokens.js';
 import { type AppConfig, RULES } from '../../config/config.js';
 import type { Db, DbOrTx } from '../../infra/db/db.js';
-import { studentProfiles, telegramLinks, tutorProfiles, userConsents, userRoles, users } from '../../infra/db/schema.js';
+import { studentProfiles, telegramLessonMessages, telegramLinks, tutorProfiles, userConsents, userRoles, users } from '../../infra/db/schema.js';
 import type { Kv } from '../../infra/kv/kv.js';
 import type { Lang } from '../../infra/messaging/senders.js';
-import { type TelegramClient, TelegramError, type TgButton, type TgKeyboard, type TgUpdate } from '../../infra/telegram/telegram-client.js';
+import { type TelegramClient, TelegramError, type TgButton, type TgKeyboard, type TgSendOptions, type TgUpdate } from '../../infra/telegram/telegram-client.js';
 import { LegalService } from '../legal/legal.service.js';
 import { TelegramDeskService } from './telegram-desk.service.js';
-import { BOT, studentCard, tutorCard } from './telegram.texts.js';
+import type { Screen } from './telegram-cards.js';
+import { BOT, esc, studentCard, tutorCard } from './telegram.texts.js';
 
 export const CONSENT_KIND = 'telegram_link';
 export const linkSchema = z.strictObject({ consentVersion: z.string().min(1).max(40) });
@@ -85,21 +86,27 @@ export class TelegramService {
   }
 
   async forget(userId: string, tx: DbOrTx = this.db) {
+    await tx.delete(telegramLessonMessages).where(eq(telegramLessonMessages.userId, userId));
     await tx.delete(telegramLinks).where(eq(telegramLinks.userId, userId));
+  }
+
+  /** Whose linked Telegram this is (sign-in from the lesson button). */
+  async personOf(telegramId: string): Promise<User | null> {
+    return this.tg ? ((await this.userOf(telegramId))?.user ?? null) : null;
   }
 
   // ------------------------------------------------------------ notifications
 
   /** Sends one message to a linked person. False = not delivered, so the caller sends the email. Never throws. */
-  async notify(userId: string, text: string, link: { url: string; join: boolean; buttons?: TgKeyboard }): Promise<boolean> {
+  async notify(userId: string, message: Screen): Promise<boolean> {
     if (!this.tg) return false;
     try {
       const l = await this.linkOf(userId);
       if (!l || !l.notifications || l.blockedAt) return false;
       const [u] = await this.db.select().from(users).where(eq(users.id, userId));
       if (!u || u.status !== 'active' || !(await this.legal.granted(userId, CONSENT_KIND))) return false;
-      const t = BOT[u.uiLang as Lang];
-      await this.tg.send(l.chatId, text, link.buttons ?? [[{ text: link.join ? t.join : t.open, url: link.url }]]);
+      const messageId = await this.tg.send(l.chatId, message.text, message.buttons, { effect: message.effect });
+      if (message.lessonId) await this.replaceLesson(userId, l.chatId, message.lessonId, messageId);
       return true;
     } catch (err) {
       if (err instanceof TelegramError && err.unreachable) {
@@ -107,6 +114,54 @@ export class TelegramService {
       } else this.log.warn(`message not delivered, email instead: ${(err as Error).message}`);
       return false;
     }
+  }
+
+  /** Has this person got a message about this lesson already? */
+  async hasLessonMessage(userId: string, bookingId: string): Promise<boolean> {
+    return (await this.lessonMessageOf(userId, bookingId)) !== null;
+  }
+
+  /** The lesson is cancelled or moved: its message, with the button into the room, goes away. */
+  async dropLesson(userId: string, bookingId: string): Promise<void> {
+    const old = await this.lessonMessageOf(userId, bookingId);
+    const l = old && (await this.linkOf(userId));
+    if (!old || !l) return;
+    await this.db.delete(telegramLessonMessages).where(and(eq(telegramLessonMessages.userId, userId), eq(telegramLessonMessages.bookingId, bookingId)));
+    await this.removeMessage(l.chatId, old.messageId, userId);
+  }
+
+  /** One message per lesson: the new one stays, the previous one is removed. Failures here never matter to the caller. */
+  private async replaceLesson(userId: string, chatId: string, bookingId: string, messageId: number): Promise<void> {
+    try {
+      const old = await this.lessonMessageOf(userId, bookingId);
+      const now = this.clock.now();
+      await this.db
+        .insert(telegramLessonMessages)
+        .values({ userId, bookingId, messageId, createdAt: now, updatedAt: now })
+        .onConflictDoUpdate({ target: [telegramLessonMessages.userId, telegramLessonMessages.bookingId], set: { messageId, updatedAt: now } });
+      if (old && old.messageId !== messageId) await this.removeMessage(chatId, old.messageId, userId);
+    } catch (err) {
+      this.log.warn(`old lesson message stays: ${(err as Error).message}`);
+    }
+  }
+
+  private async removeMessage(chatId: string, messageId: number, userId: string): Promise<void> {
+    if (!this.tg) return;
+    try {
+      await this.tg.remove(chatId, messageId);
+    } catch {
+      // Older than 48 hours: Telegram refuses, so at least its buttons go.
+      const [u] = await this.db.select({ lang: users.uiLang }).from(users).where(eq(users.id, userId));
+      await this.tg.edit(chatId, messageId, BOT[(u?.lang ?? 'ru') as Lang].newerBelow).catch(() => undefined);
+    }
+  }
+
+  private async lessonMessageOf(userId: string, bookingId: string) {
+    const [m] = await this.db
+      .select()
+      .from(telegramLessonMessages)
+      .where(and(eq(telegramLessonMessages.userId, userId), eq(telegramLessonMessages.bookingId, bookingId)));
+    return m ?? null;
   }
 
   // ------------------------------------------------------------ bot
@@ -122,17 +177,21 @@ export class TelegramService {
     if (u.callback_query) await this.tg.answerCallback(u.callback_query.id).catch(() => undefined);
 
     const phoneLang: Lang = (u.message?.from ?? u.callback_query?.from)?.language_code === 'kk' ? 'kk' : 'ru';
-    const reply = (text: string, keyboard?: TgKeyboard) =>
-      u.callback_query ? this.tg!.edit(chatId, message.message_id, text, keyboard) : this.tg!.send(chatId, text, keyboard);
+    const reply = async (text: string, keyboard?: TgKeyboard) => {
+      if (u.callback_query) await this.tg!.edit(chatId, message.message_id, text, keyboard);
+      else await this.tg!.send(chatId, text, keyboard);
+    };
 
     const [command, arg] = (u.message?.text ?? '').trim().split(/\s+/);
     if (command === '/start' && arg) {
       const user = await this.finishLink(chatId, arg);
       if (!user) return reply(BOT[phoneLang].badLink, [[this.settingsButton(phoneLang)]]);
       const lang = user.uiLang as Lang;
-      await reply(BOT[lang].linked(firstName(user.displayName)));
-      const p = await this.profile(user);
-      return this.tg.send(chatId, p.text, [...p.buttons, ...(await this.menu(user, true))]);
+      const hello: TgSendOptions = { photo: `${this.config.SITE_URL.replace(/\/$/, '')}/brand/telegram-banner.png` };
+      await this.tg.send(chatId, BOT[lang].linked(esc(firstName(user.displayName))), undefined, hello);
+      const m = await this.menu(user);
+      await this.tg.send(chatId, m.text, m.buttons);
+      return;
     }
 
     const known = await this.userOf(chatId);
@@ -144,6 +203,11 @@ export class TelegramService {
     if (link.blockedAt) link = await this.patch(link, { blockedAt: null });
     const back: TgButton[] = [{ text: t.back, data: 'menu' }];
 
+    // The lesson message turned into another screen: it is not the lesson's message any more, so nothing may delete it later.
+    if (u.callback_query && !/^(y|lt|r):/.test(u.callback_query.data ?? '')) {
+      await this.db.delete(telegramLessonMessages).where(and(eq(telegramLessonMessages.userId, user.id), eq(telegramLessonMessages.messageId, message.message_id)));
+    }
+
     switch (u.callback_query?.data ?? command) {
       case 'profile':
       case '/profile': {
@@ -152,17 +216,30 @@ export class TelegramService {
       }
       case 'notify':
         link = await this.patch(link, { notifications: !link.notifications });
-        return reply(t.menu, await this.menu(user, link.notifications));
+        return this.settings(lang, link, reply, back);
+      case 'settings':
+        return this.settings(lang, link, reply, back);
       case 'stop':
       case '/stop':
-        return reply(t.askDisconnect, [[{ text: t.yesDisconnect, data: 'stop!' }], back]);
+        return reply(t.askDisconnect, [[{ text: t.yesDisconnect, data: 'stop!', style: 'danger' }], back]);
       case 'stop!':
         await this.unlink(user.id);
         return reply(t.disconnected);
       default: {
         const screen = await this.desk.open(user, u.callback_query?.data ?? command ?? '');
-        if (screen) return reply(screen.text, [...screen.buttons, back]);
-        return reply(t.menu, await this.menu(user, link.notifications));
+        if (!screen) {
+          const m = await this.menu(user);
+          return reply(m.text, m.buttons);
+        }
+        const buttons = screen.lessonId ? screen.buttons : [...screen.buttons, back];
+        if (screen.effect) {
+          // Animations play only on new messages: send one, and take away the message whose button was pressed.
+          const id = await this.tg.send(chatId, screen.text, buttons, { effect: screen.effect });
+          if (u.callback_query) await this.removeMessage(chatId, message.message_id, user.id);
+          if (screen.lessonId) await this.replaceLesson(user.id, chatId, screen.lessonId, id);
+          return;
+        }
+        return reply(screen.text, buttons);
       }
     }
   }
@@ -178,6 +255,8 @@ export class TelegramService {
     await this.db.transaction(async (tx) => {
       // One Telegram for one account, both ways: the newest link wins.
       await tx.delete(telegramLinks).where(or(eq(telegramLinks.chatId, chatId), eq(telegramLinks.userId, userId)));
+      // Message numbers belong to the chat they were sent in.
+      await tx.delete(telegramLessonMessages).where(eq(telegramLessonMessages.userId, userId));
       await tx.insert(telegramLinks).values({ userId, chatId, linkedAt: now, createdAt: now, updatedAt: now });
     });
     return user;
@@ -209,13 +288,19 @@ export class TelegramService {
   private settingsButton(lang: Lang): TgButton {
     return { text: BOT[lang].openSettings, url: this.url(lang, '/app/settings?tab=notifications') };
   }
-  private async menu(user: User, notifications: boolean): Promise<TgKeyboard> {
+  private async menu(user: User): Promise<Screen> {
     const t = BOT[user.uiLang as Lang];
-    return [
-      ...(await this.desk.menu(user)),
-      [{ text: t.profile, data: 'profile' }, { text: notifications ? t.notifyOn : t.notifyOff, data: 'notify' }],
+    const m = await this.desk.menu(user);
+    return { text: m.text, buttons: [...m.buttons, [{ text: t.profile, data: 'profile' }, { text: t.settings, data: 'settings' }]] };
+  }
+
+  private settings(lang: Lang, link: Link, reply: (text: string, keyboard?: TgKeyboard) => Promise<void>, back: TgButton[]) {
+    const t = BOT[lang];
+    return reply(`${t.settingsTitle}\n${link.notifications ? t.notifyIsOn : t.notifyIsOff}`, [
+      [{ text: link.notifications ? t.turnOff : t.turnOn, data: 'notify', ...(link.notifications ? {} : { style: 'success' as const }) }],
       [{ text: t.disconnect, data: 'stop' }],
-    ];
+      back,
+    ]);
   }
 
   private async profile(user: User): Promise<{ text: string; buttons: TgKeyboard }> {

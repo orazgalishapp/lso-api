@@ -19,7 +19,7 @@ import * as schema from '../src/infra/db/schema.js';
 import { MemoryKv } from '../src/infra/kv/memory-kv.js';
 import type { LeadNotifier } from '../src/infra/messaging/lead-notifier.js';
 import { OutboxSender } from '../src/infra/messaging/senders.js';
-import type { TelegramClient, TgKeyboard } from '../src/infra/telegram/telegram-client.js';
+import { type TelegramClient, TelegramError, type TgKeyboard, type TgSendOptions } from '../src/infra/telegram/telegram-client.js';
 import { seedReferenceData } from '../src/seed/seed.js';
 
 export class FakeClock implements Clock {
@@ -33,15 +33,38 @@ export class FakeClock implements Clock {
 }
 
 /** Keeps what the bot would send. `fail` makes every send throw it. */
+/** Like Telegram, refuses a message whose HTML is broken; `text` is what the person reads. */
+function readHtml(html: string): string {
+  const open: string[] = [];
+  const text = html.replace(/<(\/?)([a-z-]+)((?: [a-z-]+="[^"<>]*")*)>/g, (_m, close: string, tag: string) => {
+    if (!['b', 'blockquote', 'tg-time'].includes(tag)) throw new TelegramError(400, `unsupported tag ${tag}`);
+    if (!close) open.push(tag);
+    else if (open.pop() !== tag) throw new TelegramError(400, `unexpected end tag ${tag}`);
+    return tag === 'blockquote' ? '\n' : '';
+  });
+  if (open.length || /[<>]/.test(text) || /&(?!amp;|lt;|gt;)/.test(text)) throw new TelegramError(400, `can't parse entities: ${html}`);
+  if (!text.trim()) throw new TelegramError(400, 'message text is empty');
+  return text.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').replace(/\n+/g, '\n').trim();
+}
+
 export class FakeTelegram implements TelegramClient {
-  readonly sent: Array<{ chatId: string; text: string; keyboard: TgKeyboard; edited: boolean }> = [];
+  readonly sent: Array<{ id: number; chatId: string; text: string; html: string; keyboard: TgKeyboard; edited: boolean; effect?: string; photo?: string }> = [];
+  readonly removed: Array<{ chatId: string; messageId: number }> = [];
   fail: Error | null = null;
-  async send(chatId: string, text: string, keyboard: TgKeyboard = []) {
+  removeFails = false;
+  private nextId = 100;
+  async send(chatId: string, html: string, keyboard: TgKeyboard = [], opts: TgSendOptions = {}) {
     if (this.fail) throw this.fail;
-    this.sent.push({ chatId, text, keyboard, edited: false });
+    const id = this.nextId++;
+    this.sent.push({ id, chatId, text: readHtml(html), html, keyboard, edited: false, ...opts });
+    return id;
   }
-  async edit(chatId: string, _messageId: number, text: string, keyboard: TgKeyboard = []) {
-    this.sent.push({ chatId, text, keyboard, edited: true });
+  async remove(chatId: string, messageId: number) {
+    if (this.removeFails) throw new TelegramError(400, "message can't be deleted");
+    this.removed.push({ chatId, messageId });
+  }
+  async edit(chatId: string, messageId: number, html: string, keyboard: TgKeyboard = []) {
+    this.sent.push({ id: messageId, chatId, text: readHtml(html), html, keyboard, edited: true });
   }
   async answerCallback() {}
   async setCommands() {}

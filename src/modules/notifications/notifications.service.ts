@@ -10,9 +10,9 @@ import type { EmailSender, Lang } from '../../infra/messaging/senders.js';
 import { type BookingEvent, BookingsService } from '../bookings/bookings.service.js';
 import { LessonOffersService, type OfferEvent } from '../bookings/lesson-offers.service.js';
 import { type ComplaintEvent, ComplaintsService } from '../complaints/complaints.service.js';
-import type { TgKeyboard } from '../../infra/telegram/telegram-client.js';
 import { TelegramService } from '../telegram/telegram.service.js';
-import { BOT, offerButtons } from '../telegram/telegram.texts.js';
+import { afterLesson, dayOf, type LessonStage, lessonMessage, packTime, roomButton, type Screen, timeBox, when } from '../telegram/telegram-cards.js';
+import { BOT, esc, offerButtons } from '../telegram/telegram.texts.js';
 import { notice, telegramText } from './texts.js';
 import { localDay, localWhen } from './when.js';
 import { ApiError } from '../../common/errors.js';
@@ -39,6 +39,9 @@ const SETTING_OF: Record<string, keyof Settings | null> = {
   set_assigned: 'lessonUpdates',
   lesson_offer: 'lessonUpdates',
   lesson_offer_declined: 'lessonUpdates',
+  lesson_late: 'lessonUpdates',
+  lesson_waiting: 'lessonReminders',
+  lesson_next: 'lessonUpdates',
   booking_cancelled_admin: null,
   lesson_reminder_24h: 'lessonReminders',
   lesson_reminder_1h: 'lessonReminders',
@@ -66,6 +69,14 @@ const firstName = (s: string) => s.trim().split(/\s+/)[0] ?? '';
 const isTest = (b: { roomName: string }) => b.roomName.startsWith('lesson_test_');
 /** Emails that carry each person's own link straight into the call. */
 const ROOM_LINK_KINDS = new Set(['booking_created', 'booking_confirmed', 'booking_rescheduled', 'lesson_reminder_24h', 'lesson_reminder_1h', 'lesson_room_open', 'lesson_test']);
+
+/** These lesson messages are one and the same message in Telegram, at different stages. */
+const STAGE_OF: Record<string, LessonStage> = {
+  booking_created: 'new', booking_confirmed: 'booked', booking_rescheduled: 'moved', lesson_reminder_24h: 'reminder', lesson_reminder_1h: 'soon',
+  lesson_room_open: 'open', lesson_waiting: 'waiting', lesson_late: 'late',
+};
+/** Helpful in a chat, too much as an email: people without Telegram do not get these. */
+const TELEGRAM_ONLY = new Set(['lesson_waiting', 'lesson_next']);
 
 /**
  * Notifications by email, or by Telegram for people who linked it. Events from other modules and the scheduler put rows in the `notifications` queue
@@ -128,6 +139,17 @@ export class NotificationsService implements OnModuleInit {
       .onConflictDoNothing();
   }
 
+  /** Queues a message that cannot wait for the next run of the jobs, and sends it. If that fails, the jobs try again. */
+  private async enqueueNow(userId: string, kind: string, dedupeKey: string, payload: Record<string, unknown>) {
+    await this.enqueue(userId, kind, dedupeKey, payload);
+    const [row] = await this.db
+      .update(notifications)
+      .set({ status: 'sending', updatedAt: this.clock.now() })
+      .where(and(eq(notifications.dedupeKey, dedupeKey), eq(notifications.status, 'queued')))
+      .returning();
+    if (row) await this.sendOne(row);
+  }
+
   /**
    * «Срочно»: a tutor whose subscription is not paid asks the admin to send the payment details now. Every admin gets
    * an email (once an hour per tutor at most). Returns false when the tutor is already paid up.
@@ -160,6 +182,11 @@ export class NotificationsService implements OnModuleInit {
     const [b] = await this.db.select().from(bookings).where(eq(bookings.id, e.bookingId));
     if (!b) return;
     const other = e.actorId === b.studentId ? b.tutorId : b.studentId;
+    // The old message has a button into a lesson that is off: whoever gets no new message about it loses it here.
+    if (e.type === 'booking.cancelled') for (const u of b.status === 'cancelled_by_admin' ? [b.studentId, b.tutorId] : [e.actorId]) if (u) await this.telegram.dropLesson(u, b.id);
+    if (e.type === 'booking.rescheduled') for (const u of [b.studentId, b.tutorId]) await this.telegram.dropLesson(u, e.fromId);
+    if (e.type === 'booking.late') await this.enqueueNow(other, 'lesson_late', `late:${b.id}:${e.actorId}:${e.minutes}`, { bookingId: b.id, minutes: e.minutes });
+    if (e.type === 'booking.joined' && !isTest(b)) await this.enqueueNow(other, 'lesson_waiting', `waiting:${b.id}:${other}`, { bookingId: b.id });
     if (e.type === 'booking.created') {
       await this.enqueue(b.tutorId, 'booking_created', `booking_created:${b.id}`, { bookingId: b.id });
       // The student gets a confirmation with the link into the call.
@@ -177,14 +204,15 @@ export class NotificationsService implements OnModuleInit {
     if (e.type === 'booking.completed') {
       const later = new Date(this.clock.now().getTime() + 15 * 60_000);
       await this.enqueue(b.studentId, 'lesson_homework', `lesson_homework:${b.id}`, { bookingId: b.id }, later);
+      if (!isTest(b)) await this.enqueue(b.tutorId, 'lesson_next', `lesson_next:${b.id}`, { bookingId: b.id });
     }
     if (e.type === 'booking.paid_marked') await this.enqueue(b.tutorId, 'booking_paid_marked', `booking_paid_marked:${b.id}`, { bookingId: b.id });
   }
 
   private async onOffer(e: OfferEvent) {
     // Accepted: the ordinary «new lesson» messages go out, so there is no separate one.
-    if (e.type === 'offer.created') await this.enqueue(e.studentId, 'lesson_offer', `lesson_offer:${e.offerId}`, { offerId: e.offerId });
-    else await this.enqueue(e.tutorId, 'lesson_offer_declined', `lesson_offer_declined:${e.offerId}`, { offerId: e.offerId });
+    if (e.type === 'offer.created') await this.enqueueNow(e.studentId, 'lesson_offer', `lesson_offer:${e.offerId}`, { offerId: e.offerId });
+    else await this.enqueueNow(e.tutorId, 'lesson_offer_declined', `lesson_offer_declined:${e.offerId}`, { offerId: e.offerId });
   }
 
   private async onComplaint(e: ComplaintEvent) {
@@ -295,7 +323,11 @@ export class NotificationsService implements OnModuleInit {
       }
       // Telegram first if the person linked it; the email goes when Telegram is off, blocked or down.
       const tg = msg.telegram;
-      const channel = tg && (await this.telegram.notify(row.userId, tg.text, tg)) ? 'telegram' : 'email';
+      const channel = tg && (await this.telegram.notify(row.userId, tg)) ? 'telegram' : 'email';
+      if (channel === 'email' && msg.telegramOnly) {
+        await finish('skipped');
+        return 'skipped';
+      }
       if (channel === 'email') await this.email.send({ to: msg.to, subject: msg.subject, text: msg.text });
       await finish('sent', { channel, sentAt: now, attempts: row.attempts + 1, lastError: null });
       return 'sent';
@@ -318,9 +350,12 @@ export class NotificationsService implements OnModuleInit {
     const setting = SETTING_OF[row.kind];
     if (setting && !(await this.getSettings(u.id))[setting]) return null;
     const lang = u.uiLang as Lang;
+    const now = this.clock.now();
     const site = this.config.SITE_URL.replace(/\/$/, '');
-    const p = row.payload as { bookingId?: string; fromId?: string; until?: string; tutorId?: string; strikes?: number; setId?: string; offerId?: string };
+    const p = row.payload as { bookingId?: string; fromId?: string; until?: string; tutorId?: string; strikes?: number; setId?: string; offerId?: string; minutes?: number };
     let vars: Parameters<(typeof notice)[string]>[1] = { link: `${site}/${lang}/app/lessons` };
+    let card: Screen | null = null;
+    let telegramOnly = TELEGRAM_ONLY.has(row.kind);
     if (p.bookingId) {
       const [b] = await this.db.select().from(bookings).where(eq(bookings.id, p.bookingId));
       if (!b) return null;
@@ -329,17 +364,45 @@ export class NotificationsService implements OnModuleInit {
       const otherId = b.studentId === u.id ? b.tutorId : b.studentId;
       const [o] = await this.db.select({ displayName: users.displayName }).from(users).where(eq(users.id, otherId));
       vars = { ...vars, name: firstName(o?.displayName ?? ''), when: localWhen(b.startsAt), reason: b.cancelReason ?? '' };
+      if (row.kind === 'lesson_waiting' || row.kind === 'lesson_late') {
+        const [mine, theirs] = u.id === b.tutorId ? [b.tutorJoinedAt, b.studentJoinedAt] : [b.studentJoinedAt, b.tutorJoinedAt];
+        if (!['booked', 'in_progress'].includes(b.status) || now >= b.endsAt) return null;
+        // Both are in the room, or the late one has come: nothing to tell.
+        if (row.kind === 'lesson_waiting' ? mine || !theirs : theirs) return null;
+      }
+      // Accepted in the bot a moment ago: that answer already is this message.
+      if (row.kind === 'booking_confirmed' && (await this.telegram.hasLessonMessage(u.id, b.id))) return null;
+      const name = firstName(o?.displayName ?? '');
+      const stage = STAGE_OF[row.kind];
+      if (stage) {
+        const [from] = p.fromId ? await this.db.select({ startsAt: bookings.startsAt }).from(bookings).where(eq(bookings.id, p.fromId)) : [];
+        card = lessonMessage({ site, lang, now, me: u.id, name, b, stage, minutes: p.minutes, movedFrom: from?.startsAt });
+        vars = { ...vars, minutes: p.minutes };
+      }
+      if (row.kind === 'lesson_homework') {
+        const practice = await this.bookingsSvc.hasPractice(b.id);
+        const view = await this.bookingsSvc.get(u.id, b.id);
+        card = afterLesson({ site, lang, b, name, stars: view.rating?.stars ?? null, canRate: view.canRate, practice });
+        // Nothing to practise (no words or mistakes marked, no plan): no email, only the stars in Telegram.
+        if (!practice) telegramOnly = true;
+      }
+      if (row.kind === 'lesson_next') {
+        card = await this.nextLesson(lang, b, name);
+        if (!card) return null;
+      }
+      if (row.kind === 'booking_cancelled') {
+        const asTutor = u.id === b.tutorId;
+        card = {
+          text: [BOT[lang].cancelled, timeBox(lang, b.startsAt, b.endsAt, asTutor ? BOT[lang].withStudent(esc(name)) : BOT[lang].withTutor(esc(name))), BOT[lang].cancelledBy(esc(name))].join('\n'),
+          buttons: [asTutor ? [{ text: BOT[lang].offerAnother, data: `od:${b.studentId}`, style: 'primary' }] : [{ text: BOT[lang].book, url: `${site}/${lang}/app/tutors/book?id=${b.tutorId}`, style: 'primary' }]],
+          lessonId: b.id,
+        };
+      }
+      if (row.kind === 'lesson_test') card = { text: '', buttons: [[roomButton(site, lang, u.id, b, BOT[lang].join, 'success')]] };
       // Straight into the call: the tutor's room, or the student's camera check before it.
       if (ROOM_LINK_KINDS.has(row.kind)) vars = { ...vars, link: `${site}/${lang}/${u.id === b.tutorId ? `tutor/room/${b.id}` : `app/room/${b.id}/check`}` };
     }
     if (row.kind === 'lesson_homework' && p.bookingId) {
-      // Nothing to practise (no words or mistakes marked, no plan): no email.
-      const [b] = await this.db.select({ planId: bookings.planId }).from(bookings).where(eq(bookings.id, p.bookingId));
-      const [n] = await this.db
-        .select({ n: sql<number>`count(*)` })
-        .from(lessonNotes)
-        .where(and(eq(lessonNotes.bookingId, p.bookingId), inArray(lessonNotes.kind, ['word', 'mistake'])));
-      if (!b?.planId && !Number(n?.n ?? 0)) return null;
       vars = { ...vars, link: `${site}/${lang}/app/lessons/practice?id=${p.bookingId}` };
     }
     if (p.fromId) {
@@ -347,15 +410,19 @@ export class NotificationsService implements OnModuleInit {
       if (from) vars = { ...vars, fromWhen: localWhen(from.startsAt) };
     }
     if (p.until) vars = { ...vars, until: localDay(new Date(p.until)), link: `${site}/${lang}/app/lessons/schedule` };
-    let buttons: TgKeyboard | undefined;
     if (p.offerId) {
       const offer = await this.offers.byId(p.offerId);
       // Withdrawn, answered on the site or too old by now: nothing to say.
       if (!offer || (row.kind === 'lesson_offer' && !this.offers.isOpen(offer))) return null;
       const [o] = await this.db.select({ displayName: users.displayName }).from(users).where(eq(users.id, offer.studentId === u.id ? offer.tutorId : offer.studentId));
       vars = { ...vars, name: firstName(o?.displayName ?? ''), when: localWhen(offer.startsAt), until: localWhen(offer.expiresAt) };
-      if (row.kind === 'lesson_offer') buttons = offerButtons(lang, offer.id);
-      else buttons = [[{ text: BOT[lang].offerAnother, data: `od:${offer.studentId}` }]];
+      const t = BOT[lang];
+      const name = esc(vars.name ?? '');
+      const box = timeBox(lang, offer.startsAt, new Date(offer.startsAt.getTime() + RULES.lessons.durationMin * MIN));
+      card =
+        row.kind === 'lesson_offer'
+          ? { text: `${t.offers(name)}\n${box}\n${t.answerBy}: ${when(lang, offer.expiresAt)}`, buttons: offerButtons(lang, offer.id) }
+          : { text: `${t.offerRefused(name)}\n${box}`, buttons: [[{ text: t.offerAnother, data: `od:${offer.studentId}`, style: 'primary' }]] };
     }
     if (row.kind === 'admin_tutor_strikes' && p.tutorId) {
       const [o] = await this.db.select({ displayName: users.displayName }).from(users).where(eq(users.id, p.tutorId));
@@ -371,10 +438,35 @@ export class NotificationsService implements OnModuleInit {
     }
     if (row.kind === 'admin_complaint') vars = { ...vars, link: `${site}/ru/admin` };
     const make = notice[row.kind];
-    if (!make) return null;
-    const { subject, text } = make(lang, vars);
+    if (!make && !card) return null;
+    const { subject, text } = make ? make(lang, vars) : { subject: '', text: '' };
     const short = telegramText(row.kind, lang, vars);
-    return { to: u.email, subject, text, telegram: short ? { text: short, url: vars.link, join: ROOM_LINK_KINDS.has(row.kind), buttons } : null };
+    const plain: Screen | null = short ? { text: esc(short), buttons: [[{ text: BOT[lang].open, url: vars.link, style: 'primary' }]] } : null;
+    const telegram = card ? { ...card, text: card.text || (plain?.text ?? '') } : plain;
+    return { to: u.email, subject, text, telegram, telegramOnly };
+  }
+
+  /** For the tutor, right after a lesson: the same time next week, if both are free then and nothing is booked yet. */
+  private async nextLesson(lang: Lang, b: typeof bookings.$inferSelect, name: string): Promise<Screen | null> {
+    const t = BOT[lang];
+    const week = new Date(b.startsAt.getTime() + 7 * DAY);
+    let free: boolean;
+    try {
+      const [s] = await this.offers.students(b.tutorId, b.studentId);
+      if (!s || s.next) return null;
+      free = (await this.offers.slots(b.tutorId, b.studentId, dayOf(week), 1)).some((d) => d.getTime() === week.getTime());
+    } catch (err) {
+      if (err instanceof ApiError) return null; // students cannot book this tutor now
+      throw err;
+    }
+    return {
+      text: [t.finished, timeBox(lang, b.startsAt, b.endsAt, t.withStudent(esc(name))), t.nextAsk].join('\n'),
+      buttons: [
+        ...(free ? [[{ text: t.sameTime(when(lang, week)), data: `os:${b.studentId}:${packTime(week)}`, style: 'primary' as const }]] : []),
+        [{ text: t.offerAnother, data: `od:${b.studentId}` }],
+      ],
+      lessonId: b.id,
+    };
   }
 
   /** One pass for the jobs runner. */

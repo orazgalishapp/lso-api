@@ -5,6 +5,8 @@ import type { Lang } from '../../infra/messaging/senders.js';
  * Only first names, times and links: no phone numbers, emails or Kaspi details in emails.
  */
 export interface NoticeVars {
+  /** How late the other person will be. */
+  minutes?: number;
   /** The other person's first name. */
   name?: string;
   /** Admin emails only: the tutor's email, so the admin can write back. */
@@ -58,6 +60,10 @@ export const notice: Record<string, (lang: Lang, v: NoticeVars) => Text> = {
     lang === 'kk'
       ? { subject: 'UiLearn: мұғалімнен жаңа тапсырма', text: `Мұғалім ${v.name} сізге жаттығу жиынын жіберді: карточкалар, үйрену режимі және квиз.${footer(lang, v.link)}` }
       : { subject: 'UiLearn: новое задание от преподавателя', text: `${v.name} отправил(а) вам набор для практики: карточки, режим «Учить» и квиз.${footer(lang, v.link)}` },
+  lesson_late: (lang, v) =>
+    lang === 'kk'
+      ? { subject: `UiLearn: ${v.name} ${v.minutes} минутқа кешігеді`, text: `${v.name} ${v.when} сабағына ${v.minutes} минутқа кешігеді. Сабақ болады.${footer(lang, v.link)}` }
+      : { subject: `UiLearn: ${v.name} — опоздание на ${v.minutes} минут`, text: `${v.name} опоздает на ${v.minutes} минут на урок ${v.when}. Урок не отменён.${footer(lang, v.link)}` },
   lesson_offer: (lang, v) =>
     lang === 'kk'
       ? { subject: `UiLearn: ${v.name} сабақ ұсынады — ${v.when}`, text: `Оқытушы ${v.name} сізге сабақ ұсынады: ${v.when}. Қабылдасаңыз, сабақ жазылады. Жауап беру мерзімі: ${v.until} дейін.${footer(lang, v.link)}` }

@@ -18,6 +18,8 @@ import type { EmailSender, SmsSender } from './infra/messaging/senders.js';
 import type { TelegramClient } from './infra/telegram/telegram-client.js';
 import { TelegramController } from './modules/telegram/telegram.controller.js';
 import { TelegramDeskService } from './modules/telegram/telegram-desk.service.js';
+import { TelegramEnterController } from './modules/telegram/telegram-enter.controller.js';
+import { TelegramLoginService } from './modules/telegram/telegram-login.service.js';
 import { TelegramService } from './modules/telegram/telegram.service.js';
 import { AuthController } from './modules/auth/auth.controller.js';
 import { AuthService } from './modules/auth/auth.service.js';
@@ -110,7 +112,7 @@ export class AppModule {
   static forRoot(deps: AppDeps): DynamicModule {
     return {
       module: AppModule,
-      controllers: [HealthController, LegalController, AuthController, MeController, SessionsController, OnboardingController, LanguagesController, PrivacyController, TariffsController, LeadsController, VideoController, BookingsController, LessonOffersController, LessonPlansController, TutorsController, MyScheduleController, LiveKitWebhookController, AdminController, ComplaintsController, ConsentsController, NotificationSettingsController, SubscriptionUrgentController, LearningController, ContentController, ContentAdminController, ClubController, CourseController, StudySetsController, AnalyticsController, TelegramController],
+      controllers: [HealthController, LegalController, AuthController, MeController, SessionsController, OnboardingController, LanguagesController, PrivacyController, TariffsController, LeadsController, VideoController, BookingsController, LessonOffersController, LessonPlansController, TutorsController, MyScheduleController, LiveKitWebhookController, AdminController, ComplaintsController, ConsentsController, NotificationSettingsController, SubscriptionUrgentController, LearningController, ContentController, ContentAdminController, ClubController, CourseController, StudySetsController, AnalyticsController, TelegramController, TelegramEnterController],
       providers: [
         { provide: CONFIG, useValue: deps.config },
         { provide: DB, useValue: deps.db },
@@ -171,6 +173,7 @@ export class AppModule {
         ComplaintsService,
         TelegramService,
         TelegramDeskService,
+        TelegramLoginService,
         NotificationsService,
         WebhookEventsService,
       ],

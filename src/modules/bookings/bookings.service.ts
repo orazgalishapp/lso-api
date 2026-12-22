@@ -1,5 +1,5 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { and, asc, desc, eq, gt, inArray, isNull, lte, not, or } from 'drizzle-orm';
+import { and, asc, desc, eq, gt, inArray, isNull, lte, not, or, sql } from 'drizzle-orm';
 import { TrackSource } from 'livekit-server-sdk';
 import { z } from 'zod';
 import type { Clock } from '../../common/clock.js';
@@ -9,11 +9,12 @@ import { RateLimitService } from '../../common/rate-limit.service.js';
 import { CLOCK, DB } from '../../common/tokens.js';
 import { RULES } from '../../config/config.js';
 import { type Db, isExclusionViolation } from '../../infra/db/db.js';
-import { bookings, lessonPlans, lessonQuizResults, lessonRatings, recordingConsents, tutorProfiles, userMistakes, userRoles, users } from '../../infra/db/schema.js';
+import { bookings, lessonNotes, lessonPlans, lessonQuizResults, lessonRatings, recordingConsents, tutorProfiles, userMistakes, userRoles, users } from '../../infra/db/schema.js';
 import { type JoinTicket, LiveKitService } from '../video/livekit.service.js';
 import { LessonPlansService, type LessonPlanView, planView } from './lesson-plans.service.js';
 import { RecordingsService } from './recordings.service.js';
 import { fitsSchedule } from '../tutors/slots.js';
+import { canBeLate } from '../telegram/telegram-cards.js';
 import { bookableTutor, paymentMethodsOf, type PaymentMethod, TutorsService } from '../tutors/tutors.service.js';
 import { TutorStrikesService } from '../tutors/tutor-strikes.service.js';
 
@@ -111,6 +112,9 @@ export type BookingEvent =
   | { type: 'booking.created' | 'booking.cancelled' | 'booking.paid_marked' | 'booking.rated' | 'booking.test_created'; bookingId: string; actorId: string | null }
   | { type: 'booking.rescheduled'; bookingId: string; fromId: string; actorId: string }
   | { type: 'booking.completed'; bookingId: string; actorId: string | null }
+  /** Someone entered the room for the first time. */
+  | { type: 'booking.joined'; bookingId: string; actorId: string }
+  | { type: 'booking.late'; bookingId: string; actorId: string; minutes: number }
   | { type: 'tutor.strikes_alert'; tutorId: string; strikes: number };
 
 export interface LessonJoinTicket extends JoinTicket {
@@ -556,18 +560,49 @@ export class BookingsService {
     return { ...ticket, bookingId: b.id, role };
   }
 
+  /** «Буду»: the student confirms a lesson that is still ahead (the button under the reminder in Telegram). */
+  async confirm(userId: string, id: string): Promise<void> {
+    const b = await this.own(userId, id);
+    if (this.roleIn(b, userId) !== 'student') throw new ApiError(403, 'forbidden', 'Only the student confirms');
+    const now = this.clock.now();
+    if (b.status !== 'booked' || b.startsAt <= now) throw new ApiError(422, 'lesson_finished', 'The lesson is not ahead any more');
+    if (!b.studentConfirmedAt) await this.db.update(bookings).set({ studentConfirmedAt: now, updatedAt: now }).where(eq(bookings.id, id));
+  }
+
+  /** «Опоздаю на 5 минут»: tells the other person at once. The lesson itself does not change. */
+  async late(userId: string, id: string, minutes: number): Promise<void> {
+    const b = await this.own(userId, id);
+    if (!canBeLate(b, userId, this.clock.now()) || !(RULES.telegram.lateMinutes as readonly number[]).includes(minutes)) {
+      throw new ApiError(422, 'lesson_finished', 'Not possible now: too early, already in the room, or over');
+    }
+    await this.onEvent({ type: 'booking.late', bookingId: id, actorId: userId, minutes });
+  }
+
+  /** Is there anything to practise after this lesson: words or mistakes marked in it, or a plan. */
+  async hasPractice(id: string): Promise<boolean> {
+    const [b] = await this.db.select({ planId: bookings.planId }).from(bookings).where(eq(bookings.id, id));
+    const [n] = await this.db
+      .select({ n: sql<number>`count(*)` })
+      .from(lessonNotes)
+      .where(and(eq(lessonNotes.bookingId, id), inArray(lessonNotes.kind, ['word', 'mistake'])));
+    return Boolean(b?.planId) || Number(n?.n ?? 0) > 0;
+  }
+
   /** From the LiveKit webhook: the first person entering a lesson room starts the lesson. Returns true if it acted. */
   async onRoomEvent(e: { type: string; roomName?: string; identity?: string; at: Date }): Promise<boolean> {
     if (e.type !== 'participant_joined' || !e.roomName?.startsWith('lesson_') || !e.identity) return false;
+    let came: string | null = null;
     // Who came (first time only): decides "completed" or "no-show" when the room closes.
     for (const [col, joined] of [
       [bookings.studentId, bookings.studentJoinedAt],
       [bookings.tutorId, bookings.tutorJoinedAt],
     ] as const) {
-      await this.db
+      const first = await this.db
         .update(bookings)
         .set(joined === bookings.studentJoinedAt ? { studentJoinedAt: e.at } : { tutorJoinedAt: e.at })
-        .where(and(eq(bookings.roomName, e.roomName), eq(col, e.identity), isNull(joined)));
+        .where(and(eq(bookings.roomName, e.roomName), eq(col, e.identity), isNull(joined)))
+        .returning({ id: bookings.id });
+      if (first.length) came = first[0]!.id;
     }
     const rows = await this.db
       .update(bookings)
@@ -581,6 +616,7 @@ export class BookingsService {
         ),
       )
       .returning({ id: bookings.id });
+    if (came) await this.onEvent({ type: 'booking.joined', bookingId: came, actorId: e.identity });
     return rows.length > 0;
   }
 

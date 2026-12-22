@@ -619,6 +619,8 @@ export const bookings = pgTable(
     /** First time each person entered the room (LiveKit webhook). Decides completed / no-show when the room closes. */
     studentJoinedAt: timestamp('student_joined_at', { withTimezone: true }),
     tutorJoinedAt: timestamp('tutor_joined_at', { withTimezone: true }),
+    /** The student pressed «Буду» under the reminder in the Telegram bot. */
+    studentConfirmedAt: timestamp('student_confirmed_at', { withTimezone: true }),
     /** The student pressed "I paid the tutor" (money goes directly to the tutor's Kaspi, never through UiLearn). */
     studentPaidAt: timestamp('student_paid_at', { withTimezone: true }),
     /** The tutor pressed "I received the payment". */
@@ -1055,6 +1057,22 @@ export const telegramLinks = pgTable(
     ...timestamps,
   },
   (t) => [uniqueIndex('telegram_links_chat_uq').on(t.chatId)],
+);
+
+/** The one bot message about a lesson each person has now: a newer one replaces it, so the chat keeps a single working button. */
+export const telegramLessonMessages = pgTable(
+  'telegram_lesson_messages',
+  {
+    userId: uuid('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    bookingId: uuid('booking_id')
+      .notNull()
+      .references(() => bookings.id, { onDelete: 'cascade' }),
+    messageId: bigint('message_id', { mode: 'number' }).notNull(),
+    ...timestamps,
+  },
+  (t) => [primaryKey({ columns: [t.userId, t.bookingId] })],
 );
 
 /** What a person wants to receive. No row = defaults (everything on). */
