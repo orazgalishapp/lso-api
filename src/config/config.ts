@@ -86,6 +86,12 @@ const schema = z
     CLOSED_BETA: bool.default(false),
     /** What the web proxy does (deploy/.env ACCESS): `password` = closed beta behind the site password, `open` = public. For the admin status page only. */
     SITE_ACCESS: z.enum(['password', 'open']).default('password'),
+    /**
+     * The UiLearn bot for students and teachers. No token = the bot is off and the site hides it.
+     * Set on the server with deploy/set-telegram-bot.sh, never in git. Not the monitoring bot (.env.monitor).
+     */
+    TELEGRAM_BOT_TOKEN: z.preprocess((v) => (v === '' ? undefined : v), z.string().regex(/^\d+:[\w-]{30,}$/, 'TELEGRAM_BOT_TOKEN does not look like a bot token').optional()),
+    TELEGRAM_BOT_USERNAME: z.string().regex(/^\w{5,32}$/).default('uiLearn_bot'),
     SMS_DAILY_BUDGET: z.coerce.number().int().nonnegative().default(2000),
     PASSWORD_DENYLIST_PATH: z.string().optional(),
     /**
@@ -291,6 +297,7 @@ export const RULES = {
     commentMax: 500,
   },
   /** Notification emails. */
+  telegram: { linkTtlSec: 10 * 60, linksPerHour: 10, perChatPerMinute: 30, lessonsShown: 5 },
   notifications: {
     /** Lesson reminders: this long before the start (each only if the lesson was booked earlier than that). */
     reminderHours: [24, 1],

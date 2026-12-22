@@ -19,6 +19,7 @@ import * as schema from '../src/infra/db/schema.js';
 import { MemoryKv } from '../src/infra/kv/memory-kv.js';
 import type { LeadNotifier } from '../src/infra/messaging/lead-notifier.js';
 import { OutboxSender } from '../src/infra/messaging/senders.js';
+import type { TelegramClient, TgKeyboard } from '../src/infra/telegram/telegram-client.js';
 import { seedReferenceData } from '../src/seed/seed.js';
 
 export class FakeClock implements Clock {
@@ -31,17 +32,39 @@ export class FakeClock implements Clock {
   }
 }
 
+/** Keeps what the bot would send. `fail` makes every send throw it. */
+export class FakeTelegram implements TelegramClient {
+  readonly sent: Array<{ chatId: string; text: string; keyboard: TgKeyboard; edited: boolean }> = [];
+  fail: Error | null = null;
+  async send(chatId: string, text: string, keyboard: TgKeyboard = []) {
+    if (this.fail) throw this.fail;
+    this.sent.push({ chatId, text, keyboard, edited: false });
+  }
+  async edit(chatId: string, _messageId: number, text: string, keyboard: TgKeyboard = []) {
+    this.sent.push({ chatId, text, keyboard, edited: true });
+  }
+  async answerCallback() {}
+  async setCommands() {}
+  async updates() {
+    return [];
+  }
+  get last() {
+    return this.sent.at(-1)!;
+  }
+}
+
 export interface TestApp {
   app: INestApplication;
   db: Db;
   clock: FakeClock;
   sms: OutboxSender;
   email: OutboxSender;
+  telegram: FakeTelegram;
   leads: Array<{ id: string; companyName: string; teamSize: string }>;
   close(): Promise<void>;
 }
 
-export async function createTestApp(env: Record<string, string> = {}): Promise<TestApp> {
+export async function createTestApp(env: Record<string, string> = {}, opts: { telegram?: boolean } = {}): Promise<TestApp> {
   const pg = new PGlite({ extensions: { btree_gist } });
   const db = drizzle(pg, { schema }) as unknown as Db;
   await migrate(drizzle(pg), { migrationsFolder: 'drizzle' });
@@ -49,6 +72,7 @@ export async function createTestApp(env: Record<string, string> = {}): Promise<T
   const clock = new FakeClock();
   const sms = new OutboxSender();
   const email = new OutboxSender();
+  const telegram = new FakeTelegram();
   const leads: TestApp['leads'] = [];
   const leadNotifier: LeadNotifier = { newLead: async (l) => void leads.push(l) };
   const config = loadConfig({
@@ -72,6 +96,7 @@ export async function createTestApp(env: Record<string, string> = {}): Promise<T
     email,
     captcha: new DevCaptchaVerifier(true),
     leadNotifier,
+    telegram: opts.telegram === false ? null : telegram,
   };
   const app = await createApp(deps, { logger: false });
   return {
@@ -80,6 +105,7 @@ export async function createTestApp(env: Record<string, string> = {}): Promise<T
     clock,
     sms,
     email,
+    telegram,
     leads,
     close: async () => {
       await app.close();

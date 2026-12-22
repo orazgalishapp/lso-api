@@ -37,3 +37,10 @@ export const onboardingRequest = z
   .strict();
 
 export type OnboardingRequest = z.output<typeof onboardingRequest>;
+
+/** The same codes as the tutors' TUTOR_EXPLAIN_LANGS (a test checks it). */
+export const SPOKEN_LANGS = ['kk', 'ru', 'en', 'uz', 'ky', 'tr', 'zh'] as const;
+export const languagesRequest = z.strictObject({
+  explainLang: z.enum(['kk', 'ru']),
+  spokenLanguages: uniqueList(SPOKEN_LANGS, SPOKEN_LANGS.length),
+});

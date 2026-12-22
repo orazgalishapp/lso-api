@@ -9,7 +9,9 @@ import { bookings, lessonNotes, notifications, notificationSettings, tutorProfil
 import type { EmailSender, Lang } from '../../infra/messaging/senders.js';
 import { type BookingEvent, BookingsService } from '../bookings/bookings.service.js';
 import { type ComplaintEvent, ComplaintsService } from '../complaints/complaints.service.js';
-import { notice } from './texts.js';
+import { TelegramService } from '../telegram/telegram.service.js';
+import { notice, telegramText } from './texts.js';
+import { localDay, localWhen } from './when.js';
 import { ApiError } from '../../common/errors.js';
 
 const N = RULES.notifications;
@@ -54,17 +56,6 @@ interface Settings {
 }
 const DEFAULTS: Settings = { lessonReminders: true, lessonUpdates: true, subscriptionReminders: true };
 
-/** "15.12, 19:00" and "15.12.2026" in Kazakhstan time (one zone, UTC+5). */
-const shift = (d: Date) => new Date(d.getTime() + RULES.lessons.tzOffsetMin * MIN);
-const pad = (n: number) => String(n).padStart(2, '0');
-export const localWhen = (d: Date) => {
-  const x = shift(d);
-  return `${pad(x.getUTCDate())}.${pad(x.getUTCMonth() + 1)}, ${pad(x.getUTCHours())}:${pad(x.getUTCMinutes())}`;
-};
-export const localDay = (d: Date) => {
-  const x = shift(d);
-  return `${pad(x.getUTCDate())}.${pad(x.getUTCMonth() + 1)}.${x.getUTCFullYear()}`;
-};
 const firstName = (s: string) => s.trim().split(/\s+/)[0] ?? '';
 /** Test calls from the admin panel (`lesson_test_` rooms): no reminders or «room open» emails. */
 const isTest = (b: { roomName: string }) => b.roomName.startsWith('lesson_test_');
@@ -72,7 +63,7 @@ const isTest = (b: { roomName: string }) => b.roomName.startsWith('lesson_test_'
 const ROOM_LINK_KINDS = new Set(['booking_created', 'booking_confirmed', 'booking_rescheduled', 'lesson_reminder_24h', 'lesson_reminder_1h', 'lesson_room_open', 'lesson_test']);
 
 /**
- * Email notifications. Events from other modules and the scheduler put rows in the `notifications` queue
+ * Notifications by email, or by Telegram for people who linked it. Events from other modules and the scheduler put rows in the `notifications` queue
  * (one per dedupe key, so nothing is sent twice); `sendDue` sends them with retries. Runs inside the jobs runner.
  */
 @Injectable()
@@ -86,6 +77,7 @@ export class NotificationsService implements OnModuleInit {
     @Inject(EMAIL_SENDER) private readonly email: EmailSender,
     @Inject(BookingsService) private readonly bookingsSvc: BookingsService,
     @Inject(ComplaintsService) private readonly complaintsSvc: ComplaintsService,
+    @Inject(TelegramService) private readonly telegram: TelegramService,
   ) {}
 
   onModuleInit() {
@@ -288,8 +280,11 @@ export class NotificationsService implements OnModuleInit {
         await finish('skipped');
         return 'skipped';
       }
-      await this.email.send(msg);
-      await finish('sent', { sentAt: now, attempts: row.attempts + 1, lastError: null });
+      // Telegram first if the person linked it; the email goes when Telegram is off, blocked or down.
+      const tg = msg.telegram;
+      const channel = tg && (await this.telegram.notify(row.userId, tg.text, tg)) ? 'telegram' : 'email';
+      if (channel === 'email') await this.email.send({ to: msg.to, subject: msg.subject, text: msg.text });
+      await finish('sent', { channel, sentAt: now, attempts: row.attempts + 1, lastError: null });
       return 'sent';
     } catch (err) {
       const attempts = row.attempts + 1;
@@ -355,7 +350,8 @@ export class NotificationsService implements OnModuleInit {
     const make = notice[row.kind];
     if (!make) return null;
     const { subject, text } = make(lang, vars);
-    return { to: u.email, subject, text };
+    const short = telegramText(row.kind, lang, vars);
+    return { to: u.email, subject, text, telegram: short ? { text: short, url: vars.link, join: ROOM_LINK_KINDS.has(row.kind) } : null };
   }
 
   /** One pass for the jobs runner. */

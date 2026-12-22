@@ -49,6 +49,13 @@ export const consentDocumentsSeed = [
     requiredForSignup: false,
   },
   {
+    // Telegram's servers are abroad: asked when a person links the bot. Draft text, waits for the lawyer.
+    kind: 'telegram_link',
+    title: { kk: 'Telegram-ботқа деректерді жіберуге келісім', ru: 'Согласие на передачу данных в Telegram-бот' },
+    url: page('telegram'),
+    requiredForSignup: false,
+  },
+  {
     kind: 'tutor_contract',
     title: { kk: 'Оқытушымен шарт', ru: 'Договор с преподавателем' },
     url: page('tutor-agreement'),

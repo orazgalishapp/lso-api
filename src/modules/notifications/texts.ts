@@ -112,3 +112,23 @@ export const notice: Record<string, (lang: Lang, v: NoticeVars) => Text> = {
     text: `${v.name}: ${v.strikes} неявки или поздние отмены за 30 дней. Решение за вами (автоматически ничего не отключено).\n\n${v.link}`,
   }),
 };
+
+/**
+ * Lesson and subscription messages that may also go through Telegram. Complaints and admin messages stay in email:
+ * Telegram's servers are abroad.
+ */
+const TELEGRAM_KINDS = new Set([
+  'booking_created', 'booking_confirmed', 'booking_cancelled', 'booking_cancelled_admin', 'booking_rescheduled', 'booking_paid_marked',
+  'lesson_reminder_24h', 'lesson_reminder_1h', 'lesson_room_open', 'lesson_test', 'lesson_homework', 'set_assigned',
+  'subscription_7d', 'subscription_1d', 'subscription_ended',
+]);
+
+/** The same message for Telegram (the link becomes a button), or null for email only. */
+export function telegramText(kind: string, lang: Lang, v: NoticeVars): string | null {
+  const make = notice[kind];
+  if (!make || !TELEGRAM_KINDS.has(kind)) return null;
+  // The reason is free text a person typed: it stays on the site and in emails.
+  if (kind === 'booking_cancelled_admin')
+    return lang === 'kk' ? `UiLearn ${v.when} сабағын (${v.name}) болдырмады. Толығырақ — сайтта.` : `UiLearn отменил урок ${v.when} (${v.name}). Подробности — на сайте.`;
+  return make(lang, { ...v, reason: '' }).text.split('\n\n')[0]!;
+}

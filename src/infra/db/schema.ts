@@ -113,6 +113,8 @@ export const studentProfiles = pgTable(
     interests: text('interests').array().notNull().default(sql`'{}'::text[]`),
     /** Interests in the student's own words, beyond the list. */
     interestsOther: text('interests_other').notNull().default(''),
+    /** Languages the student speaks (TUTOR_EXPLAIN_LANGS codes), in their order. */
+    spokenLanguages: text('spoken_languages').array().notNull().default(sql`'{}'::text[]`),
     level: text('level'),
     /** test | beginner | tutor | manual */
     levelSource: text('level_source'),
@@ -126,6 +128,7 @@ export const studentProfiles = pgTable(
     ...timestamps,
   },
   (t) => [
+    check('student_profiles_spoken_languages_ck', sql`${t.spokenLanguages} <@ array['kk','ru','en','uz','ky','tr','zh']::text[]`),
     check('student_profiles_explain_lang_ck', sql`${t.explainLang} in ('kk','ru')`),
     check('student_profiles_level_ck', sql`${t.level} is null or ${t.level} in ('A1','A2','B1','B2','C1')`),
   ],
@@ -1007,8 +1010,26 @@ export const notifications = pgTable(
     index('notifications_due_ix').on(t.status, t.sendAfter),
     index('notifications_user_ix').on(t.userId, t.createdAt),
     check('notifications_status_ck', sql`${t.status} in ('queued','sending','sent','skipped','failed')`),
-    check('notifications_channel_ck', sql`${t.channel} in ('email')`),
+    check('notifications_channel_ck', sql`${t.channel} in ('email','telegram')`),
   ],
+);
+
+/** A person's own Telegram chat with the UiLearn bot. The number only: no Telegram name, username or phone is kept. */
+export const telegramLinks = pgTable(
+  'telegram_links',
+  {
+    userId: uuid('user_id')
+      .primaryKey()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    chatId: text('chat_id').notNull(),
+    /** Switched in the bot. Off = the messages go by email. */
+    notifications: boolean('notifications').notNull().default(true),
+    /** The person blocked the bot: emails again until they write to it. */
+    blockedAt: timestamp('blocked_at', { withTimezone: true }),
+    linkedAt: timestamp('linked_at', { withTimezone: true }).notNull(),
+    ...timestamps,
+  },
+  (t) => [uniqueIndex('telegram_links_chat_uq').on(t.chatId)],
 );
 
 /** What a person wants to receive. No row = defaults (everything on). */

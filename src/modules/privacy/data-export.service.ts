@@ -33,6 +33,7 @@ import {
   studySetAssignments,
   studySets,
   lessonRatings,
+  telegramLinks,
 } from '../../infra/db/schema.js';
 import { ChallengeService } from '../auth/challenge.service.js';
 import { RecordingsService } from '../bookings/recordings.service.js';
@@ -138,6 +139,7 @@ export class DataExportService {
           pastObstacles: profile.pastObstacles,
           interests: profile.interests,
           interestsOther: profile.interestsOther,
+          spokenLanguages: profile.spokenLanguages,
           aiStrictness: profile.aiStrictness,
           shareMistakesWithTutor: profile.shareMistakesWithTutor,
           allowLessonRecording: profile.allowLessonRecording,
@@ -268,6 +270,8 @@ export class DataExportService {
     files['my_books.json'] = json(books.map((b) => ({ book: b.book.title, topic: b.book.topic, created: b.book.createdAt, chapter: b.chapter, story: b.story })));
     files['games_played.json'] = json(games.map((g) => ({ game: g.template, topic: g.topic, level: g.level, score: g.score, maxScore: g.maxScore, correct: g.correct, total: g.total, minutes: g.minutes, at: g.createdAt })));
     files['reported_mistakes.json'] = json(reports.map((r) => ({ kind: r.kind, topic: r.topic, comment: r.comment, status: r.status, at: r.createdAt })));
+    const [tg] = await this.db.select().from(telegramLinks).where(eq(telegramLinks.userId, userId));
+    files['telegram.json'] = json(tg ? { chatId: tg.chatId, linkedAt: tg.linkedAt, notifications: tg.notifications } : null);
     const zip = zipSync(files, { level: 6, mtime: now });
     await this.db.insert(dataRequests).values({ userId, kind: 'export', status: 'completed', completedAt: now, createdAt: now, updatedAt: now });
     return { filename: `lso-my-data-${now.toISOString().slice(0, 10)}.zip`, zip };
@@ -311,6 +315,7 @@ my_books.json          — ваши книги: истории и главы.
 games_played.json      — сыгранные игры: тема, очки, сколько минут.
 reported_mistakes.json — ваши сообщения об ошибках в играх и историях.
 ai_usage.json          — когда вы пользовались ИИ (без текстов).
+telegram.json          — подключённый Telegram: номер чата с ботом и когда подключён.
 
 Файлы .csv открываются в Excel, файлы .json — в любом текстовом редакторе.
 Пароль хранится только в виде необратимого отпечатка, поэтому его в выгрузке нет.

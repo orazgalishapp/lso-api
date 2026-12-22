@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Run ON THE SERVER (as root):  ssh -t root@YOUR_SERVER_IP /opt/uilearn/deploy/set-telegram.sh
 # 1) In Telegram, talk to @BotFather → /newbot → copy the token. 2) Send any message to your new bot.
+# Use a SEPARATE bot, not the UiLearn bot for students and teachers (set-telegram-bot.sh): one token has one reader.
 # This script asks for the token (not shown), finds your chat, saves both only on the server and sends a test.
 set -euo pipefail
 cd /opt/uilearn/deploy

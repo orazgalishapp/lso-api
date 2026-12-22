@@ -15,6 +15,7 @@ import { createDb } from '../src/infra/db/db.js';
 import { RedisKv } from '../src/infra/kv/redis-kv.js';
 import { LogLeadNotifier } from '../src/infra/messaging/lead-notifier.js';
 import { LogSmsSender } from '../src/infra/messaging/senders.js';
+import { HttpTelegramClient } from '../src/infra/telegram/telegram-client.js';
 import { emailSenderFor } from '../src/infra/messaging/smtp-email.js';
 import { runJobs } from '../src/jobs/run-jobs.js';
 
@@ -31,6 +32,7 @@ const app = await createApp(
     email: emailSenderFor(config),
     captcha: new DevCaptchaVerifier(false),
     leadNotifier: new LogLeadNotifier(),
+    telegram: config.TELEGRAM_BOT_TOKEN ? new HttpTelegramClient(config.TELEGRAM_BOT_TOKEN) : null,
   },
   { logger: false },
 );

@@ -1,12 +1,13 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { eq } from 'drizzle-orm';
+import type { z } from 'zod';
 import type { Clock } from '../../common/clock.js';
 import { ApiError } from '../../common/errors.js';
 import { CLOCK, DB } from '../../common/tokens.js';
 import type { Db } from '../../infra/db/db.js';
 import { studentProfiles, users } from '../../infra/db/schema.js';
 import { MeService, type NextStep } from '../me/me.service.js';
-import type { OnboardingRequest } from './onboarding.schemas.js';
+import type { languagesRequest, OnboardingRequest } from './onboarding.schemas.js';
 
 type Profile = typeof studentProfiles.$inferSelect;
 
@@ -59,6 +60,26 @@ export class OnboardingService {
 
     const next: NextStep = saved.level ? { kind: 'app' } : { kind: 'test' };
     return { onboarding: toApi(saved), next };
+  }
+
+  async languages(userId: string) {
+    await this.requireStudent(userId);
+    const [r] = await this.db
+      .select({ uiLang: users.uiLang, explainLang: studentProfiles.explainLang, spokenLanguages: studentProfiles.spokenLanguages })
+      .from(users)
+      .leftJoin(studentProfiles, eq(studentProfiles.userId, users.id))
+      .where(eq(users.id, userId));
+    return { explainLang: r?.explainLang ?? r?.uiLang ?? 'ru', spokenLanguages: r?.spokenLanguages ?? [] };
+  }
+
+  async saveLanguages(userId: string, input: z.output<typeof languagesRequest>) {
+    await this.requireStudent(userId);
+    const now = this.clock.now();
+    await this.db
+      .insert(studentProfiles)
+      .values({ userId, ...input, createdAt: now, updatedAt: now })
+      .onConflictDoUpdate({ target: studentProfiles.userId, set: { ...input, updatedAt: now } });
+    return input;
   }
 
   private async requireStudent(userId: string) {

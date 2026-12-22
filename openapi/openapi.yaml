@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: LSO English API
-  version: 0.30.0
+  version: 0.31.0
   summary: Public API used by the LSO English website (Next.js).
   description: |
     Design-first contract between `lso-api` (NestJS) and `lso-web` (Next.js).
@@ -478,6 +478,112 @@ paths:
         '400': { $ref: '#/components/responses/BadRequest' }
         '401': { $ref: '#/components/responses/Unauthorized' }
         '403': { $ref: '#/components/responses/Forbidden' }
+
+  /v1/me/languages:
+    get:
+      tags: [me]
+      operationId: getLanguages
+      summary: The language my lessons are explained in, and the languages I speak (students)
+      security:
+        - sessionCookie: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/StudentLanguages' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+    put:
+      tags: [me]
+      operationId: saveLanguages
+      summary: Save both
+      security:
+        - sessionCookie: []
+      parameters:
+        - $ref: '#/components/parameters/XLsoClient'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/StudentLanguages' }
+      responses:
+        '200':
+          description: Saved
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/StudentLanguages' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+
+  /v1/me/telegram:
+    get:
+      tags: [me]
+      operationId: getTelegram
+      summary: Is the UiLearn Telegram bot linked to my account
+      security:
+        - sessionCookie: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/TelegramStatus' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+    delete:
+      tags: [me]
+      operationId: unlinkTelegram
+      summary: Disconnect Telegram (the consent is withdrawn; messages go by email again)
+      security:
+        - sessionCookie: []
+      parameters:
+        - $ref: '#/components/parameters/XLsoClient'
+      responses:
+        '204': { description: Disconnected (also when it was not linked) }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+
+  /v1/me/telegram/link:
+    post:
+      tags: [me]
+      operationId: startTelegramLink
+      summary: Agree to the `telegram_link` document and get a one-time link that opens the bot
+      description: |
+        The person opens the link and presses Start; the bot then knows the account. Works once, for 10 minutes.
+        `422 consent_outdated` when a newer version of the document exists.
+      security:
+        - sessionCookie: []
+      parameters:
+        - $ref: '#/components/parameters/XLsoClient'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [consentVersion]
+              properties:
+                consentVersion: { type: string, description: '`consent.version` from `GET /v1/me/telegram`' }
+      responses:
+        '200':
+          description: Open `url`
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [url, expiresAt]
+                properties:
+                  url: { type: string, format: uri }
+                  expiresAt: { type: string, format: date-time }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '422': { $ref: '#/components/responses/Unprocessable' }
+        '429': { $ref: '#/components/responses/TooManyRequests' }
+        '503': { $ref: '#/components/responses/ServiceUnavailable' }
 
   /v1/me/reauth:
     post:
@@ -4998,6 +5104,7 @@ components:
         - ai_external_processing
         - tutor_contract
         - tutor_payment_display
+        - telegram_link
         - social_login_google
         - social_login_telegram
         - social_login_vk_id
@@ -6534,6 +6641,39 @@ components:
             startsAt: { type: string, format: date-time }
             studentPaidAt: { type: [string, 'null'], format: date-time }
             tutorReceivedAt: { type: [string, 'null'], format: date-time }
+
+    StudentLanguages:
+      type: object
+      additionalProperties: false
+      required: [explainLang, spokenLanguages]
+      properties:
+        explainLang: { type: string, enum: [kk, ru], description: Lessons are explained in this language }
+        spokenLanguages:
+          type: array
+          uniqueItems: true
+          maxItems: 7
+          items: { type: string, enum: [kk, ru, en, uz, ky, tr, zh] }
+
+    TelegramStatus:
+      type: object
+      required: [available, botUsername, linked, blocked, notifications, linkedAt, consent]
+      properties:
+        available: { type: boolean, description: false = the bot is switched off on this server; hide it }
+        botUsername: { type: string }
+        linked: { type: boolean }
+        blocked: { type: boolean, description: The person blocked the bot in Telegram; messages go by email }
+        notifications: { type: boolean, description: Lesson messages go to Telegram (switched in the bot) }
+        linkedAt: { type: [string, 'null'], format: date-time }
+        consent:
+          description: The document to agree to before linking
+          oneOf:
+            - type: 'null'
+            - type: object
+              required: [version, title, url]
+              properties:
+                version: { type: string }
+                title: { $ref: '#/components/schemas/Localized' }
+                url: { $ref: '#/components/schemas/Localized' }
 
     NotificationSettings:
       type: object

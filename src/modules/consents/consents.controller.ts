@@ -7,11 +7,12 @@ import { parseBody } from '../../common/validation.js';
 import type { Db } from '../../infra/db/db.js';
 import { userConsents } from '../../infra/db/schema.js';
 import { REQUIRED_SIGNUP_KINDS } from '../../seed/data.js';
+import { TelegramService } from '../telegram/telegram.service.js';
 import { SessionGuard } from '../auth/session.guard.js';
 import { LegalService } from '../legal/legal.service.js';
 
 /** Kinds a person answers for themselves here. B2B lead consent belongs to the lead form; lesson recording to each lesson. */
-const SELF_KINDS = ['personal_data', 'offer', 'rules', 'marketing', 'ai_external_processing', 'tutor_contract', 'tutor_payment_display'] as const;
+const SELF_KINDS = ['personal_data', 'offer', 'rules', 'marketing', 'ai_external_processing', 'tutor_contract', 'tutor_payment_display', 'telegram_link'] as const;
 
 export const setConsentsSchema = z.strictObject({
   documents: z
@@ -31,6 +32,7 @@ export class ConsentsController {
   constructor(
     @Inject(LegalService) private readonly legal: LegalService,
     @Inject(DB) private readonly db: Db,
+    @Inject(TelegramService) private readonly telegram: TelegramService,
   ) {}
 
   @Get()
@@ -70,6 +72,7 @@ export class ConsentsController {
         userAgent: userAgent(req),
       })),
     );
+    if (documents.some((d) => d.kind === 'telegram_link' && !d.granted)) await this.telegram.forget(userId);
     return this.list(req);
   }
 }

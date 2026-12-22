@@ -10,11 +10,14 @@ import type { Clock } from './common/clock.js';
 import { ErrorFilter } from './common/error.filter.js';
 import { IdempotencyService } from './common/idempotency.service.js';
 import { RateLimitService } from './common/rate-limit.service.js';
-import { CAPTCHA_VERIFIER, CLOCK, CONFIG, DB, EMAIL_SENDER, KV, LEAD_NOTIFIER, SMS_SENDER } from './common/tokens.js';
+import { CAPTCHA_VERIFIER, CLOCK, CONFIG, DB, EMAIL_SENDER, KV, LEAD_NOTIFIER, SMS_SENDER, TELEGRAM } from './common/tokens.js';
 import type { Db } from './infra/db/db.js';
 import type { Kv } from './infra/kv/kv.js';
 import type { LeadNotifier } from './infra/messaging/lead-notifier.js';
 import type { EmailSender, SmsSender } from './infra/messaging/senders.js';
+import type { TelegramClient } from './infra/telegram/telegram-client.js';
+import { TelegramController } from './modules/telegram/telegram.controller.js';
+import { TelegramService } from './modules/telegram/telegram.service.js';
 import { AuthController } from './modules/auth/auth.controller.js';
 import { AuthService } from './modules/auth/auth.service.js';
 import { ChallengeService } from './modules/auth/challenge.service.js';
@@ -35,7 +38,7 @@ import { LegalService } from './modules/legal/legal.service.js';
 import { MeController } from './modules/me/me.controller.js';
 import { MeService } from './modules/me/me.service.js';
 import { SessionsController } from './modules/me/sessions.controller.js';
-import { OnboardingController } from './modules/onboarding/onboarding.controller.js';
+import { LanguagesController, OnboardingController } from './modules/onboarding/onboarding.controller.js';
 import { OnboardingService } from './modules/onboarding/onboarding.service.js';
 import { AccountDeletionService } from './modules/privacy/account-deletion.service.js';
 import { DataExportService } from './modules/privacy/data-export.service.js';
@@ -85,6 +88,8 @@ export interface AppDeps {
   email: EmailSender;
   captcha: CaptchaVerifier;
   leadNotifier: LeadNotifier;
+  /** null or left out = the Telegram bot is off. */
+  telegram?: TelegramClient | null;
 }
 
 /**
@@ -102,7 +107,7 @@ export class AppModule {
   static forRoot(deps: AppDeps): DynamicModule {
     return {
       module: AppModule,
-      controllers: [HealthController, LegalController, AuthController, MeController, SessionsController, OnboardingController, PrivacyController, TariffsController, LeadsController, VideoController, BookingsController, LessonPlansController, TutorsController, MyScheduleController, LiveKitWebhookController, AdminController, ComplaintsController, ConsentsController, NotificationSettingsController, SubscriptionUrgentController, LearningController, ContentController, ContentAdminController, ClubController, CourseController, StudySetsController, AnalyticsController],
+      controllers: [HealthController, LegalController, AuthController, MeController, SessionsController, OnboardingController, LanguagesController, PrivacyController, TariffsController, LeadsController, VideoController, BookingsController, LessonPlansController, TutorsController, MyScheduleController, LiveKitWebhookController, AdminController, ComplaintsController, ConsentsController, NotificationSettingsController, SubscriptionUrgentController, LearningController, ContentController, ContentAdminController, ClubController, CourseController, StudySetsController, AnalyticsController, TelegramController],
       providers: [
         { provide: CONFIG, useValue: deps.config },
         { provide: DB, useValue: deps.db },
@@ -112,6 +117,7 @@ export class AppModule {
         { provide: EMAIL_SENDER, useValue: deps.email },
         { provide: CAPTCHA_VERIFIER, useValue: deps.captcha },
         { provide: LEAD_NOTIFIER, useValue: deps.leadNotifier },
+        { provide: TELEGRAM, useValue: deps.telegram ?? null },
         { provide: PasswordPolicy, useValue: new PasswordPolicy(deps.config.PASSWORD_DENYLIST_PATH) },
         { provide: APP_FILTER, useClass: ErrorFilter },
         { provide: APP_GUARD, useClass: ClientHeaderGuard },
@@ -159,6 +165,7 @@ export class AppModule {
         AdminGuard,
         TutorStrikesService,
         ComplaintsService,
+        TelegramService,
         NotificationsService,
         WebhookEventsService,
       ],
