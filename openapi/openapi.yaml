@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: LSO English API
-  version: 0.33.0
+  version: 0.34.0
   summary: Public API used by the LSO English website (Next.js).
   description: |
     Design-first contract between `lso-api` (NestJS) and `lso-web` (Next.js).
@@ -1639,7 +1639,7 @@ paths:
               schema:
                 type: object
                 additionalProperties: false
-                required: [ai, remaining]
+                required: [ai, remaining, set]
                 properties:
                   ai: { type: string, enum: [fake, consent_required, ready] }
                   remaining:
@@ -1647,6 +1647,13 @@ paths:
                     additionalProperties: false
                     required: [used, max]
                     properties: { used: { type: integer }, max: { type: [integer, 'null'] } }
+                  set:
+                    type: object
+                    additionalProperties: false
+                    required: [lessonsLeft, openLessonIds]
+                    properties:
+                      lessonsLeft: { type: [integer, 'null'], description: 'Lessons left in the student''s set; null = no set counts now (trial, or never bought)' }
+                      openLessonIds: { type: array, items: { type: string }, description: Already paid for - opening them again within 48 hours costs nothing }
         '401': { $ref: '#/components/responses/Unauthorized' }
   /v1/course/me/lessons/{lessonId}/turn:
     parameters:
@@ -3304,6 +3311,141 @@ paths:
         '404': { $ref: '#/components/responses/NotFound' }
         '422': { $ref: '#/components/responses/Unprocessable' }
 
+  /v1/admin/students/{id}/plan:
+    post:
+      tags: [admin]
+      operationId: adminAddStudentPlan
+      summary: Record a set of lessons by hand (paid, or a gift); it opens at once and pauses by itself
+      description: Lessons are added to what is left. 30 days run from now, or from the end of the trial or of a set that still has lessons.
+      security:
+        - sessionCookie: []
+      parameters:
+        - $ref: '#/components/parameters/XLsoClient'
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, additionalProperties: false, required: [lessons, amountKzt, method], properties: { lessons: { type: integer, enum: [3, 6, 9, 12] }, amountKzt: { type: integer, minimum: 0 }, method: { type: string, enum: [manual, trial] }, note: { type: string, maxLength: 300 } } }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { type: object, required: [paidUntil, warning, detail], properties: { paidUntil: { type: string, format: date-time }, warning: { type: [string, 'null'] }, detail: { $ref: '#/components/schemas/AdminUserDetail' } } }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '422': { $ref: '#/components/responses/Unprocessable' }
+
+  /v1/admin/plan-orders:
+    get:
+      tags: [admin]
+      operationId: adminListPlanOrders
+      summary: Sets picked by students, «Я оплатил» first (find the code in Kaspi, then confirm or reject)
+      security:
+        - sessionCookie: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { type: object, required: [items], properties: { items: { type: array, items: { allOf: [{ $ref: '#/components/schemas/PlanOrder' }, { type: object, required: [id, student, email], properties: { id: { type: string, format: uuid }, student: { $ref: '#/components/schemas/PersonRef' }, email: { type: [string, 'null'] } } }] } } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+
+  /v1/admin/plan-orders/{id}/confirm:
+    post:
+      tags: [admin]
+      operationId: adminConfirmPlanOrder
+      summary: The money is in Kaspi — the lessons open at once
+      description: "`422 offer_closed` when it is confirmed already."
+      security:
+        - sessionCookie: []
+      parameters:
+        - $ref: '#/components/parameters/XLsoClient'
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, additionalProperties: false, properties: { amountKzt: { type: integer, minimum: 1, description: What really arrived; default the price of the set } } }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { type: object, required: [paidUntil, lessonsLeft, warning], properties: { paidUntil: { type: string, format: date-time }, lessonsLeft: { type: integer }, warning: { type: [string, 'null'] } } }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '422': { $ref: '#/components/responses/Unprocessable' }
+
+  /v1/admin/plan-orders/{id}/reject:
+    post:
+      tags: [admin]
+      operationId: adminRejectPlanOrder
+      summary: The money is not in Kaspi — the student is told and may press «Я оплатил» again
+      security:
+        - sessionCookie: []
+      parameters:
+        - $ref: '#/components/parameters/XLsoClient'
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { type: object, required: [ok], properties: { ok: { type: boolean } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /v1/admin/student-payments:
+    get:
+      tags: [admin]
+      operationId: adminListStudentPayments
+      summary: Student plan payments, newest first
+      security:
+        - sessionCookie: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { type: object, required: [items], properties: { items: { type: array, items: { allOf: [{ $ref: '#/components/schemas/AdminPlanPayment' }, { type: object, required: [student], properties: { student: { $ref: '#/components/schemas/PersonRef' } } }] } } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+
+  /v1/admin/student-payments/{id}/refund:
+    post:
+      tags: [admin]
+      operationId: adminRefundStudentPlan
+      summary: Return money for one student payment (or undo one recorded by mistake); lessons and club passes go back in proportion
+      security:
+        - sessionCookie: []
+      parameters:
+        - $ref: '#/components/parameters/XLsoClient'
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, additionalProperties: false, required: [amountKzt, reason], properties: { amountKzt: { type: integer, minimum: 1 }, reason: { type: string, minLength: 3, maxLength: 300 } } }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { type: object, required: [paidUntil, hint, daysSincePayment, detail], properties: { paidUntil: { type: string, format: date-time }, hint: { type: string, enum: [within_7_days, after_7_days] }, daysSincePayment: { type: integer }, detail: { $ref: '#/components/schemas/AdminUserDetail' } } }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '422': { $ref: '#/components/responses/Unprocessable' }
+
   /v1/admin/bookings:
     get:
       tags: [admin]
@@ -3621,6 +3763,66 @@ paths:
                   sent: { type: boolean }
         '401': { $ref: '#/components/responses/Unauthorized' }
         '403': { $ref: '#/components/responses/Forbidden' }
+  /v1/me/plan:
+    get:
+      tags: [me]
+      operationId: getMyPlan
+      summary: 'Sets of lessons with Асель: what is left, what can be bought, the payment being made'
+      security:
+        - sessionCookie: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/StudentPlan' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+  /v1/me/plan/order:
+    post:
+      tags: [me]
+      operationId: orderMyPlan
+      summary: Pick a set of lessons and get the code for the Kaspi message
+      description: |
+        Picking another set before paying keeps the code. `403 forbidden` while the sets are not on sale (`enabled: false`)
+        or for people who are not students; `422 limit_reached` while a payment is being checked.
+      security:
+        - sessionCookie: []
+      parameters:
+        - $ref: '#/components/parameters/XLsoClient'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, additionalProperties: false, required: [lessons], properties: { lessons: { type: integer, enum: [3, 6, 9, 12] } } }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/StudentPlan' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '422': { $ref: '#/components/responses/Unprocessable' }
+  /v1/me/plan/order/paid:
+    post:
+      tags: [me]
+      operationId: claimMyPlanPayment
+      summary: '«Я оплатил»: every admin gets an email to find the payment in Kaspi'
+      description: Opens nothing by itself. A second press while the payment is being checked changes nothing.
+      security:
+        - sessionCookie: []
+      parameters:
+        - $ref: '#/components/parameters/XLsoClient'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/StudentPlan' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
   /v1/me/notification-settings:
     get:
       tags: [me]
@@ -4109,6 +4311,7 @@ paths:
         last 12 turns go to the AI with the topic and the partner's persona — never a name or id; no text is stored.
         Always 200. `source: ai` counts one turn of `club_turns_per_day`. `source: demo` = the site answers with its
         built-in rules this turn: `note: demo` (local fake AI), `consent_required` (AI not allowed yet — nothing sent),
+        `pass_required` (no club pass; a pass opens the AI partner for 30 minutes and is taken by the first phrase),
         `limit_reached` (with `remaining`), `ai_failed`.
       security:
         - sessionCookie: []
@@ -4940,14 +5143,14 @@ components:
                 aiKzt: { type: number }
                 totalKzt: { type: number }
                 perMonthNowKzt: { type: number, description: Fixed costs per month now + AI at this period's pace }
-                revenueKzt: { type: number, description: Tutor subscriptions paid in the period }
+                revenueKzt: { type: number, description: Teacher and student payments in the period }
                 netKzt: { type: number }
                 perLearnerKzt: { type: [number, 'null'] }
                 perVisitorKzt: { type: [number, 'null'] }
                 perSignupKzt: { type: [number, 'null'] }
     AdminOverview:
       type: object
-      required: [users, students, tutors, tutorApplicants, tutorsWithPaidSubscription, upcomingLessons, lessonsCompleted30d, lessonsMarkedPaid30d, subscriptionRevenue30dKzt, subscriptionPriceKzt, openComplaints, tutorStrikeAlerts, subscriptionsEndingSoon]
+      required: [users, students, tutors, tutorApplicants, tutorsWithPaidSubscription, upcomingLessons, lessonsCompleted30d, lessonsMarkedPaid30d, subscriptionRevenue30dKzt, subscriptionPriceKzt, openComplaints, planPaymentsToCheck, tutorStrikeAlerts, subscriptionsEndingSoon]
       properties:
         users: { type: integer }
         students: { type: integer }
@@ -4957,9 +5160,10 @@ components:
         upcomingLessons: { type: integer }
         lessonsCompleted30d: { type: integer }
         lessonsMarkedPaid30d: { type: integer }
-        subscriptionRevenue30dKzt: { type: integer, description: Payments minus refunds }
+        subscriptionRevenue30dKzt: { type: integer, description: Teacher and student payments minus refunds }
         subscriptionPriceKzt: { type: integer }
         openComplaints: { type: integer, description: new + in_review }
+        planPaymentsToCheck: { type: integer, description: Students who pressed «Я оплатил» and wait }
         tutorStrikeAlerts:
           type: array
           description: Teachers with 3+ no-shows or late cancellations in 30 days. Never switched off automatically.
@@ -5041,7 +5245,7 @@ components:
         createdAt: { type: string, format: date-time }
     AdminUserDetail:
       type: object
-      required: [user, student, tutor, lessons, subscriptionPayments]
+      required: [user, student, tutor, lessons, subscriptionPayments, plan, planPayments]
       properties:
         user:
           allOf:
@@ -5068,6 +5272,51 @@ components:
             - type: 'null'
         lessons: { type: array, items: { $ref: '#/components/schemas/AdminBooking' } }
         subscriptionPayments: { type: array, items: { $ref: '#/components/schemas/AdminPayment' } }
+        plan: { oneOf: [{ $ref: '#/components/schemas/StudentPlan' }, { type: 'null' }] }
+        planPayments: { type: array, items: { $ref: '#/components/schemas/AdminPlanPayment' } }
+    AdminPlanPayment:
+      type: object
+      required: [id, amountKzt, lessons, clubPasses, method, periodFrom, periodTo, note, refundOf, createdAt]
+      properties:
+        id: { type: string, format: uuid }
+        amountKzt: { type: integer, description: For a refund, the money returned (positive) }
+        lessons: { type: integer, description: For a refund, how many went back }
+        clubPasses: { type: integer }
+        method: { type: string, enum: [manual, trial, refund] }
+        refundOf: { type: [string, 'null'], format: uuid }
+        periodFrom: { type: string, format: date-time }
+        periodTo: { type: string, format: date-time }
+        note: { type: [string, 'null'] }
+        createdAt: { type: string, format: date-time }
+    PlanOrder:
+      type: object
+      required: [code, lessons, clubPasses, amountKzt, status, createdAt, claimedAt]
+      properties:
+        code: { type: string, description: 'Goes into the Kaspi message, e.g. UL-48271' }
+        lessons: { type: integer }
+        clubPasses: { type: integer }
+        amountKzt: { type: integer }
+        status: { type: string, enum: [new, claimed, rejected], description: 'claimed = «Я оплатил», being checked; rejected = not found in Kaspi' }
+        createdAt: { type: string, format: date-time }
+        claimedAt: { type: [string, 'null'], format: date-time }
+    StudentPlan:
+      type: object
+      additionalProperties: false
+      required: [enabled, status, endsAt, wasPaid, lessonsLeft, clubPassesLeft, clubPassUntil, sets, validDays, payUrl, order]
+      properties:
+        enabled: { type: boolean, description: The site offers the sets }
+        status: { type: string, enum: [trial, active, expiring, paused], description: 'expiring = 3 days or less, or the last lesson; paused = no lessons left or the time is over' }
+        endsAt: { type: string, format: date-time, description: When the trial or the set ends (or ended) }
+        wasPaid: { type: boolean }
+        lessonsLeft: { type: integer }
+        clubPassesLeft: { type: integer }
+        clubPassUntil: { type: [string, 'null'], format: date-time, description: A club pass in use runs until then }
+        sets:
+          type: array
+          items: { type: object, additionalProperties: false, required: [lessons, priceKzt, clubPasses], properties: { lessons: { type: integer }, priceKzt: { type: integer }, clubPasses: { type: integer } } }
+        validDays: { type: integer }
+        payUrl: { type: [string, 'null'], description: The school's Kaspi Pay link (button and QR) }
+        order: { oneOf: [{ $ref: '#/components/schemas/PlanOrder' }, { type: 'null' }] }
     AdminAuditEntry:
       type: object
       required: [id, action, admin, target, details, createdAt]
@@ -6788,7 +7037,7 @@ components:
       properties:
         lessonReminders: { type: boolean, description: '24 hours and 1 hour before a lesson, and «room open» 10 minutes before (each with the person''s own link into the call)' }
         lessonUpdates: { type: boolean, description: 'New booking (tutor; the student gets a confirmation), cancellation (the other side), "I paid" (tutor)' }
-        subscriptionReminders: { type: boolean, description: 'Tutors: 7 days and 1 day before the UiLearn subscription ends, and when it has ended' }
+        subscriptionReminders: { type: boolean, description: 'Students: 3 days and 1 day before a set of lessons ends, when it has ended, last day of the trial. Tutors: 7 days and 1 day before the UiLearn subscription ends, and when it has ended' }
 
     AdminConsent:
       type: object
@@ -6938,7 +7187,7 @@ components:
       required: [source]
       properties:
         source: { type: string, enum: [ai, demo] }
-        note: { type: string, enum: [demo, consent_required, limit_reached, ai_failed] }
+        note: { type: string, enum: [demo, consent_required, pass_required, limit_reached, ai_failed] }
         lines:
           type: array
           items:

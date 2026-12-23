@@ -8,6 +8,7 @@ import { courseLessons, studentProfiles } from '../../infra/db/schema.js';
 import { AiGatewayService } from '../ai/ai-gateway.service.js';
 import type { AiSystemBlock } from '../ai/ai-provider.js';
 import { PERSONA, PROMPT_BASE, PROMPT_LESSON } from './assel/prompts.js';
+import { StudentPlanService } from '../plan/student-plan.service.js';
 import { CourseService } from './course.service.js';
 import { isEnglishOnly } from './levels.js';
 
@@ -80,11 +81,12 @@ export class LessonChatService {
     @Inject(DB) private readonly db: Db,
     @Inject(AiGatewayService) private readonly gateway: AiGatewayService,
     @Inject(CourseService) private readonly course: CourseService,
+    @Inject(StudentPlanService) private readonly plan: StudentPlanService,
   ) {}
 
   /** Whether the site should offer the AI lesson: no real AI on the server, real AI waiting for consent, or ready. */
   async status(userId: string) {
-    return { ai: await this.gateway.readiness(userId), remaining: await this.gateway.remainingToday(userId, 'chat') };
+    return { ai: await this.gateway.readiness(userId), remaining: await this.gateway.remainingToday(userId, 'chat'), set: await this.plan.lessonAccess(userId) };
   }
 
   async turn(userId: string, lessonId: string, input: LessonTurnInput) {
@@ -114,6 +116,13 @@ export class LessonChatService {
       ? `Transcript so far (turn ${history.length + 1} of about 40):\n${transcript}\n\nThe student's new message:\n${input.text}`
       : 'The transcript is empty: the student has just opened the lesson. Send your opening turn.';
 
+    const closed = async () => ({ source: 'demo' as const, note: 'limit_reached' as const, remaining: await this.gateway.remainingToday(userId, 'chat') });
+    // Takes one lesson from the student's set (or finds this lesson already paid for).
+    const access = await this.plan.openLesson(userId, lessonId, history.length === 0);
+    if (access.kind === 'empty') return closed();
+    // Later turns are not counted against the daily limit, so a pause is checked here: a lesson already going may be finished.
+    if (access.kind === 'none' && history.length && (await this.gateway.paused(userId, 'chat'))) return closed();
+
     let data: z.infer<typeof answerSchema>;
     try {
       ({ data } = await this.gateway.json({
@@ -121,6 +130,7 @@ export class LessonChatService {
         feature: 'chat',
         // One lesson is one chat session for the daily limit; later turns are logged as chat_extra.
         extra: history.length > 0,
+        covered: access.kind === 'covered' || access.kind === 'new',
         system,
         prompt,
         schema: ANSWER_SCHEMA,
@@ -128,14 +138,14 @@ export class LessonChatService {
         effort: 'low',
       }));
     } catch (err) {
-      if (err instanceof ApiError && err.code === 'limit_reached') {
-        return { source: 'demo' as const, note: 'limit_reached' as const, remaining: await this.gateway.remainingToday(userId, 'chat') };
-      }
+      if (access.kind === 'new') await this.plan.giveLessonBack(userId, access.id);
+      if (err instanceof ApiError && err.code === 'limit_reached') return closed();
       if (err instanceof ApiError && err.code === 'consent_required') return { source: 'demo' as const, note: 'consent_required' as const };
       if (err instanceof ApiError && err.code === 'ai_failed') return { source: 'demo' as const, note: 'ai_failed' as const };
       throw err;
     }
 
+    if (access.kind === 'new') await this.plan.lessonStarted(userId, access.id);
     if (data.done && data.endReason === 'completed') await this.course.markSelf(userId, [lessonId]);
     const fixes = data.fixes
       .map((f) => ({ wrong: f.wrong.trim(), right: f.right.trim(), why: f.why.trim() }))

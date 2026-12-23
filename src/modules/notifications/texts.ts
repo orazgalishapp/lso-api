@@ -16,6 +16,10 @@ export interface NoticeVars {
   /** Subscription end date, e.g. "15.12.2026". */
   until?: string;
   strikes?: number;
+  /** A set of lessons with Асель: lessons left, the payment code, the sum. */
+  lessons?: number;
+  code?: string;
+  amountKzt?: number;
   /** Why the lesson was cancelled (the admin's or the person's words). */
   reason?: string;
   /** A moved lesson: the old start time. */
@@ -108,6 +112,38 @@ export const notice: Record<string, (lang: Lang, v: NoticeVars) => Text> = {
     lang === 'kk'
       ? { subject: 'UiLearn: жазылым аяқталды', text: `UiLearn жазылымыңыз аяқталды, сіз каталогта көрінбейсіз. Бұрын жазылған сабақтар өтеді. Төлегеннен кейін профиль қайта көрінеді.${footer(lang, v.link)}` }
       : { subject: 'UiLearn: подписка закончилась', text: `Ваша подписка UiLearn закончилась, вас не видно в каталоге. Уже назначенные уроки состоятся. После оплаты профиль снова появится.${footer(lang, v.link)}` },
+  plan_started: (lang, v) =>
+    lang === 'kk'
+      ? { subject: 'UiLearn: төлем алынды', text: `Рақмет! Төлеміңізді алдық. Әсельмен сабақтар ашық. Сабақ саны: ${v.lessons}. Мерзімі аяқталады: ${v.until}. Ақша автоматты түрде алынбайды — келесі жинақты өзіңіз қалаған кезде аласыз.${footer(lang, v.link)}` }
+      : { subject: 'UiLearn: оплата получена', text: `Спасибо! Оплата получена. Уроки с Асель открыты: доступно ${v.lessons}, до ${v.until}. Автоматических списаний нет — следующий набор вы купите сами, когда захотите.${footer(lang, v.link)}` },
+  plan_trial_1d: (lang, v) =>
+    lang === 'kk'
+      ? { subject: 'UiLearn: сынақ кезеңі аяқталып келеді', text: `Сынақ кезеңіңіз ${v.until} аяқталады. Содан кейін Әсельмен сабақтар тоқтап тұрады, ал нәтижелеріңіз сақталады. Жалғастырғыңыз келсе, сабақтар жинағын таңдаңыз.${footer(lang, v.link)}` }
+      : { subject: 'UiLearn: пробный период заканчивается', text: `Ваш пробный период заканчивается ${v.until}. После этого уроки с Асель встанут на паузу, а ваш прогресс сохранится. Захотите продолжить — выберите набор уроков.${footer(lang, v.link)}` },
+  plan_3d: (lang, v) =>
+    lang === 'kk'
+      ? { subject: 'UiLearn: сабақтар жинағы 3 күннен кейін аяқталады', text: `Жинағыңызда қалған сабақ саны: ${v.lessons}. Мерзімі аяқталады: ${v.until}. Соған дейін өтіп үлгеріңіз. Келесі жинақты алдын ала алсаңыз, қалған сабақтар мен күндер жоғалмайды.${footer(lang, v.link)}` }
+      : { subject: 'UiLearn: набор уроков закончится через 3 дня', text: `В вашем наборе осталось уроков: ${v.lessons}. Их можно пройти до ${v.until}. Если купить следующий набор заранее, оставшиеся уроки и дни не сгорят.${footer(lang, v.link)}` },
+  plan_1d: (lang, v) =>
+    lang === 'kk'
+      ? { subject: 'UiLearn: сабақтар жинағы аяқталып келеді', text: `Жинағыңыздың мерзімі ${v.until} аяқталады, қалған сабақ саны: ${v.lessons}. Содан кейін өтілмеген сабақтар жойылады, ал нәтижелеріңіз сақталады.${footer(lang, v.link)}` }
+      : { subject: 'UiLearn: набор уроков заканчивается', text: `Срок вашего набора заканчивается ${v.until}, осталось уроков: ${v.lessons}. После этого непройденные уроки сгорят, а ваш прогресс сохранится.${footer(lang, v.link)}` },
+  plan_ended: (lang, v) =>
+    lang === 'kk'
+      ? { subject: 'UiLearn: Әсельмен сабақтар тоқтап тұр', text: `Жинақтың мерзімі аяқталды, Әсельмен сабақтар тоқтап тұр. Нәтижелеріңіз сақталды. Қалаған кезде жаңа жинақ алып, тоқтаған жерден жалғастырыңыз.${footer(lang, v.link)}` }
+      : { subject: 'UiLearn: уроки с Асель на паузе', text: `Срок набора закончился, уроки с Асель на паузе. Ваш прогресс сохранён. Купите новый набор, когда захотите, и продолжите с того же места.${footer(lang, v.link)}` },
+  plan_last_lesson: (lang, v) =>
+    lang === 'kk'
+      ? { subject: 'UiLearn: бұл жинақтағы соңғы сабақ', text: `Сіз жинақтағы соңғы сабақты бастадыңыз — оны асықпай аяқтай аласыз. Содан кейін Әсельмен сабақтар тоқтап тұрады. Жалғастырғыңыз келсе, жаңа жинақ алыңыз.${footer(lang, v.link)}` }
+      : { subject: 'UiLearn: это последний урок набора', text: `Вы начали последний урок из набора — его можно спокойно закончить. После него уроки с Асель встанут на паузу. Захотите продолжить — купите новый набор.${footer(lang, v.link)}` },
+  plan_comeback: (lang, v) =>
+    lang === 'kk'
+      ? { subject: 'UiLearn: нәтижелеріңіз сақтаулы', text: `Әсельмен сабақтарды тоқтаған жеріңізден жалғастыруға болады — нәтижелеріңіз сақтаулы. Дайын болғанда, жаңа жинақ таңдаңыз. Бұл туралы басқа еске салмаймыз.${footer(lang, v.link)}` }
+      : { subject: 'UiLearn: ваш прогресс сохранён', text: `Уроки с Асель можно продолжить с того же места — ваш прогресс сохранён. Когда будете готовы, выберите новый набор. Больше напоминать об этом не будем.${footer(lang, v.link)}` },
+  plan_not_found: (lang, v) =>
+    lang === 'kk'
+      ? { subject: 'UiLearn: төлем әзірге табылмады', text: `Kaspi-ден ${v.code} коды бар ${v.amountKzt} ₸ төлемді таппадық. Төлем өткенін және хабарламада код бар-жоғын тексеріп, төлем бетінде «Мен төледім» батырмасын қайта басыңыз.\n\nТөлеген болсаңыз, осы хатқа жауап беріп, чекті жіберіңіз.${footer(lang, v.link)}` }
+      : { subject: 'UiLearn: оплата пока не найдена', text: `Мы не нашли в Kaspi оплату ${v.amountKzt} ₸ с кодом ${v.code}. Проверьте, прошёл ли платёж и есть ли код в сообщении, и нажмите «Я оплатил» ещё раз.\n\nЕсли вы точно оплатили, ответьте на это письмо и пришлите чек.${footer(lang, v.link)}` },
   complaint_received: (lang, v) =>
     lang === 'kk'
       ? { subject: 'UiLearn: сабақ туралы шағым', text: `${v.when} сабағы туралы шағым келді. Жауап жазуға болады — әкімші екі жақты да қарайды.${footer(lang, v.link)}` }
@@ -120,6 +156,10 @@ export const notice: Record<string, (lang: Lang, v: NoticeVars) => Text> = {
   admin_subscription_urgent: (_lang, v) => ({
     subject: 'UiLearn админ: СРОЧНО — преподаватель хочет оплатить подписку',
     text: `${v.name} (${v.email}) нажал(а) «Срочно» на странице подписки: пришлите реквизиты и откройте доступ после оплаты.\n\n${v.link}`,
+  }),
+  admin_plan_payment: (_lang, v) => ({
+    subject: `UiLearn админ: проверьте оплату ${v.code} — ${v.amountKzt} ₸`,
+    text: `${v.name} (${v.email}) нажал(а) «Я оплатил»: набор на ${v.lessons} ур., ${v.amountKzt} ₸, код ${v.code}.\n\nНайдите оплату в Kaspi Pay (История → Оплачено), сверьте сумму и код в сообщении, затем подтвердите её в админ-панели на вкладке «Оплаты». Уроки откроются сразу.\n\n${v.link}`,
   }),
   admin_tutor_strikes: (_lang, v) => ({
     subject: 'UiLearn админ: преподаватель пропускает уроки',
@@ -135,6 +175,7 @@ const TELEGRAM_KINDS = new Set([
   'booking_created', 'booking_confirmed', 'booking_cancelled', 'booking_cancelled_admin', 'booking_rescheduled', 'booking_paid_marked',
   'lesson_reminder_24h', 'lesson_reminder_1h', 'lesson_room_open', 'lesson_test', 'lesson_homework', 'set_assigned', 'lesson_offer', 'lesson_offer_declined',
   'subscription_7d', 'subscription_1d', 'subscription_ended',
+  'plan_started', 'plan_trial_1d', 'plan_3d', 'plan_1d', 'plan_ended', 'plan_last_lesson', 'plan_comeback', 'plan_not_found',
 ]);
 
 /** The same message for Telegram (the link becomes a button), or null for email only. */

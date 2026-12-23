@@ -1,6 +1,6 @@
 import { createHmac, randomUUID } from 'node:crypto';
 import { Inject, Injectable, Logger } from '@nestjs/common';
-import { and, count, eq, gt, inArray, lte, or } from 'drizzle-orm';
+import { and, count, eq, gt, inArray, lte, ne, or } from 'drizzle-orm';
 import type { Response } from 'express';
 import { type AppConfig, RULES } from '../../config/config.js';
 import type { Clock } from '../../common/clock.js';
@@ -8,7 +8,7 @@ import { ApiError } from '../../common/errors.js';
 import { localDate } from '../../common/text.js';
 import { CLOCK, CONFIG, DB, EMAIL_SENDER } from '../../common/tokens.js';
 import type { Db } from '../../infra/db/db.js';
-import { authSessions, bookings, courseSteps, lessonOffers, lessonTopics, lessonQuizResults, studyPictures, telegramLessonMessages, telegramLinks, studySetAssignments, studySets, lessonRatings, dailyActivity, siteEvents, dataRequests, notificationSettings, testAttempts, userMistakes, userWords, lessonPlans, tutorAvailabilityRules, tutorTimeOff, otpRequests, studentProfiles, tutorProfiles, userConsents, userRoles, users } from '../../infra/db/schema.js';
+import { authSessions, bookings, courseSteps, lessonOffers, lessonTopics, lessonQuizResults, studyPictures, telegramLessonMessages, telegramLinks, studySetAssignments, studySets, lessonRatings, dailyActivity, siteEvents, dataRequests, notificationSettings, testAttempts, userMistakes, userWords, lessonPlans, tutorAvailabilityRules, tutorTimeOff, otpRequests, studentPlanLessons, studentPlanOrders, studentProfiles, tutorProfiles, userConsents, userRoles, users } from '../../infra/db/schema.js';
 import { type EmailSender, type Lang, texts } from '../../infra/messaging/senders.js';
 import { SessionService } from '../auth/session.service.js';
 import { RecordingsService } from '../bookings/recordings.service.js';
@@ -143,6 +143,9 @@ export class AccountDeletionService {
       await tx.delete(studentProfiles).where(eq(studentProfiles.userId, userId));
       await tx.delete(tutorProfiles).where(eq(tutorProfiles.userId, userId));
       await tx.delete(userRoles).where(eq(userRoles.userId, userId));
+      // Sets of lessons: what was paid stays for the accounts (no name in it); the rest goes.
+      await tx.delete(studentPlanLessons).where(eq(studentPlanLessons.studentId, userId));
+      await tx.delete(studentPlanOrders).where(and(eq(studentPlanOrders.studentId, userId), ne(studentPlanOrders.status, 'confirmed')));
       // Learning data is personal: gone. (ai_usage keeps tokens and cost for the books; it has no text.)
       await tx.delete(userWords).where(eq(userWords.userId, userId));
       await tx.delete(userMistakes).where(eq(userMistakes.userId, userId));

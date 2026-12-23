@@ -8,6 +8,7 @@ import type { Db } from '../../infra/db/db.js';
 import { aiUsage } from '../../infra/db/schema.js';
 import type { AppConfig } from '../../config/config.js';
 import { AiGatewayService } from '../ai/ai-gateway.service.js';
+import { StudentPlanService } from '../plan/student-plan.service.js';
 import { scrubPii } from '../ai/pii.js';
 import { AZURE_FREE_CHARS, AZURE_HD_USD_PER_MILLION, AZURE_USD_PER_MILLION, azureRequest, azureVoice, byScript, ssml } from './azure-voice.js';
 import { partners } from './kit/club/partners.js';
@@ -79,7 +80,7 @@ const CLUB_SCHEMA = {
 };
 
 /** Why the site answers with its built-in rules this turn (the talk never stops). */
-export type ClubNote = 'demo' | 'consent_required' | 'limit_reached' | 'ai_failed';
+export type ClubNote = 'demo' | 'consent_required' | 'pass_required' | 'limit_reached' | 'ai_failed';
 export type ClubReplyResponse =
   | ({ source: 'ai'; remaining: { used: number; max: number | null } } & ClubReply)
   | { source: 'demo'; note: ClubNote; remaining?: { used: number; max: number | null } };
@@ -104,6 +105,7 @@ export class ClubService {
     @Inject(RateLimitService) private readonly limits: RateLimitService,
     @Inject(CONFIG) private readonly config: AppConfig,
     @Inject(DB) private readonly db: Db,
+    @Inject(StudentPlanService) private readonly plan: StudentPlanService,
   ) {
     this.voiceStore = new VoiceStore(config.VOICE_STORE_DIR);
   }
@@ -116,6 +118,10 @@ export class ClubService {
     const ready = await this.gateway.readiness(userId);
     if (ready === 'fake') return { source: 'demo', note: 'demo' };
     if (ready === 'consent_required') return { source: 'demo', note: 'consent_required' };
+
+    // A pass from the student's set opens the AI partner for 30 minutes; without one the site's own rules answer.
+    const pass = await this.plan.openClub(userId);
+    if (pass === 'none') return { source: 'demo', note: 'pass_required' };
 
     const strict = input.strict;
     const history = input.history.slice(-12).map((t) => ({ who: t.who, text: t.text.slice(0, 600) }));
@@ -131,6 +137,7 @@ export class ClubService {
         effort: 'low',
       }));
     } catch (err) {
+      if (pass === 'new') await this.plan.giveClubPassBack(userId);
       if (err instanceof ApiError && err.code === 'limit_reached') {
         return { source: 'demo', note: 'limit_reached', remaining: await this.gateway.remainingToday(userId, 'club') };
       }

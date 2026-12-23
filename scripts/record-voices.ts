@@ -19,7 +19,7 @@ const config = loadConfig();
 if (!config.VOICE_STORE_DIR) throw new Error('VOICE_STORE_DIR is not set: there is nowhere to keep the recordings');
 const lines = JSON.parse(readFileSync('data/lesson-lines-ru.json', 'utf8')) as string[];
 const { db, close } = createDb(config.DATABASE_URL);
-const club = new ClubService(undefined as unknown as AiGatewayService, new RateLimitService(new MemoryKv(systemClock)), config, db);
+const club = new ClubService(undefined as unknown as AiGatewayService, new RateLimitService(new MemoryKv(systemClock)), config, db, null as never);
 const check = process.argv.includes('--check');
 // The usage log needs a person: the first admin.
 const [admin] = await db.select({ id: userRoles.userId }).from(userRoles).where(eq(userRoles.role, 'admin')).limit(1);

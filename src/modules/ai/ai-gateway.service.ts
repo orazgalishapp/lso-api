@@ -44,6 +44,8 @@ export interface AiCall<T> {
    * and not counted against the daily limit, so one game is one game for the student.
    */
   extra?: boolean;
+  /** Already paid for from the student's set: the daily limit does not apply (still logged as the feature). */
+  covered?: boolean;
   /** The fake provider's answer for this call, when one feature has several kinds of extra calls. */
   task?: string;
   /** Pictures for the model (only with the person's consent, like any text). */
@@ -90,6 +92,16 @@ export class AiGatewayService {
     return { used: Number(used?.n ?? 0), max };
   }
 
+  /** Whether this feature is paused for the person (not in their plan) and they are not in the middle of something they started while it was open. */
+  async paused(userId: string, feature: AiFeature, graceMs = 2 * 3_600_000): Promise<boolean> {
+    if ((await this.entitlements.limit(userId, DAILY[feature])).max !== 0) return false;
+    const [started] = await this.db
+      .select({ n: count() })
+      .from(aiUsage)
+      .where(and(eq(aiUsage.userId, userId), eq(aiUsage.feature, feature), eq(aiUsage.ok, true), gt(aiUsage.createdAt, new Date(this.clock.now().getTime() - graceMs))));
+    return Number(started?.n ?? 0) === 0;
+  }
+
   async readiness(userId: string): Promise<AiReadiness> {
     if (this.provider.name === 'fake') return 'fake';
     return (await this.legal.granted(userId, AI_CONSENT)) ? 'ready' : 'consent_required';
@@ -97,7 +109,7 @@ export class AiGatewayService {
 
   async json<T>(call: AiCall<T>): Promise<{ data: T; model: string }> {
     await this.limits.hit([{ key: `ai:${call.feature}${call.extra ? '_extra' : ''}:${call.userId}`, max: (call.feature === 'club' ? RULES.ai.clubTurnsPerHour : RULES.ai.lessonPlansPerHour) * (call.extra ? 3 : 1), windowSec: 3600 }]);
-    if (!call.extra) {
+    if (!call.extra && !call.covered) {
       const { used, max } = await this.remainingToday(call.userId, call.feature);
       if (max !== null && used >= max) throw new ApiError(422, 'limit_reached', 'Daily AI limit reached', { feature: call.feature, max });
     }

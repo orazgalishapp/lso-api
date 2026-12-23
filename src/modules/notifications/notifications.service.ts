@@ -1,15 +1,16 @@
 import { Inject, Injectable, Logger, type OnModuleInit } from '@nestjs/common';
-import { and, eq, gt, inArray, lte, sql } from 'drizzle-orm';
+import { and, desc, eq, gt, inArray, isNotNull, isNull, lte, sql } from 'drizzle-orm';
 import { z } from 'zod';
 import type { Clock } from '../../common/clock.js';
 import { CLOCK, CONFIG, DB, EMAIL_SENDER } from '../../common/tokens.js';
 import { type AppConfig, RULES } from '../../config/config.js';
 import type { Db } from '../../infra/db/db.js';
-import { bookings, lessonNotes, notifications, notificationSettings, tutorProfiles, userRoles, users } from '../../infra/db/schema.js';
+import { bookings, lessonNotes, notifications, notificationSettings, studentPlanLessons, studentPlanOrders, studentPlanPayments, studentProfiles, tutorProfiles, userRoles, users } from '../../infra/db/schema.js';
 import type { EmailSender, Lang } from '../../infra/messaging/senders.js';
 import { type BookingEvent, BookingsService } from '../bookings/bookings.service.js';
 import { LessonOffersService, type OfferEvent } from '../bookings/lesson-offers.service.js';
 import { type ComplaintEvent, ComplaintsService } from '../complaints/complaints.service.js';
+import { EntitlementsService } from '../learning/entitlements.service.js';
 import { TelegramService } from '../telegram/telegram.service.js';
 import { afterLesson, dayOf, type LessonStage, lessonMessage, packTime, roomButton, type Screen, timeBox, when } from '../telegram/telegram-cards.js';
 import { BOT, esc, offerButtons } from '../telegram/telegram.texts.js';
@@ -21,6 +22,15 @@ const N = RULES.notifications;
 const MIN = 60_000;
 const HOUR = 60 * MIN;
 const DAY = 24 * HOUR;
+
+/** Reminders about sets of lessons come between 9:00 and 21:00 in Almaty (UTC+5), never at night. */
+function daytime(at: Date): Date {
+  const local = new Date(at.getTime() + 5 * HOUR);
+  const h = local.getUTCHours();
+  if (h >= 9 && h < 21) return at;
+  const morning = Date.UTC(local.getUTCFullYear(), local.getUTCMonth(), local.getUTCDate() + (h >= 21 ? 1 : 0), 9);
+  return new Date(morning - 5 * HOUR);
+}
 
 export const settingsSchema = z.strictObject({
   lessonReminders: z.boolean().optional(),
@@ -51,11 +61,20 @@ const SETTING_OF: Record<string, keyof Settings | null> = {
   subscription_7d: 'subscriptionReminders',
   subscription_1d: 'subscriptionReminders',
   subscription_ended: 'subscriptionReminders',
+  plan_started: null,
+  plan_trial_1d: 'subscriptionReminders',
+  plan_3d: 'subscriptionReminders',
+  plan_1d: 'subscriptionReminders',
+  plan_ended: 'subscriptionReminders',
   complaint_received: null,
   complaint_status: null,
   admin_complaint: null,
   admin_tutor_strikes: null,
   admin_subscription_urgent: null,
+  plan_last_lesson: 'subscriptionReminders',
+  plan_comeback: 'subscriptionReminders',
+  plan_not_found: null,
+  admin_plan_payment: null,
 };
 interface Settings {
   lessonReminders: boolean;
@@ -95,6 +114,7 @@ export class NotificationsService implements OnModuleInit {
     @Inject(ComplaintsService) private readonly complaintsSvc: ComplaintsService,
     @Inject(TelegramService) private readonly telegram: TelegramService,
     @Inject(LessonOffersService) private readonly offers: LessonOffersService,
+    @Inject(EntitlementsService) private readonly entitlements: EntitlementsService,
   ) {}
 
   onModuleInit() {
@@ -164,6 +184,16 @@ export class NotificationsService implements OnModuleInit {
     return { sent: true };
   }
 
+  /** The last lesson of a set has begun: told an hour later, not in the middle of the lesson. */
+  async planLastLesson(userId: string, lessonRowId: string): Promise<void> {
+    await this.enqueue(userId, 'plan_last_lesson', `plan_last_lesson:${lessonRowId}`, {}, daytime(new Date(this.clock.now().getTime() + HOUR)));
+  }
+
+  /** «Я оплатил»: the admins get the code to look for in Kaspi. */
+  async planPaymentClaimed(c: { orderId: string; studentId: string; at: Date }): Promise<void> {
+    for (const a of await this.admins()) await this.enqueue(a, 'admin_plan_payment', `plan_paid:${c.orderId}:${c.at.toISOString()}:${a}`, { studentId: c.studentId, orderId: c.orderId });
+  }
+
   private async admins(): Promise<string[]> {
     const rows = await this.db
       .select({ id: users.id })
@@ -229,7 +259,7 @@ export class NotificationsService implements OnModuleInit {
     }
   }
 
-  /** Lesson reminders (24 h and 1 h before) and tutor subscription reminders (7 days, 1 day, the end). */
+  /** Lesson reminders (24 h and 1 h before), tutor subscription reminders (7 days, 1 day, the end), student plan reminders. */
   async scheduleDue(): Promise<number> {
     const now = this.clock.now();
     let n = 0;
@@ -279,7 +309,75 @@ export class NotificationsService implements OnModuleInit {
       await this.enqueue(t.id, kind, `${kind}:${t.id}:${t.until!.toISOString()}`, { until: t.until!.toISOString() });
       n += 1;
     }
+    return n + (await this.schedulePlans(now));
+  }
+
+  /** Student plan: 3 days and 1 day before a set with lessons left ends, when it has ended, and the last day of the trial. */
+  private async schedulePlans(now: Date): Promise<number> {
+    let n = 0;
+    const paid = await this.db
+      .select({ id: studentProfiles.userId, until: studentProfiles.planPaidUntil, lessons: studentProfiles.planLessonsLeft })
+      .from(studentProfiles)
+      .innerJoin(users, eq(users.id, studentProfiles.userId))
+      .where(
+        and(
+          eq(users.status, 'active'),
+          gt(studentProfiles.planLessonsLeft, 0), // a used-up set had its own message
+          gt(studentProfiles.planPaidUntil, new Date(now.getTime() - 2 * DAY)),
+          lte(studentProfiles.planPaidUntil, new Date(now.getTime() + Math.max(...N.planDays) * DAY)),
+        ),
+      );
+    for (const s of paid) {
+      const left = s.until!.getTime() - now.getTime();
+      const d = [...N.planDays].sort((a, c) => a - c).find((x) => left <= x * DAY);
+      const kind = left <= 0 ? 'plan_ended' : `plan_${d}d`;
+      await this.enqueue(s.id, kind, `${kind}:${s.id}:${s.until!.toISOString()}`, { until: s.until!.toISOString(), lessons: s.lessons }, daytime(now));
+      n += 1;
+    }
+    if (this.config.STUDENT_PLAN !== 'on' || !this.config.KASPI_PAY_URL) return n;
+    // One reminder, a few days after the lessons of a set were used up. Nothing after it.
+    const lastAt = sql<string>`max(${studentPlanLessons.startedAt})`;
+    const usedUp = await this.db
+      .select({ id: studentProfiles.userId, last: sql<string>`to_char(${lastAt} at time zone 'utc', 'YYYY-MM-DD"T"HH24:MI:SS')` })
+      .from(studentProfiles)
+      .innerJoin(users, eq(users.id, studentProfiles.userId))
+      .innerJoin(studentPlanLessons, eq(studentPlanLessons.studentId, studentProfiles.userId))
+      .where(and(eq(users.status, 'active'), eq(studentProfiles.planLessonsLeft, 0), isNotNull(studentProfiles.planPaidUntil)))
+      .groupBy(studentProfiles.userId)
+      .having(and(lte(lastAt, new Date(now.getTime() - N.planComebackDays * DAY)), gt(lastAt, new Date(now.getTime() - (N.planComebackDays + 2) * DAY))));
+    for (const s of usedUp) {
+      await this.enqueue(s.id, 'plan_comeback', `plan_comeback:${s.id}:${s.last}`, {}, daytime(now));
+      n += 1;
+    }
+    const trialMs = (await this.entitlements.trialDays()) * DAY;
+    if (trialMs <= 0) return n;
+    const trials = await this.db
+      .select({ id: users.id, createdAt: users.createdAt })
+      .from(users)
+      .innerJoin(userRoles, and(eq(userRoles.userId, users.id), eq(userRoles.role, 'student')))
+      .leftJoin(studentProfiles, eq(studentProfiles.userId, users.id))
+      .where(and(eq(users.status, 'active'), isNull(studentProfiles.planPaidUntil), gt(users.createdAt, new Date(now.getTime() - trialMs)), lte(users.createdAt, new Date(now.getTime() - trialMs + DAY))));
+    for (const s of trials) {
+      await this.enqueue(s.id, 'plan_trial_1d', `plan_trial_1d:${s.id}`, { until: new Date(s.createdAt.getTime() + trialMs).toISOString() }, daytime(now));
+      n += 1;
+    }
     return n;
+  }
+
+  /** A reminder that waited for the morning is dropped when the student has bought a set, or is waiting for us to check a payment. */
+  private async planChanged(kind: string, userId: string, until?: string): Promise<boolean> {
+    if (kind === 'plan_started' || kind === 'plan_not_found') return false;
+    const [sp] = await this.db.select({ until: studentProfiles.planPaidUntil, lessons: studentProfiles.planLessonsLeft }).from(studentProfiles).where(eq(studentProfiles.userId, userId));
+    if (kind === 'plan_trial_1d' ? sp?.until : kind === 'plan_last_lesson' || kind === 'plan_comeback' ? sp && sp.lessons > 0 : sp?.until?.toISOString() !== until) return true;
+    const [claimed] = await this.db
+      .select({ id: studentPlanOrders.id })
+      .from(studentPlanOrders)
+      .where(and(eq(studentPlanOrders.studentId, userId), eq(studentPlanOrders.status, 'claimed')));
+    if (claimed) return true;
+    if (kind !== 'plan_comeback') return false;
+    // Money given back since: they have left, no calling back.
+    const [last] = await this.db.select({ method: studentPlanPayments.method }).from(studentPlanPayments).where(eq(studentPlanPayments.studentId, userId)).orderBy(desc(studentPlanPayments.createdAt)).limit(1);
+    return last?.method === 'refund';
   }
 
   // ------------------------------------------------------------ sending
@@ -352,7 +450,7 @@ export class NotificationsService implements OnModuleInit {
     const lang = u.uiLang as Lang;
     const now = this.clock.now();
     const site = this.config.SITE_URL.replace(/\/$/, '');
-    const p = row.payload as { bookingId?: string; fromId?: string; until?: string; tutorId?: string; strikes?: number; setId?: string; offerId?: string; minutes?: number };
+    const p = row.payload as { bookingId?: string; fromId?: string; until?: string; tutorId?: string; studentId?: string; strikes?: number; setId?: string; offerId?: string; minutes?: number; orderId?: string; lessons?: number; code?: string; amountKzt?: number };
     let vars: Parameters<(typeof notice)[string]>[1] = { link: `${site}/${lang}/app/lessons` };
     let card: Screen | null = null;
     let telegramOnly = TELEGRAM_ONLY.has(row.kind);
@@ -410,6 +508,8 @@ export class NotificationsService implements OnModuleInit {
       if (from) vars = { ...vars, fromWhen: localWhen(from.startsAt) };
     }
     if (p.until) vars = { ...vars, until: localDay(new Date(p.until)), link: `${site}/${lang}/app/lessons/schedule` };
+    if (row.kind.startsWith('plan_') && (await this.planChanged(row.kind, row.userId, p.until))) return null;
+    if (row.kind.startsWith('plan_')) vars = { ...vars, lessons: p.lessons, code: p.code, amountKzt: p.amountKzt, link: `${site}/${lang}/app/billing` };
     if (p.offerId) {
       const offer = await this.offers.byId(p.offerId);
       // Withdrawn, answered on the site or too old by now: nothing to say.
@@ -435,6 +535,15 @@ export class NotificationsService implements OnModuleInit {
     if (row.kind === 'admin_subscription_urgent' && p.tutorId) {
       const [o] = await this.db.select({ displayName: users.displayName, email: users.email }).from(users).where(eq(users.id, p.tutorId));
       vars = { ...vars, name: o?.displayName ?? '', email: o?.email ?? '', link: `${site}/ru/admin` };
+    }
+    if (row.kind === 'admin_plan_payment' && p.orderId) {
+      const [o] = await this.db
+        .select({ name: users.displayName, email: users.email, code: studentPlanOrders.code, amountKzt: studentPlanOrders.amountKzt, lessons: studentPlanOrders.lessons })
+        .from(studentPlanOrders)
+        .innerJoin(users, eq(users.id, studentPlanOrders.studentId))
+        .where(eq(studentPlanOrders.id, p.orderId));
+      if (!o) return null;
+      vars = { ...vars, ...o, email: o.email ?? '', link: `${site}/ru/admin` };
     }
     if (row.kind === 'admin_complaint') vars = { ...vars, link: `${site}/ru/admin` };
     const make = notice[row.kind];

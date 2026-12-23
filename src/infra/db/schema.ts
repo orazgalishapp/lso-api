@@ -125,6 +125,13 @@ export const studentProfiles = pgTable(
     shareMistakesWithTutor: boolean('share_mistakes_with_tutor').notNull().default(true),
     allowLessonRecording: boolean('allow_lesson_recording').notNull().default(false),
     onboardingCompletedAt: timestamp('onboarding_completed_at', { withTimezone: true }),
+    /** The set of lessons with Асель runs until this moment; after it the free limits apply. Null = never paid. */
+    planPaidUntil: timestamp('plan_paid_until', { withTimezone: true }),
+    /** Lessons and club passes left in the set; they count only until `planPaidUntil`. */
+    planLessonsLeft: integer('plan_lessons_left').notNull().default(0),
+    planClubPassesLeft: integer('plan_club_passes_left').notNull().default(0),
+    /** A club pass in use runs until this moment. */
+    clubPassUntil: timestamp('club_pass_until', { withTimezone: true }),
     ...timestamps,
   },
   (t) => [
@@ -375,6 +382,73 @@ export const otpRequests = pgTable(
     index('otp_requests_challenge_ix').on(t.challengeId),
     index('otp_requests_created_ix').on(t.createdAt),
   ],
+);
+
+/** Sets of lessons bought from UiLearn (Kaspi, confirmed by an admin). */
+export const studentPlanPayments = pgTable(
+  'student_plan_payments',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    studentId: uuid('student_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    amountKzt: integer('amount_kzt').notNull(),
+    /** For a refund: how many went back. */
+    lessons: integer('lessons').notNull(),
+    clubPasses: integer('club_passes').notNull(),
+    periodFrom: timestamp('period_from', { withTimezone: true }).notNull(),
+    periodTo: timestamp('period_to', { withTimezone: true }).notNull(),
+    /** manual (paid, recorded by an admin) | trial (a set given for free) | refund */
+    method: text('method').notNull().default('manual'),
+    refundOf: uuid('refund_of'),
+    note: text('note'),
+    ...timestamps,
+  },
+  (t) => [
+    index('student_plan_payments_student_ix').on(t.studentId, t.createdAt),
+    check('student_plan_payments_method_ck', sql`${t.method} in ('manual','trial','refund')`),
+    check('student_plan_payments_amount_ck', sql`${t.amountKzt} >= 0 and ${t.lessons} >= 0 and ${t.clubPasses} >= 0`),
+  ],
+);
+
+/** A set the student picked: the code goes into the Kaspi message, so the admin finds the payment by it. */
+export const studentPlanOrders = pgTable(
+  'student_plan_orders',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    studentId: uuid('student_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    code: text('code').notNull().unique(),
+    lessons: integer('lessons').notNull(),
+    clubPasses: integer('club_passes').notNull(),
+    amountKzt: integer('amount_kzt').notNull(),
+    /** new → claimed («Я оплатил») → confirmed | rejected (not found in Kaspi; may be claimed again) */
+    status: text('status').notNull().default('new'),
+    claimedAt: timestamp('claimed_at', { withTimezone: true }),
+    paymentId: uuid('payment_id').references(() => studentPlanPayments.id, { onDelete: 'set null' }),
+    ...timestamps,
+  },
+  (t) => [
+    index('student_plan_orders_student_ix').on(t.studentId, t.createdAt),
+    uniqueIndex('student_plan_orders_open_uq').on(t.studentId).where(sql`${t.status} in ('new','claimed')`),
+    check('student_plan_orders_status_ck', sql`${t.status} in ('new','claimed','confirmed','rejected')`),
+  ],
+);
+
+/** Lessons with Асель taken from a set: one row = one lesson spent. No text of the lesson is kept. */
+export const studentPlanLessons = pgTable(
+  'student_plan_lessons',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    studentId: uuid('student_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    lessonId: text('lesson_id').notNull(),
+    startedAt: timestamp('started_at', { withTimezone: true }).notNull(),
+    turns: integer('turns').notNull().default(1),
+  },
+  (t) => [index('student_plan_lessons_student_ix').on(t.studentId, t.lessonId, t.startedAt)],
 );
 
 // ---------------------------------------------------------------- tariffs

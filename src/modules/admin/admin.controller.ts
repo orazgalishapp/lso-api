@@ -1,4 +1,5 @@
 import { Body, Controller, Delete, Get, HttpCode, Inject, Param, Post, Query, Req, Res, UseGuards } from '@nestjs/common';
+import { addPlanSchema, confirmOrderSchema } from '../plan/student-plan.service.js';
 import type { Response } from 'express';
 import { type AppRequest, clientIp } from '../../common/http.js';
 import { parseBody } from '../../common/validation.js';
@@ -160,6 +161,44 @@ export class AdminController {
   @HttpCode(200)
   subscription(@Param('id') id: string, @Body() body: unknown, @Req() req: AppRequest, @Res({ passthrough: true }) res: Response) {
     return this.admin.addSubscription(this.ctx(req, res), id, parseBody(subscriptionSchema, body));
+  }
+
+  /** A set of lessons recorded by hand (paid, or a gift): it opens at once and pauses by itself when it is used up or its time ends. */
+  @Post('students/:id/plan')
+  @HttpCode(200)
+  studentPlan(@Param('id') id: string, @Body() body: unknown, @Req() req: AppRequest, @Res({ passthrough: true }) res: Response) {
+    return this.admin.addStudentPlan(this.ctx(req, res), id, parseBody(addPlanSchema, body));
+  }
+
+  /** Sets picked by students: «Я оплатил» first, to check in Kaspi by the code. */
+  @Get('plan-orders')
+  planOrders(@Req() req: AppRequest, @Res({ passthrough: true }) res: Response) {
+    this.ctx(req, res);
+    return this.admin.listPlanOrders();
+  }
+
+  @Post('plan-orders/:id/confirm')
+  @HttpCode(200)
+  confirmPlanOrder(@Param('id') id: string, @Body() body: unknown, @Req() req: AppRequest, @Res({ passthrough: true }) res: Response) {
+    return this.admin.confirmPlanOrder(this.ctx(req, res), id, parseBody(confirmOrderSchema, body));
+  }
+
+  @Post('plan-orders/:id/reject')
+  @HttpCode(200)
+  rejectPlanOrder(@Param('id') id: string, @Req() req: AppRequest, @Res({ passthrough: true }) res: Response) {
+    return this.admin.rejectPlanOrder(this.ctx(req, res), id);
+  }
+
+  @Get('student-payments')
+  studentPayments(@Req() req: AppRequest, @Res({ passthrough: true }) res: Response) {
+    this.ctx(req, res);
+    return this.admin.listStudentPayments();
+  }
+
+  @Post('student-payments/:id/refund')
+  @HttpCode(200)
+  refundStudentPlan(@Param('id') id: string, @Body() body: unknown, @Req() req: AppRequest, @Res({ passthrough: true }) res: Response) {
+    return this.admin.refundStudentPlan(this.ctx(req, res), id, parseBody(refundSchema, body));
   }
 
   @Get('bookings')

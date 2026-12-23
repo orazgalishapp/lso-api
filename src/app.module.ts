@@ -101,6 +101,8 @@ export interface AppDeps {
  * One module for now. As the product grows, each folder in src/modules becomes
  * its own Nest module (modular monolith) with explicit exports.
  */
+import { StudentPlanController } from './modules/plan/student-plan.controller.js';
+import { StudentPlanService } from './modules/plan/student-plan.service.js';
 import { CourseController } from './modules/course/course.controller.js';
 import { CourseService } from './modules/course/course.service.js';
 import { StudentProfileService } from './modules/course/student-profile.service.js';
@@ -112,7 +114,7 @@ export class AppModule {
   static forRoot(deps: AppDeps): DynamicModule {
     return {
       module: AppModule,
-      controllers: [HealthController, LegalController, AuthController, MeController, SessionsController, OnboardingController, LanguagesController, PrivacyController, TariffsController, LeadsController, VideoController, BookingsController, LessonOffersController, LessonPlansController, TutorsController, MyScheduleController, LiveKitWebhookController, AdminController, ComplaintsController, ConsentsController, NotificationSettingsController, SubscriptionUrgentController, LearningController, ContentController, ContentAdminController, ClubController, CourseController, StudySetsController, AnalyticsController, TelegramController, TelegramEnterController],
+      controllers: [HealthController, LegalController, AuthController, MeController, SessionsController, OnboardingController, LanguagesController, PrivacyController, TariffsController, LeadsController, VideoController, BookingsController, LessonOffersController, LessonPlansController, TutorsController, MyScheduleController, LiveKitWebhookController, AdminController, ComplaintsController, ConsentsController, NotificationSettingsController, SubscriptionUrgentController, StudentPlanController, LearningController, ContentController, ContentAdminController, ClubController, CourseController, StudySetsController, AnalyticsController, TelegramController, TelegramEnterController],
       providers: [
         { provide: CONFIG, useValue: deps.config },
         { provide: DB, useValue: deps.db },
@@ -175,6 +177,7 @@ export class AppModule {
         TelegramDeskService,
         TelegramLoginService,
         NotificationsService,
+        StudentPlanService,
         WebhookEventsService,
       ],
     };

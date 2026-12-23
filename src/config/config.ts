@@ -106,6 +106,10 @@ const schema = z
      */
     TELEGRAM_BOT_TOKEN: z.preprocess((v) => (v === '' ? undefined : v), z.string().regex(/^\d+:[\w-]{30,}$/, 'TELEGRAM_BOT_TOKEN does not look like a bot token').optional()),
     TELEGRAM_BOT_USERNAME: z.string().regex(/^\w{5,32}$/).default('uiLearn_bot'),
+    /** Sets of lessons with Асель for students (and trial reminders). Off = the site does not offer them; recorded payments still count. */
+    STUDENT_PLAN: z.enum(['off', 'on']).default('off'),
+    /** The school's own Kaspi Pay link (button and QR on the payment page). Without it the sets are not offered. */
+    KASPI_PAY_URL: z.preprocess((v) => (v === '' ? undefined : v), z.string().regex(/^https:\/\/pay\.kaspi\.kz\/pay\/\w+$/, 'KASPI_PAY_URL must look like https://pay.kaspi.kz/pay/…').optional()),
     SMS_DAILY_BUDGET: z.coerce.number().int().nonnegative().default(2000),
     PASSWORD_DENYLIST_PATH: z.string().optional(),
     /**
@@ -269,6 +273,22 @@ export const RULES = {
     /** The catalogue warns the tutor this many days before the end. */
     warnDays: 5,
   },
+  /** Sets of individual lessons with Асель + speaking club passes (founder, 2026-12-23). */
+  studentPlan: {
+    sets: [
+      { lessons: 3, priceKzt: 3_990, clubPasses: 1 },
+      { lessons: 6, priceKzt: 6_990, clubPasses: 2 },
+      { lessons: 9, priceKzt: 8_990, clubPasses: 3 },
+      { lessons: 12, priceKzt: 10_690, clubPasses: 4 },
+    ],
+    validDays: 30,
+    warnDays: 3,
+    /** One lesson of the set = this course lesson for so long, however many times the page is opened again … */
+    lessonOpenHours: 48,
+    /** … and at most so many messages (a normal lesson is about 40). */
+    turnsPerLesson: 120,
+    clubPassMin: 30,
+  },
   lessons: {
     durationMin: 50,
     /** Start times on a 15-minute grid (09:00, 09:15, …). */
@@ -330,6 +350,10 @@ export const RULES = {
     reminderHours: [24, 1],
     /** Tutor subscription: days before the end (and on the day it ends). */
     subscriptionDays: [7, 1],
+    /** Student plan: days before a set with lessons left ends (and when it has ended). */
+    planDays: [3, 1],
+    /** One reminder this many days after the last lesson of a set. */
+    planComebackDays: 3,
     maxAttempts: 5,
     /** Retry after 5, 10, 20, 40 minutes. */
     retryBaseMin: 5,

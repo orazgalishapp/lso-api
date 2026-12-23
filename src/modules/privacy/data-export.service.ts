@@ -34,6 +34,9 @@ import {
   studySetAssignments,
   studySets,
   lessonRatings,
+  studentPlanLessons,
+  studentPlanOrders,
+  studentPlanPayments,
   telegramLinks,
 } from '../../infra/db/schema.js';
 import { ChallengeService } from '../auth/challenge.service.js';
@@ -273,6 +276,16 @@ export class DataExportService {
     files['reported_mistakes.json'] = json(reports.map((r) => ({ kind: r.kind, topic: r.topic, comment: r.comment, status: r.status, at: r.createdAt })));
     const [tg] = await this.db.select().from(telegramLinks).where(eq(telegramLinks.userId, userId));
     files['telegram.json'] = json(tg ? { chatId: tg.chatId, linkedAt: tg.linkedAt, notifications: tg.notifications } : null);
+    const [paid, orders, used] = await Promise.all([
+      this.db.select().from(studentPlanPayments).where(eq(studentPlanPayments.studentId, userId)).orderBy(studentPlanPayments.createdAt),
+      this.db.select().from(studentPlanOrders).where(eq(studentPlanOrders.studentId, userId)).orderBy(studentPlanOrders.createdAt),
+      this.db.select().from(studentPlanLessons).where(eq(studentPlanLessons.studentId, userId)).orderBy(studentPlanLessons.startedAt),
+    ]);
+    files['lesson_sets.json'] = json({
+      payments: paid.map((p) => ({ kind: p.method, amountKzt: p.amountKzt, lessons: p.lessons, clubPasses: p.clubPasses, from: p.periodFrom, to: p.periodTo, at: p.createdAt })),
+      orders: orders.map((o) => ({ code: o.code, lessons: o.lessons, amountKzt: o.amountKzt, status: o.status, at: o.createdAt })),
+      lessonsUsed: used.map((l) => ({ lesson: l.lessonId, at: l.startedAt })),
+    });
     const offers = await this.db
       .select()
       .from(lessonOffers)
@@ -324,6 +337,7 @@ my_books.json          — ваши книги: истории и главы.
 games_played.json      — сыгранные игры: тема, очки, сколько минут.
 reported_mistakes.json — ваши сообщения об ошибках в играх и историях.
 ai_usage.json          — когда вы пользовались ИИ (без текстов).
+lesson_sets.json       — наборы уроков с Асель: оплаты, выбранные наборы, пройденные уроки.
 telegram.json          — подключённый Telegram: номер чата с ботом и когда подключён.
 lesson_offers.json     — время уроков, которое предложил преподаватель, и ответы.
 
@@ -355,6 +369,7 @@ my_books.json          — кітаптарыңыз: әңгімелер мен �
 games_played.json      — ойналған ойындар: тақырып, ұпай, неше минут.
 reported_mistakes.json — ойындар мен әңгімелердегі қателер туралы хабарламаларыңыз.
 ai_usage.json          — ЖИ-ді қашан қолданғаныңыз (мәтінсіз).
+lesson_sets.json       — Әсельмен сабақтар жинақтары: төлемдер, таңдалған жинақтар, өтілген сабақтар.
 telegram.json          — қосылған Telegram: ботпен чат нөмірі және қашан қосылғаны.
 lesson_offers.json     — оқытушы ұсынған сабақ уақыттары және жауаптар.
 

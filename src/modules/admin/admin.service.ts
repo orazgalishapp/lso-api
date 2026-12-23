@@ -15,12 +15,14 @@ import {
   userConsents,
   studentProfiles,
   tutorProfiles,
+  studentPlanPayments,
   tutorSubscriptionPayments,
   userRoles,
   users,
 } from '../../infra/db/schema.js';
 import { SessionService } from '../auth/session.service.js';
 import { TutorAdminService } from '../tutors/tutor-admin.service.js';
+import { type addPlanSchema, type confirmOrderSchema, StudentPlanService } from '../plan/student-plan.service.js';
 import { TutorStrikesService } from '../tutors/tutor-strikes.service.js';
 import { adminListSchema, adminStatusSchema, ComplaintsService } from '../complaints/complaints.service.js';
 import { BookingsService } from '../bookings/bookings.service.js';
@@ -85,6 +87,7 @@ export class AdminService {
     @Inject(CLOCK) private readonly clock: Clock,
     @Inject(SessionService) private readonly sessions: SessionService,
     @Inject(TutorAdminService) private readonly tutorAdmin: TutorAdminService,
+    @Inject(StudentPlanService) private readonly studentPlan: StudentPlanService,
     @Inject(TutorStrikesService) private readonly strikes: TutorStrikesService,
     @Inject(ComplaintsService) private readonly complaintsSvc: ComplaintsService,
     @Inject(BookingsService) private readonly bookingsSvc: BookingsService,
@@ -186,7 +189,7 @@ export class AdminService {
           .innerJoin(users, eq(users.id, userRoles.userId))
           .where(and(eq(userRoles.role, role), ne(users.status, 'deleted'))),
       );
-    const [allUsers, students, tutors, applicants, paidTutors, upcoming, done30, paidMarks, revenue30] = await Promise.all([
+    const [allUsers, students, tutors, applicants, paidTutors, upcoming, done30, paidMarks, revenue30, studentRevenue30] = await Promise.all([
       n(this.db.select({ n: count() }).from(users).where(ne(users.status, 'deleted'))),
       roleCount('student'),
       roleCount('tutor'),
@@ -202,6 +205,14 @@ export class AdminService {
           })
           .from(tutorSubscriptionPayments)
           .where(gt(tutorSubscriptionPayments.createdAt, monthAgo)),
+      ),
+      n(
+        this.db
+          .select({
+            n: sql<number>`coalesce(sum(case when ${studentPlanPayments.method} = 'refund' then -${studentPlanPayments.amountKzt} else ${studentPlanPayments.amountKzt} end), 0)`,
+          })
+          .from(studentPlanPayments)
+          .where(gt(studentPlanPayments.createdAt, monthAgo)),
       ),
     ]);
     const [strikeAlerts, openComplaints, endingSoon] = await Promise.all([
@@ -229,9 +240,10 @@ export class AdminService {
       upcomingLessons: upcoming,
       lessonsCompleted30d: done30,
       lessonsMarkedPaid30d: paidMarks,
-      subscriptionRevenue30dKzt: revenue30,
+      subscriptionRevenue30dKzt: revenue30 + studentRevenue30,
       subscriptionPriceKzt: RULES.tutorSubscription.priceKzt,
       openComplaints,
+      planPaymentsToCheck: await this.studentPlan.waiting(),
       tutorStrikeAlerts: strikeAlerts,
       subscriptionsEndingSoon: endingSoon.map((t) => ({ tutor: { id: t.id, displayName: t.displayName }, paidUntil: t.paidUntil!.toISOString() })),
     };
@@ -267,6 +279,46 @@ export class AdminService {
       after: { paidUntil: r.paidUntil.toISOString() },
     });
     return { paidUntil: r.paidUntil.toISOString(), hint: r.hint, daysSincePayment: r.daysSincePayment, detail: await this.userDetail(ctx, r.tutorId) };
+  }
+
+  // ------------------------------------------------------------ student plan (Kaspi, recorded by hand)
+
+  async addStudentPlan(ctx: AdminCtx, id: string, input: z.output<typeof addPlanSchema>) {
+    await this.user(id);
+    const r = await this.studentPlan.add(id, input);
+    await this.log(ctx, 'student.plan', id, { ...input, before: { paidUntil: iso(r.before) }, after: { paidUntil: r.paidUntil.toISOString() } });
+    return { paidUntil: r.paidUntil.toISOString(), warning: r.warning, detail: await this.userDetail(ctx, id) };
+  }
+
+  async listPlanOrders() {
+    return { items: await this.studentPlan.openOrders() };
+  }
+
+  async confirmPlanOrder(ctx: AdminCtx, orderId: string, input: z.output<typeof confirmOrderSchema>) {
+    if (!z.uuid().safeParse(orderId).success) throw new ApiError(404, 'not_found', 'Order not found');
+    const r = await this.studentPlan.confirm(orderId, input.amountKzt);
+    await this.log(ctx, 'student.plan_confirm', r.studentId, { orderId, code: r.code, ...input, before: { paidUntil: iso(r.before) }, after: { paidUntil: r.paidUntil.toISOString(), lessonsLeft: r.lessonsLeft } });
+    return { paidUntil: r.paidUntil.toISOString(), lessonsLeft: r.lessonsLeft, warning: r.warning };
+  }
+
+  async rejectPlanOrder(ctx: AdminCtx, orderId: string) {
+    if (!z.uuid().safeParse(orderId).success) throw new ApiError(404, 'not_found', 'Order not found');
+    const r = await this.studentPlan.reject(orderId);
+    await this.log(ctx, 'student.plan_reject', r.studentId, { orderId, code: r.code });
+    return { ok: true };
+  }
+
+  async refundStudentPlan(ctx: AdminCtx, paymentId: string, input: z.output<typeof refundSchema>) {
+    if (!z.uuid().safeParse(paymentId).success) throw new ApiError(404, 'not_found', 'Payment not found');
+    const r = await this.studentPlan.refund(paymentId, input.amountKzt, input.reason);
+    await this.log(ctx, 'student.plan_refund', r.studentId, { paymentId, ...input, before: { paidUntil: r.before.toISOString() }, after: { paidUntil: r.paidUntil.toISOString() } });
+    return { paidUntil: r.paidUntil.toISOString(), hint: r.hint, daysSincePayment: r.daysSincePayment, detail: await this.userDetail(ctx, r.studentId) };
+  }
+
+  async listStudentPayments() {
+    const rows = await this.db.select().from(studentPlanPayments).orderBy(desc(studentPlanPayments.createdAt)).limit(200);
+    const names = await this.names(rows.map((r) => r.studentId));
+    return { items: rows.map((p) => ({ ...this.planPaymentRow(p), student: { id: p.studentId, displayName: names.get(p.studentId) ?? '' } })) };
   }
 
   async listUsers(input: z.output<typeof listUsersSchema>) {
@@ -311,6 +363,8 @@ export class AdminService {
         : null,
       tutor: tutor ? this.tutorRow(tutor) : null,
       lessons: lessons.map((b) => this.bookingRow(b, names)),
+      plan: student ? await this.studentPlan.mine(id) : null,
+      planPayments: student ? (await this.studentPlan.payments(id)).map((p) => this.planPaymentRow(p)) : [],
       subscriptionPayments: payments.map((p) => this.paymentRow(p)),
     };
   }
@@ -513,6 +567,21 @@ export class AdminService {
       id: p.id,
       amountKzt: p.amountKzt,
       months: p.months,
+      method: p.method,
+      periodFrom: p.periodFrom.toISOString(),
+      periodTo: p.periodTo.toISOString(),
+      note: p.note,
+      refundOf: p.refundOf,
+      createdAt: p.createdAt.toISOString(),
+    };
+  }
+
+  private planPaymentRow(p: typeof studentPlanPayments.$inferSelect) {
+    return {
+      id: p.id,
+      amountKzt: p.amountKzt,
+      lessons: p.lessons,
+      clubPasses: p.clubPasses,
       method: p.method,
       periodFrom: p.periodFrom.toISOString(),
       periodTo: p.periodTo.toISOString(),

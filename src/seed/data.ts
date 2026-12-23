@@ -118,7 +118,8 @@ export const tariffsSeed: TariffSeed[] = [
     // Open decision №2 (vault: 05 Решения на выбор). The AI session number is a placeholder.
     limits: {
       trial_days: 7,
-      ai_chat_sessions_per_day: 1,
+      // Lessons with Асель belong to the paid plan (founder, 2026-12-18): they pause when the trial or the paid month ends.
+      ai_chat_sessions_per_day: 0,
       // Speaking club AI turns (one student phrase = one turn). Placeholder until decision №2.
       club_turns_per_day: 30,
       ai_voice_minutes_per_month: 0,

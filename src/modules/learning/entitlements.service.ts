@@ -4,13 +4,14 @@ import type { Clock } from '../../common/clock.js';
 import { ApiError } from '../../common/errors.js';
 import { CLOCK, DB } from '../../common/tokens.js';
 import type { Db } from '../../infra/db/db.js';
-import { tariffLimits, tutorProfiles, users } from '../../infra/db/schema.js';
+import { studentProfiles, tariffLimits, tutorProfiles, users } from '../../infra/db/schema.js';
 
 const DAY = 86_400_000;
 
 /**
  * One answer to "what may this person use": every limited feature asks here (decision №2, free tier, is still a
- * placeholder in `tariff_limits`). Until students can pay: the `ai` tariff for the trial days after sign-up, then `free`.
+ * placeholder in `tariff_limits`). Students: the `ai` tariff for the trial days after sign-up and while a set of
+ * lessons runs (StudentPlanService counts the lessons), otherwise `free` — so access pauses at the exact moment the time is over.
  * Tutors with an active subscription: the `teacher` tariff for tutor features.
  */
 @Injectable()
@@ -26,14 +27,34 @@ export class EntitlementsService {
       const [p] = await this.db.select({ until: tutorProfiles.subscriptionPaidUntil }).from(tutorProfiles).where(eq(tutorProfiles.userId, userId));
       return p?.until && p.until > this.clock.now() ? 'teacher' : 'none';
     }
-    const [u] = await this.db.select({ createdAt: users.createdAt }).from(users).where(eq(users.id, userId));
-    if (!u) return 'none';
-    const [trial] = await this.db
+    const { state } = await this.studentPlan(userId);
+    return state === 'none' ? 'none' : state === 'free' ? 'free' : 'ai';
+  }
+
+  async trialDays(db: Db = this.db): Promise<number> {
+    const [trial] = await db
       .select({ value: tariffLimits.value })
       .from(tariffLimits)
       .where(and(eq(tariffLimits.tariffCode, 'free'), eq(tariffLimits.feature, 'trial_days')));
-    const days = trial?.value ?? 0;
-    return days > 0 && this.clock.now().getTime() < u.createdAt.getTime() + days * DAY ? 'ai' : 'free';
+    return trial?.value ?? 0;
+  }
+
+  /** A set of lessons, the trial, or neither. `none` = no such account. What is left counts only while the set runs. */
+  async studentPlan(
+    userId: string,
+    db: Db = this.db,
+  ): Promise<{ state: 'paid' | 'trial' | 'free' | 'none'; paidUntil: Date | null; trialEndsAt: Date; lessonsLeft: number; clubPassesLeft: number; clubPassUntil: Date | null }> {
+    const [u] = await db
+      .select({ createdAt: users.createdAt, paidUntil: studentProfiles.planPaidUntil, lessons: studentProfiles.planLessonsLeft, passes: studentProfiles.planClubPassesLeft, clubPassUntil: studentProfiles.clubPassUntil })
+      .from(users)
+      .leftJoin(studentProfiles, eq(studentProfiles.userId, users.id))
+      .where(eq(users.id, userId));
+    if (!u) return { state: 'none', paidUntil: null, trialEndsAt: new Date(0), lessonsLeft: 0, clubPassesLeft: 0, clubPassUntil: null };
+    const now = this.clock.now();
+    const trialEndsAt = new Date(u.createdAt.getTime() + (await this.trialDays(db)) * DAY);
+    const paid = !!u.paidUntil && u.paidUntil > now;
+    const state = paid ? 'paid' : now < trialEndsAt ? 'trial' : 'free';
+    return { state, paidUntil: u.paidUntil, trialEndsAt, lessonsLeft: paid ? (u.lessons ?? 0) : 0, clubPassesLeft: paid ? (u.passes ?? 0) : 0, clubPassUntil: u.clubPassUntil };
   }
 
   /** The limit (null = unlimited, 0 = not included). */

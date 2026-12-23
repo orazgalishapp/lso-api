@@ -424,6 +424,8 @@ export class AdminAnalyticsService {
         union all select 'booking', b.created_at, s.display_name, to_char(b.starts_at + ${TZ}, 'DD.MM HH24:MI') from bookings b join users s on s.id = b.student_id where b.created_at > ${dayAgo}
         union all select 'payment', p.created_at, t.display_name, p.amount_kzt::text from tutor_subscription_payments p join users t on t.id = p.tutor_id
           where p.created_at > ${dayAgo} and p.method = 'manual' and p.amount_kzt > 0
+        union all select 'payment', p.created_at, s.display_name, p.amount_kzt::text from student_plan_payments p join users s on s.id = p.student_id
+          where p.created_at > ${dayAgo} and p.method = 'manual' and p.amount_kzt > 0
         order by at desc limit 30`),
       this.q(sql`select floor(extract(epoch from (${ahead}::timestamptz - created_at)) / 60) as m, count(*) as n
         from (${this.ev(halfHour, ahead)}) ev where type = 'view' group by 1`),
@@ -631,7 +633,9 @@ export class AdminAnalyticsService {
     const aiDaily = await this.q(sql`select to_char(date_trunc('day', created_at + ${TZ}), 'YYYY-MM-DD') as day, sum(cost_tiyn) as tiyn, count(*) as calls
       from ai_usage where created_at >= ${from} and created_at < ${to} group by 1 order by 1`);
     const [money] = await this.q(sql`select
-        (select coalesce(sum(amount_kzt), 0) from tutor_subscription_payments where method = 'manual' and created_at >= ${from} and created_at < ${to}) as revenue,
+        (select coalesce(sum(amount_kzt), 0) from (select amount_kzt, method, created_at from tutor_subscription_payments
+          union all select amount_kzt, method, created_at from student_plan_payments) p
+          where method = 'manual' and created_at >= ${from} and created_at < ${to}) as revenue,
         (select count(distinct user_id) from daily_activity where day >= ${new Date(fromT + 5 * 3_600_000).toISOString().slice(0, 10)} and activities > 0) as learners,
         (select count(distinct visitor_id) from site_events where created_at >= ${from} and created_at < ${to}) as visitors,
         (select count(*) from users where created_at >= ${from} and created_at < ${to}) as signups`);

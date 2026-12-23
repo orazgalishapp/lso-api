@@ -7,6 +7,7 @@ import { CLOCK, DB } from '../../common/tokens.js';
 import type { Db } from '../../infra/db/db.js';
 import { studentProfiles, tariffLimits, tutorProfiles, userRoles, users } from '../../infra/db/schema.js';
 import { LegalService, toApiDocument } from '../legal/legal.service.js';
+import { EntitlementsService } from '../learning/entitlements.service.js';
 import { toApiLimits } from './entitlements.js';
 
 export type Role = 'student' | 'tutor' | 'methodist' | 'admin' | 'company_hr';
@@ -30,14 +31,13 @@ export interface SignInContext {
   intent?: { planCode?: string; next?: 'test'; role?: 'student' | 'tutor' };
 }
 
-const DAY = 24 * 60 * 60 * 1000;
-
 @Injectable()
 export class MeService {
   constructor(
     @Inject(DB) private readonly db: Db,
     @Inject(CLOCK) private readonly clock: Clock,
     @Inject(LegalService) private readonly legal: LegalService,
+    @Inject(EntitlementsService) private readonly plans: EntitlementsService,
   ) {}
 
   async roles(userId: string): Promise<Role[]> {
@@ -69,30 +69,26 @@ export class MeService {
       level: (profile?.level ?? null) as 'A1' | 'A2' | 'B1' | null,
       tutor: tutor ? { status: tutor.status as 'applicant' | 'approved' | 'suspended' | 'disabled' } : null,
       company: null, // companies module comes later
-      entitlements: await this.entitlements(user.createdAt),
+      entitlements: await this.entitlements(user.id),
       deletion: user.deletionScheduledAt ? { scheduledAt: user.deletionScheduledAt.toISOString() } : null,
       documentsToAccept: documentsToAccept.map(toApiDocument),
       impersonated,
     };
   }
 
-  /**
-   * Until billing exists: the free tier, with a trial of the `ai` tariff for
-   * `trial_days` after sign-up (as the website promises). Open decision №2.
-   */
-  private async entitlements(createdAt: Date) {
-    const free = await this.db.select().from(tariffLimits).where(eq(tariffLimits.tariffCode, 'free'));
-    const trialDays = free.find((l) => l.feature === 'trial_days')?.value ?? 0;
-    const trialEnd = new Date(createdAt.getTime() + trialDays * DAY);
-    const inTrial = trialDays > 0 && this.clock.now() < trialEnd;
-    const limits = inTrial ? await this.db.select().from(tariffLimits).where(eq(tariffLimits.tariffCode, 'ai')) : free;
+  /** The student's plan as the site shows it: a set of lessons, the trial, or the free limits (EntitlementsService decides). */
+  private async entitlements(userId: string) {
+    const p = await this.plans.studentPlan(userId);
+    const on = p.state === 'paid' || p.state === 'trial';
+    const limits = await this.db.select().from(tariffLimits).where(eq(tariffLimits.tariffCode, on ? 'ai' : 'free'));
+    const lapsed = p.state === 'free' && p.paidUntil !== null;
     return {
-      tariffCode: inTrial ? 'ai' : 'free',
-      source: inTrial ? ('trial' as const) : ('free' as const),
-      status: inTrial ? ('trialing' as const) : ('none' as const),
-      periodEnd: inTrial ? trialEnd.toISOString() : null,
+      tariffCode: on ? 'ai' : 'free',
+      source: p.state === 'paid' ? ('personal' as const) : p.state === 'trial' ? ('trial' as const) : ('free' as const),
+      status: p.state === 'paid' ? ('active' as const) : p.state === 'trial' ? ('trialing' as const) : lapsed ? ('expired' as const) : ('none' as const),
+      periodEnd: p.state === 'trial' ? p.trialEndsAt.toISOString() : (p.paidUntil?.toISOString() ?? null),
       cancelAtPeriodEnd: false,
-      limits: toApiLimits(limits),
+      limits: p.state === 'paid' && p.lessonsLeft === 0 && this.clock.now() >= p.trialEndsAt ? { ...toApiLimits(limits), aiChatSessionsPerDay: 0 } : toApiLimits(limits),
       lessonCredits: { available: 0, nearestExpiry: null },
     };
   }

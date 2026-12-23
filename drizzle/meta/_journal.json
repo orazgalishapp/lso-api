@@ -232,6 +232,13 @@
       "when": 1797969142794,
       "tag": "0032_telegram_lesson_messages",
       "breakpoints": true
+    },
+    {
+      "idx": 33,
+      "version": "7",
+      "when": 1798058080390,
+      "tag": "0033_student_plan",
+      "breakpoints": true
     }
   ]
 }
