@@ -12,7 +12,7 @@ grep -qE '^AZURE_SPEECH_KEY=.+' .env.api || { echo "First set the Azure key: set
 
 echo "The Russian text the teacher says (contacts removed) goes to ElevenLabs abroad. The student's voice is never sent."
 read -rsp "ElevenLabs key (not shown): " key; echo
-[[ $key =~ ^[A-Za-z0-9_]{20,}$ ]] || { unset key; echo "That does not look like an ElevenLabs key, nothing changed."; exit 1; }
+[[ $key =~ ^sk_[A-Za-z0-9]{20,}$ ]] || { unset key; echo "An ElevenLabs key starts with sk_ and is shown only once, when it is created (the list shows the key's ID instead). Nothing changed."; exit 1; }
 
 echo "Checking with ElevenLabs…"
 # The key goes in through stdin, so it is not visible in the process list.
@@ -22,7 +22,7 @@ code=$(printf 'header = "xi-api-key: %s"\n' "$key" | curl -sS --max-time 30 -K -
 case "$code" in
   200) ;;
   402) unset key; echo "ElevenLabs says this voice needs a paid plan (402). Nothing changed."; exit 1 ;;
-  *) unset key; echo "ElevenLabs answered $code (401 = wrong key or the key may not make speech). Nothing changed."; exit 1 ;;
+  *) unset key; echo "ElevenLabs answered $code (400 or 401 = wrong key or the key may not make speech). Nothing changed."; exit 1 ;;
 esac
 
 tmp=$(mktemp)
