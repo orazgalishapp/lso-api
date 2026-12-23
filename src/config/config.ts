@@ -31,6 +31,14 @@ const schema = z
      */
     ELEVENLABS_API_KEY: z.preprocess((v) => (v === '' ? undefined : v), z.string().min(10).optional()),
     ELEVENLABS_MODEL: z.string().min(3).default('eleven_flash_v2_5'),
+    /**
+     * Azure AI Speech: used for every partner and for Асель in lessons when both are set (before ElevenLabs).
+     * The region is part of the address, so only plain region names pass (e.g. westeurope).
+     */
+    AZURE_SPEECH_KEY: z.preprocess((v) => (v === '' ? undefined : v), z.string().min(10).optional()),
+    AZURE_SPEECH_REGION: z.preprocess((v) => (v === '' ? undefined : v), z.string().regex(/^[a-z0-9]{3,40}$/).optional()),
+    /** No more than this many characters a month for the whole site, then the browser voice. Default = the free tier. */
+    AZURE_SPEECH_MONTHLY_CHARS: z.coerce.number().int().nonnegative().default(500_000),
     /** Secret for pseudonyms sent to the AI provider instead of user ids. Falls back to OTP_PEPPER. */
     AI_PSEUDONYM_PEPPER: z.string().min(32).optional(),
     ALLOWED_ORIGINS: z

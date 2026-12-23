@@ -203,4 +203,52 @@ describe('speaking club: partner voices', () => {
       config.ELEVENLABS_API_KEY = undefined;
     }
   });
+
+  it('Azure key: Azure is used first, Kazakh goes to a Kazakh voice, use is logged, the monthly cap stops it', async () => {
+    const config = t.app.get<AppConfig>(CONFIG);
+    config.AZURE_SPEECH_KEY = 'test-key-1234567890';
+    config.AZURE_SPEECH_REGION = 'westeurope';
+    config.ELEVENLABS_API_KEY = 'test-key-1234567890';
+    const cap = config.AZURE_SPEECH_MONTHLY_CHARS;
+    const sent: string[] = [];
+    let status = 200;
+    const real = globalThis.fetch;
+    const spy = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, init) => {
+      const url = String(input);
+      expect(url).not.toContain('elevenlabs');
+      if (url !== 'https://westeurope.tts.speech.microsoft.com/cognitiveservices/v1') return real(input, init);
+      sent.push(String(init?.body));
+      return new Response(status === 200 ? new Uint8Array([1, 2, 3]) : null, { status });
+    });
+    try {
+      const s = await student();
+      const line = `Tom & <Ann> ${Date.now()}`;
+      expect((await s.post('/v1/club/tts', { partner: 'assel', text: line })).status).toBe(200);
+      expect(sent[0]).toContain('en-US-AvaMultilingualNeural');
+      expect(sent[0]).toContain('Tom &amp; &lt;Ann&gt;');
+      expect((await s.post('/v1/club/tts', { partner: 'assel', text: line })).status).toBe(200);
+      expect(sent).toHaveLength(1);
+
+      expect((await s.post('/v1/club/tts', { partner: 'assel', lang: 'kk', text: 'Сөйлемді айтыңыз: I like tea.' })).status).toBe(200);
+      expect(sent[1]).toMatch(/kk-KZ-AigulNeural.*Сөйлемді айтыңыз:.*en-US-AvaMultilingualNeural.*I like tea\./);
+
+      const [log] = await t.db.select().from(aiUsage).where(and(eq(aiUsage.userId, s.userId), eq(aiUsage.feature, 'voice')));
+      expect(log).toMatchObject({ provider: 'azure', ok: true, costTiyn: 0 });
+
+      status = 429;
+      const busy = await s.post('/v1/club/tts', { partner: 'dmitry', text: 'Too many at once' });
+      expect(busy.headers['x-tts-fallback']).toBe('az_429');
+      config.AZURE_SPEECH_MONTHLY_CHARS = 1;
+      const over = await s.post('/v1/club/tts', { partner: 'dmitry', text: 'Over the cap' });
+      expect(over.status).toBe(204);
+      expect(over.headers['x-tts-fallback']).toBe('month_limit');
+      expect(sent).toHaveLength(3);
+    } finally {
+      spy.mockRestore();
+      config.AZURE_SPEECH_KEY = undefined;
+      config.AZURE_SPEECH_REGION = undefined;
+      config.ELEVENLABS_API_KEY = undefined;
+      config.AZURE_SPEECH_MONTHLY_CHARS = cap;
+    }
+  });
 });

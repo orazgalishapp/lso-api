@@ -1,4 +1,5 @@
 import { Inject, Injectable, Logger } from '@nestjs/common';
+import { and, eq, gte, sql } from 'drizzle-orm';
 import { z } from 'zod';
 import { ApiError } from '../../common/errors.js';
 import { RateLimitService } from '../../common/rate-limit.service.js';
@@ -8,12 +9,15 @@ import { aiUsage } from '../../infra/db/schema.js';
 import type { AppConfig } from '../../config/config.js';
 import { AiGatewayService } from '../ai/ai-gateway.service.js';
 import { scrubPii } from '../ai/pii.js';
+import { AZURE_FREE_CHARS, AZURE_USD_PER_MILLION, azureRequest, azureVoice, ssml } from './azure-voice.js';
 import { partners } from './kit/club/partners.js';
 import { CLUB_SYSTEM, prompt, type ClubReply, type Emotion } from './kit/club/prompt.js';
 import { getClubTopic } from './kit/club/topics.js';
 
 /** Partner lines read aloud per person per hour (a turn is usually 1–2 lines; repeats come from memory). */
 const TTS_PER_HOUR = 200;
+/** Lines kept in memory (~30 KB each): lesson lines are the same for every student. */
+const VOICE_CACHE = 1000;
 
 const EMOTIONS = ['happy', 'proud', 'thinking', 'surprised', 'laughing', 'encouraging'] as const satisfies readonly Emotion[];
 
@@ -34,8 +38,10 @@ export const clubReplySchema = z.strictObject({
 
 export const clubTtsSchema = z.strictObject({
   partner: z.string().trim().min(1).max(40),
-  text: z.string().min(1).max(800),
+  text: z.string().min(1).max(2000),
   slow: z.boolean().default(false),
+  /** ru / kk: Асель explains in the student's language (English words inside stay English). */
+  lang: z.enum(['en', 'ru', 'kk']).default('en'),
 });
 
 /** The AI's answer: the shape is fixed by CLUB_SCHEMA, lengths are checked here. */
@@ -70,7 +76,7 @@ export type ClubReplyResponse =
   | ({ source: 'ai'; remaining: { used: number; max: number | null } } & ClubReply)
   | { source: 'demo'; note: ClubNote; remaining?: { used: number; max: number | null } };
 
-export type TtsResult = { audio: Buffer } | { fallback: 'no_key' | 'no_voice' | `el_${number}` | 'el_failed' };
+export type TtsResult = { audio: Buffer } | { fallback: 'no_key' | 'no_voice' | 'month_limit' | `${'az' | 'el'}_${number}` | `${'az' | 'el'}_failed` };
 
 /**
  * The speaking club (vault `02 Ученик/Разговорный клуб`): the AI partner's turn through the AI gateway (consent,
@@ -137,53 +143,106 @@ export class ClubService {
   }
 
   /**
-   * The partner's line read aloud by ElevenLabs. The voice is looked up here by partner id, so nobody can ask for
-   * another voice. Only the partner's English line is sent (contacts removed again), never the student's voice.
+   * A line read aloud: a club partner's, or Асель's in a lesson (`lang` = the language of the explanation). Azure when
+   * its key is set, else ElevenLabs (English only). The voice is looked up here by partner id, so nobody can ask for
+   * another one. Contacts are removed again; the student's voice is never sent.
    */
   async voice(userId: string, input: z.infer<typeof clubTtsSchema>): Promise<TtsResult> {
     const partner = partners.find((p) => p.id === input.partner);
     if (!partner) throw ApiError.validation([{ field: 'partner', code: 'not_found' }]);
-    const text = scrubPii(input.text.replace(/…/g, '').replace(/\s+/g, ' ').trim()).slice(0, 600);
+    const text = scrubPii(input.text.replace(/…/g, '').replace(/\s+/g, ' ').trim()).slice(0, 1500);
     if (!text) throw ApiError.validation([{ field: 'text', code: 'validation_failed' }]);
-    const key = this.config.ELEVENLABS_API_KEY;
-    if (!key) return { fallback: 'no_key' };
-    if (!partner.voiceId) return { fallback: 'no_voice' };
 
-    const cacheKey = `${partner.voiceId}|${input.slow ? 1 : 0}|${text}`;
+    const { AZURE_SPEECH_KEY: azureKey, AZURE_SPEECH_REGION: region, ELEVENLABS_API_KEY: elevenKey } = this.config;
+    const azure = azureKey && region ? azureVoice(partner.id) : undefined;
+    let provider: 'azure' | 'elevenlabs';
+    let voiceName: string;
+    let request: () => Promise<Response>;
+    if (azureKey && region && azure) {
+      provider = 'azure';
+      voiceName = azure.name;
+      request = () => azureRequest(region, azureKey, ssml(azure, text, input.slow, input.lang));
+    } else {
+      if (!elevenKey) return { fallback: 'no_key' };
+      if (!partner.voiceId || input.lang !== 'en') return { fallback: 'no_voice' };
+      provider = 'elevenlabs';
+      voiceName = partner.voiceId;
+      request = () => this.elevenLabs(elevenKey, voiceName, text, input.slow);
+    }
+    const tag = provider === 'azure' ? 'az' : 'el';
+
+    const cacheKey = `${partner.id}|${voiceName}|${input.lang}|${input.slow ? 1 : 0}|${text}`;
     const hit = this.voiceCache.get(cacheKey);
     if (hit) return { audio: hit };
     await this.limits.hit([{ key: `club_tts:${userId}`, max: TTS_PER_HOUR, windowSec: 3600 }]);
 
+    let costTiyn = 0;
+    if (provider === 'azure') {
+      const total = (await this.azureCharsThisMonth()) + text.length;
+      if (total > this.config.AZURE_SPEECH_MONTHLY_CHARS) return { fallback: 'month_limit' };
+      if (total > AZURE_FREE_CHARS) costTiyn = Math.ceil((text.length / 1_000_000) * AZURE_USD_PER_MILLION * this.config.AI_USD_KZT * 100);
+    }
+
     const started = Date.now();
-    // Voice use for «Аналитика → Расходы»: characters go in input_tokens; the plan price itself is a fixed expense.
+    // Voice use for «Аналитика → Расходы»: characters go in input_tokens. The ElevenLabs plan is a fixed expense.
     const logUse = (ok: boolean, error: string | null) =>
       this.db
         .insert(aiUsage)
-        .values({ userId, feature: 'voice', provider: 'elevenlabs', model: this.config.ELEVENLABS_MODEL, inputTokens: text.length, outputTokens: 0, costTiyn: 0, latencyMs: Date.now() - started, ok, error })
+        .values({
+          userId,
+          feature: 'voice',
+          provider,
+          model: provider === 'azure' ? voiceName : this.config.ELEVENLABS_MODEL,
+          inputTokens: text.length,
+          outputTokens: 0,
+          costTiyn: ok ? costTiyn : 0,
+          latencyMs: Date.now() - started,
+          ok,
+          error,
+        })
         .catch(() => undefined);
     try {
-      const res = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${partner.voiceId}?output_format=mp3_44100_64`, {
-        method: 'POST',
-        headers: { 'xi-api-key': key, 'Content-Type': 'application/json', Accept: 'audio/mpeg' },
-        body: JSON.stringify({ text, model_id: this.config.ELEVENLABS_MODEL, voice_settings: { speed: input.slow ? 0.8 : 1 } }),
-        signal: AbortSignal.timeout(20_000),
-      });
+      const res = await request();
       if (!res.ok) {
-        // 401/402/403: key or plan (library voices need a paid plan); 404: the author removed the voice.
-        this.log.warn(`voice ${partner.id}: ElevenLabs ${res.status}`);
+        // 401/402/403: key or plan; 404: the author removed the ElevenLabs voice; 429: too many at once or the free tier ran out.
+        this.log.warn(`voice ${partner.id}: ${provider} ${res.status}`);
         await logUse(false, `http_${res.status}`);
-        return { fallback: `el_${res.status}` };
+        return { fallback: `${tag}_${res.status}` };
       }
       const audio = Buffer.from(await res.arrayBuffer());
-      if (this.voiceCache.size >= 300) this.voiceCache.delete(this.voiceCache.keys().next().value!);
+      if (this.voiceCache.size >= VOICE_CACHE) this.voiceCache.delete(this.voiceCache.keys().next().value!);
       this.voiceCache.set(cacheKey, audio);
       await logUse(true, null);
       return { audio };
     } catch {
-      this.log.warn(`voice ${partner.id}: ElevenLabs unreachable`);
+      this.log.warn(`voice ${partner.id}: ${provider} unreachable`);
       await logUse(false, 'unreachable');
-      return { fallback: 'el_failed' };
+      return { fallback: `${tag}_failed` };
     }
   }
-}
 
+  private elevenLabs(key: string, voiceId: string, text: string, slow: boolean): Promise<Response> {
+    return fetch(`https://api.elevenlabs.io/v1/text-to-speech/${voiceId}?output_format=mp3_44100_64`, {
+      method: 'POST',
+      headers: { 'xi-api-key': key, 'Content-Type': 'application/json', Accept: 'audio/mpeg' },
+      body: JSON.stringify({ text, model_id: this.config.ELEVENLABS_MODEL, voice_settings: { speed: slow ? 0.8 : 1 } }),
+      signal: AbortSignal.timeout(20_000),
+    });
+  }
+
+  private async azureCharsThisMonth(): Promise<number> {
+    const now = new Date();
+    const [row] = await this.db
+      .select({ chars: sql<string>`coalesce(sum(${aiUsage.inputTokens}), 0)` })
+      .from(aiUsage)
+      .where(
+        and(
+          eq(aiUsage.feature, 'voice'),
+          eq(aiUsage.provider, 'azure'),
+          eq(aiUsage.ok, true),
+          gte(aiUsage.createdAt, new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1))),
+        ),
+      );
+    return Number(row?.chars ?? 0);
+  }
+}

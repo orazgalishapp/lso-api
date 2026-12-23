@@ -4153,10 +4153,11 @@ paths:
     post:
       tags: [content]
       operationId: clubVoice
-      summary: "The partner's line read aloud (ElevenLabs)"
+      summary: "A partner's or Асель's line read aloud (Azure, else ElevenLabs)"
       description: |
-        Only the partner's English line is sent (contacts removed); the voice is chosen by partner id on the server.
-        Same line again → from memory, not counted. 204 with `x-tts-fallback` (`no_key`, `no_voice`, `el_<status>`,
+        Only the partner's or Асель's line is sent (contacts removed); the voice is chosen by partner id on the server.
+        `lang` ru / kk: Асель explains in the student's language (Azure only). Same line again → from memory, not counted.
+        204 with `x-tts-fallback` (`no_key`, `no_voice`, `month_limit`, `az_<status>`, `az_failed`, `el_<status>`,
         `el_failed`) → the site uses the browser's own voice.
       security:
         - sessionCookie: []
@@ -4172,8 +4173,9 @@ paths:
               required: [partner, text]
               properties:
                 partner: { type: string, maxLength: 40 }
-                text: { type: string, minLength: 1, maxLength: 800 }
+                text: { type: string, minLength: 1, maxLength: 2000 }
                 slow: { type: boolean }
+                lang: { type: string, enum: [en, ru, kk] }
       responses:
         '200':
           description: MP3 audio
