@@ -18,6 +18,8 @@ COPY --chown=app:app package.json ./
 COPY --chown=app:app drizzle ./drizzle
 # Common passwords refused at sign-up (PASSWORD_DENYLIST_PATH=/app/data/common-passwords.txt).
 COPY --chown=app:app data ./data
+# Recordings of lesson lines (volume voicedata): the folder must belong to app before the volume is mounted.
+RUN mkdir -p /voice && chown app:app /voice
 USER app
 EXPOSE 3001
 HEALTHCHECK --interval=30s --timeout=5s --start-period=20s CMD wget -qO- http://127.0.0.1:3001/health >/dev/null || exit 1

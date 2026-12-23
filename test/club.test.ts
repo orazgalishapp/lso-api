@@ -1,3 +1,6 @@
+import { mkdtemp, readdir, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { and, eq } from 'drizzle-orm';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { CONFIG } from '../src/common/tokens.js';
@@ -5,6 +8,8 @@ import type { AppConfig } from '../src/config/config.js';
 import { aiUsage, consentDocuments, tariffLimits } from '../src/infra/db/schema.js';
 import { AiGatewayService } from '../src/modules/ai/ai-gateway.service.js';
 import type { AiJsonRequest, AiProvider } from '../src/modules/ai/ai-provider.js';
+import { ClubService } from '../src/modules/content/club.service.js';
+import { mp3Frames, VoiceStore } from '../src/modules/content/lesson-voice.js';
 import { api, createTestApp, expectContract, lastCode, profile, sessionCookie, type TestApp } from './helpers.js';
 
 let t: TestApp;
@@ -250,5 +255,103 @@ describe('speaking club: partner voices', () => {
       config.ELEVENLABS_API_KEY = undefined;
       config.AZURE_SPEECH_MONTHLY_CHARS = cap;
     }
+  });
+
+  it("Асель's Russian: ElevenLabs for Russian, Azure for English, one sound; recorded once; Azure alone if ElevenLabs refuses", async () => {
+    const config = t.app.get<AppConfig>(CONFIG);
+    config.AZURE_SPEECH_KEY = 'test-key-1234567890';
+    config.AZURE_SPEECH_REGION = 'westeurope';
+    config.ELEVENLABS_API_KEY = 'test-key-1234567890';
+    const club = t.app.get(ClubService) as unknown as { voiceStore: VoiceStore; voiceCache: Map<string, Buffer>; russianPausedUntil: number };
+    const memoryOnly = club.voiceStore;
+    const dir = await mkdtemp(join(tmpdir(), 'voice-'));
+    club.voiceStore = new VoiceStore(dir);
+    const eleven: { url: string; body: { text: string; next_text?: string } }[] = [];
+    const azure: string[] = [];
+    let elevenStatus = 200;
+    const real = globalThis.fetch;
+    const spy = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, init) => {
+      const url = String(input);
+      if (url.startsWith('https://api.elevenlabs.io/')) {
+        eleven.push({ url, body: JSON.parse(String(init?.body)) });
+        return new Response(elevenStatus === 200 ? new Uint8Array([1, 1]) : null, { status: elevenStatus });
+      }
+      if (!url.includes('.tts.speech.microsoft.com/')) return real(input, init);
+      azure.push(String(init?.body));
+      return new Response(new Uint8Array([2, 2]), { status: 200 });
+    });
+    const say = (s: Awaited<ReturnType<typeof student>>, text: string, more = {}) => s.post('/v1/club/tts', { partner: 'assel', lang: 'ru', text, ...more });
+    try {
+      const s = await student();
+      const line = 'Мы используем Present Simple. Попробуйте!';
+      expect((await say(s, line, { lesson: true })).status).toBe(200);
+      expect(eleven.map((c) => c.body.text)).toEqual(['Мы используем', 'Попробуйте!']);
+      expect(eleven[0]!.url).toContain('/0ArNnoIAWKlT4WweaVMY?output_format=mp3_24000_48');
+      expect(eleven[0]!.body.next_text).toBe('Present Simple.');
+      expect(azure).toHaveLength(1);
+      expect(azure[0]).toContain('en-US-AvaMultilingualNeural');
+      expect([...[...club.voiceCache.values()].at(-1)!]).toEqual([1, 1, 2, 2, 1, 1]);
+
+      // After a restart (memory empty) the lesson line comes from the disk; a chat line is never written there.
+      club.voiceCache.clear();
+      expect((await say(s, line, { lesson: true })).status).toBe(200);
+      expect(eleven).toHaveLength(2);
+      expect(await readdir(dir)).toHaveLength(3);
+      expect((await say(s, 'Это из чата.')).status).toBe(200);
+      expect(eleven).toHaveLength(3);
+      expect(await readdir(dir)).toHaveLength(3);
+
+      // Recording in advance: what is kept is not bought again, `check` only looks.
+      const rec = t.app.get(ClubService);
+      expect(await rec.recordLine(s.userId, line)).toBe('kept');
+      expect(await rec.recordLine(s.userId, 'Скажите это вслух.', true)).toBe('missing');
+      expect(eleven).toHaveLength(3);
+      expect(await rec.recordLine(s.userId, 'Скажите это вслух.')).toBe('recorded');
+      expect(await rec.recordLine(s.userId, 'Скажите это вслух.', true)).toBe('kept');
+      expect(eleven.pop()!.body.text).toBe('Скажите это вслух.');
+
+      // Kazakh, English and the partners do not go to ElevenLabs.
+      await say(s, 'Сөйлемді айтыңыз.', { lang: 'kk' });
+      await say(s, 'Hello again!', { lang: 'en' });
+      await s.post('/v1/club/tts', { partner: 'dmitry', lang: 'ru', text: 'Привет!' });
+      expect(eleven).toHaveLength(3);
+
+      // Plan or quota problem: Azure reads the whole line, and ElevenLabs is not asked again for a while.
+      elevenStatus = 402;
+      expect((await say(s, 'Новая строка один.')).status).toBe(200);
+      expect(azure.at(-1)).toContain('Новая строка один.');
+      expect((await say(s, 'Новая строка два.')).status).toBe(200);
+      expect(eleven).toHaveLength(4);
+
+      // The monthly cap for ElevenLabs.
+      club.russianPausedUntil = 0;
+      elevenStatus = 200;
+      const cap = config.ELEVENLABS_RU_MONTHLY_CHARS;
+      config.ELEVENLABS_RU_MONTHLY_CHARS = 1;
+      expect((await say(s, 'Новая строка три.')).status).toBe(200);
+      config.ELEVENLABS_RU_MONTHLY_CHARS = cap;
+      expect(eleven).toHaveLength(4);
+      // Azure's stand-in from memory does not block the better voice once it works again.
+      expect((await say(s, 'Новая строка три.')).status).toBe(200);
+      expect(eleven).toHaveLength(5);
+    } finally {
+      spy.mockRestore();
+      club.voiceStore = memoryOnly;
+      club.russianPausedUntil = 0;
+      config.AZURE_SPEECH_KEY = undefined;
+      config.AZURE_SPEECH_REGION = undefined;
+      config.ELEVENLABS_API_KEY = undefined;
+      await rm(dir, { recursive: true, force: true });
+    }
+  });
+
+  it('joining: the tag and the length frame of an ElevenLabs piece are cut off, plain sound is left alone', () => {
+    const tag = Buffer.from([0x49, 0x44, 0x33, 4, 0, 0, 0, 0, 0, 2, 9, 9]);
+    const info = Buffer.alloc(192);
+    info.set([0xff, 0xf3, 0x84, 0xc0]);
+    info.write('Info', 13, 'latin1');
+    const sound = Buffer.from([0xff, 0xf3, 0x64, 0xc0, 5, 6, 7]);
+    expect(mp3Frames(Buffer.concat([tag, info, sound]))).toEqual(sound);
+    expect(mp3Frames(sound)).toEqual(sound);
   });
 });

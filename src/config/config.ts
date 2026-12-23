@@ -31,6 +31,12 @@ const schema = z
      */
     ELEVENLABS_API_KEY: z.preprocess((v) => (v === '' ? undefined : v), z.string().min(10).optional()),
     ELEVENLABS_MODEL: z.string().min(3).default('eleven_flash_v2_5'),
+    /** Асель's Russian in lessons (needs the Azure key too, for the English words): the more natural model. */
+    ELEVENLABS_RU_MODEL: z.string().min(3).default('eleven_multilingual_v2'),
+    /** No more ElevenLabs Russian than this many characters a month, then Azure reads it. Default = the $6 plan. */
+    ELEVENLABS_RU_MONTHLY_CHARS: z.coerce.number().int().nonnegative().default(75_000),
+    /** Folder for recordings of ready-made lesson lines (a Docker volume on the server). Empty = memory only. */
+    VOICE_STORE_DIR: z.preprocess((v) => (v === '' ? undefined : v), z.string().optional()),
     /**
      * Azure AI Speech: used for every partner and for Асель in lessons when both are set (before ElevenLabs).
      * The region is part of the address, so only plain region names pass (e.g. westeurope).

@@ -9,15 +9,18 @@ import { aiUsage } from '../../infra/db/schema.js';
 import type { AppConfig } from '../../config/config.js';
 import { AiGatewayService } from '../ai/ai-gateway.service.js';
 import { scrubPii } from '../ai/pii.js';
-import { AZURE_FREE_CHARS, AZURE_USD_PER_MILLION, azureRequest, azureVoice, ssml } from './azure-voice.js';
+import { AZURE_FREE_CHARS, AZURE_USD_PER_MILLION, azureRequest, azureVoice, byScript, ssml } from './azure-voice.js';
 import { partners } from './kit/club/partners.js';
 import { CLUB_SYSTEM, prompt, type ClubReply, type Emotion } from './kit/club/prompt.js';
 import { getClubTopic } from './kit/club/topics.js';
+import { JOINABLE_MP3, mp3Frames, RUSSIAN_VOICE, VoiceStore } from './lesson-voice.js';
 
 /** Partner lines read aloud per person per hour (a turn is usually 1–2 lines; repeats come from memory). */
 const TTS_PER_HOUR = 200;
 /** Lines kept in memory (~30 KB each): lesson lines are the same for every student. */
 const VOICE_CACHE = 1000;
+/** After «no such voice / plan / quota» ElevenLabs is left alone for this long; Azure reads the Russian. */
+const RUSSIAN_PAUSE_MS = 10 * 60_000;
 
 const EMOTIONS = ['happy', 'proud', 'thinking', 'surprised', 'laughing', 'encouraging'] as const satisfies readonly Emotion[];
 
@@ -42,7 +45,12 @@ export const clubTtsSchema = z.strictObject({
   slow: z.boolean().default(false),
   /** ru / kk: Асель explains in the student's language (English words inside stay English). */
   lang: z.enum(['en', 'ru', 'kk']).default('en'),
+  /** A ready-made lesson line (the same for everybody): its Russian recording is kept. Never set for AI chat lines. */
+  lesson: z.boolean().default(false),
 });
+
+/** What is really sent to be read: contacts removed, spaces tidied. */
+const cleanLine = (text: string) => scrubPii(text.replace(/…/g, '').replace(/\s+/g, ' ').trim()).slice(0, 1500);
 
 /** The AI's answer: the shape is fixed by CLUB_SCHEMA, lengths are checked here. */
 const clubAnswer = z.object({
@@ -88,13 +96,17 @@ export class ClubService {
   private readonly log = new Logger('Club');
   /** Same line, same voice, same speed → from memory: greetings and «Повторить» cost nothing. */
   private readonly voiceCache = new Map<string, Buffer>();
+  private readonly voiceStore: VoiceStore;
+  private russianPausedUntil = 0;
 
   constructor(
     @Inject(AiGatewayService) private readonly gateway: AiGatewayService,
     @Inject(RateLimitService) private readonly limits: RateLimitService,
     @Inject(CONFIG) private readonly config: AppConfig,
     @Inject(DB) private readonly db: Db,
-  ) {}
+  ) {
+    this.voiceStore = new VoiceStore(config.VOICE_STORE_DIR);
+  }
 
   async reply(userId: string, input: z.infer<typeof clubReplySchema>): Promise<ClubReplyResponse> {
     const topic = getClubTopic(input.topic);
@@ -144,13 +156,13 @@ export class ClubService {
 
   /**
    * A line read aloud: a club partner's, or Асель's in a lesson (`lang` = the language of the explanation). Azure when
-   * its key is set, else ElevenLabs (English only). The voice is looked up here by partner id, so nobody can ask for
+   * its key is set, else ElevenLabs (English only); Асель's Russian: ElevenLabs when both keys are set. The voice is looked up here by partner id, so nobody can ask for
    * another one. Contacts are removed again; the student's voice is never sent.
    */
   async voice(userId: string, input: z.infer<typeof clubTtsSchema>): Promise<TtsResult> {
     const partner = partners.find((p) => p.id === input.partner);
     if (!partner) throw ApiError.validation([{ field: 'partner', code: 'not_found' }]);
-    const text = scrubPii(input.text.replace(/…/g, '').replace(/\s+/g, ' ').trim()).slice(0, 1500);
+    const text = cleanLine(input.text);
     if (!text) throw ApiError.validation([{ field: 'text', code: 'validation_failed' }]);
 
     const { AZURE_SPEECH_KEY: azureKey, AZURE_SPEECH_REGION: region, ELEVENLABS_API_KEY: elevenKey } = this.config;
@@ -170,15 +182,27 @@ export class ClubService {
       request = () => this.elevenLabs(elevenKey, voiceName, text, input.slow);
     }
     const tag = provider === 'azure' ? 'az' : 'el';
+    const russian = provider === 'azure' && !!elevenKey && partner.id === 'assel' && input.lang === 'ru' && /\p{Script=Cyrillic}/u.test(text);
 
     const cacheKey = `${partner.id}|${voiceName}|${input.lang}|${input.slow ? 1 : 0}|${text}`;
-    const hit = this.voiceCache.get(cacheKey);
+    const mixedKey = `mixed|${cacheKey}`;
+    const hit = this.voiceCache.get(russian ? mixedKey : cacheKey);
     if (hit) return { audio: hit };
     await this.limits.hit([{ key: `club_tts:${userId}`, max: TTS_PER_HOUR, windowSec: 3600 }]);
 
+    if (russian) {
+      const audio = await this.russianLine(userId, text, input.slow, input.lesson);
+      if (audio) {
+        this.remember(mixedKey, audio);
+        return { audio };
+      }
+      const azureOnly = this.voiceCache.get(cacheKey);
+      if (azureOnly) return { audio: azureOnly };
+    }
+
     let costTiyn = 0;
     if (provider === 'azure') {
-      const total = (await this.azureCharsThisMonth()) + text.length;
+      const total = (await this.charsThisMonth('azure')) + text.length;
       if (total > this.config.AZURE_SPEECH_MONTHLY_CHARS) return { fallback: 'month_limit' };
       if (total > AZURE_FREE_CHARS) costTiyn = Math.ceil((text.length / 1_000_000) * AZURE_USD_PER_MILLION * this.config.AI_USD_KZT * 100);
     }
@@ -210,8 +234,7 @@ export class ClubService {
         return { fallback: `${tag}_${res.status}` };
       }
       const audio = Buffer.from(await res.arrayBuffer());
-      if (this.voiceCache.size >= VOICE_CACHE) this.voiceCache.delete(this.voiceCache.keys().next().value!);
-      this.voiceCache.set(cacheKey, audio);
+      this.remember(cacheKey, audio);
       await logUse(true, null);
       return { audio };
     } catch {
@@ -221,16 +244,119 @@ export class ClubService {
     }
   }
 
-  private elevenLabs(key: string, voiceId: string, text: string, slow: boolean): Promise<Response> {
-    return fetch(`https://api.elevenlabs.io/v1/text-to-speech/${voiceId}?output_format=mp3_44100_64`, {
+  /** Records one ready-made lesson line in advance (scripts/record-voices.ts). `check`: only look, nothing is bought. */
+  async recordLine(userId: string, line: string, check = false): Promise<'kept' | 'recorded' | 'missing' | 'failed'> {
+    const text = cleanLine(line);
+    const kept = await Promise.all(byScript(text).map((r) => this.voiceStore.get(this.pieceKey(r.cyrillic, r.text.trim(), false))));
+    if (kept.every(Boolean)) return 'kept';
+    if (check) return 'missing';
+    return (await this.russianLine(userId, text, false, true)) ? 'recorded' : 'failed';
+  }
+
+  private pieceKey(cyrillic: boolean, text: string, slow: boolean) {
+    const voice = cyrillic ? `${RUSSIAN_VOICE}|${this.config.ELEVENLABS_RU_MODEL}` : azureVoice('assel')!.name;
+    return `${voice}|${slow ? 1 : 0}|${text}`;
+  }
+
+  private remember(key: string, audio: Buffer) {
+    if (this.voiceCache.size >= VOICE_CACHE) this.voiceCache.delete(this.voiceCache.keys().next().value!);
+    this.voiceCache.set(key, audio);
+  }
+
+  /**
+   * Асель's Russian line: Russian pieces by the ElevenLabs voice, English pieces by her own Azure voice, joined into one
+   * MP3. null = something did not work (plan, quota, monthly cap, network) and Azure should read the whole line.
+   */
+  private async russianLine(userId: string, text: string, slow: boolean, lesson: boolean): Promise<Buffer | null> {
+    const { AZURE_SPEECH_KEY: azureKey, AZURE_SPEECH_REGION: region, ELEVENLABS_API_KEY: elevenKey } = this.config;
+    const assel = azureVoice('assel');
+    if (!azureKey || !region || !elevenKey || !assel) return null;
+    const model = this.config.ELEVENLABS_RU_MODEL;
+    const runs = byScript(text).map((r) => ({ ...r, text: r.text.trim() }));
+
+    const piece = async (i: number): Promise<Buffer | null> => {
+      const run = runs[i]!;
+      const provider = run.cyrillic ? 'elevenlabs' : 'azure';
+      const key = this.pieceKey(run.cyrillic, run.text, slow);
+      const kept = await this.voiceStore.get(key);
+      if (kept) return kept;
+      if (run.cyrillic && Date.now() < this.russianPausedUntil) return null;
+      const total = (await this.charsThisMonth(provider)) + run.text.length;
+      if (total > (run.cyrillic ? this.config.ELEVENLABS_RU_MONTHLY_CHARS : this.config.AZURE_SPEECH_MONTHLY_CHARS)) return null;
+
+      const started = Date.now();
+      let error: string | null = null;
+      let audio: Buffer | null = null;
+      try {
+        const res = run.cyrillic
+          ? await this.elevenLabs(elevenKey, RUSSIAN_VOICE, run.text, slow, { model, format: JOINABLE_MP3, before: runs[i - 1]?.text, after: runs[i + 1]?.text })
+          : await azureRequest(region, azureKey, ssml(assel, run.text, slow, 'en'));
+        if (res.ok) audio = mp3Frames(Buffer.from(await res.arrayBuffer()));
+        else {
+          error = `http_${res.status}`;
+          if (run.cyrillic && res.status >= 400 && res.status < 405) this.russianPausedUntil = Date.now() + RUSSIAN_PAUSE_MS;
+        }
+      } catch {
+        error = 'unreachable';
+      }
+      if (error) this.log.warn(`voice assel ru: ${provider} ${error}`);
+      const overFree = !run.cyrillic && total > AZURE_FREE_CHARS;
+      await this.db
+        .insert(aiUsage)
+        .values({
+          userId,
+          feature: 'voice',
+          provider,
+          model: run.cyrillic ? model : assel.name,
+          inputTokens: run.text.length,
+          outputTokens: 0,
+          costTiyn: audio && overFree ? Math.ceil((run.text.length / 1_000_000) * AZURE_USD_PER_MILLION * this.config.AI_USD_KZT * 100) : 0,
+          latencyMs: Date.now() - started,
+          ok: !!audio,
+          error,
+        })
+        .catch(() => undefined);
+      if (audio && lesson) await this.voiceStore.put(key, audio);
+      return audio;
+    };
+
+    // Each service gets one request at a time (small plans allow few at once); the two work side by side.
+    const audio: (Buffer | null)[] = runs.map(() => null);
+    let failed = false;
+    const lane = async (cyrillic: boolean) => {
+      for (let i = 0; i < runs.length && !failed; i++) {
+        if (runs[i]!.cyrillic !== cyrillic) continue;
+        audio[i] = await piece(i);
+        if (!audio[i]) failed = true;
+      }
+    };
+    await Promise.all([lane(true), lane(false)]);
+    return failed ? null : Buffer.concat(audio as Buffer[]);
+  }
+
+  private elevenLabs(
+    key: string,
+    voiceId: string,
+    text: string,
+    slow: boolean,
+    o: { model?: string; format?: string; before?: string; after?: string } = {},
+  ): Promise<Response> {
+    return fetch(`https://api.elevenlabs.io/v1/text-to-speech/${voiceId}?output_format=${o.format ?? 'mp3_44100_64'}`, {
       method: 'POST',
       headers: { 'xi-api-key': key, 'Content-Type': 'application/json', Accept: 'audio/mpeg' },
-      body: JSON.stringify({ text, model_id: this.config.ELEVENLABS_MODEL, voice_settings: { speed: slow ? 0.8 : 1 } }),
+      body: JSON.stringify({
+        text,
+        model_id: o.model ?? this.config.ELEVENLABS_MODEL,
+        voice_settings: { speed: slow ? 0.8 : 1 },
+        // The neighbouring words are not read, they only help the intonation.
+        ...(o.before && { previous_text: o.before }),
+        ...(o.after && { next_text: o.after }),
+      }),
       signal: AbortSignal.timeout(20_000),
     });
   }
 
-  private async azureCharsThisMonth(): Promise<number> {
+  private async charsThisMonth(provider: 'azure' | 'elevenlabs'): Promise<number> {
     const now = new Date();
     const [row] = await this.db
       .select({ chars: sql<string>`coalesce(sum(${aiUsage.inputTokens}), 0)` })
@@ -238,7 +364,7 @@ export class ClubService {
       .where(
         and(
           eq(aiUsage.feature, 'voice'),
-          eq(aiUsage.provider, 'azure'),
+          eq(aiUsage.provider, provider),
           eq(aiUsage.ok, true),
           gte(aiUsage.createdAt, new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1))),
         ),

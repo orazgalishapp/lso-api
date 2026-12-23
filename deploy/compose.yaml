@@ -50,8 +50,11 @@ services:
     environment:
       # Speaking club partner voices (from deploy/.env; empty = the site uses the browser voice).
       ELEVENLABS_API_KEY: ${ELEVENLABS_API_KEY:-}
+      # Recordings of ready-made lesson lines: each is paid for once.
+      VOICE_STORE_DIR: /voice
       # For the admin «Статус платформы»: is the site behind the beta password or open.
       SITE_ACCESS: ${ACCESS:-password}
+    volumes: [voicedata:/voice]
     expose: ["3001"]
     depends_on: { db: { condition: service_healthy }, kv: { condition: service_started } }
 
@@ -112,5 +115,6 @@ services:
 volumes:
   pgdata:
   kvdata:
+  voicedata:
   caddy_data:
   caddy_config:
