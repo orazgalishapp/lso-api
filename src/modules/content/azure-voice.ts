@@ -5,12 +5,25 @@
 export const AZURE_FREE_CHARS = 500_000;
 export const AZURE_USD_PER_MILLION = 15;
 
-type AzureVoice = { name: string; pitch?: string };
+/** HD voices, pay-as-you-go. */
+export const AZURE_HD_USD_PER_MILLION = 22;
+
+/** `hd`: the most natural voices; they take no rate or pitch (the site slows the playback down instead). */
+type AzureVoice = { name: string; pitch?: string; hd?: true };
+const hd = (name: string): AzureVoice => ({ name: `en-US-${name}:DragonHDLatestNeural`, hd: true });
 
 /** A voice whose own language gives the accent (a Russian voice reading English sounds like a Russian speaker). */
 const VOICES: Record<string, AzureVoice> = {
   // Multilingual: the same Асель speaks English and Russian.
   assel: { name: 'en-US-AvaMultilingualNeural' },
+  'emma-hd': hd('Emma'),
+  ava: hd('Ava'),
+  jenny: hd('Jenny'),
+  serena: hd('Serena'),
+  andrew: hd('Andrew'),
+  brian: hd('Brian'),
+  adam: hd('Adam'),
+  // Set aside since 2026-12-23 (`hidden` in partners.ts).
   james: { name: 'en-GB-RyanNeural' },
   emma: { name: 'en-GB-SoniaNeural' },
   mike: { name: 'en-US-GuyNeural' },
@@ -65,21 +78,30 @@ export function byScript(text: string): { cyrillic: boolean; text: string }[] {
 
 export function ssml(voice: AzureVoice, text: string, slow: boolean, lang: VoiceLang): string {
   const say = (v: AzureVoice, s: string) =>
-    `<voice name="${v.name}"><prosody rate="${slow ? '-25%' : '-5%'}"${v.pitch ? ` pitch="${v.pitch}"` : ''}>${xml(s.trim())}</prosody></voice>`;
+    v.hd ? `<voice name="${v.name}">${xml(s.trim())}</voice>` : `<voice name="${v.name}"><prosody rate="${slow ? '-25%' : '-5%'}"${v.pitch ? ` pitch="${v.pitch}"` : ''}>${xml(s.trim())}</prosody></voice>`;
   const body = lang === 'kk' ? byScript(text).map((r) => say(r.cyrillic ? KAZAKH : voice, r.text)).join('') : say(voice, text);
   return `<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="en-US">${body}</speak>`;
 }
 
-export function azureRequest(region: string, key: string, body: string): Promise<Response> {
-  return fetch(`https://${region}.tts.speech.microsoft.com/cognitiveservices/v1`, {
-    method: 'POST',
-    headers: {
-      'Ocp-Apim-Subscription-Key': key,
-      'Content-Type': 'application/ssml+xml',
-      'X-Microsoft-OutputFormat': 'audio-24khz-48kbitrate-mono-mp3',
-      'User-Agent': 'voice-client',
-    },
-    body,
-    signal: AbortSignal.timeout(20_000),
-  });
+export async function azureRequest(region: string, key: string, body: string): Promise<Response> {
+  const send = () =>
+    fetch(`https://${region}.tts.speech.microsoft.com/cognitiveservices/v1`, {
+      method: 'POST',
+      headers: {
+        'Ocp-Apim-Subscription-Key': key,
+        'Content-Type': 'application/ssml+xml',
+        'X-Microsoft-OutputFormat': 'audio-24khz-48kbitrate-mono-mp3',
+        'User-Agent': 'voice-client',
+      },
+      body,
+      signal: AbortSignal.timeout(20_000),
+    });
+  try {
+    return await send();
+  } catch (err) {
+    if (err instanceof Error && err.name === 'TimeoutError') throw err;
+    // The server's name lookup sometimes fails for a moment (EAI_AGAIN): one more try.
+    await new Promise((r) => setTimeout(r, 300));
+    return send();
+  }
 }

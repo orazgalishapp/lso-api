@@ -9,7 +9,7 @@ import { aiUsage } from '../../infra/db/schema.js';
 import type { AppConfig } from '../../config/config.js';
 import { AiGatewayService } from '../ai/ai-gateway.service.js';
 import { scrubPii } from '../ai/pii.js';
-import { AZURE_FREE_CHARS, AZURE_USD_PER_MILLION, azureRequest, azureVoice, byScript, ssml } from './azure-voice.js';
+import { AZURE_FREE_CHARS, AZURE_HD_USD_PER_MILLION, AZURE_USD_PER_MILLION, azureRequest, azureVoice, byScript, ssml } from './azure-voice.js';
 import { partners } from './kit/club/partners.js';
 import { CLUB_SYSTEM, prompt, type ClubReply, type Emotion } from './kit/club/prompt.js';
 import { getClubTopic } from './kit/club/topics.js';
@@ -204,7 +204,7 @@ export class ClubService {
     if (provider === 'azure') {
       const total = (await this.charsThisMonth('azure')) + text.length;
       if (total > this.config.AZURE_SPEECH_MONTHLY_CHARS) return { fallback: 'month_limit' };
-      if (total > AZURE_FREE_CHARS) costTiyn = Math.ceil((text.length / 1_000_000) * AZURE_USD_PER_MILLION * this.config.AI_USD_KZT * 100);
+      if (total > AZURE_FREE_CHARS) costTiyn = Math.ceil((text.length / 1_000_000) * (azure?.hd ? AZURE_HD_USD_PER_MILLION : AZURE_USD_PER_MILLION) * this.config.AI_USD_KZT * 100);
     }
 
     const started = Date.now();

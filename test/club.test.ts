@@ -9,6 +9,7 @@ import { aiUsage, consentDocuments, tariffLimits } from '../src/infra/db/schema.
 import { AiGatewayService } from '../src/modules/ai/ai-gateway.service.js';
 import type { AiJsonRequest, AiProvider } from '../src/modules/ai/ai-provider.js';
 import { ClubService } from '../src/modules/content/club.service.js';
+import { partners } from '../src/modules/content/kit/club/partners.js';
 import { mp3Frames, VoiceStore } from '../src/modules/content/lesson-voice.js';
 import { api, createTestApp, expectContract, lastCode, profile, sessionCookie, type TestApp } from './helpers.js';
 
@@ -254,6 +255,42 @@ describe('speaking club: partner voices', () => {
       config.AZURE_SPEECH_REGION = undefined;
       config.ELEVENLABS_API_KEY = undefined;
       config.AZURE_SPEECH_MONTHLY_CHARS = cap;
+    }
+  });
+
+  it('club partners speak with HD voices (no rate or pitch), and a failed name lookup is tried once more', async () => {
+    const config = t.app.get<AppConfig>(CONFIG);
+    config.AZURE_SPEECH_KEY = 'test-key-1234567890';
+    config.AZURE_SPEECH_REGION = 'westeurope';
+    const sent: string[] = [];
+    let failures = 0;
+    const real = globalThis.fetch;
+    const spy = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input, init) => {
+      if (!String(input).includes('.tts.speech.microsoft.com/')) return real(input, init);
+      sent.push(String(init?.body));
+      if (failures-- > 0) throw new TypeError('fetch failed');
+      return new Response(new Uint8Array([1, 2, 3]), { status: 200 });
+    });
+    try {
+      const s = await student();
+      const club = partners.filter((p) => !p.hidden);
+      expect(club.map((p) => p.name.en)).toEqual(['Emma', 'Ava', 'Jenny', 'Serena', 'Andrew', 'Brian', 'Adam']);
+      for (const p of club) {
+        expect((await s.post('/v1/club/tts', { partner: p.id, text: `Hello from ${p.id}`, slow: true })).status).toBe(200);
+        expect(sent.at(-1)).toContain(`<voice name="en-US-${p.name.en}:DragonHDLatestNeural">Hello from`);
+        expect(sent.at(-1)).not.toContain('prosody');
+      }
+      const before = sent.length;
+      failures = 1;
+      expect((await s.post('/v1/club/tts', { partner: 'adam', text: 'Once more' })).status).toBe(200);
+      expect(sent).toHaveLength(before + 2);
+      failures = 5;
+      expect((await s.post('/v1/club/tts', { partner: 'adam', text: 'Still no network' })).headers['x-tts-fallback']).toBe('az_failed');
+      expect(sent).toHaveLength(before + 4);
+    } finally {
+      spy.mockRestore();
+      config.AZURE_SPEECH_KEY = undefined;
+      config.AZURE_SPEECH_REGION = undefined;
     }
   });
 
