@@ -8,6 +8,7 @@ import { GiftsService } from '../modules/gifts/gifts.service.js';
 import { NotificationsService } from '../modules/notifications/notifications.service.js';
 import { WebhookEventsService } from '../modules/webhooks/webhook-events.service.js';
 import { PlatformStatusService } from '../modules/admin/platform-status.service.js';
+import { SecurityService } from '../modules/security/security.service.js';
 
 /** Extra steps other modules add (notifications). Kept as a list so tests and the script run the same thing. */
 export const extraJobs: Array<{ name: string; run: (app: INestApplicationContext) => Promise<unknown> }> = [];
@@ -33,6 +34,8 @@ export async function runJobs(app: INestApplicationContext): Promise<Record<stri
     ['journalsTrimmed', () => app.get(RetentionService).purge()],
     // Before the messages, so a birthday gift is announced in the same pass.
     ['giftsGiven', () => app.get(GiftsService).tick()],
+    // Before the messages, so a security alert raised in the digest goes out in the same pass.
+    ['securityDigest', () => app.get(SecurityService).dailyDigest()],
     ['notifications', () => app.get(NotificationsService).tick()],
     ['platformStatusWeek', () => app.get(PlatformStatusService).snapshotWeek()],
     ...extraJobs.map((j) => [j.name, () => j.run(app)] as [string, () => Promise<unknown>]),

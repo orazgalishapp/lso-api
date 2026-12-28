@@ -44,6 +44,10 @@ export class AuthService {
     @Inject(RateLimitService) private readonly limits: RateLimitService,
   ) {}
 
+  /** Breach detection hooks, set by SecurityService. Default no-ops; they must never throw into the auth path. */
+  onStaffLogin: (e: { userId: string; roles: string[]; ip: string; userAgent: string | null }) => void = () => {};
+  onLoginLockout: (e: { emailHmac: string; ip: string }) => void = () => {};
+
   // ---------------------------------------------------------------- phone
 
   async startPhoneSignup(rawPhone: string, profile: SignupProfileInput, meta: RequestMeta, captchaToken?: string) {
@@ -99,8 +103,14 @@ export class AuthService {
 
   async loginWithEmail(rawEmail: string, password: string, meta: RequestMeta, res: Response) {
     const email = normalizeEmail(rawEmail);
-    const failKey = `login:fail:${hmac(this.config.OTP_PEPPER, email)}`;
-    await this.limits.check({ key: failKey, max: RULES.login.failuresPerWindow, windowSec: RULES.login.windowSec }, 'too_many_attempts');
+    const emailHmac = hmac(this.config.OTP_PEPPER, email);
+    const failKey = `login:fail:${emailHmac}`;
+    try {
+      await this.limits.check({ key: failKey, max: RULES.login.failuresPerWindow, windowSec: RULES.login.windowSec }, 'too_many_attempts');
+    } catch (e) {
+      this.onLoginLockout({ emailHmac, ip: meta.ip });
+      throw e;
+    }
     await this.limits.hit([{ key: `login:ip:${meta.ip}`, max: RULES.login.perIpPerHour, windowSec: 3600 }]);
 
     const user = await this.findBy('email', email);
@@ -294,6 +304,7 @@ export class AuthService {
     const roles = await this.me.roles(userId);
     const staff = roles.includes('admin') || roles.includes('methodist');
     await this.sessions.create(userId, { staff, ip: meta.ip, userAgent: meta.userAgent }, res);
+    if (staff) this.onStaffLogin({ userId, roles, ip: meta.ip, userAgent: meta.userAgent });
     const user = await this.me.build(userId);
     return { result: 'signed_in' as const, user, next: this.me.nextStep(user, ctx), accountExisted };
   }

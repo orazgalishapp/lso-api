@@ -76,6 +76,7 @@ const SETTING_OF: Record<string, keyof Settings | null> = {
   plan_comeback: 'subscriptionReminders',
   plan_not_found: null,
   admin_plan_payment: null,
+  admin_security_alert: null,
 };
 interface Settings {
   lessonReminders: boolean;
@@ -193,6 +194,11 @@ export class NotificationsService implements OnModuleInit {
   /** «Я оплатил»: the admins get the code to look for in Kaspi. */
   async planPaymentClaimed(c: { orderId: string; studentId: string; at: Date }): Promise<void> {
     for (const a of await this.admins()) await this.enqueue(a, 'admin_plan_payment', `plan_paid:${c.orderId}:${c.at.toISOString()}:${a}`, { studentId: c.studentId, orderId: c.orderId });
+  }
+
+  /** Breach detection: email every admin about a security event. `dedupeKey` keeps a repeating signal (same burst, same hour) to one email. */
+  async securityAlert(dedupeKey: string, v: { summary: string; detail: string }): Promise<void> {
+    for (const a of await this.admins()) await this.enqueue(a, 'admin_security_alert', `sec:${dedupeKey}:${a}`, { summary: v.summary, detail: v.detail });
   }
 
   private async admins(): Promise<string[]> {
@@ -457,7 +463,7 @@ export class NotificationsService implements OnModuleInit {
     const lang = u.uiLang as Lang;
     const now = this.clock.now();
     const site = this.config.SITE_URL.replace(/\/$/, '');
-    const p = row.payload as { bookingId?: string; fromId?: string; until?: string; tutorId?: string; studentId?: string; strikes?: number; setId?: string; offerId?: string; minutes?: number; orderId?: string; lessons?: number; code?: string; amountKzt?: number };
+    const p = row.payload as { bookingId?: string; fromId?: string; until?: string; tutorId?: string; studentId?: string; strikes?: number; setId?: string; offerId?: string; minutes?: number; orderId?: string; lessons?: number; code?: string; amountKzt?: number; summary?: string; detail?: string };
     let vars: Parameters<(typeof notice)[string]>[1] = { link: `${site}/${lang}/app/lessons` };
     let card: Screen | null = null;
     let telegramOnly = TELEGRAM_ONLY.has(row.kind);
@@ -553,6 +559,7 @@ export class NotificationsService implements OnModuleInit {
       vars = { ...vars, ...o, email: o.email ?? '', link: `${site}/ru/admin` };
     }
     if (row.kind === 'admin_complaint') vars = { ...vars, link: `${site}/ru/admin` };
+    if (row.kind === 'admin_security_alert') vars = { ...vars, summary: p.summary ?? '', detail: p.detail ?? '', link: `${site}/ru/admin` };
     const make = notice[row.kind];
     if (!make && !card) return null;
     const { subject, text } = make ? make(lang, vars) : { subject: '', text: '' };

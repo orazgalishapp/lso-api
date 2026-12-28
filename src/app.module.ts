@@ -62,6 +62,7 @@ import { ConsentsController } from './modules/consents/consents.controller.js';
 import { TutorStrikesService } from './modules/tutors/tutor-strikes.service.js';
 import { NotificationSettingsController, SubscriptionUrgentController } from './modules/notifications/notifications.controller.js';
 import { NotificationsService } from './modules/notifications/notifications.service.js';
+import { SecurityService } from './modules/security/security.service.js';
 import { AdminGuard } from './modules/admin/admin.guard.js';
 import { AdminService } from './modules/admin/admin.service.js';
 import { PlatformStatusService } from './modules/admin/platform-status.service.js';
@@ -179,6 +180,7 @@ export class AppModule {
         TelegramDeskService,
         TelegramLoginService,
         NotificationsService,
+        SecurityService,
         StudentPlanService,
         GiftsService,
         WebhookEventsService,

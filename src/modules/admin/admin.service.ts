@@ -96,6 +96,9 @@ export class AdminService {
     @Inject(AccountDeletionService) private readonly deletion: AccountDeletionService,
   ) {}
 
+  /** Breach detection hook, set by SecurityService. Called for every logged admin action; never throws into the request. */
+  onAdminAction: (e: { action: string; adminId: string | null; targetUserId: string | null; ip: string | null; details?: Record<string, unknown> }) => void = () => {};
+
   /** Admin cancels a lesson; both people get an email with the reason. */
   async cancelBooking(ctx: AdminCtx, id: string, input: z.output<typeof adminCancelSchema>) {
     if (!z.uuid().safeParse(id).success) throw new ApiError(404, 'not_found', 'Lesson not found');
@@ -497,6 +500,7 @@ export class AdminService {
       ip: ctx?.ip ?? null,
       createdAt: this.clock.now(),
     });
+    this.onAdminAction({ action, adminId: ctx?.adminId ?? null, targetUserId, ip: ctx?.ip ?? null, ...(details ? { details } : {}) });
   }
 
   private async user(id: string) {

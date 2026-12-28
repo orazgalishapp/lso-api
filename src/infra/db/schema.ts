@@ -1108,6 +1108,25 @@ export const adminAuditLog = pgTable(
 );
 
 /**
+ * Breach detection: one row per security-relevant event (unusual admin login, failed-login burst, a dangerous admin
+ * action, a brand-new admin). Admins are alerted by email the moment a `warn`/`alert` row is written; a daily job sums them up.
+ */
+export const securityEvents = pgTable(
+  'security_events',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    /** admin_login | admin_login_new | failed_login_burst | admin_sensitive | new_admin */
+    type: text('type').notNull(),
+    severity: text('severity', { enum: ['info', 'warn', 'alert'] }).notNull(),
+    userId: uuid('user_id').references(() => users.id, { onDelete: 'set null' }),
+    ip: text('ip'),
+    details: jsonb('details').$type<Record<string, unknown>>().notNull().default({}),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index('security_events_type_created_ix').on(t.type, t.createdAt), index('security_events_user_ix').on(t.userId, t.type)],
+);
+
+/**
  * A complaint about one lesson (lawyer task Б3, offer for students п. 5). Either person in the lesson can file one,
  * from the lesson start until RULES.complaints.windowDays after its end; the other person can answer once;
  * an admin moves it new → in_review → resolved | rejected.

@@ -24,6 +24,9 @@ export interface NoticeVars {
   reason?: string;
   /** A moved lesson: the old start time. */
   fromWhen?: string;
+  /** Security alert to admins: a one-line summary and the fuller details. */
+  summary?: string;
+  detail?: string;
   link: string;
 }
 
@@ -168,6 +171,10 @@ export const notice: Record<string, (lang: Lang, v: NoticeVars) => Text> = {
   admin_tutor_strikes: (_lang, v) => ({
     subject: 'UiLearn админ: преподаватель пропускает уроки',
     text: `${v.name}: ${v.strikes} неявки или поздние отмены за 30 дней. Решение за вами (автоматически ничего не отключено).\n\n${v.link}`,
+  }),
+  admin_security_alert: (_lang, v) => ({
+    subject: `UiLearn безопасность: ${v.summary}`,
+    text: `${v.detail}\n\nЕсли это были не вы — смените пароли и ключи, включите двухэтапный вход и проверьте журнал действий администратора.\n\n${v.link}`,
   }),
 };
 
