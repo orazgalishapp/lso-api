@@ -1,6 +1,6 @@
 import { eq } from 'drizzle-orm';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { adminAuditLog, userRoles } from '../src/infra/db/schema.js';
+import { adminAuditLog, userRoles, users } from '../src/infra/db/schema.js';
 import { api, createTestApp, expectContract, lastCode, profile, sessionCookie, type TestApp } from './helpers.js';
 
 let t: TestApp;
@@ -76,6 +76,11 @@ describe('admin area', () => {
     expectContract(lessons, 'get', '/v1/admin/bookings');
 
     // Roles: make the student a teacher too; cannot drop own admin role.
+    await t.db.update(users).set({ birthDate: '2009-06-01' }).where(eq(users.id, student.userId));
+    const young = await post(`/v1/admin/users/${student.userId}/roles`, { role: 'tutor', granted: true });
+    expectContract(young, 'post', '/v1/admin/users/{id}/roles');
+    expect(young.body.error.code).toBe('under_18');
+    await t.db.update(users).set({ birthDate: '1995-04-21' }).where(eq(users.id, student.userId));
     const role = await post(`/v1/admin/users/${student.userId}/roles`, { role: 'tutor', granted: true });
     expectContract(role, 'post', '/v1/admin/users/{id}/roles');
     expect(role.body.user.roles.sort()).toEqual(['student', 'tutor']);

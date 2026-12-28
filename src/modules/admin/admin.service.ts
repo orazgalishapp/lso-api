@@ -1,6 +1,7 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { and, count, desc, eq, gt, ilike, inArray, isNotNull, lte, ne, or, sql, type SQL } from 'drizzle-orm';
 import { z } from 'zod';
+import { assertTutorAge } from '../../common/age.js';
 import type { Clock } from '../../common/clock.js';
 import { ApiError } from '../../common/errors.js';
 import { CLOCK, DB } from '../../common/tokens.js';
@@ -370,7 +371,8 @@ export class AdminService {
   }
 
   async setRole(ctx: AdminCtx, id: string, role: (typeof ROLES)[number], granted: boolean) {
-    await this.user(id);
+    const u = await this.user(id);
+    if (granted && role === 'tutor') assertTutorAge(u.birthDate, this.clock.now());
     if (!granted && role === 'admin' && id === ctx.adminId) throw new ApiError(422, 'validation_failed', 'You cannot remove your own admin role');
     const before = (await this.rolesOf([id])).get(id) ?? [];
     if (granted) {

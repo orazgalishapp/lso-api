@@ -1,5 +1,6 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { and, asc, eq } from 'drizzle-orm';
+import { assertTutorAge } from '../../common/age.js';
 import type { Clock } from '../../common/clock.js';
 import { ApiError } from '../../common/errors.js';
 import { normalizeEmail, normalizeKzPhone } from '../../common/text.js';
@@ -73,10 +74,11 @@ export class TutorAdminService {
     const phone = normalizeKzPhone(contact);
     const where = UUID.test(contact) ? eq(users.id, contact) : phone ? eq(users.phoneE164, phone) : eq(users.email, normalizeEmail(contact));
     const [u] = await this.db
-      .select({ id: users.id })
+      .select({ id: users.id, birthDate: users.birthDate })
       .from(users)
       .where(and(where, eq(users.status, 'active')));
     if (!u) throw new ApiError(404, 'not_found', `No active account with ${contact}`);
+    assertTutorAge(u.birthDate, this.clock.now());
     await this.db.insert(userRoles).values({ userId: u.id, role: 'tutor' }).onConflictDoNothing();
     await this.db.insert(tutorProfiles).values({ userId: u.id }).onConflictDoNothing();
     return { id: u.id };

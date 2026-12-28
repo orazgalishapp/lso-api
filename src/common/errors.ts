@@ -5,6 +5,7 @@ export const ERROR_CODES = [
   'contacts_not_allowed',
   'email_invalid',
   'under_16',
+  'under_18',
   'consent_required',
   'consent_outdated',
   'code_invalid',

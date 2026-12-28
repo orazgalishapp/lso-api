@@ -209,7 +209,7 @@ export class AuthService {
     return phone;
   }
 
-  /** Validates the sign-up form: birth date, 16+ (RULES.minAge), consents, chosen plan. Nothing is stored. */
+  /** Validates the sign-up form: birth date, 16+ (teachers 18+), consents, chosen plan. Nothing is stored. */
   private async buildDraft(p: SignupProfileInput, destination: string, meta: RequestMeta): Promise<SignupDraft> {
     const now = this.clock.now();
     if (!isValidBirthDate(p.birthDate, now)) {
@@ -219,6 +219,14 @@ export class AuthService {
     if ((await this.kv.get(underageKey)) || ageOn(p.birthDate, now) < RULES.minAge) {
       await this.kv.set(underageKey, '1', RULES.underageBlockSec);
       throw new ApiError(422, 'under_16', `Sign-up is available from ${RULES.minAge}`, { minAge: RULES.minAge }, [{ field: 'profile.birthDate', code: 'under_16' }]);
+    }
+    if (p.intent?.role === 'tutor') {
+      // Blocks only teacher sign-up with this contact: at 16–17 a student account is still fine.
+      const tutorKey = `${underageKey}:tutor`;
+      if ((await this.kv.get(tutorKey)) || ageOn(p.birthDate, now) < RULES.tutorMinAge) {
+        await this.kv.set(tutorKey, '1', RULES.underageBlockSec);
+        throw new ApiError(422, 'under_18', `Teachers must be ${RULES.tutorMinAge} or older`, { minAge: RULES.tutorMinAge }, [{ field: 'profile.birthDate', code: 'under_18' }]);
+      }
     }
     const docs = await this.legal.resolveAccepted(
       p.acceptedDocuments.filter((d) => d.kind !== 'marketing'),

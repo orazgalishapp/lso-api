@@ -94,6 +94,21 @@ describe('phone sign-up', () => {
     expect(young.body.error.code).toBe('under_16');
   });
 
+  it('teachers must be 18; at 16–17 a student account is still possible', async () => {
+    const c = api(t);
+    const tutor = { intent: { role: 'tutor' } };
+    const phone = freshPhone();
+    const young = await c.post(START, { purpose: 'signup', phone, profile: profile({ birthDate: '2008-12-04', ...tutor }) });
+    expect(young.status).toBe(422);
+    expectContract(young, 'post', START);
+    expect(young.body.error).toMatchObject({ code: 'under_18', params: { minAge: 18 } });
+    const retry = await c.post(START, { purpose: 'signup', phone, profile: profile(tutor) });
+    expect(retry.body.error.code).toBe('under_18');
+    expect((await c.post(START, { purpose: 'signup', phone, profile: profile({ birthDate: '2008-12-04' }) })).status).toBe(201);
+    // 18 today in Almaty.
+    expect((await c.post(START, { purpose: 'signup', phone: freshPhone(), profile: profile({ birthDate: '2008-12-03', ...tutor }) })).status).toBe(201);
+  });
+
   it('requires the mandatory consents in their current versions', async () => {
     const c = api(t);
     const missing = await c.post(START, {
