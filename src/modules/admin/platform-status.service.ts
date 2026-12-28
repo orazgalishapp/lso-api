@@ -93,6 +93,7 @@ export class PlatformStatusService {
       realStudent: x.realStudents > 0,
       firstLesson: x.lessonsDone > 0,
       codesByEmail: !c.DEV_SHOW_CODES,
+      secBreach: c.EMAIL_PROVIDER === 'smtp',
       siteOpen: c.SITE_ACCESS === 'open',
       aiOn: Boolean(c.ANTHROPIC_API_KEY) && c.AI_EXTERNAL_APPROVED,
       firstPaidSubscription: x.paidSubs > 0,
@@ -124,9 +125,23 @@ export class PlatformStatusService {
     return known;
   }
 
+  /** Pre-fills a manual item as done (with a note) the first time, for facts verified by hand. Never overrides an existing row, so an admin's untick stays. */
+  private async recordSeed() {
+    const now = this.clock.now();
+    const have = new Set((await this.db.select({ key: launchItems.key }).from(launchItems)).map((r) => r.key));
+    for (const stage of LAUNCH_PLAN)
+      for (const item of stage.items)
+        if (item.seed && !have.has(item.key))
+          await this.db
+            .insert(launchItems)
+            .values({ key: item.key, doneAt: new Date(item.seed.at), note: item.seed.note, updatedAt: now })
+            .onConflictDoNothing();
+  }
+
   private async build() {
     const numbers = await this.numbers();
     const passed = this.checks(numbers);
+    await this.recordSeed();
     const rows = await this.recordAuto(passed);
     const stages = LAUNCH_PLAN.map((s) => {
       const items = s.items.map((i) => {

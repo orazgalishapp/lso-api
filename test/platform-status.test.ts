@@ -34,13 +34,26 @@ describe('admin «Статус платформы»', () => {
 
     const s = await boss.c.get('/v1/admin/status', cookie);
     expectContract(s, 'get', '/v1/admin/status');
-    const item = (key: string) => s.body.stages.flatMap((x: { items: { key: string }[] }) => x.items).find((i: { key: string }) => i.key === key);
+    const item2 = (resp: { body: { stages: { items: { key: string }[] }[] } }, key: string) =>
+      resp.body.stages.flatMap((x) => x.items).find((i) => i.key === key);
+    const item = (key: string) => item2(s, key);
     expect(item('server')).toMatchObject({ auto: true, done: true });
     expect(item('realStudent')).toMatchObject({ done: true }); // Асхат signed up himself
     expect(item('firstLesson')).toMatchObject({ done: false });
     expect(s.body.current).toBe('beta'); // email is "log" in tests, no teachers yet
     expect(s.body.recent.map((r: { key: string }) => r.key)).toContain('server');
     expect(s.body.features.length).toBeGreaterThan(10);
+
+    // Security stage: hand-verified items are pre-seeded done; owner-only and open ones are not; breach detection is automatic.
+    expect(s.body.stages.find((x: { key: string }) => x.key === 'security')).toBeTruthy();
+    expect(item('sec_secrets')).toMatchObject({ done: true, auto: false });
+    expect(item('offsiteBackups')).toMatchObject({ done: true });
+    expect(item('sec_breach')).toMatchObject({ auto: true });
+    expect(item('sec_access')).toMatchObject({ done: false });
+    expect(item('twoFactor')).toMatchObject({ done: false });
+    // A seeded item can still be unticked by an admin, and is not re-seeded on the next load.
+    await boss.c.post('/v1/admin/status/items/sec_secrets', { done: false }, { cookie });
+    expect(item2(await boss.c.get('/v1/admin/status', cookie), 'sec_secrets')).toMatchObject({ done: false });
 
     // Manual step: tick with a note, untick; automatic steps cannot be ticked by hand.
     const tick = await boss.c.post('/v1/admin/status/items/psBalance', { done: true, note: 'до марта' }, { cookie });
