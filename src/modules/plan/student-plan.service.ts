@@ -188,17 +188,22 @@ export class StudentPlanService {
     return { ...r, warning: input.method === 'manual' ? warn(input.amountKzt, set.priceKzt) : null };
   }
 
+  /** Free lessons from a campaign, inside its transaction (GiftsService). Any number, not only the sets on sale. */
+  gift(tx: Db, userId: string, v: { lessons: number; clubPasses: number; validDays: number; note: string }) {
+    return this.addIn(tx, userId, { lessons: v.lessons, clubPasses: v.clubPasses, amountKzt: 0, method: 'trial', note: v.note }, v.validDays);
+  }
+
   /**
    * Lessons are added to what is left, and the time runs 30 days from now, or from the end of the trial or of a set
    * that still has lessons: buying early never costs days or lessons. What was left when the time ran out is gone.
    */
-  private async addIn(tx: Db, userId: string, v: { lessons: number; clubPasses: number; amountKzt: number; method: 'manual' | 'trial'; note: string | null }) {
+  private async addIn(tx: Db, userId: string, v: { lessons: number; clubPasses: number; amountKzt: number; method: 'manual' | 'trial'; note: string | null }, validDays: number = P.validDays) {
     const now = this.clock.now();
     const sp = await this.profile(tx, userId);
     const plan = await this.entitlements.studentPlan(userId, tx);
     const running = plan.state === 'paid' && plan.lessonsLeft > 0 ? plan.paidUntil!.getTime() : 0;
     const from = new Date(Math.max(now.getTime(), plan.trialEndsAt.getTime(), running));
-    const to = new Date(from.getTime() + P.validDays * DAY);
+    const to = new Date(from.getTime() + validDays * DAY);
     // Two sets used up quickly leave a later date behind; a new set never shortens it.
     const paidUntil = new Date(Math.max(to.getTime(), plan.paidUntil?.getTime() ?? 0));
     const lessonsLeft = plan.lessonsLeft + v.lessons;

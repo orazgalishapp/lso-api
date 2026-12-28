@@ -37,6 +37,7 @@ import {
   studentPlanLessons,
   studentPlanOrders,
   studentPlanPayments,
+  studentTags,
   telegramLinks,
 } from '../../infra/db/schema.js';
 import { ChallengeService } from '../auth/challenge.service.js';
@@ -286,6 +287,7 @@ export class DataExportService {
       orders: orders.map((o) => ({ code: o.code, lessons: o.lessons, amountKzt: o.amountKzt, status: o.status, at: o.createdAt })),
       lessonsUsed: used.map((l) => ({ lesson: l.lessonId, at: l.startedAt })),
     });
+    files['labels.json'] = json((await this.db.select({ label: studentTags.tag, at: studentTags.createdAt }).from(studentTags).where(eq(studentTags.studentId, userId))));
     const offers = await this.db
       .select()
       .from(lessonOffers)
@@ -337,6 +339,7 @@ my_books.json          — ваши книги: истории и главы.
 games_played.json      — сыгранные игры: тема, очки, сколько минут.
 reported_mistakes.json — ваши сообщения об ошибках в играх и историях.
 ai_usage.json          — когда вы пользовались ИИ (без текстов).
+labels.json            — метки, которые школа поставила вам для бесплатных уроков.
 lesson_sets.json       — наборы уроков с Асель: оплаты, выбранные наборы, пройденные уроки.
 telegram.json          — подключённый Telegram: номер чата с ботом и когда подключён.
 lesson_offers.json     — время уроков, которое предложил преподаватель, и ответы.
@@ -369,6 +372,7 @@ my_books.json          — кітаптарыңыз: әңгімелер мен �
 games_played.json      — ойналған ойындар: тақырып, ұпай, неше минут.
 reported_mistakes.json — ойындар мен әңгімелердегі қателер туралы хабарламаларыңыз.
 ai_usage.json          — ЖИ-ді қашан қолданғаныңыз (мәтінсіз).
+labels.json            — тегін сабақтар үшін мектеп сізге қойған белгілер.
 lesson_sets.json       — Әсельмен сабақтар жинақтары: төлемдер, таңдалған жинақтар, өтілген сабақтар.
 telegram.json          — қосылған Telegram: ботпен чат нөмірі және қашан қосылғаны.
 lesson_offers.json     — оқытушы ұсынған сабақ уақыттары және жауаптар.

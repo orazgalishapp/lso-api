@@ -451,6 +451,74 @@ export const studentPlanLessons = pgTable(
   (t) => [index('student_plan_lessons_student_ix').on(t.studentId, t.lessonId, t.startedAt)],
 );
 
+/** Labels the admins put on students («VIP», «из Instagram») to choose them for free lessons. Admins only, never shown to teachers. */
+export const studentTags = pgTable(
+  'student_tags',
+  {
+    studentId: uuid('student_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    /** Lower-case, so «VIP» and «vip» are one label. */
+    tag: text('tag').notNull(),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [primaryKey({ columns: [t.studentId, t.tag] }), index('student_tags_tag_ix').on(t.tag)],
+);
+
+/** Free lessons for a group of students: given once, or automatically to everyone who fits from now on. */
+export const giftCampaigns = pgTable(
+  'gift_campaigns',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    name: text('name').notNull(),
+    lessons: integer('lessons').notNull(),
+    clubPasses: integer('club_passes').notNull().default(0),
+    validDays: integer('valid_days').notNull(),
+    /** Who gets it (audienceSchema in gifts.service.ts). */
+    audience: jsonb('audience').$type<Record<string, unknown>>().notNull(),
+    auto: boolean('auto').notNull().default(false),
+    /** active | paused | finished */
+    status: text('status').notNull().default('active'),
+    /** No more gifts than this. */
+    maxGifts: integer('max_gifts').notNull(),
+    createdBy: uuid('created_by').references(() => users.id, { onDelete: 'set null' }),
+    ...timestamps,
+  },
+  (t) => [
+    check('gift_campaigns_status_ck', sql`${t.status} in ('active','paused','finished')`),
+    check('gift_campaigns_amount_ck', sql`${t.lessons} > 0 and ${t.clubPasses} >= 0 and ${t.validDays} > 0 and ${t.maxGifts} > 0`),
+  ],
+);
+
+/** One gift to one student. `period` = the year of the birthday for birthday gifts, '' for the others: never twice. */
+export const giftGrants = pgTable(
+  'gift_grants',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    campaignId: uuid('campaign_id')
+      .notNull()
+      .references(() => giftCampaigns.id, { onDelete: 'cascade' }),
+    studentId: uuid('student_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    period: text('period').notNull().default(''),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [uniqueIndex('gift_grants_once_uq').on(t.campaignId, t.studentId, t.period), index('gift_grants_student_ix').on(t.studentId, t.createdAt)],
+);
+
+/** Free days after sign-up, as set in the admin area: a row counts for accounts created since `since`, so nobody's running trial changes. */
+export const trialSettings = pgTable(
+  'trial_settings',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    days: integer('days').notNull(),
+    since: timestamp('since', { withTimezone: true }).notNull(),
+    createdBy: uuid('created_by').references(() => users.id, { onDelete: 'set null' }),
+  },
+  (t) => [index('trial_settings_since_ix').on(t.since), check('trial_settings_days_ck', sql`${t.days} between 0 and 60`)],
+);
+
 // ---------------------------------------------------------------- tariffs
 
 export const tariffs = pgTable(

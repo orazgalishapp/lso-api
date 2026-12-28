@@ -239,6 +239,13 @@
       "when": 1798058080390,
       "tag": "0033_student_plan",
       "breakpoints": true
+    },
+    {
+      "idx": 34,
+      "version": "7",
+      "when": 1798478389608,
+      "tag": "0034_free_lessons",
+      "breakpoints": true
     }
   ]
 }

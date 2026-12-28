@@ -3339,6 +3339,167 @@ paths:
         '404': { $ref: '#/components/responses/NotFound' }
         '422': { $ref: '#/components/responses/Unprocessable' }
 
+  /v1/admin/gifts:
+    get:
+      tags: [admin]
+      operationId: adminGifts
+      summary: Free lessons — campaigns with results, labels in use, free days after sign-up
+      security:
+        - sessionCookie: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/GiftPage' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+    post:
+      tags: [admin]
+      operationId: adminCreateGift
+      summary: Give free lessons to a group, once or automatically from now on
+      description: A one-time gift is given at once. An automatic one gives now to everyone who fits and then to each new student who fits (birthday gifts — once a year).
+      security:
+        - sessionCookie: []
+      parameters:
+        - $ref: '#/components/parameters/XLsoClient'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, additionalProperties: false, required: [name, lessons, validDays, maxGifts, auto, audience], properties: { name: { type: string, minLength: 2, maxLength: 80 }, lessons: { type: integer, minimum: 1, maximum: 12 }, clubPasses: { type: integer, minimum: 0, maximum: 4, default: 0 }, validDays: { type: integer, minimum: 1, maximum: 90 }, maxGifts: { type: integer, minimum: 1, maximum: 10000 }, auto: { type: boolean }, audience: { $ref: '#/components/schemas/GiftAudience' } } }
+      responses:
+        '201':
+          description: OK
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: false, required: [id, given], properties: { id: { type: string, format: uuid }, given: { type: integer } } }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /v1/admin/gifts/preview:
+    post:
+      tags: [admin]
+      operationId: adminPreviewGift
+      summary: How many students fit, and the first 100 of them; nothing is given
+      security:
+        - sessionCookie: []
+      parameters:
+        - $ref: '#/components/parameters/XLsoClient'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, additionalProperties: false, required: [audience], properties: { audience: { $ref: '#/components/schemas/GiftAudience' } } }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: false, required: [total, sample, lessonCostKzt], properties: { total: { type: integer }, lessonCostKzt: { type: integer }, sample: { type: array, items: { type: object, required: [id, displayName, level], properties: { id: { type: string, format: uuid }, displayName: { type: string }, level: { type: [string, 'null'] } } } } } }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /v1/admin/gifts/trial:
+    post:
+      tags: [admin]
+      operationId: adminSetTrialDays
+      summary: Free days after sign-up (0 = none) for accounts created from now on
+      security:
+        - sessionCookie: []
+      parameters:
+        - $ref: '#/components/parameters/XLsoClient'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, additionalProperties: false, required: [days], properties: { days: { type: integer, minimum: 0, maximum: 60 } } }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: false, required: [trialDays], properties: { trialDays: { type: integer } } }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /v1/admin/gifts/{id}/status:
+    post:
+      tags: [admin]
+      operationId: adminSetGiftStatus
+      summary: Pause, continue or finish a campaign; lessons already given stay
+      security:
+        - sessionCookie: []
+      parameters:
+        - $ref: '#/components/parameters/XLsoClient'
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, additionalProperties: false, required: [status], properties: { status: { type: string, enum: [active, paused, finished] } } }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: false, required: [status], properties: { status: { type: string, enum: [active, paused, finished] } } }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '422': { $ref: '#/components/responses/Unprocessable' }
+
+  /v1/admin/students/{id}/tags:
+    get:
+      tags: [admin]
+      operationId: adminStudentTags
+      summary: Labels of a student (admins only)
+      security:
+        - sessionCookie: []
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: false, required: [tags], properties: { tags: { type: array, maxItems: 20, items: { type: string, minLength: 1, maxLength: 40 } } } }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+    post:
+      tags: [admin]
+      operationId: adminSetStudentTags
+      summary: Replace the labels of a student
+      security:
+        - sessionCookie: []
+      parameters:
+        - $ref: '#/components/parameters/XLsoClient'
+        - { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, additionalProperties: false, required: [tags], properties: { tags: { type: array, maxItems: 20, items: { type: string, minLength: 1, maxLength: 40 } } } }
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: false, required: [tags], properties: { tags: { type: array, maxItems: 20, items: { type: string, minLength: 1, maxLength: 40 } } } }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
   /v1/admin/plan-orders:
     get:
       tags: [admin]
@@ -4781,6 +4942,55 @@ components:
           schema: { $ref: '#/components/schemas/ErrorResponse' }
 
   schemas:
+    GiftAudience:
+      description: Everyone, students who fit every condition that is set, or chosen people.
+      type: object
+      additionalProperties: false
+      required: [who]
+      properties:
+        who: { type: string, enum: [all, filter, people] }
+        ids: { type: array, maxItems: 200, items: { type: string, format: uuid } }
+        tags: { type: array, items: { type: string } }
+        notTags: { type: array, items: { type: string } }
+        levels: { type: array, items: { type: string, enum: [A1, A2, B1, B2, C1, none] } }
+        interests: { type: array, items: { type: string } }
+        goals: { type: array, items: { type: string } }
+        explainLang: { type: string, enum: [ru, kk] }
+        birthday: { type: string, enum: [today, week, month] }
+        ageMin: { type: integer }
+        ageMax: { type: integer }
+        newerThanDays: { type: integer }
+        olderThanDays: { type: integer }
+        inactiveDays: { type: integer }
+        neverPaid: { type: boolean, enum: [true] }
+        noGiftDays: { type: integer }
+    GiftPage:
+      type: object
+      required: [trialDays, lessonCostKzt, tags, items]
+      properties:
+        trialDays: { type: integer }
+        lessonCostKzt: { type: integer }
+        tags: { type: array, items: { type: object, required: [tag, students], properties: { tag: { type: string }, students: { type: integer } } } }
+        items:
+          type: array
+          items:
+            type: object
+            required: [id, name, lessons, clubPasses, validDays, maxGifts, auto, status, audience, createdAt, given, started, bought, lastGivenAt]
+            properties:
+              id: { type: string, format: uuid }
+              name: { type: string }
+              lessons: { type: integer }
+              clubPasses: { type: integer }
+              validDays: { type: integer }
+              maxGifts: { type: integer }
+              auto: { type: boolean }
+              status: { type: string, enum: [active, paused, finished] }
+              audience: { $ref: '#/components/schemas/GiftAudience' }
+              createdAt: { type: string, format: date-time }
+              given: { type: integer }
+              started: { type: integer }
+              bought: { type: integer }
+              lastGivenAt: { type: [string, 'null'], format: date-time }
     PersonRef:
       type: object
       required: [id, displayName]

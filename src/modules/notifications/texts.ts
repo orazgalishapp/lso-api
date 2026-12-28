@@ -116,6 +116,10 @@ export const notice: Record<string, (lang: Lang, v: NoticeVars) => Text> = {
     lang === 'kk'
       ? { subject: 'UiLearn: төлем алынды', text: `Рақмет! Төлеміңізді алдық. Әсельмен сабақтар ашық. Сабақ саны: ${v.lessons}. Мерзімі аяқталады: ${v.until}. Ақша автоматты түрде алынбайды — келесі жинақты өзіңіз қалаған кезде аласыз.${footer(lang, v.link)}` }
       : { subject: 'UiLearn: оплата получена', text: `Спасибо! Оплата получена. Уроки с Асель открыты: доступно ${v.lessons}, до ${v.until}. Автоматических списаний нет — следующий набор вы купите сами, когда захотите.${footer(lang, v.link)}` },
+  plan_gift: (lang, v) =>
+    lang === 'kk'
+      ? { subject: 'UiLearn: сізге тегін сабақтар ашылды', text: `Сізге Әсельмен тегін сабақтар ашылды. Сабақ саны: ${v.lessons}. Мерзімі аяқталады: ${v.until}. Ештеңе төлеудің қажеті жоқ, ақша автоматты түрде алынбайды.${footer(lang, v.link)}` }
+      : { subject: 'UiLearn: вам открыты бесплатные уроки', text: `Вам открыты бесплатные уроки с Асель: доступно ${v.lessons}, до ${v.until}. Платить ничего не нужно, автоматических списаний нет.${footer(lang, v.link)}` },
   plan_trial_1d: (lang, v) =>
     lang === 'kk'
       ? { subject: 'UiLearn: сынақ кезеңі аяқталып келеді', text: `Сынақ кезеңіңіз ${v.until} аяқталады. Содан кейін Әсельмен сабақтар тоқтап тұрады, ал нәтижелеріңіз сақталады. Жалғастырғыңыз келсе, сабақтар жинағын таңдаңыз.${footer(lang, v.link)}` }
@@ -175,7 +179,7 @@ const TELEGRAM_KINDS = new Set([
   'booking_created', 'booking_confirmed', 'booking_cancelled', 'booking_cancelled_admin', 'booking_rescheduled', 'booking_paid_marked',
   'lesson_reminder_24h', 'lesson_reminder_1h', 'lesson_room_open', 'lesson_test', 'lesson_homework', 'set_assigned', 'lesson_offer', 'lesson_offer_declined',
   'subscription_7d', 'subscription_1d', 'subscription_ended',
-  'plan_started', 'plan_trial_1d', 'plan_3d', 'plan_1d', 'plan_ended', 'plan_last_lesson', 'plan_comeback', 'plan_not_found',
+  'plan_started', 'plan_gift', 'plan_trial_1d', 'plan_3d', 'plan_1d', 'plan_ended', 'plan_last_lesson', 'plan_comeback', 'plan_not_found',
 ]);
 
 /** The same message for Telegram (the link becomes a button), or null for email only. */

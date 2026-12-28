@@ -62,6 +62,7 @@ const SETTING_OF: Record<string, keyof Settings | null> = {
   subscription_1d: 'subscriptionReminders',
   subscription_ended: 'subscriptionReminders',
   plan_started: null,
+  plan_gift: 'subscriptionReminders',
   plan_trial_1d: 'subscriptionReminders',
   plan_3d: 'subscriptionReminders',
   plan_1d: 'subscriptionReminders',
@@ -312,6 +313,11 @@ export class NotificationsService implements OnModuleInit {
     return n + (await this.schedulePlans(now));
   }
 
+  /** Free lessons from an admin's campaign: told in the daytime, even when an automatic one gives them at midnight. */
+  planGift(userId: string, r: { id: string; paidUntil: Date; lessonsLeft: number }) {
+    return this.enqueue(userId, 'plan_gift', `plan_gift:${r.id}`, { until: r.paidUntil.toISOString(), lessons: r.lessonsLeft }, daytime(this.clock.now()));
+  }
+
   /** Student plan: 3 days and 1 day before a set with lessons left ends, when it has ended, and the last day of the trial. */
   private async schedulePlans(now: Date): Promise<number> {
     let n = 0;
@@ -349,16 +355,17 @@ export class NotificationsService implements OnModuleInit {
       await this.enqueue(s.id, 'plan_comeback', `plan_comeback:${s.id}:${s.last}`, {}, daytime(now));
       n += 1;
     }
-    const trialMs = (await this.entitlements.trialDays()) * DAY;
-    if (trialMs <= 0) return n;
-    const trials = await this.db
+    const trialDays = await this.entitlements.trialRule();
+    const recent = await this.db
       .select({ id: users.id, createdAt: users.createdAt })
       .from(users)
       .innerJoin(userRoles, and(eq(userRoles.userId, users.id), eq(userRoles.role, 'student')))
       .leftJoin(studentProfiles, eq(studentProfiles.userId, users.id))
-      .where(and(eq(users.status, 'active'), isNull(studentProfiles.planPaidUntil), gt(users.createdAt, new Date(now.getTime() - trialMs)), lte(users.createdAt, new Date(now.getTime() - trialMs + DAY))));
-    for (const s of trials) {
-      await this.enqueue(s.id, 'plan_trial_1d', `plan_trial_1d:${s.id}`, { until: new Date(s.createdAt.getTime() + trialMs).toISOString() }, daytime(now));
+      .where(and(eq(users.status, 'active'), isNull(studentProfiles.planPaidUntil), gt(users.createdAt, new Date(now.getTime() - 61 * DAY))));
+    for (const s of recent) {
+      const until = s.createdAt.getTime() + trialDays(s.createdAt) * DAY;
+      if (until === s.createdAt.getTime() || until <= now.getTime() || until - now.getTime() > DAY) continue;
+      await this.enqueue(s.id, 'plan_trial_1d', `plan_trial_1d:${s.id}`, { until: new Date(until).toISOString() }, daytime(now));
       n += 1;
     }
     return n;
@@ -366,7 +373,7 @@ export class NotificationsService implements OnModuleInit {
 
   /** A reminder that waited for the morning is dropped when the student has bought a set, or is waiting for us to check a payment. */
   private async planChanged(kind: string, userId: string, until?: string): Promise<boolean> {
-    if (kind === 'plan_started' || kind === 'plan_not_found') return false;
+    if (kind === 'plan_started' || kind === 'plan_gift' || kind === 'plan_not_found') return false;
     const [sp] = await this.db.select({ until: studentProfiles.planPaidUntil, lessons: studentProfiles.planLessonsLeft }).from(studentProfiles).where(eq(studentProfiles.userId, userId));
     if (kind === 'plan_trial_1d' ? sp?.until : kind === 'plan_last_lesson' || kind === 'plan_comeback' ? sp && sp.lessons > 0 : sp?.until?.toISOString() !== until) return true;
     const [claimed] = await this.db

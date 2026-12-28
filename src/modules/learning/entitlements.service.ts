@@ -1,10 +1,10 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { and, eq } from 'drizzle-orm';
+import { and, desc, eq } from 'drizzle-orm';
 import type { Clock } from '../../common/clock.js';
 import { ApiError } from '../../common/errors.js';
 import { CLOCK, DB } from '../../common/tokens.js';
 import type { Db } from '../../infra/db/db.js';
-import { studentProfiles, tariffLimits, tutorProfiles, users } from '../../infra/db/schema.js';
+import { studentProfiles, tariffLimits, trialSettings, tutorProfiles, users } from '../../infra/db/schema.js';
 
 const DAY = 86_400_000;
 
@@ -31,12 +31,14 @@ export class EntitlementsService {
     return state === 'none' ? 'none' : state === 'free' ? 'free' : 'ai';
   }
 
-  async trialDays(db: Db = this.db): Promise<number> {
-    const [trial] = await db
+  /** Free days after sign-up for an account created at a given time: the admin's setting of that time, else the tariff table. */
+  async trialRule(db: Db = this.db): Promise<(createdAt: Date) => number> {
+    const rows = await db.select().from(trialSettings).orderBy(desc(trialSettings.since));
+    const [base] = await db
       .select({ value: tariffLimits.value })
       .from(tariffLimits)
       .where(and(eq(tariffLimits.tariffCode, 'free'), eq(tariffLimits.feature, 'trial_days')));
-    return trial?.value ?? 0;
+    return (createdAt) => rows.find((r) => r.since <= createdAt)?.days ?? base?.value ?? 0;
   }
 
   /** A set of lessons, the trial, or neither. `none` = no such account. What is left counts only while the set runs. */
@@ -51,7 +53,7 @@ export class EntitlementsService {
       .where(eq(users.id, userId));
     if (!u) return { state: 'none', paidUntil: null, trialEndsAt: new Date(0), lessonsLeft: 0, clubPassesLeft: 0, clubPassUntil: null };
     const now = this.clock.now();
-    const trialEndsAt = new Date(u.createdAt.getTime() + (await this.trialDays(db)) * DAY);
+    const trialEndsAt = new Date(u.createdAt.getTime() + (await this.trialRule(db))(u.createdAt) * DAY);
     const paid = !!u.paidUntil && u.paidUntil > now;
     const state = paid ? 'paid' : now < trialEndsAt ? 'trial' : 'free';
     return { state, paidUntil: u.paidUntil, trialEndsAt, lessonsLeft: paid ? (u.lessons ?? 0) : 0, clubPassesLeft: paid ? (u.passes ?? 0) : 0, clubPassUntil: u.clubPassUntil };

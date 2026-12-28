@@ -4,6 +4,7 @@ import { BookingsService } from '../modules/bookings/bookings.service.js';
 import { RecordingsService } from '../modules/bookings/recordings.service.js';
 import { AccountDeletionService } from '../modules/privacy/account-deletion.service.js';
 import { RetentionService } from '../modules/privacy/retention.service.js';
+import { GiftsService } from '../modules/gifts/gifts.service.js';
 import { NotificationsService } from '../modules/notifications/notifications.service.js';
 import { WebhookEventsService } from '../modules/webhooks/webhook-events.service.js';
 import { PlatformStatusService } from '../modules/admin/platform-status.service.js';
@@ -30,6 +31,8 @@ export async function runJobs(app: INestApplicationContext): Promise<Record<stri
     ['recordingsDeleted', () => app.get(RecordingsService).purgeExpired()],
     ['webhookEventsDeleted', () => app.get(WebhookEventsService).purgeOld()],
     ['journalsTrimmed', () => app.get(RetentionService).purge()],
+    // Before the messages, so a birthday gift is announced in the same pass.
+    ['giftsGiven', () => app.get(GiftsService).tick()],
     ['notifications', () => app.get(NotificationsService).tick()],
     ['platformStatusWeek', () => app.get(PlatformStatusService).snapshotWeek()],
     ...extraJobs.map((j) => [j.name, () => j.run(app)] as [string, () => Promise<unknown>]),
