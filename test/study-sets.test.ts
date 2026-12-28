@@ -39,6 +39,13 @@ async function tutor(name = 'Данияр Серікұлы') {
   await t.db.insert(tutorAvailabilityRules).values([1, 2, 3, 4, 5, 6, 7].map((weekday) => ({ tutorId: tu.userId, weekday, startMin: 0, endMin: 1440 })));
   return tu;
 }
+/** A tutor who applied but has not been approved yet: has the tutor role, profile status 'applicant'. */
+async function applicant(name = 'Асем Қайратқызы') {
+  const tu = await person(name);
+  await t.db.insert(userRoles).values({ userId: tu.userId, role: 'tutor' });
+  await t.db.insert(tutorProfiles).values({ userId: tu.userId, status: 'applicant' });
+  return tu;
+}
 
 /** A tiny valid PNG (1×1). */
 const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==', 'base64');
@@ -135,5 +142,36 @@ describe('study sets', () => {
     expect(img.status).toBe(200);
     expect(img.headers['content-type']).toContain('image/png');
     expect((await other.get(`/v1/study-pictures/${pic.body.id}`)).status).toBe(404);
+  });
+
+  it('a tutor applicant gets no access to shared sets until approved', async () => {
+    const a = await tutor('Данияр');
+    const ap = await applicant('Асем');
+
+    const made = await a.post('/v1/study-sets', {
+      kind: 'words',
+      title: 'Food',
+      level: 'A1',
+      words: [
+        { en: 'apple', tr: 'яблоко' },
+        { en: 'bread', tr: 'хлеб' },
+      ],
+      shared: true,
+    });
+    expect(made.status).toBe(201);
+    const id = made.body.id as string;
+
+    // Applicant: the whole tutor study-set area is closed.
+    expect((await ap.post('/v1/study-sets', { kind: 'words', title: 'Mine', level: 'A1', words: [{ en: 'x', tr: 'y' }, { en: 'z', tr: 'w' }] })).status).toBe(403);
+    expect((await ap.get('/v1/study-sets?scope=shared')).status).toBe(403);
+    expect((await ap.get(`/v1/study-sets/${id}`)).status).toBe(404);
+    expect((await ap.post(`/v1/study-sets/${id}/copy`)).status).toBe(403);
+
+    // The owner approves the applicant → now a full tutor.
+    await t.db.update(tutorProfiles).set({ status: 'approved' }).where(eq(tutorProfiles.userId, ap.userId));
+
+    expect((await ap.get('/v1/study-sets?scope=shared')).body.items.map((x: { id: string }) => x.id)).toContain(id);
+    expect((await ap.post(`/v1/study-sets/${id}/copy`)).status).toBe(201);
+    expect((await ap.post('/v1/study-sets', { kind: 'words', title: 'Mine', level: 'A1', words: [{ en: 'x', tr: 'y' }, { en: 'z', tr: 'w' }] })).status).toBe(201);
   });
 });

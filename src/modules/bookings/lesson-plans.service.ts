@@ -7,7 +7,7 @@ import { RateLimitService } from '../../common/rate-limit.service.js';
 import { CLOCK, DB } from '../../common/tokens.js';
 import { RULES } from '../../config/config.js';
 import type { Db } from '../../infra/db/db.js';
-import { lessonPlans, userRoles } from '../../infra/db/schema.js';
+import { lessonPlans, tutorProfiles, userRoles } from '../../infra/db/schema.js';
 
 /** A trimmed, non-empty line of at most `max` characters. */
 const text = (max: number) => z.string().trim().min(1).max(max);
@@ -221,12 +221,14 @@ export class LessonPlansService {
     return row;
   }
 
+  /** Only an approved tutor (role + approved profile). Applicants/suspended/disabled are refused. */
   private async mustBeTutor(userId: string) {
     const rows = await this.db
-      .select()
+      .select({ u: userRoles.userId })
       .from(userRoles)
-      .where(and(eq(userRoles.userId, userId), eq(userRoles.role, 'tutor')));
-    if (!rows.length) throw new ApiError(403, 'forbidden', 'Only tutors have lesson plans');
+      .innerJoin(tutorProfiles, eq(tutorProfiles.userId, userRoles.userId))
+      .where(and(eq(userRoles.userId, userId), eq(userRoles.role, 'tutor'), eq(tutorProfiles.status, 'approved')));
+    if (!rows.length) throw new ApiError(403, 'forbidden', 'Only approved tutors have lesson plans');
   }
 
   private writeLimit(tutorId: string) {

@@ -6,7 +6,7 @@ import { ApiError } from '../../common/errors.js';
 import { RateLimitService } from '../../common/rate-limit.service.js';
 import { CLOCK, DB } from '../../common/tokens.js';
 import type { Db } from '../../infra/db/db.js';
-import { bookings, studyPictures, studySetAssignments, studySets, userRoles, users } from '../../infra/db/schema.js';
+import { bookings, studyPictures, studySetAssignments, studySets, tutorProfiles, userRoles, users } from '../../infra/db/schema.js';
 import { NotificationsService } from '../notifications/notifications.service.js';
 import { PICTURE_MAX, sniff } from '../../common/images.js';
 
@@ -266,16 +266,18 @@ export class StudySetsService {
     if (!p) throw new ApiError(422, 'picture_not_found', 'Upload the picture first', { pictureId: id });
   }
 
+  /** An approved tutor: holds the tutor role AND the profile is approved. Applicants/suspended/disabled do not count. */
   private async isTutor(userId: string) {
     const r = await this.db
       .select({ u: userRoles.userId })
       .from(userRoles)
-      .where(and(eq(userRoles.userId, userId), eq(userRoles.role, 'tutor')));
+      .innerJoin(tutorProfiles, eq(tutorProfiles.userId, userRoles.userId))
+      .where(and(eq(userRoles.userId, userId), eq(userRoles.role, 'tutor'), eq(tutorProfiles.status, 'approved')));
     return r.length > 0;
   }
 
   private async mustBeTutor(userId: string) {
-    if (!(await this.isTutor(userId))) throw new ApiError(403, 'forbidden', 'Only tutors make study sets');
+    if (!(await this.isTutor(userId))) throw new ApiError(403, 'forbidden', 'Only approved tutors make study sets');
   }
 
   private async mustTeach(tutorId: string, studentId: string) {

@@ -7,7 +7,7 @@ import { RateLimitService } from '../../common/rate-limit.service.js';
 import { CLOCK, DB } from '../../common/tokens.js';
 import { RULES } from '../../config/config.js';
 import type { Db } from '../../infra/db/db.js';
-import { bookings, courseLessons, courseSteps, lessonPlans, lessonTopics, studentProfiles, userRoles, users } from '../../infra/db/schema.js';
+import { bookings, courseLessons, courseSteps, lessonPlans, lessonTopics, studentProfiles, tutorProfiles, userRoles, users } from '../../infra/db/schema.js';
 import { type LessonPlanView, planView } from '../bookings/lesson-plans.service.js';
 import { ADAPT_RULE } from './adapt.js';
 import { COURSE_IDS, COURSE_LEVELS, type CourseId, START_BY_LEVEL } from './levels.js';
@@ -356,12 +356,14 @@ export class CourseService {
     return row;
   }
 
+  /** Only an approved tutor (role + approved profile). Applicants/suspended/disabled are refused. */
   private async mustBeTutor(userId: string) {
     const rows = await this.db
-      .select()
+      .select({ u: userRoles.userId })
       .from(userRoles)
-      .where(and(eq(userRoles.userId, userId), eq(userRoles.role, 'tutor')));
-    if (!rows.length) throw new ApiError(403, 'forbidden', 'Only tutors can do this');
+      .innerJoin(tutorProfiles, eq(tutorProfiles.userId, userRoles.userId))
+      .where(and(eq(userRoles.userId, userId), eq(userRoles.role, 'tutor'), eq(tutorProfiles.status, 'approved')));
+    if (!rows.length) throw new ApiError(403, 'forbidden', 'Only approved tutors can do this');
   }
 
   /** A tutor and a student are linked by at least one lesson that was not cancelled. Otherwise 404: never reveal who studies here. */
