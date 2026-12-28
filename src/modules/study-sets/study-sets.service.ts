@@ -111,6 +111,7 @@ export class StudySetsService {
   /** Copy a shared set (or my own) into my sets; the picture is copied too, so the copy does not depend on the original. */
   async copy(userId: string, id: string) {
     await this.mustBeTutor(userId);
+    if (!z.uuid().safeParse(id).success) throw new ApiError(404, 'not_found', 'Set not found');
     const [s] = await this.db.select().from(studySets).where(eq(studySets.id, id));
     if (!s || (s.ownerId !== userId && !s.shared)) throw new ApiError(404, 'not_found', 'Set not found');
     let pictureId: string | null = null;
@@ -173,6 +174,7 @@ export class StudySetsService {
 
   /** Student: my quiz result on a set given to me (keeps the best). */
   async result(userId: string, id: string, score: number, total: number) {
+    if (!z.uuid().safeParse(id).success) throw new ApiError(404, 'not_found', 'Set not found');
     const [a] = await this.db
       .select()
       .from(studySetAssignments)

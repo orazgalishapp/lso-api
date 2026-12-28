@@ -1,5 +1,5 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { and, asc, count, desc, eq, inArray, or } from 'drizzle-orm';
+import { and, asc, count, desc, eq, inArray, notInArray, or } from 'drizzle-orm';
 import { z } from 'zod';
 import type { Clock } from '../../common/clock.js';
 import { ApiError } from '../../common/errors.js';
@@ -364,13 +364,19 @@ export class CourseService {
     if (!rows.length) throw new ApiError(403, 'forbidden', 'Only tutors can do this');
   }
 
-  /** A tutor and a student are linked by at least one lesson together (any status). Otherwise 404: never reveal who studies here. */
+  /** A tutor and a student are linked by at least one lesson that was not cancelled. Otherwise 404: never reveal who studies here. */
   async mustTeach(tutorId: string, studentId: string) {
     if (!z.uuid().safeParse(studentId).success || tutorId === studentId) throw new ApiError(404, 'not_found', 'Student not found');
     const [b] = await this.db
       .select({ id: bookings.id })
       .from(bookings)
-      .where(and(eq(bookings.tutorId, tutorId), eq(bookings.studentId, studentId)))
+      .where(
+        and(
+          eq(bookings.tutorId, tutorId),
+          eq(bookings.studentId, studentId),
+          notInArray(bookings.status, ['cancelled_by_student', 'cancelled_by_tutor', 'cancelled_by_admin']),
+        ),
+      )
       .limit(1);
     if (!b) throw new ApiError(404, 'not_found', 'Student not found');
   }

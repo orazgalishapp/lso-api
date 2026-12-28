@@ -46,7 +46,21 @@ export const lessonPlanContentSchema = z.strictObject({
         ru: text(80).optional(),
         example: text(200).optional(),
         /** "Find in video": a YouGlish search link (link only, no API). */
-        youglishUrl: z.url().max(300).optional(),
+        youglishUrl: z
+          .url()
+          .max(300)
+          .refine(
+            (u) => {
+              try {
+                const h = new URL(u);
+                return h.protocol === 'https:' && (h.hostname === 'youglish.com' || h.hostname === 'www.youglish.com');
+              } catch {
+                return false;
+              }
+            },
+            { message: 'youglishUrl must be an https youglish.com link' },
+          )
+          .optional(),
       }),
     )
     .max(60)

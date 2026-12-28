@@ -232,6 +232,7 @@ export class BookingsService {
   }
 
   async cancel(userId: string, id: string, reason?: string): Promise<BookingView> {
+    if (!z.uuid().safeParse(id).success) throw new ApiError(404, 'not_found', 'Lesson not found');
     const now = this.clock.now();
     const byTutor = await this.db.transaction(async (tx) => {
       const [b] = await tx.select().from(bookings).where(eq(bookings.id, id)).for('update');

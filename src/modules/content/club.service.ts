@@ -18,6 +18,7 @@ import { JOINABLE_MP3, mp3Frames, RUSSIAN_VOICE, VoiceStore } from './lesson-voi
 
 /** Partner lines read aloud per person per hour (a turn is usually 1–2 lines; repeats come from memory). */
 const TTS_PER_HOUR = 200;
+const TTS_PER_DAY = 1000;
 /** Lines kept in memory (~30 KB each): lesson lines are the same for every student. */
 const VOICE_CACHE = 1000;
 /** After «no such voice / plan / quota» ElevenLabs is left alone for this long; Azure reads the Russian. */
@@ -195,7 +196,10 @@ export class ClubService {
     const mixedKey = `mixed|${cacheKey}`;
     const hit = this.voiceCache.get(russian ? mixedKey : cacheKey);
     if (hit) return { audio: hit };
-    await this.limits.hit([{ key: `club_tts:${userId}`, max: TTS_PER_HOUR, windowSec: 3600 }]);
+    await this.limits.hit([
+      { key: `club_tts:${userId}`, max: TTS_PER_HOUR, windowSec: 3600 },
+      { key: `club_tts_day:${userId}`, max: TTS_PER_DAY, windowSec: 86400 },
+    ]);
 
     if (russian) {
       const audio = await this.russianLine(userId, text, input.slow, input.lesson);

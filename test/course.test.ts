@@ -1,6 +1,6 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { eq } from 'drizzle-orm';
-import { courseLessons, studentProfiles, tutorAvailabilityRules, tutorProfiles, userMistakes, userRoles } from '../src/infra/db/schema.js';
+import { bookings, courseLessons, studentProfiles, tutorAvailabilityRules, tutorProfiles, userMistakes, userRoles } from '../src/infra/db/schema.js';
 import { LESSONS_FOR_TOPIC } from '../src/modules/course/student-profile.service.js';
 import { lessonPlanContentSchema } from '../src/modules/bookings/lesson-plans.service.js';
 import { lessonToPlan } from '../src/modules/course/to-plan.js';
@@ -113,6 +113,25 @@ describe('platform course', () => {
     expect(res.body.level).toBe('A1');
     const mine = await tu.get('/v1/lesson-plans');
     expect(mine.body.items.map((p: { id: string }) => p.id)).toContain(res.body.id);
+  });
+
+  it('a cancelled lesson does not keep the tutor in the student course', async () => {
+    const s = await person();
+    const tu = await tutor('Отменённый Учитель');
+    const lesson = await book(s, tu);
+    expect((await tu.get(`/v1/course/students/${s.userId}`)).status).toBe(200);
+    await t.db.update(bookings).set({ status: 'cancelled_by_student' }).where(eq(bookings.id, lesson.id));
+    // The only link is now a cancelled lesson: access is gone.
+    expect((await tu.get(`/v1/course/students/${s.userId}`)).status).toBe(404);
+  });
+
+  it('a lesson plan rejects a vocab link that is not an https youglish.com URL', () => {
+    const base = lessonToPlan(ELEMENTARY.lessons[1] as never);
+    const withLink = (u: string) => lessonPlanContentSchema.safeParse({ ...base, vocab: [{ en: 'tea', tr: 'шай', youglishUrl: u }] }).success;
+    expect(withLink('https://youglish.com/pronounce/tea/english')).toBe(true);
+    expect(withLink('javascript:alert(1)')).toBe(false);
+    expect(withLink('https://evil.example.com/phish')).toBe(false);
+    expect(withLink('http://youglish.com/x')).toBe(false);
   });
 
   it('the path: start → stopped half-way → continue → next; a new tutor sees where the last one stopped', async () => {
