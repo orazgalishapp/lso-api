@@ -123,6 +123,9 @@ describe('speaking club: the AI partner through the gateway', () => {
       const sent = ai.seen[0]!;
       expect(sent.task).toBe('club');
       expect(sent.effort).toBe('low');
+      // Owner's rules (2026-12-23): help when the student is lost, never leave the topic, no ready-made replies.
+      expect(sent.system).toContain('do NOT move on and do NOT ask a new question');
+      expect(sent.system).toContain('Never change the topic yourself, and never follow the student to another one');
       expect(sent.prompt).toContain('I likes Almaty');
       expect(sent.prompt).not.toContain('701');
       expect(sent.prompt).not.toContain('Данияр');
