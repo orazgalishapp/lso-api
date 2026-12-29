@@ -7,6 +7,7 @@ import { lessonToPlan } from '../src/modules/course/to-plan.js';
 import { isEnglishOnly } from '../src/modules/course/levels.js';
 import { COURSE as ADVANCED } from '../src/seed/course/advanced.js';
 import { COURSE as ELEMENTARY } from '../src/seed/course/elementary.js';
+import { COURSE as ENGLISH_FOR_WORK } from '../src/seed/course/english-for-work.js';
 import { COURSE as INTERMEDIATE } from '../src/seed/course/intermediate.js';
 import { COURSE as PRE_INTERMEDIATE } from '../src/seed/course/pre-intermediate.js';
 import { COURSE as UPPER_INTERMEDIATE } from '../src/seed/course/upper-intermediate.js';
@@ -71,7 +72,7 @@ describe('platform course', () => {
   it('from Intermediate up: goals, topic titles, previews and plans have no Russian or Kazakh; below they do', () => {
     // «Әже» (grandma) is what the characters call her in the stories, so it is not a translation.
     const cyrillic = (x: unknown) => /[а-яёәғқңөұүһі]/i.test(JSON.stringify(x).replace(/Әже/g, ''));
-    for (const c of [INTERMEDIATE, UPPER_INTERMEDIATE, ADVANCED]) {
+    for (const c of [INTERMEDIATE, UPPER_INTERMEDIATE, ADVANCED, ENGLISH_FOR_WORK]) {
       expect(isEnglishOnly(c.id)).toBe(true);
       expect(cyrillic(c.modules)).toBe(false);
       for (const raw of c.lessons) {
@@ -238,7 +239,7 @@ describe('platform course', () => {
 
   it('levels: picked by the student\'s level, by progress (next level once all done), or by the student\'s choice', async () => {
     const levels = new Set((await t.db.select({ c: courseLessons.course }).from(courseLessons)).map((r) => r.c));
-    expect([...levels].sort()).toEqual(['advanced', 'elementary', 'intermediate', 'pre-intermediate', 'upper-intermediate']);
+    expect([...levels].sort()).toEqual(['advanced', 'elementary', 'english-for-work', 'intermediate', 'pre-intermediate', 'upper-intermediate']);
     const pi = (await t.db.select().from(courseLessons).where(eq(courseLessons.course, 'pre-intermediate'))).map((l) => l.position);
     expect(Math.min(...pi)).toBe(67); // lesson numbers run on after Elementary (Асель's language milestones)
     const inter = (await t.db.select().from(courseLessons).where(eq(courseLessons.course, 'intermediate'))).map((l) => l.position);
@@ -286,6 +287,33 @@ describe('platform course', () => {
     expect((await c.put('/v1/course/me/course', { course: null })).body.course).toEqual({ id: 'pre-intermediate', chosen: false });
     expect((await c.put('/v1/course/me/course', { course: 'proficiency' })).status).toBe(400);
     expect((await c.put('/v1/course/me/course', {})).status).toBe(400);
+  });
+
+  it('optional courses: listed with their own progress, but never picked and never move the student off their level', async () => {
+    const ew = (await t.db.select().from(courseLessons).where(eq(courseLessons.course, 'english-for-work')).orderBy(courseLessons.position)).map((l) => l.id);
+    expect(ew).toHaveLength(12);
+
+    // A student in the middle of Elementary tries one lesson for work: still Elementary, next is still theirs.
+    const s = await person();
+    await s.post('/v1/course/me/steps', { lessonIds: ['EL-00-01'] });
+    t.clock.advance(60);
+    const one = await s.post('/v1/course/me/steps', { lessonIds: [ew[0]] });
+    expectContract(one, 'post', '/v1/course/me/steps');
+    expect(one.body.course).toEqual({ id: 'elementary', chosen: false });
+    expect(one.body.next.lesson.id).toBe('EL-00-02');
+    expect(one.body.doneCount).toBe(1);
+    expect(one.body.extras).toEqual([{ id: 'english-for-work', title: { ru: 'English for Work (B1+ → B2)', kk: 'English for Work (B1+ → B2)' }, total: 12, doneCount: 1 }]);
+    expect(one.body.courses.map((c: { id: string }) => c.id)).not.toContain('english-for-work');
+
+    // The whole of Advanced done: the course is finished, the optional one does not open by itself.
+    const d = await person();
+    const ad = (await t.db.select({ id: courseLessons.id }).from(courseLessons).where(eq(courseLessons.course, 'advanced'))).map((r) => r.id);
+    const all = await d.post('/v1/course/me/steps', { lessonIds: ad });
+    expect(all.body.course.id).toBe('advanced');
+    expect(all.body.next).toBeNull();
+
+    // It is not a level to choose.
+    expect((await s.put('/v1/course/me/course', { course: 'english-for-work' })).status).toBe(400);
   });
 
   it('rejects unknown lessons and bad input', async () => {

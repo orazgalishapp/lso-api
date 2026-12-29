@@ -132,6 +132,19 @@ const COURSES: Array<{ id: string; dir: string; prefix: string; title: Text; mod
       'AD-R5': english('Review 5: the whole level'),
     },
   },
+  // Optional courses (EXTRA_COURSES in src/modules/course/levels.ts); numbers go on after Advanced (327…).
+  {
+    id: 'english-for-work',
+    dir: 'English for Work',
+    prefix: 'EW',
+    title: { ru: 'English for Work (B1+ → B2)', kk: 'English for Work (B1+ → B2)' },
+    modules: {
+      'EW-01': english('Getting the Job'),
+      'EW-R1': english("Review 1: the interview at Erik's"),
+      'EW-02': english('On the Team'),
+      'EW-R2': english('Review 2: the whole course'),
+    },
+  },
 ];
 
 const all: Array<{ lso_lesson: string; lesson_number: number }> = [];

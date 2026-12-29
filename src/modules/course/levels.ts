@@ -13,10 +13,19 @@ export const COURSE_LEVELS = [
 export type CourseId = (typeof COURSE_LEVELS)[number]['id'];
 
 /**
+ * Short optional courses next to the levels (owner's decision 2026-12-29; map in the vault, «Дополнительные курсы — карта
+ * уроков»). They use the same lessons and steps, but are never part of the automatic path: finishing Advanced does not
+ * open them, and a lesson from one does not move the student off their level.
+ */
+export const EXTRA_COURSES = [
+  { id: 'english-for-work', title: { ru: 'English for Work (B1+ → B2)', kk: 'English for Work (B1+ → B2)' } },
+] as const;
+
+/**
  * Levels taught in English only, without Russian or Kazakh (decision 2026-12-22): lesson screens, goals, topic titles,
  * plans made from the lessons and Асель's chat. The website has the same list in `src/lib/lesson-lang.ts`.
  */
-const ENGLISH_ONLY: readonly string[] = ['intermediate', 'upper-intermediate', 'advanced'];
+const ENGLISH_ONLY: readonly string[] = ['intermediate', 'upper-intermediate', 'advanced', 'english-for-work'];
 export const isEnglishOnly = (course: string | undefined) => !!course && ENGLISH_ONLY.includes(course);
 
 export const COURSE_IDS = COURSE_LEVELS.map((c) => c.id) as [CourseId, ...CourseId[]];

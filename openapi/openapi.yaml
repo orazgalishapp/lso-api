@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: LSO English API
-  version: 0.34.0
+  version: 0.35.0
   summary: Public API used by the LSO English website (Next.js).
   description: |
     Design-first contract between `lso-api` (NestJS) and `lso-web` (Next.js).
@@ -6551,7 +6551,7 @@ components:
       required: [id, course, level, module, moduleTitle, position, title, objective, phrases]
       properties:
         id: { type: string, examples: ['EL-02-04'] }
-        course: { type: string, enum: [elementary, pre-intermediate, intermediate, upper-intermediate, advanced] }
+        course: { type: string, enum: [elementary, pre-intermediate, intermediate, upper-intermediate, advanced, english-for-work] }
         level: { type: string, enum: [A1, A2, B1, B2, C1] }
         module: { type: string, examples: ['EL-02'] }
         moduleTitle: { $ref: '#/components/schemas/CourseText' }
@@ -6851,11 +6851,12 @@ components:
     CoursePath:
       type: object
       additionalProperties: false
-      required: [student, course, courses, total, doneCount, next, steps]
+      required: [student, course, courses, extras, total, doneCount, next, steps]
       description: |
         The level shown: the one the student chose; otherwise the level of their latest course lesson (the next level
         once it is all done); otherwise by their level (A1 → elementary, A2 → pre-intermediate, B1 → intermediate, B2 → upper-intermediate, C1 → advanced). `total`,
-        `doneCount` and `next` are for that level; `steps` are all levels.
+        `doneCount` and `next` are for that level; `steps` are all levels and optional courses.
+        `extras` are short optional courses: the platform never picks them, and their lessons do not change the level.
       properties:
         student:
           type: object
@@ -6879,6 +6880,17 @@ components:
             required: [id, title, total, doneCount]
             properties:
               id: { type: string, enum: [elementary, pre-intermediate, intermediate, upper-intermediate, advanced] }
+              title: { $ref: '#/components/schemas/CourseText' }
+              total: { type: integer }
+              doneCount: { type: integer }
+        extras:
+          type: array
+          items:
+            type: object
+            additionalProperties: false
+            required: [id, title, total, doneCount]
+            properties:
+              id: { type: string, enum: [english-for-work] }
               title: { $ref: '#/components/schemas/CourseText' }
               total: { type: integer }
               doneCount: { type: integer }

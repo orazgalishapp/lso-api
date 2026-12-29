@@ -1,5 +1,6 @@
 import { COURSE as ADVANCED } from './advanced.js';
 import { COURSE as ELEMENTARY } from './elementary.js';
+import { COURSE as ENGLISH_FOR_WORK } from './english-for-work.js';
 import { COURSE as INTERMEDIATE } from './intermediate.js';
 import { COURSE as PRE_INTERMEDIATE } from './pre-intermediate.js';
 import { COURSE as UPPER_INTERMEDIATE } from './upper-intermediate.js';
@@ -13,6 +14,6 @@ export interface CourseSource {
   lessons: unknown[];
 }
 
-/** All levels, in the order a student goes through them. */
-export const COURSES: CourseSource[] = [ELEMENTARY, PRE_INTERMEDIATE, INTERMEDIATE, UPPER_INTERMEDIATE, ADVANCED];
+/** All levels, in the order a student goes through them, then the optional courses. */
+export const COURSES: CourseSource[] = [ELEMENTARY, PRE_INTERMEDIATE, INTERMEDIATE, UPPER_INTERMEDIATE, ADVANCED, ENGLISH_FOR_WORK];
 

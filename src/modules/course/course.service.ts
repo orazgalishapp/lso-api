@@ -10,7 +10,7 @@ import type { Db } from '../../infra/db/db.js';
 import { bookings, courseLessons, courseSteps, lessonPlans, lessonTopics, studentProfiles, tutorProfiles, userRoles, users } from '../../infra/db/schema.js';
 import { type LessonPlanView, planView } from '../bookings/lesson-plans.service.js';
 import { ADAPT_RULE } from './adapt.js';
-import { COURSE_IDS, COURSE_LEVELS, type CourseId, START_BY_LEVEL } from './levels.js';
+import { COURSE_IDS, COURSE_LEVELS, type CourseId, EXTRA_COURSES, START_BY_LEVEL } from './levels.js';
 import { type CourseLessonBody, lessonToPlan, phrase } from './to-plan.js';
 
 const firstName = (displayName: string) => displayName.trim().split(/\s+/)[0] ?? '';
@@ -284,7 +284,7 @@ export class CourseService {
   /**
    * Names are first names only, as everywhere else between tutors and students.
    * Which level is shown: the one the student chose; otherwise the level of their latest course lesson (and the next
-   * level once that one is all done); otherwise by their level (test or onboarding): A1 → Elementary, A2+ → Pre-Intermediate.
+   * level once that one is all done; optional courses never count here); otherwise by their level (test or onboarding): A1 → Elementary, A2+ → Pre-Intermediate.
    */
   private async path(studentId: string, viewerId: string) {
     const [person] = await this.db.select({ id: users.id, displayName: users.displayName }).from(users).where(eq(users.id, studentId));
@@ -330,6 +330,13 @@ export class CourseService {
       student: { id: studentId, displayName: firstName(person?.displayName ?? '') },
       course: { id: course, chosen: chosen !== null },
       courses: levels.map((c) => ({ id: c.id, title: c.title, total: activeOf(c.id).length, doneCount: activeOf(c.id).filter((l) => done.has(l.id)).length })),
+      // Optional courses: shown next to the level, never picked by the platform.
+      extras: EXTRA_COURSES.filter((c) => activeOf(c.id).length > 0).map((c) => ({
+        id: c.id,
+        title: c.title,
+        total: activeOf(c.id).length,
+        doneCount: activeOf(c.id).filter((l) => done.has(l.id)).length,
+      })),
       total: active.length,
       doneCount: active.filter((l) => done.has(l.id)).length,
       next,
