@@ -87,6 +87,19 @@ describe('admin area', () => {
     expect(role.body.tutor).toMatchObject({ status: 'applicant' });
     expect((await post(`/v1/admin/users/${boss.userId}/roles`, { role: 'admin', granted: false })).status).toBe(422);
 
+    // A teacher whose role is taken away is not in the list and cannot be booked by a saved link; the role back = visible again.
+    const roleOf = (granted: boolean) => post(`/v1/admin/users/${teacher.userId}/roles`, { role: 'tutor', granted });
+    const startsAt = new Date(t.clock.now().getTime() + 48 * 3600_000).toISOString();
+    const book = () => student.c.post('/v1/bookings', { tutorId: teacher.userId, startsAt }, { cookie: student.cookie });
+    const before = await book();
+    await roleOf(false);
+    expect((await student.c.get('/v1/tutors', student.cookie)).body.items).toHaveLength(0);
+    const after = await book();
+    expect(after.status).toBe(404);
+    expect(before.status).not.toBe(404);
+    await roleOf(true);
+    expect((await student.c.get('/v1/tutors', student.cookie)).body.items).toHaveLength(1);
+
     // Block → the person is signed out at once; unblock.
     const blocked = await post(`/v1/admin/users/${student.userId}/block`, { reason: 'test' });
     expectContract(blocked, 'post', '/v1/admin/users/{id}/block');
@@ -105,6 +118,10 @@ describe('admin area', () => {
     expectContract(log, 'get', '/v1/admin/audit-log');
     const actions = (log.body.items as { action: string }[]).map((x) => x.action);
     for (const a of ['tutor.status', 'tutor.subscription', 'role.grant', 'user.block', 'user.unblock', 'user.view']) expect(actions).toContain(a);
+    const changes = (await get('/v1/admin/audit-log?changes=1')).body.items as { action: string }[];
+    expect(changes.map((x) => x.action)).toContain('role.grant');
+    expect(changes.some((x) => x.action === 'user.view')).toBe(false);
+    expect((tutors.body.items as { id: string; roles: string[] }[]).find((x) => x.id === teacher.userId)?.roles).toContain('tutor');
     const rows = await t.db.select().from(adminAuditLog).where(eq(adminAuditLog.adminId, boss.userId));
     expect(rows.every((r) => r.ip)).toBe(true);
 

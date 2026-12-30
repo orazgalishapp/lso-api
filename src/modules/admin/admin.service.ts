@@ -1,5 +1,5 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { and, count, desc, eq, gt, ilike, inArray, isNotNull, lte, ne, or, sql, type SQL } from 'drizzle-orm';
+import { and, count, desc, eq, gt, ilike, inArray, isNotNull, lte, ne, notInArray, or, sql, type SQL } from 'drizzle-orm';
 import { z } from 'zod';
 import { assertTutorAge } from '../../common/age.js';
 import type { Clock } from '../../common/clock.js';
@@ -420,6 +420,7 @@ export class AdminService {
       .orderBy(desc(tutorProfiles.createdAt))
       .limit(500);
     const ids = rows.map((r) => r.u.id);
+    const roles = await this.rolesOf(ids);
     const lessonCounts = ids.length
       ? await this.db
           .select({ tutorId: bookings.tutorId, n: count() })
@@ -429,7 +430,7 @@ export class AdminService {
       : [];
     return {
       items: rows.map(({ u, t }) => ({
-        ...this.userRow(u, []),
+        ...this.userRow(u, roles.get(u.id) ?? []),
         tutor: this.tutorRow(t),
         lessonsCompleted: Number(lessonCounts.find((c) => c.tutorId === u.id)?.n ?? 0),
       })),
@@ -474,8 +475,10 @@ export class AdminService {
     return { items: rows.map((p) => ({ ...this.paymentRow(p), tutor: { id: p.tutorId, displayName: names.get(p.tutorId) ?? '' } })) };
   }
 
-  async auditLog() {
-    const rows = await this.db.select().from(adminAuditLog).orderBy(desc(adminAuditLog.createdAt)).limit(200);
+  /** `changesOnly`: without «opened a card», so that real changes are not pushed out of the last 200. */
+  async auditLog(changesOnly = false) {
+    const where = changesOnly ? notInArray(adminAuditLog.action, ['user.view', 'user.view_as', 'user.consents_view']) : undefined;
+    const rows = await this.db.select().from(adminAuditLog).where(where).orderBy(desc(adminAuditLog.createdAt)).limit(200);
     const names = await this.names(rows.flatMap((r) => [r.adminId, r.targetUserId].filter((x): x is string => !!x)));
     return {
       items: rows.map((r) => ({

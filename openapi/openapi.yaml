@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: LSO English API
-  version: 0.35.0
+  version: 0.35.1
   summary: Public API used by the LSO English website (Next.js).
   description: |
     Design-first contract between `lso-api` (NestJS) and `lso-web` (Next.js).
@@ -3655,6 +3655,11 @@ paths:
       summary: The last 200 admin actions
       security:
         - sessionCookie: []
+      parameters:
+        - name: changes
+          in: query
+          description: 1 = without the records about opening a person's card
+          schema: { type: string, enum: ['1'] }
       responses:
         '200':
           description: OK

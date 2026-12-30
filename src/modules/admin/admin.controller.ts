@@ -214,9 +214,9 @@ export class AdminController {
   }
 
   @Get('audit-log')
-  audit(@Req() req: AppRequest, @Res({ passthrough: true }) res: Response) {
+  audit(@Query('changes') changes: unknown, @Req() req: AppRequest, @Res({ passthrough: true }) res: Response) {
     this.ctx(req, res);
-    return this.admin.auditLog();
+    return this.admin.auditLog(changes === '1');
   }
 
   @Get('complaints')
