@@ -35,3 +35,4 @@ One line per change, newest last. Details: `git log`, and the vault folder `10 �
 - 2026-12-30 Admin (API 0.35.1): `GET /v1/admin/audit-log?changes=1` leaves out card views; `GET /v1/admin/tutors` returns the real roles. Site: roles as switches, «Главная» with what waits for the admin, plain words instead of codes.
 - 2026-12-30 The course level comes only from the level test (or «from zero») and the lessons with a tutor: `PUT /v1/me/course` removed, `course.basis` + `testLevel` in `GET /v1/course/me`. API 0.36.0.
 - 2026-12-30 Telegram bot: students and tutors write to each other through the bot (`/write`, «Написать…», «Ответить»), first names only, contacts refused, text not stored.
+- 2026-12-30 Ready stories follow the grammar the student typed: 16 grammar topics (10 new stories), nearest level, then format; no story on the topic → `422 no_ready_story` instead of a story on another rule. API 0.37.0.

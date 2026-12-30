@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: LSO English API
-  version: 0.36.0
+  version: 0.37.0
   summary: Public API used by the LSO English website (Next.js).
   description: |
     Design-first contract between `lso-api` (NestJS) and `lso-web` (Next.js).
@@ -4538,7 +4538,9 @@ paths:
       operationId: makeStory
       summary: 'A story for a grammar topic, or the next chapter of my book'
       description: |
-        New story: same order as games (library → AI → sample; `stories_per_day`). Every new story starts a book in
+        New story: same order as games (library → AI → sample; `stories_per_day`). The sample is a ready story on the
+        grammar the student typed; when there is none: `422 no_ready_story` (`params.reason` = demo, consent_required
+        or ai_failed), never a story on another rule. Every new story starts a book in
         «Мои книги». With `bookId` the AI writes the next chapter (not shared, not from the library):
         `503 continue_needs_ai` with the local fake AI, `422 consent_required` without the AI consent.
       security:
@@ -5572,6 +5574,7 @@ components:
         - ai_failed
         - off_topic
         - continue_needs_ai
+        - no_ready_story
         - too_early_to_finish
         - too_late_to_reschedule
         - rating_closed

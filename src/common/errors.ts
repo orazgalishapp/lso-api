@@ -43,6 +43,7 @@ export const ERROR_CODES = [
   'ai_failed',
   'off_topic',
   'continue_needs_ai',
+  'no_ready_story',
   'too_early_to_finish',
   'too_late_to_reschedule',
   'rating_closed',

@@ -17,7 +17,7 @@ import { matchTemplate } from './kit/games/topics.js';
 import { CEFR, TEMPLATE_IDS, type AnyGame, type TemplateId } from './kit/games/types.js';
 import { validateGame } from './kit/games/validate.js';
 import { CITY_OPTIONS, pickFormat } from './kit/stories/formats.js';
-import { STORY_SAMPLES } from './kit/stories/samples.js';
+import { readyStory } from './kit/stories/ready.js';
 import { type Answers, type Story } from './kit/stories/types.js';
 import { validateStory } from './kit/stories/validate.js';
 import { StoryError, StoryWriterService } from './story-writer.service.js';
@@ -215,6 +215,12 @@ export class ContentService {
 
     const format = pickFormat(answers);
     const key = [format, answers.level, answers.minutes, answers.mood, answers.hero, answers.city, norm(answers.topic)].join('|');
+    /** A ready story on the rule the student asked for. No such story → say so; never one on another rule. */
+    const ready = (note: Note) => {
+      const story = readyStory(answers);
+      if (!story) throw new ApiError(422, 'no_ready_story', 'There is no ready story on this topic yet', { reason: note });
+      return respond(story, 'sample', { note });
+    };
     const respond = async (story: Story, source: Source, extra: { note?: Note; contentId?: string } = {}) => {
       const book = await this.newBook(userId, answers, story, extra.contentId);
       return { story, source, ...extra, book, remaining: await this.remaining(userId, 'story') };
@@ -225,7 +231,7 @@ export class ContentService {
       if (hit) return respond(hit.body as Story, 'library', { contentId: hit.id });
     }
     const note = await this.gate(userId, input.askConsent);
-    if (note) return respond(STORY_SAMPLES[format], 'sample', { note });
+    if (note) return ready(note);
     try {
       const { story } = await this.stories.write(userId, answers, format);
       const contentId = await this.save('story', key, answers.topic, answers.level, format, story);
@@ -234,7 +240,7 @@ export class ContentService {
       if (err instanceof StoryError && err.message === 'off_topic') throw new ApiError(422, 'off_topic', 'The topic is not about English');
       if (err instanceof ApiError && err.code !== 'ai_failed') throw err;
       this.log.warn(`story failed: ${err instanceof Error ? err.message : 'unknown'}`);
-      return respond(STORY_SAMPLES[format], 'sample', { note: 'ai_failed' });
+      return ready('ai_failed');
     }
   }
 

@@ -6,6 +6,7 @@ import type { AiJsonRequest, AiProvider } from '../src/modules/ai/ai-provider.js
 import { SAMPLES, SCENE_SAMPLES } from '../src/modules/content/kit/games/samples.js';
 import { TEMPLATE_IDS } from '../src/modules/content/kit/games/types.js';
 import { validateGame } from '../src/modules/content/kit/games/validate.js';
+import { READY, READY_TOPICS, grammarOf, readyStory } from '../src/modules/content/kit/stories/ready.js';
 import { STORY_SAMPLES } from '../src/modules/content/kit/stories/samples.js';
 import { FORMATS } from '../src/modules/content/kit/stories/types.js';
 import { validateStory } from '../src/modules/content/kit/stories/validate.js';
@@ -71,6 +72,41 @@ describe('built-in content (same validators as the site)', () => {
     }
     for (const g of Object.values(SCENE_SAMPLES)) expect(validateGame(g, 'scene').ok).toBe(true);
     for (const f of FORMATS) expect(validateStory(STORY_SAMPLES[f], f).ok, f).toBe(true);
+  });
+});
+
+describe('ready stories follow the grammar the student typed', () => {
+  const base = { learn: 'choose', mood: 'real', hero: 'character', city: 'any', minutes: 3 } as const;
+
+  it('every ready story passes the validator with nothing dropped', () => {
+    for (const [id, story] of Object.entries(READY)) {
+      const v = validateStory(story);
+      expect(v.ok, `${id}: ${!v.ok && v.error}`).toBe(true);
+      if (v.ok) expect(v.dropped, id).toEqual([]);
+    }
+  });
+
+  it('every topic offered on the site has its own story, in both languages', () => {
+    for (const x of READY_TOPICS) {
+      const [ru, kk] = [grammarOf(x.ru), grammarOf(x.kk)];
+      expect(ru.length, x.ru).toBeGreaterThan(0);
+      expect(kk, x.kk).toEqual(ru);
+    }
+  });
+
+  it('conditions typed in any way open a conditional, at the right level', () => {
+    for (const topic of ['conditions', 'I want conditions', 'conditionals', 'conditinals', 'Если… (conditionals)', 'условные предложения', 'if sentences', 'егер'])
+      expect(readyStory({ ...base, topic, level: 'A2' })?.topic, topic).toBe('First Conditional');
+    expect(readyStory({ ...base, topic: 'conditions', level: 'B1' })?.topic).toMatch(/(Second|Third) Conditional/);
+    expect(readyStory({ ...base, topic: 'third conditional', level: 'A2' })?.topic).toBe('Third Conditional');
+    expect(readyStory({ ...base, topic: 'если бы', level: 'B1' })?.topic).toMatch(/(Second|Third) Conditional/);
+  });
+
+  it('a topic without a story gives nothing, not another rule', () => {
+    for (const topic of ['question tags', 'zero conditional', 'I wish', 'Present Perfect Continuous', 'phrasal verbs', 'Future Perfect', 'gerund'])
+      expect(readyStory({ ...base, topic, level: 'B1' }), topic).toBeNull();
+    const pairs: [string, string][] = [['Past Perfect', 'Past Perfect'], ['past simple', 'Past Simple'], ['артикли', 'Articles: a, an, the'], ['Passive voice', 'The Passive'], ['Present Perfect', 'Present Perfect vs Past Simple'], ['going to', 'will and going to'], ['салыстыру', 'Comparatives and superlatives']];
+    for (const [words, topic] of pairs) expect(readyStory({ ...base, topic: words, level: 'B1' })?.topic, words).toBe(topic);
   });
 });
 
@@ -203,7 +239,7 @@ describe('stories and books', () => {
     const r = await s.post('/v1/stories', { answers });
     expect(r.status, JSON.stringify(r.body)).toBe(200);
     expectContract(r, 'post', '/v1/stories');
-    expect(r.body).toMatchObject({ source: 'sample', note: 'demo', story: { format: 'mystery' } });
+    expect(r.body).toMatchObject({ source: 'sample', note: 'demo', story: { topic: 'Past Perfect' } });
     expect(r.body.book.chapters).toHaveLength(1);
     const books = await s.get('/v1/me/books');
     expectContract(books, 'get', '/v1/me/books');
@@ -211,6 +247,16 @@ describe('stories and books', () => {
     const next = await s.post('/v1/stories', { answers, bookId: r.body.book.id });
     expect(next.status).toBe(503);
     expect(next.body.error.code).toBe('continue_needs_ai');
+  });
+
+  it('no ready story on the topic: 422 with the reason, no book is made', async () => {
+    const s = await student();
+    const r = await s.post('/v1/stories', { answers: { ...answers, topic: 'question tags' } });
+    expect(r.status).toBe(422);
+    expectContract(r, 'post', '/v1/stories');
+    expect(r.body.error).toMatchObject({ code: 'no_ready_story', params: { reason: 'demo' } });
+    expect((await s.get('/v1/me/books')).body.items).toEqual([]);
+    expect((await s.post('/v1/stories', { answers: { ...answers, topic: 'I want conditions', level: 'A2', learn: 'choose', mood: 'real' } })).body.story.topic).toBe('First Conditional');
   });
 
   it('with consent: written + checked, saved; next chapter continues the same book; others read it from the library', async () => {
