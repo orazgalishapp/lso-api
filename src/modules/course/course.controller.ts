@@ -3,7 +3,7 @@ import { Body, Controller, Delete, Get, HttpCode, Inject, Param, Post, Put, Req,
 import type { AppRequest } from '../../common/http.js';
 import { parseBody } from '../../common/validation.js';
 import { SessionGuard } from '../auth/session.guard.js';
-import { CourseService, courseChoiceSchema, courseStepInputSchema, lessonTopicSchema } from './course.service.js';
+import { CourseService, courseStepInputSchema, lessonTopicSchema } from './course.service.js';
 import { LessonChatService, lessonTurnSchema } from './lesson-chat.service.js';
 import { StudentProfileService } from './student-profile.service.js';
 
@@ -37,12 +37,6 @@ export class CourseController {
   @Get('me')
   me(@Req() req: AppRequest) {
     return this.course.me(req.auth!.userId);
-  }
-
-  /** The student picks the level to study (null: by level test and progress). */
-  @Put('me/course')
-  choose(@Body() body: unknown, @Req() req: AppRequest) {
-    return this.course.choose(req.auth!.userId, parseBody(courseChoiceSchema, body).course);
   }
 
   /** The student finished course lessons alone (self-study lesson board). */

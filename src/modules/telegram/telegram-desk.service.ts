@@ -1,5 +1,5 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { and, asc, eq, gt, inArray, like, lt, not, or, type SQL } from 'drizzle-orm';
+import { and, asc, desc, eq, gt, inArray, like, lt, not, notInArray, or, type SQL } from 'drizzle-orm';
 import type { Clock } from '../../common/clock.js';
 import { ApiError } from '../../common/errors.js';
 import { CLOCK, CONFIG, DB } from '../../common/tokens.js';
@@ -59,11 +59,11 @@ export class TelegramDeskService {
     const text = `${t.menu}\n${t.todayCount(rows.length)}`;
     const days: TgButton[] = [{ text: t.today, data: 'today' }, { text: t.week, data: 'week' }];
     if (await this.isTutor(user.id)) {
-      return { text, buttons: [[{ text: t.offer, data: 'offer', style: 'primary' }], days, [{ text: t.students, data: 'students' }, { text: t.daysOff, data: 'off' }]] };
+      return { text, buttons: [[{ text: t.offer, data: 'offer', style: 'primary' }], days, [{ text: t.students, data: 'students' }, { text: t.daysOff, data: 'off' }], [{ text: t.writeStudent, data: 'write' }]] };
     }
     const open = await this.offers.list(user.id);
     const book: TgButton[] = [{ text: t.book, url: this.url(lang, '/app/tutors'), ...(open.length ? {} : { style: 'primary' as const }) }];
-    return { text, buttons: [...(open.length ? [[{ text: t.offersIn(open.length), data: 'offers', style: 'success' as const }]] : []), days, book] };
+    return { text, buttons: [...(open.length ? [[{ text: t.offersIn(open.length), data: 'offers', style: 'success' as const }]] : []), days, book, [{ text: t.writeTutor, data: 'write' }]] };
   }
 
   /** The screen for a button or command, or null when it is not one of ours. */
@@ -99,6 +99,9 @@ export class TelegramDeskService {
         return () => this.askCancel(user, lang, id);
       case 'c!':
         return () => this.cancel(user, lang, id);
+      case 'write':
+      case '/write':
+        return () => this.writeTo(user, lang);
       case 'offers':
         return () => this.offersIn(user, lang);
       case 'oa':
@@ -309,6 +312,46 @@ export class TelegramDeskService {
     return { ...lessonMessage({ site: this.config.SITE_URL, lang, now: this.clock.now(), me: user.id, name, b, stage: 'booked' }), effect: 'confetti' };
   }
 
+  // ------------------------------------------------------------ messages through the bot
+
+  /** Whom this person may write to: people they share a lesson with that was not cancelled. The latest first. */
+  async contacts(userId: string): Promise<Array<{ id: string; name: string; tutor: boolean }>> {
+    const rows = await this.db
+      .select({ studentId: bookings.studentId, tutorId: bookings.tutorId })
+      .from(bookings)
+      .where(
+        and(
+          or(eq(bookings.studentId, userId), eq(bookings.tutorId, userId)),
+          notInArray(bookings.status, ['cancelled_by_student', 'cancelled_by_tutor', 'cancelled_by_admin']),
+          not(like(bookings.roomName, 'lesson\\_test\\_%')),
+        ),
+      )
+      .orderBy(desc(bookings.startsAt))
+      .limit(500);
+    const found = new Map<string, boolean>();
+    for (const b of rows) {
+      const id = this.other(userId, b);
+      if (id !== userId && !found.has(id)) found.set(id, b.tutorId === id);
+    }
+    if (!found.size) return [];
+    const people = await this.db
+      .select({ id: users.id, displayName: users.displayName })
+      .from(users)
+      .where(and(inArray(users.id, [...found.keys()]), eq(users.status, 'active')));
+    const names = new Map(people.map((p) => [p.id, firstName(p.displayName)]));
+    return [...found].filter(([id]) => names.has(id)).map(([id, tutor]) => ({ id, name: names.get(id)!, tutor }));
+  }
+
+  private async writeTo(user: User, lang: Lang): Promise<Screen> {
+    const t = BOT[lang];
+    const list = await this.contacts(user.id);
+    if (!list.length) {
+      if (await this.isTutor(user.id)) return { text: t.noStudents, buttons: [] };
+      return { text: t.noTutors, buttons: [[{ text: t.book, url: this.url(lang, '/app/tutors') }]] };
+    }
+    return { text: t.writeTo, buttons: list.slice(0, T.lessonsShown).map((p) => [{ text: p.name, data: `w:${p.id}` }]) };
+  }
+
   // ------------------------------------------------------------ tutor: students
 
   private async students(user: User, lang: Lang, mode: 'students' | 'offer', page: number): Promise<Screen> {
@@ -351,6 +394,7 @@ export class TelegramDeskService {
       ].join('\n'),
       buttons: [
         [{ text: t.offer, data: `od:${s.id}`, style: 'primary' }],
+        [{ text: t.writeStudent, data: `w:${s.id}` }],
         ...waiting.map((o) => [{ text: t.withdraw(when(lang, o.startsAt)), data: `ow:${o.id}` }]),
         [{ text: t.studentOnSite, url: this.url(lang, '/app/students') }],
         [{ text: t.students, data: 'students' }],

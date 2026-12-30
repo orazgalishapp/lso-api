@@ -1,6 +1,6 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { eq } from 'drizzle-orm';
-import { bookings, courseLessons, studentProfiles, tutorAvailabilityRules, tutorProfiles, userMistakes, userRoles } from '../src/infra/db/schema.js';
+import { bookings, courseLessons, studentProfiles, testAttempts, tutorAvailabilityRules, tutorProfiles, userMistakes, userRoles } from '../src/infra/db/schema.js';
 import { LESSONS_FOR_TOPIC } from '../src/modules/course/student-profile.service.js';
 import { lessonPlanContentSchema } from '../src/modules/bookings/lesson-plans.service.js';
 import { lessonToPlan } from '../src/modules/course/to-plan.js';
@@ -237,7 +237,7 @@ describe('platform course', () => {
     expect(me.body.steps.filter((x: { lesson: { id: string } }) => x.lesson.id === 'EL-00-05')).toHaveLength(1);
   });
 
-  it('levels: picked by the student\'s level, by progress (next level once all done), or by the student\'s choice', async () => {
+  it('levels: picked by the student\'s level, by progress (next level once all done); the student cannot pick it', async () => {
     const levels = new Set((await t.db.select({ c: courseLessons.course }).from(courseLessons)).map((r) => r.c));
     expect([...levels].sort()).toEqual(['advanced', 'elementary', 'english-for-work', 'intermediate', 'pre-intermediate', 'upper-intermediate']);
     const pi = (await t.db.select().from(courseLessons).where(eq(courseLessons.course, 'pre-intermediate'))).map((l) => l.position);
@@ -252,7 +252,7 @@ describe('platform course', () => {
     const a = await person();
     const me = await a.get('/v1/course/me');
     expectContract(me, 'get', '/v1/course/me');
-    expect(me.body.course).toEqual({ id: 'elementary', chosen: false });
+    expect(me.body.course).toEqual({ id: 'elementary', basis: 'none', testLevel: null });
     expect(me.body.courses.map((c: { id: string }) => c.id)).toEqual(['elementary', 'pre-intermediate', 'intermediate', 'upper-intermediate', 'advanced']);
     expect(me.body.next.lesson.id).toBe('EL-00-01');
 
@@ -260,7 +260,7 @@ describe('platform course', () => {
     const b = await person();
     await t.db.update(studentProfiles).set({ level: 'A2', levelSource: 'test' }).where(eq(studentProfiles.userId, b.userId));
     const mb = await b.get('/v1/course/me');
-    expect(mb.body.course.id).toBe('pre-intermediate');
+    expect(mb.body.course).toEqual({ id: 'pre-intermediate', basis: 'test', testLevel: 'A2' });
     expect(mb.body.next).toMatchObject({ lesson: { id: 'PI-00-01', position: 67 }, reason: 'start' });
     expect(mb.body.total).toBe(mb.body.courses[1].total);
 
@@ -279,14 +279,30 @@ describe('platform course', () => {
     expect(r.body.courses[0]).toMatchObject({ id: 'elementary', doneCount: el.length, total: el.length });
     expect(r.body.next.lesson.id).toBe('PI-00-01');
 
-    // The student's choice wins; null goes back to automatic.
-    const back = await c.put('/v1/course/me/course', { course: 'elementary' });
-    expectContract(back, 'put', '/v1/course/me/course');
-    expect(back.body.course).toEqual({ id: 'elementary', chosen: true });
-    expect(back.body.next).toBeNull();
-    expect((await c.put('/v1/course/me/course', { course: null })).body.course).toEqual({ id: 'pre-intermediate', chosen: false });
-    expect((await c.put('/v1/course/me/course', { course: 'proficiency' })).status).toBe(400);
-    expect((await c.put('/v1/course/me/course', {})).status).toBe(400);
+    // No way to pick a level by hand, and one picked before 2026-12-30 no longer counts.
+    expect((await c.put('/v1/course/me/course', { course: 'elementary' })).status).toBe(404);
+    await t.db.update(studentProfiles).set({ course: 'advanced' }).where(eq(studentProfiles.userId, a.userId));
+    expect((await a.get('/v1/course/me')).body.course).toEqual({ id: 'elementary', basis: 'none', testLevel: null });
+  });
+
+  it('a test after lessons sets the level again; old lessons repeated alone do not pull the student down', async () => {
+    const s = await person();
+    await s.post('/v1/course/me/steps', { lessonIds: ['EL-00-01'] });
+    expect((await s.get('/v1/course/me')).body.course).toMatchObject({ id: 'elementary', basis: 'progress' });
+    t.clock.advance(60);
+    const at = t.clock.now();
+    await t.db.insert(testAttempts).values({ userId: s.userId, status: 'finished', currentLevel: 'B1', resultLevel: 'B1', finishedAt: at, expiresAt: at, createdAt: at, updatedAt: at });
+    await t.db.update(studentProfiles).set({ level: 'B1', levelSource: 'test' }).where(eq(studentProfiles.userId, s.userId));
+    expect((await s.get('/v1/course/me')).body.course).toEqual({ id: 'intermediate', basis: 'test', testLevel: 'B1' });
+    t.clock.advance(60);
+    const again = await s.post('/v1/course/me/steps', { lessonIds: ['EL-00-02'] });
+    expect(again.body.course.id).toBe('intermediate');
+    expect(again.body.next.lesson.id).toBe('IN-00-01');
+
+    // «С нуля» in the questionnaire → Elementary without the test.
+    const b = await person();
+    await t.db.update(studentProfiles).set({ level: 'A1', levelSource: 'beginner' }).where(eq(studentProfiles.userId, b.userId));
+    expect((await b.get('/v1/course/me')).body.course).toEqual({ id: 'elementary', basis: 'beginner', testLevel: null });
   });
 
   it('optional courses: listed with their own progress, but never picked and never move the student off their level', async () => {
@@ -299,7 +315,7 @@ describe('platform course', () => {
     t.clock.advance(60);
     const one = await s.post('/v1/course/me/steps', { lessonIds: [ew[0]] });
     expectContract(one, 'post', '/v1/course/me/steps');
-    expect(one.body.course).toEqual({ id: 'elementary', chosen: false });
+    expect(one.body.course).toEqual({ id: 'elementary', basis: 'progress', testLevel: null });
     expect(one.body.next.lesson.id).toBe('EL-00-02');
     expect(one.body.doneCount).toBe(1);
     expect(one.body.extras).toEqual([{ id: 'english-for-work', title: { ru: 'English for Work (B1+ → B2)', kk: 'English for Work (B1+ → B2)' }, total: 12, doneCount: 1 }]);
@@ -312,8 +328,6 @@ describe('platform course', () => {
     expect(all.body.course.id).toBe('advanced');
     expect(all.body.next).toBeNull();
 
-    // It is not a level to choose.
-    expect((await s.put('/v1/course/me/course', { course: 'english-for-work' })).status).toBe(400);
   });
 
   it('rejects unknown lessons and bad input', async () => {

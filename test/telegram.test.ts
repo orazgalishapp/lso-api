@@ -292,6 +292,49 @@ describe('lesson desk', () => {
     for (const m of [...toChat(tu), ...toChat(s)]) for (const b of m.keyboard.flat()) expect(Buffer.byteLength(b.data ?? '')).toBeLessThanOrEqual(64);
   });
 
+  it('messages: student → tutor and back through the bot, first names only, contacts refused, nothing saved', async () => {
+    const { tu, s } = await pair();
+    await say(s.chat, '/write');
+    expect(datas()).toContain(`w:${tu.userId}`);
+    await press(s.chat, `w:${tu.userId}`);
+    expect(t.telegram.last.text).toContain('Данияр');
+    await say(s.chat, 'Мой номер 8 701 123 45 67');
+    expect(t.telegram.last).toMatchObject({ chatId: String(s.chat) });
+    expect(t.telegram.last.text).toContain('Телефоны, почту');
+    await say(s.chat, 'Можно <b>завтра</b> начать с диалога?');
+    expect(t.telegram.last.text).toContain('Отправлено: Данияр');
+    const got = toChat(tu).at(-1)!;
+    expect(got.text).toBe('Сообщение от ученика: Дана\nМожно <b>завтра</b> начать с диалога?'); // as typed: escaped, not bold
+    expect(got.keyboard.flat()).toEqual([expect.objectContaining({ text: 'Ответить', data: `w:${s.userId}` })]);
+    // One press, one message: the next text is not sent to anybody.
+    const count = toChat(tu).length;
+    await say(s.chat, 'ещё текст');
+    expect(toChat(tu)).toHaveLength(count);
+    // The answer goes back; the message being answered is not changed.
+    const edits = toChat(tu).length;
+    await press(tu.chat, `w:${s.userId}`);
+    expect(toChat(tu)).toHaveLength(edits + 1);
+    await say(tu.chat, 'Да, начнём с диалога');
+    expect(toChat(s).at(-1)!.text).toContain('Сообщение от преподавателя: Данияр');
+
+    // Another button or «Не писать» = changed their mind.
+    await press(s.chat, `w:${tu.userId}`);
+    await press(s.chat, 'week');
+    const after = toChat(tu).length;
+    await say(s.chat, 'не туда');
+    expect(toChat(tu)).toHaveLength(after);
+    // Only people with a shared lesson; and only while the other person gets Telegram messages.
+    const stranger = await person('Арман');
+    await link(stranger);
+    await press(stranger.chat, `w:${tu.userId}`);
+    expect(t.telegram.last.text).toContain('Не получилось');
+    await say(stranger.chat, '/write');
+    expect(t.telegram.last.text).toContain('с которым у вас есть или был урок');
+    await tu.del('/v1/me/telegram');
+    await press(s.chat, `w:${tu.userId}`);
+    expect(t.telegram.last.text).toContain('сейчас не получает сообщения');
+  });
+
   it('students: first name, lessons; the level only when the student connected Telegram', async () => {
     const { tu, s } = await pair();
     const quiet = await person('Олжас Бек');

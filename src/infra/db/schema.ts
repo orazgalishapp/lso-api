@@ -118,7 +118,7 @@ export const studentProfiles = pgTable(
     level: text('level'),
     /** test | beginner | tutor | manual */
     levelSource: text('level_source'),
-    /** The course level the student chose to study (`elementary`, `pre-intermediate` …); null = by level and progress. */
+    /** Not used since 2026-12-30: the level a student picked by hand. The platform sets it now (level test and progress). */
     course: text('course'),
     aiStrictness: text('ai_strictness').notNull().default('balanced'),
     aiPersona: text('ai_persona'),

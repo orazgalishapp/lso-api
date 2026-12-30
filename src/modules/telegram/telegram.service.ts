@@ -4,6 +4,7 @@ import { and, eq, or } from 'drizzle-orm';
 import { z } from 'zod';
 import type { Clock } from '../../common/clock.js';
 import { ApiError } from '../../common/errors.js';
+import { hasContact } from '../../common/text.js';
 import { RateLimitService } from '../../common/rate-limit.service.js';
 import { CLOCK, CONFIG, DB, KV, TELEGRAM } from '../../common/tokens.js';
 import { type AppConfig, RULES } from '../../config/config.js';
@@ -29,7 +30,8 @@ const linkKey = (code: string) => `tg:link:${createHash('sha256').update(code).d
  * The UiLearn Telegram bot: one bot for students and teachers, linked from the website settings. It shows a small profile
  * card and the lesson desk (telegram-desk.service.ts), and delivers the lesson messages (email when Telegram did not work).
  * Telegram's servers are abroad: only the first name, the learning profile, lesson times and links go there, and only
- * while the person's `telegram_link` consent stands. What people write to the bot is not stored or logged.
+ * while the person's `telegram_link` consent stands. Messages between a student and their tutor (`write`) go through the bot
+ * without contacts. What people write to the bot is not stored or logged.
  */
 @Injectable()
 export class TelegramService {
@@ -203,6 +205,9 @@ export class TelegramService {
     if (link.blockedAt) link = await this.patch(link, { blockedAt: null });
     const back: TgButton[] = [{ text: t.back, data: 'menu' }];
 
+    // «Написать» / «Ответить», then the text itself. New messages only: the message being answered must stay readable.
+    if (await this.write(user, lang, chatId, u)) return;
+
     // The lesson message turned into another screen: it is not the lesson's message any more, so nothing may delete it later.
     if (u.callback_query && !/^(y|lt|r):/.test(u.callback_query.data ?? '')) {
       await this.db.delete(telegramLessonMessages).where(and(eq(telegramLessonMessages.userId, user.id), eq(telegramLessonMessages.messageId, message.message_id)));
@@ -242,6 +247,68 @@ export class TelegramService {
         return reply(screen.text, buttons);
       }
     }
+  }
+
+  // ------------------------------------------------------------ student ↔ tutor messages
+
+  /**
+   * The bot carries a text from a student to their tutor and back. Each side sees only the other's first name: no Telegram
+   * name, phone or profile, because the bot sends a new message instead of forwarding. The text is not saved or logged.
+   * True = this update was about writing.
+   */
+  private async write(user: User, lang: Lang, chatId: string, u: TgUpdate): Promise<boolean> {
+    const t = BOT[lang];
+    const T = RULES.telegram;
+    const key = `tg:write:${user.id}`;
+    const say = async (text: string, buttons?: TgKeyboard) => {
+      await this.tg!.send(chatId, text, buttons);
+      return true;
+    };
+    const data = u.callback_query?.data;
+    if (data !== undefined) {
+      // Any other button means the person changed their mind.
+      const waiting = await this.kv.get(key);
+      if (waiting) await this.kv.del(key);
+      if (data === 'w!') return say(t.writeCancelled);
+      if (!data.startsWith('w:')) return false;
+      const to = (await this.desk.contacts(user.id)).find((p) => p.id === data.slice(2));
+      if (!to) return say(t.errors.other!);
+      if (!(await this.reachable(to.id))) return say(t.writeOff(esc(to.name)));
+      await this.kv.set(key, to.id, T.writeTtlSec);
+      return say(t.writeNow(esc(to.name)), [[{ text: t.writeCancel, data: 'w!' }]]);
+    }
+
+    const toId = await this.kv.get(key);
+    if (!toId) return false;
+    const text = u.message?.text?.trim();
+    if (text?.startsWith('/')) {
+      await this.kv.del(key);
+      return false;
+    }
+    if (!text) return say(t.writeTextOnly);
+    if (text.length > T.writeMaxChars) return say(t.writeLong(T.writeMaxChars));
+    if (hasContact(text)) return say(t.writeNoContacts);
+    const to = (await this.desk.contacts(user.id)).find((p) => p.id === toId);
+    if (!to) {
+      await this.kv.del(key);
+      return say(t.errors.other!);
+    }
+    if ((await this.limits.count({ key: `tgwrite:${user.id}`, max: T.writesPerHour, windowSec: 3600 })) > T.writesPerHour) return say(t.errors.rate_limited!);
+    await this.kv.del(key);
+    const [other] = await this.db.select({ lang: users.uiLang }).from(users).where(eq(users.id, to.id));
+    const theirs = BOT[(other?.lang ?? 'ru') as Lang];
+    const sent = await this.notify(to.id, {
+      text: `${theirs.writeFrom(esc(firstName(user.displayName)), !to.tutor)}\n<blockquote>${esc(text)}</blockquote>`,
+      buttons: [[{ text: theirs.writeReply, data: `w:${user.id}`, style: 'primary' }]],
+    });
+    if (!sent) return say(t.writeOff(esc(to.name)));
+    return say(t.writeSent(esc(to.name)), [[{ text: t.writeMore, data: `w:${to.id}` }, { text: t.back, data: 'menu' }]]);
+  }
+
+  /** Would a message reach this person in Telegram now? */
+  private async reachable(userId: string): Promise<boolean> {
+    const l = await this.linkOf(userId);
+    return !!l && l.notifications && !l.blockedAt && (await this.legal.granted(userId, CONSENT_KIND));
   }
 
   private async finishLink(chatId: string, code: string): Promise<User | null> {

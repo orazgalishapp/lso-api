@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: LSO English API
-  version: 0.35.1
+  version: 0.36.0
   summary: Public API used by the LSO English website (Next.js).
   description: |
     Design-first contract between `lso-api` (NestJS) and `lso-web` (Next.js).
@@ -1822,35 +1822,6 @@ paths:
               schema: { $ref: '#/components/schemas/CoursePath' }
         '400': { $ref: '#/components/responses/BadRequest' }
         '401': { $ref: '#/components/responses/Unauthorized' }
-        '429': { $ref: '#/components/responses/TooManyRequests' }
-  /v1/course/me/course:
-    put:
-      tags: [course]
-      operationId: chooseMyCourse
-      summary: Student — choose the level of the course to study (null → by level test and progress)
-      security:
-        - sessionCookie: []
-      parameters:
-        - $ref: '#/components/parameters/XLsoClient'
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              type: object
-              additionalProperties: false
-              required: [course]
-              properties:
-                course: { type: [string, 'null'], enum: [elementary, pre-intermediate, intermediate, upper-intermediate, advanced, null] }
-      responses:
-        '200':
-          description: My course path now
-          content:
-            application/json:
-              schema: { $ref: '#/components/schemas/CoursePath' }
-        '400': { $ref: '#/components/responses/BadRequest' }
-        '401': { $ref: '#/components/responses/Unauthorized' }
-        '404': { $ref: '#/components/responses/NotFound' }
         '429': { $ref: '#/components/responses/TooManyRequests' }
   /v1/course/me:
     get:
@@ -6858,9 +6829,10 @@ components:
       additionalProperties: false
       required: [student, course, courses, extras, total, doneCount, next, steps]
       description: |
-        The level shown: the one the student chose; otherwise the level of their latest course lesson (the next level
-        once it is all done); otherwise by their level (A1 → elementary, A2 → pre-intermediate, B1 → intermediate, B2 → upper-intermediate, C1 → advanced). `total`,
-        `doneCount` and `next` are for that level; `steps` are all levels and optional courses.
+        The platform sets the level; the student does not choose it. The level test gives the first course (A1 → elementary,
+        A2 → pre-intermediate, B1 → intermediate, B2 → upper-intermediate, C1 → advanced); lessons after the test can move it,
+        and a level that is all done opens the next one. `total`, `doneCount` and `next` are for that level; `steps` are all
+        levels and optional courses.
         `extras` are short optional courses: the platform never picks them, and their lessons do not change the level.
       properties:
         student:
@@ -6873,10 +6845,14 @@ components:
         course:
           type: object
           additionalProperties: false
-          required: [id, chosen]
+          required: [id, basis, testLevel]
           properties:
             id: { type: string, enum: [elementary, pre-intermediate, intermediate, upper-intermediate, advanced] }
-            chosen: { type: boolean, description: The student picked it (otherwise picked by level and progress). }
+            basis:
+              type: string
+              enum: [test, beginner, progress, none]
+              description: What the level comes from. `none` — nothing yet; offer the level test before showing the programme.
+            testLevel: { type: [string, 'null'], enum: [A1, A2, B1, B2, C1, null], description: Result of the latest level test. }
         courses:
           type: array
           items:
